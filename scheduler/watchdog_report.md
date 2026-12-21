@@ -1,23 +1,21 @@
-# Watchdog report - 2026-12-20 21:36 IST
+# Watchdog report - 2026-12-22 00:03 IST
 
-**3 problem(s), 0 auto-fix(es), 13 ok**
+**3 problem(s), 0 auto-fix(es), 11 ok**
 
 ## Needs attention
-- could not read YouTube loop runs ('workflow_runs')
-- failed runs in the last 24 h: Generate loop x1 (latest 2026-12-19T18:05)
-- Cloudinary credits 23.23/25.0
+- last YouTube Short was 8.8 h ago (expected every 4 h)
+- last YouTube run failed (exit 1): requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://raw.githubusercontent.com/yavnish3/test_in_up/main/scheduler/sql_reel_post
+- Cloudinary credits 23.29/25.0
 
 ## OK
-- Generate loop running
-- Carousel loop running
-- Reel loop running
-- last reel 0.1 h ago (160 posted)
-- last carousel 0.0 h ago (157 posted)
-- last YouTube Short 2.4 h ago (141 uploaded)
-- next reels have videos (39 queued)
-- next carousels have slides (39 queued)
-- next quick reels have videos (2 queued)
+- no loops to check: runs are started by cron-job.org (posting freshness is checked below)
+- no failed runs in the last 24 h
+- last reel 0.3 h ago (164 posted)
+- last carousel 0.2 h ago (159 posted)
+- next reels have videos (38 queued)
+- next carousels have slides (38 queued)
+- next quick reels have videos (0 queued)
 - Gemini not pinged by the watchdog (saves quota)
 - Groq backup answers
 - Instagram token works (@the30secdev)
-- 196 topics, no exact repeats
+- 197 topics, no exact repeats
