@@ -1,0 +1,345 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use a banking transaction story with Priya and Amit to explain SAVEPOINT. Using a 'demo' visual for the step-by-step table updates and a 'timeline' for the cleanup process ensures the viewer understands both the 'how' and 'why' of partial undos.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query poora data uda rahi thi, phir ye seekha... SAVEPOINT ka scene!",
+   "say": "Meri query poora data uda rahi thi, phir ye seekha... SAVEPOINT ka scene!",
+   "cues": [
+    {
+     "word": "poora",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "phir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Checkpoint ka **Logic**",
+   "visual": {
+    "type": "define",
+    "term": "SAVEPOINT",
+    "meaning": "Transaction ke beech mein marker lagana taaki selective undo kar sakein",
+    "at": "marker",
+    "meaning_at": "undo"
+   },
+   "cap": "Priya Amit ka account update kar rahi thi, par error aane pe poora kaam roll back ho raha tha! SAVEPOINT matlab transaction mein marker lagana, literally game checkpoint jaisa, taaki selective undo kar sakein, no cap!",
+   "say": "Priya Amit ka account update kar rahi thi, par error aane pe poora kaam roll back ho raha tha! SAVEPOINT matlab transaction mein marker lagana, literally game checkpoint jaisa, taaki selective undo kar sakein, no cap!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "CHECKPOINT 📍"
+    },
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "poora",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "bank.sql",
+    "lines": [
+     {
+      "code": "BEGIN;",
+      "at": "shuru",
+      "explain": "Naya transaction shuru karo"
+     },
+     {
+      "code": "UPDATE acc SET bal = 500;",
+      "at": "update",
+      "explain": "Pehla account balance badhao"
+     },
+     {
+      "code": "SAVEPOINT s1;",
+      "at": "marker",
+      "explain": "Yahan ek safe marker lagaya"
+     },
+     {
+      "code": "UPDATE acc SET bal = 9999;",
+      "at": "Galti",
+      "explain": "Ye galat entry ho sakti hai"
+     }
+    ],
+    "output": "Query OK",
+    "output_at": "Galti"
+   },
+   "cap": "BEGIN karke pehla update maro, phir SAVEPOINT s1 likho. Iska matlab safe spot mark ho gaya. Iske baad agar Galti hui, toh poora transaction cancel nahi karna padega, scene full on sorted hai!",
+   "say": "BEGIN karke pehla update maro, phir SAVEPOINT s1 likho. Iska matlab safe spot mark ho gaya. Iske baad agar Galti hui, toh poora transaction cancel nahi karna padega, scene full on sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "Iska",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "agar",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Partial** Undo",
+   "visual": {
+    "type": "demo",
+    "name": "accounts",
+    "columns": [
+     "id",
+     "name",
+     "bal"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit",
+      "100"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "500",
+      "sql": "UPDATE...",
+      "at": "500",
+      "note": "Pehla update"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "checkpoint",
+      "sql": "SAVEPOINT s1;"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "9999",
+      "sql": "UPDATE...",
+      "at": "galti",
+      "note": "Opps!"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "500",
+      "sql": "ROLLBACK TO s1;",
+      "at": "saaf",
+      "note": "Back to marker"
+     }
+    ]
+   },
+   "cap": "Amit ka balance 500 kiya, phir checkpoint lagaya. Next update mein 9999 ki galti hui toh ROLLBACK TO s1 chalao. SQL sirf s1 ke baad wala kachra saaf karega, pehla update safe rahega, sach mein!",
+   "say": "Amit ka balance 500 kiya, phir checkpoint lagaya. Next update mein 9999 ki galti hui toh ROLLBACK TO s1 chalao. SQL sirf s1 ke baad wala kachra saaf karega, pehla update safe rahega, sach mein!",
+   "cues": [
+    {
+     "word": "galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "saaf",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "update",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Cleanup aur **COMMIT**",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "ROLLBACK TO",
+      "note": "Undo to mark",
+      "at": "undo"
+     },
+     {
+      "text": "RELEASE",
+      "note": "Free Memory",
+      "at": "hatao"
+     },
+     {
+      "text": "COMMIT",
+      "note": "Make it Permanent",
+      "at": "permanent"
+     }
+    ]
+   },
+   "cap": "Selective undo ke baad RELEASE SAVEPOINT se checkpoint hatao memory ke liye aur COMMIT maro. COMMIT ke baad saare checkpoints automatically delete ho jaate hain, lowkey yahi pro move hai!",
+   "say": "Selective undo ke baad RELEASE SAVEPOINT se checkpoint hatao memory ke liye aur COMMIT maro. COMMIT ke baad saare checkpoints automatically delete ho jaate hain, lowkey yahi pro move hai!",
+   "cues": [
+    {
+     "word": "hatao",
+     "do": "kinetic",
+     "target": "CLEANUP 🧹"
+    },
+    {
+     "word": "saare",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "hain,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**COMMIT** ke baad?",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "COMMIT",
+     "at": "khatam",
+     "points": [
+      {
+       "text": "Data Saved",
+       "at": "saved"
+      }
+     ]
+    },
+    "right": {
+     "label": "ROLLBACK",
+     "at": "nahi",
+     "points": [
+      {
+       "text": "Points Gone",
+       "at": "gayab"
+      }
+     ]
+    }
+   },
+   "cap": "Ye galti mat karna: COMMIT ke baad ROLLBACK TO nahi chalta bro! Transaction khatam hote hi saare checkpoints gayab ho jaate hain, ekdum khatam!",
+   "say": "Ye galti mat karna: COMMIT ke baad ROLLBACK TO nahi chalta bro! Transaction khatam hote hi saare checkpoints gayab ho jaate hain, ekdum khatam!",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "gayab",
+     "do": "emoji",
+     "target": "💨"
+    },
+    {
+     "word": "nahi",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SAVEPOINT = Marker",
+      "at": "Marker"
+     },
+     {
+      "text": "ROLLBACK TO = Partial Undo",
+      "at": "Undo"
+     },
+     {
+      "text": "RELEASE = Memory Clean",
+      "at": "Clean"
+     },
+     {
+      "text": "COMMIT = Final Save",
+      "at": "Save"
+     }
+    ]
+   },
+   "cap": "SAVEPOINT lagao, partial undo karo, aur memory ke liye RELEASE zaroor karna. Transaction logic clear!",
+   "say": "SAVEPOINT lagao, partial undo karo, aur memory ke liye RELEASE zaroor karna. Transaction logic clear!",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "emoji",
+     "target": "🎯"
+    },
+    {
+     "word": "undo",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "RELEASE",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Transaction mein checkpoint chahiye? 📍\n\nSQL mein SAVEPOINT ka use karke poora transaction rollback karne ki zaroorat nahi padti! \n\n✅ SAVEPOINT = Transaction ka checkpoint\n✅ ROLLBACK TO = Sirf wahan tak selective undo\n✅ RELEASE = Memory se checkpoint hatao\n✅ COMMIT = Sab kuch final save\n\nSQL Series · Part 142\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #coding #interviewtips #mysql #postgresql #savepoint #transaction #dataleaning #techindia #hinglish #softwareengineer #dbms #sqlqueries #codinglife #developer #webdev #interviewprep #dataengineering #the30secdev #computerscience #programmers #learnsql #codingbootcamp #tech #sqlserver #codingtips #genztech",
+ "beat_times": [
+  [
+   0.0,
+   3.41
+  ],
+  [
+   3.41,
+   15.6
+  ],
+  [
+   15.6,
+   25.17
+  ],
+  [
+   25.17,
+   35.74
+  ],
+  [
+   35.74,
+   44.93
+  ],
+  [
+   44.93,
+   51.92
+  ],
+  [
+   51.92,
+   57.37
+  ]
+ ],
+ "voice": "gemini"
+}

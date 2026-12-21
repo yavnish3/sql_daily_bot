@@ -1,0 +1,132 @@
+{
+ "id": "SQL141",
+ "part": 141,
+ "module": "Interview Prep",
+ "topic": "Emp without Bonus",
+ "next": "SAVEPOINT",
+ "revisit_of": null,
+ "hook": "Bonus nahi mila? [[LEFT JOIN]] hai na!",
+ "cover_sticker": "💸",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Bina Bonus]] ke log?",
+   "sticker": "🤔",
+   "points": [
+    "Ek 'emp' table hai",
+    "Ek 'bonus' table hai",
+    "Wo log chahiye jinka bonus gayab hai",
+    "Matlab entry hi nahi hai"
+   ],
+   "note": "HR ko list chahiye, diwali aa rahi hai yaar! 🪔",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[Employee]] Table",
+   "sticker": "🧑‍💻",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit"
+    ],
+    [
+     "2",
+     "Priya"
+    ],
+    [
+     "3",
+     "Rahul"
+    ],
+    [
+     "4",
+     "Sonia"
+    ]
+   ],
+   "note": "Char employees hain hamare pass.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "[[Bonus]] Table",
+   "sticker": "💰",
+   "columns": [
+    "EMP_ID",
+    "AMT"
+   ],
+   "rows": [
+    [
+     "1",
+     "5000"
+    ],
+    [
+     "3",
+     "2000"
+    ]
+   ],
+   "note": "Amit aur Rahul ko mil gaya, baaki wait kar rahe hain.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Interview]] Query",
+   "sticker": "💻",
+   "file": "no_bonus.sql",
+   "code": "SELECT e.name\nFROM emp e\nLEFT JOIN bonus b\n  ON e.id = b.emp_id\nWHERE b.amt IS NULL;",
+   "note": "LEFT JOIN unmatched rows mein NULL bhar deta hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]] ⚙️",
+   "sticker": "🔍",
+   "points": [
+    "**LEFT JOIN**: Saare employees liye",
+    "**ON**: ID match kiye",
+    "Match nahi hua → Bonus **NULL**",
+    "**WHERE**: Sirf NULL wale filter kiye"
+   ],
+   "note": "Simple funda: No match = No bonus! 🚫",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "NAME"
+   ],
+   "rows": [
+    [
+     "Priya"
+    ],
+    [
+     "Sonia"
+    ]
+   ],
+   "note": "In dono ki party abhi baki hai! 🥳",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE b.amt = NULL",
+   "right": "WHERE b.amt IS NULL",
+   "why": "SQL mein NULL ke saath '=' kaam nahi karta, hamesha 'IS' use karo. ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "LEFT JOIN unmatched rows deta hai",
+    "Match na hone pe **NULL** aata hai",
+    "Filter ke liye **IS NULL** use karein",
+    "Interview ka classic pattern hai 🏆"
+   ]
+  }
+ ],
+ "caption": "Bonus nahi mila? Tension mat lo, SQL se dhoondte hain! 💸\n\nIs post mein:\n✅ Interview query ka logic\n✅ LEFT JOIN + IS NULL trick\n✅ Step-by-step query breakdown\n✅ NULL handling ki pro tip\n\nSQL Series · Part 141\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #dataanalyst #coding #datascience #mysql #postgresql #sqlforbeginners #programming #dbms #interviewprep #sqlhelp #techindia #developer #sqljob #bigdata #datavisualization #backend #softwareengineering #codinglife #sqlbasics #sqltricks #sqlcourse #hiring #sqlcommands #sqltips",
+ "interview": true
+}

@@ -1,0 +1,152 @@
+{
+ "id": "SQL186",
+ "part": 186,
+ "module": "Interview Prep",
+ "topic": "Window Frame Logic",
+ "next": "Longest Streak",
+ "hook": "Window [[Frame]] logic ka funda samjho",
+ "cover_sticker": "🖼️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Running Total]]?",
+   "sticker": "🏃",
+   "points": [
+    "Har din ki sales dikhao 📅",
+    "Par pichli saari sales add karke ➕",
+    "Bole toh: Aaj tak ki total kamai"
+   ],
+   "note": "Socho: 1. Date-wise sort karo. 2. Start se aaj tak ki rows ka sum nikalo.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample Table: [[sales]]",
+   "sticker": "📊",
+   "columns": [
+    "dt",
+    "amt"
+   ],
+   "rows": [
+    [
+     "2024-01-01",
+     "100"
+    ],
+    [
+     "2024-01-02",
+     "200"
+    ],
+    [
+     "2024-01-03",
+     "150"
+    ]
+   ],
+   "note": "1st ko 100, 2nd ko 200... humein cumulative sum chahiye.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Frame]] Query",
+   "sticker": "💻",
+   "file": "running_total.sql",
+   "code": "SELECT dt, amt,\n SUM(amt) OVER (\n  ORDER BY dt\n  ROWS BETWEEN \n  UNBOUNDED PRECEDING \n  AND CURRENT ROW\n ) AS total\nFROM sales;",
+   "note": "ROWS clause batata hai ki sum kahan se kahan tak karna hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Clause [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**SUM(amt)**: Amount ka total 💰",
+    "**ORDER BY dt**: Date ke hisaab se chalo",
+    "**UNBOUNDED PRECEDING**: Sabse pehli row",
+    "**CURRENT ROW**: Abhi wali row tak 🛑"
+   ],
+   "note": "01-01 ki row ke liye sum: Sirf 100. 01-02 ke liye: 100 + 200 = 300.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Logic [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "dt",
+    "Calculation",
+    "Window"
+   ],
+   "rows": [
+    [
+     "01-01",
+     "100",
+     "Row 1"
+    ],
+    [
+     "01-02",
+     "100+200",
+     "Row 1-2"
+    ],
+    [
+     "01-03",
+     "100+200+150",
+     "Row 1-3"
+    ]
+   ],
+   "note": "Har step pe window ka size badh raha hai, isliye total badhta gaya.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "dt",
+    "amt",
+    "total"
+   ],
+   "rows": [
+    [
+     "2024-01-01",
+     "100",
+     "100"
+    ],
+    [
+     "2024-01-02",
+     "200",
+     "300"
+    ],
+    [
+     "2024-01-03",
+     "150",
+     "450"
+    ]
+   ],
+   "highlight": [
+    2
+   ],
+   "followup": {
+    "q": "Agar do log ki date same ho to?",
+    "a": "**RANGE** use karo - same value (ties) ko wo ek saath bundle karke add karta hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SUM(amt) OVER() -- Isse poori table ka grand total mil jayega har row mein",
+   "right": "SUM(amt) OVER(ORDER BY dt) -- Isse default running total milta hai",
+   "why": "ORDER BY bina frame ke default RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW leta hai."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Window Frame = Calculation ki boundary 📏",
+    "ROWS BETWEEN: Physical rows ginta hai",
+    "UNBOUNDED PRECEDING: Ekdum shuru se",
+    "CURRENT ROW: Jahan query abhi hai 🛑"
+   ]
+  }
+ ],
+ "caption": "Window Frame logic ka funda samjho 🖼️\n\nInterviewer poochega ki running total kaise banta hai, toh ye frame clause yaad rakhna!\n\nIs post mein:\n✅ Running Total logic step-by-step\n✅ UNBOUNDED PRECEDING ka matlab\n✅ Dry run with real values\n✅ ROWS vs RANGE ka difference\n\nComment karo: Agar hum 'AND 1 PRECEDING' likhte, toh result kya hota? 🤔\n\nSQL Series · Part 186\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlwindowfunctions #windowfunctions #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #backend",
+ "interview": true,
+ "qtype": "query",
+ "revisit_of": null
+}

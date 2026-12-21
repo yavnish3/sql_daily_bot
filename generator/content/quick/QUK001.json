@@ -1,0 +1,51 @@
+{
+ "title": "Second [[Highest]] Salary",
+ "sub": "Watch the table change",
+ "ask": "Find the second highest salary from the employee table.",
+ "question": "Find the second highest distinct salary from the employee table. Return only the salary value.",
+ "tables": [
+  {
+   "name": "emp",
+   "columns": [
+    "id",
+    "name",
+    "salary"
+   ],
+   "rows": [
+    [
+     1,
+     "Amy",
+     9000
+    ],
+    [
+     2,
+     "Bob",
+     7500
+    ],
+    [
+     3,
+     "Cal",
+     9000
+    ],
+    [
+     4,
+     "Dan",
+     6000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT MAX(salary)",
+  "FROM emp",
+  "WHERE salary < (SELECT MAX(salary) FROM emp)"
+ ],
+ "caption": "Master the second highest salary query! 💰\nHow to find the second highest salary in SQL.\n💬 Comment: What is the second highest salary here?\nQuick SQL #1 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #coding #interview #database #tech",
+ "qid": "QUK001",
+ "n": 1,
+ "topic": "Second Highest Salary",
+ "cover_at": 3.23,
+ "has_cover": true,
+ "dur": 14.79,
+ "uploaded": true
+}

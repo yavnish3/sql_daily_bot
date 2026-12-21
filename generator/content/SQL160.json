@@ -1,0 +1,146 @@
+{
+ "id": "SQL160",
+ "part": 160,
+ "module": "Interview Prep",
+ "topic": "Candidate & Super Key",
+ "next": "Highest Avg Salary Dept",
+ "revisit_of": null,
+ "hook": "[[Key]] ka chakkar khatam!",
+ "cover_sticker": "🔑",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Keys]] ka simple funda",
+   "sticker": "🤔",
+   "points": [
+    "**Super Key**: Row ki unique pehchaan (extra columns OK)",
+    "**Candidate Key**: Minimal unique pehchaan (no extra fat)",
+    "**Primary Key**: Candidate keys mein se ek winner 🏆"
+   ],
+   "note": "Bole toh: Super Key ek bada jhola hai, Candidate Key uska sabse fit hissa.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Student [[Table]] example",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "AADHAAR",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "101",
+     "A1",
+     "Raj"
+    ],
+    [
+     "102",
+     "B2",
+     "Simran"
+    ],
+    [
+     "103",
+     "C3",
+     "Rahul"
+    ]
+   ],
+   "note": "ID 101 aur Aadhaar A1 dono se row pehchani ja sakti hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[pehchanein]]?",
+   "sticker": "🕵️",
+   "points": [
+    "**Unique combo** dhoondo (Super Keys)",
+    "Extra columns **hata kar** dekho",
+    "Agar tab bhi unique, toh woh **Candidate**!"
+   ],
+   "note": "Bhai, agar bina Name ke bhi ID unique hai, toh Name extra hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Kaunsi [[Key]] kya hai?",
+   "sticker": "✅",
+   "columns": [
+    "COMBO",
+    "SUPER?",
+    "CANDIDATE?"
+   ],
+   "rows": [
+    [
+     "ID + Name",
+     "Yes",
+     "No"
+    ],
+    [
+     "ID",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Aadhaar",
+     "Yes",
+     "Yes"
+    ]
+   ],
+   "note": "ID 101 + Raj unique hai, par sirf ID 101 bhi toh unique tha!",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "Super vs [[Candidate]]",
+   "left": {
+    "label": "Super Key 🏋️",
+    "points": [
+     "Unique combo",
+     "Extra cols allowed",
+     "Bigger set"
+    ]
+   },
+   "right": {
+    "label": "Candidate Key 💎",
+    "points": [
+     "Minimal unique",
+     "No extra cols",
+     "Subset of Super"
+    ]
+   },
+   "note": "Har Candidate Key ek Super Key hoti hai, par ulta sach nahi.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Answer]]",
+   "sticker": "🎤",
+   "points": [
+    "Super Key is any set of unique columns.",
+    "Candidate Key is the **minimal** unique set.",
+    "A table can have multiple Candidate Keys."
+   ],
+   "note": "Example: ID aur Aadhaar dono Candidate Keys hain.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Candidate Key hamesha [[ek hi]] hoti hai",
+   "right": "Table mein [[kayi]] ho sakti hain",
+   "why": "ID aur Email dono alag-alag Candidate Keys ho sakte hain."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Super Key = Unique ID (Extra OK)",
+    "Candidate Key = Minimal Unique",
+    "PK = Winner Candidate Key",
+    "CK is a subset of Super Key set"
+   ]
+  }
+ ],
+ "caption": "Key ka chakkar khatam! 🔑\n\nIs post mein:\n✅ Super Key kya hoti hai\n✅ Candidate Key vs Super Key difference\n✅ Minimal uniqueness ka logic\n✅ Interview mein kya bolein\n\nSQL Series · Part 160\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlkeys #candidatekey #superkey #sqlinterview #learnsql #sqlinhindi #dataanalyst #database #dbms #coding #programming #databasemanagement #backend #softwareengineering #sqlforbeginners #sqlqueries #interviewprep #datavisualization #datascience #mysql #postgresql #sqlserver #techhindi #sqlcommands #sqlbasic #developers #computerscience #btech #the30secdev",
+ "interview": true,
+ "qtype": "definition"
+}

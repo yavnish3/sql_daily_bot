@@ -1,0 +1,424 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the INTERVIEWER ASKS format because this is a classic SQL interview trap. I will use a 'query' walkthrough for the main logic and a 'demo' to show how the rank is assigned to rows visually, making the PARTITION BY concept click.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Har customer ka latest order kaise nikaloge? Simple lagta hai, par bro, yahi trap hai.",
+   "say": "Interviewer ne poocha: Har customer ka latest order kaise nikaloge? Simple lagta hai, par bro, yahi trap hai.",
+   "cues": [
+    {
+     "word": "latest",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "nikaloge?",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Problem** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "cust",
+     "dt"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "2023-01-01"
+     ],
+     [
+      "2",
+      "Rahul",
+      "2023-01-05"
+     ],
+     [
+      "3",
+      "Priya",
+      "2023-02-10"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "do",
+     "latest"
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "cap": "Scene ye hai: Rahul ne do baar order kiya. Pehle 1st Jan ko, phir 5th Jan ko. Humein Rahul ka sirf id 2 wala latest order chahiye, no cap! Sirf MAX date se kaam nahi chalega.",
+   "say": "Scene ye hai: Rahul ne do baar order kiya. Pehle 1st Jan ko, phir 5th Jan ko. Humein Rahul ka sirf id 2 wala latest order chahiye, no cap! Sirf MAX date se kaam nahi chalega.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "latest",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query** Logic",
+   "visual": {
+    "type": "query",
+    "file": "latest.sql",
+    "lines": [
+     {
+      "code": "WITH Ranked AS (",
+      "at": "Pehle,",
+      "explain": "CTE banao result store karne"
+     },
+     {
+      "code": "SELECT *, ROW_NUMBER() OVER(",
+      "at": "Phir,",
+      "explain": "Har row ko rank do"
+     },
+     {
+      "code": "PARTITION BY cust",
+      "at": "Uske",
+      "explain": "Customer wise groups banao"
+     },
+     {
+      "code": "ORDER BY dt DESC",
+      "at": "Phir,",
+      "explain": "Naya date top pe lao"
+     },
+     {
+      "code": ") as rn FROM Orders )",
+      "at": "Uske",
+      "explain": "Rank column ka naam rn"
+     },
+     {
+      "code": "SELECT * FROM Ranked WHERE rn = 1;",
+      "at": "Aakhir",
+      "explain": "Sirf top rank uthao"
+     }
+    ]
+   },
+   "cap": "Pehle, CTE banao result store karne. Phir, har row ko rank do. Uske baad, customer wise groups banao. Phir, naya date top pe lao. Uske baad, rank column ka naam rn. Aakhir mein, sirf top rank uthao.",
+   "say": "Pehle, CTE banao result store karne. Phir, har row ko rank do. Uske baad, customer wise groups banao. Phir, naya date top pe lao. Uske baad, rank column ka naam rn. Aakhir mein, sirf top rank uthao.",
+   "cues": [
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "date",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo** Run",
+   "visual": {
+    "type": "demo",
+    "name": "Orders",
+    "columns": [
+     "id",
+     "cust",
+     "dt"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "2023-01-01"
+     ],
+     [
+      "2",
+      "Rahul",
+      "2023-01-05"
+     ],
+     [
+      "3",
+      "Priya",
+      "2023-02-10"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "sort",
+      "order": [
+       2,
+       1,
+       0
+      ],
+      "sql": "ORDER BY dt DESC",
+      "note": "Dates sorted naye se purane",
+      "at": "engine"
+     },
+     {
+      "op": "add_col",
+      "name": "rn",
+      "values": [
+       1,
+       2,
+       1
+      ],
+      "sql": "ROW_NUMBER()",
+      "note": "Har group mein 1, 2, 3",
+      "at": "rank"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "wale"
+     }
+    ]
+   },
+   "cap": "Ab dekho engine kya karta hai. Rahul ke dono orders ko naye se purane sort karke rank 1 aur 2 de dega. 5th Jan wale order ko literally rank 1 milega. Full on clean sorting!",
+   "say": "Ab dekho engine kya karta hai. Rahul ke dono orders ko naye se purane sort karke rank 1 aur 2 de dega. 5th Jan wale order ko literally rank 1 milega. Full on clean sorting!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "clean",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "naye",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "demo",
+    "name": "Ranked",
+    "columns": [
+     "id",
+     "cust",
+     "dt",
+     "rn"
+    ],
+    "rows": [
+     [
+      "2",
+      "Rahul",
+      "2023-01-05",
+      "1"
+     ],
+     [
+      "1",
+      "Rahul",
+      "2023-01-01",
+      "2"
+     ],
+     [
+      "3",
+      "Priya",
+      "2023-02-10",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "WHERE rn = 1",
+      "note": "Sirf latest records bache",
+      "at": "filter"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "jo"
+     }
+    ]
+   },
+   "cap": "Last step mein hum WHERE rn equals 1 filter lagate hain. Isse har customer ka sirf woh record bachega jo sabse naya hai. Ab result table ekdum chill hai, sirf latest rows ke saath.",
+   "say": "Last step mein hum WHERE rn equals 1 filter lagate hain. Isse har customer ka sirf woh record bachega jo sabse naya hai. Ab result table ekdum chill hai, sirf latest rows ke saath.",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "SUCCESS ✅"
+    },
+    {
+     "word": "lagate",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Mistake** Alert",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GROUP BY",
+     "at": "GROUP",
+     "points": [
+      {
+       "text": "Sirf date milegi",
+       "at": "date"
+      },
+      {
+       "text": "ID kho jayegi",
+       "at": "kho"
+      }
+     ]
+    },
+    "right": {
+     "label": "ROW_NUMBER",
+     "at": "ROW",
+     "points": [
+      {
+       "text": "Sare columns safe",
+       "at": "safe"
+      },
+      {
+       "text": "Best approach",
+       "at": "best"
+      }
+     ]
+    }
+   },
+   "cap": "Log aksar GROUP BY aur MAX date use karte hain, par usse sirf date milti hai, order ki ID nahi. Wo method full on fail hai!",
+   "say": "Log aksar GROUP BY aur MAX date use karte hain, par usse sirf date milti hai, order ki ID nahi. Wo method full on fail hai!",
+   "cues": [
+    {
+     "word": "fail",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "ID",
+     "do": "kinetic",
+     "target": "LOST ID ❌"
+    },
+    {
+     "word": "hain,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "ROW_NUMBER for Ranking",
+      "at": "Ranking"
+     },
+     {
+      "text": "PARTITION BY for Groups",
+      "at": "Groups"
+     },
+     {
+      "text": "ORDER BY DESC for Latest",
+      "at": "Latest"
+     },
+     {
+      "text": "WHERE RN=1 for Winner",
+      "at": "Winner"
+     }
+    ]
+   },
+   "cap": "Partition se grouping karo, Order By se naya date pakdo, aur rank 1 filter karo. SQL seekho, life chill rakho.",
+   "say": "Partition se grouping karo, Order By se naya date pakdo, aur rank 1 filter karo. SQL seekho, life chill rakho.",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "seekho",
+     "do": "emoji",
+     "target": "💻"
+    },
+    {
+     "word": "naya",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Sabse latest order? Ek query mein lao 📦\n\nInterview mein jab pucha jaye 'Find the latest record per user', toh GROUP BY ki galti mat karna! ❌ ROW_NUMBER() use karke har user ke liye ranking banao aur rank 1 filter karlo.\n\n✅ ROW_NUMBER() se rank do\n✅ PARTITION BY customer group\n✅ ORDER BY date DESC for latest\n✅ WHERE rn=1 to filter winner\n\nSQL Series · Part 146\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #dataanalytics #interviewtips #sqlqueries #windowfunctions #mysql #postgresql #codingbootcamp #techlife #softwareengineering #dataengineering #sqltutorial #learnsql #the30secdev #hinglish #interviewprep #dbms #webdevelopment #backend #programmer #codingtips #rahul #priya #latestorder #row_number #partitionby #sqltricks #genztech",
+ "beat_times": [
+  [
+   0.0,
+   4.42
+  ],
+  [
+   4.42,
+   14.5
+  ],
+  [
+   14.5,
+   25.24
+  ],
+  [
+   25.24,
+   33.43
+  ],
+  [
+   33.43,
+   43.7
+  ],
+  [
+   43.7,
+   50.3
+  ],
+  [
+   50.3,
+   56.16
+  ]
+ ],
+ "voice": "gemini"
+}

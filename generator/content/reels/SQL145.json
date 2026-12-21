@@ -1,0 +1,310 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use the story of Amit (ordering food) vs Priya (analyzing trends) to distinguish OLTP and OLAP visually. A code comparison and an ETL flow will demonstrate the technical differences and how they connect.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "title": "Database ke **Do** Chehre",
+   "visual": null,
+   "cap": "Database ke do chehre: OLTP aur OLAP ka scene kya hai? No cap, samjhati hoon!",
+   "say": "Database ke do chehre: OLTP aur OLAP ka scene kya hai? No cap, samjhati hoon!",
+   "cues": [
+    {
+     "word": "chehre",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🚫🧢"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**OLTP** = Live Action",
+   "visual": {
+    "type": "define",
+    "term": "OLTP",
+    "meaning": "Daily live operations handle karna, fast writes ke liye optimized",
+    "at": "Processing",
+    "meaning_at": "operations"
+   },
+   "cap": "Imagine karo Amit Swiggy pe order place kar raha hai. Ye live transaction OLTP hai. OLTP matlab Online Transactional Processing. Iska focus fast writes aur current data handle karna hai taaki app ekdum fast chale.",
+   "say": "Imagine karo Amit Swiggy pe order place kar raha hai. Ye live transaction OLTP hai. OLTP matlab Online Transactional Processing. Iska focus fast writes aur current data handle karna hai taaki app ekdum fast chale.",
+   "cues": [
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "fast",
+     "do": "kinetic",
+     "target": "FAST ⚡"
+    },
+    {
+     "word": "transaction",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**OLAP** = Post-match",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "OLTP (Amit)",
+     "at": "Amit",
+     "points": [
+      {
+       "text": "Place Order",
+       "at": "order"
+      },
+      {
+       "text": "Live Data",
+       "at": "current"
+      }
+     ]
+    },
+    "right": {
+     "label": "OLAP (Priya)",
+     "at": "Priya",
+     "points": [
+      {
+       "text": "Monthly Trends",
+       "at": "saal"
+      },
+      {
+       "text": "History Data",
+       "at": "historical"
+      }
+     ]
+    }
+   },
+   "cap": "Ab Priya ko check karna hai ki pichle ek saal mein sabse zyada kya bika. Ye OLAP hai, yaani Online Analytical Processing. OLAP historical data aur fast reads ke liye optimize hota hai taaki heavy insights turant mil sakein.",
+   "say": "Ab Priya ko check karna hai ki pichle ek saal mein sabse zyada kya bika. Ye OLAP hai, yaani Online Analytical Processing. OLAP historical data aur fast reads ke liye optimize hota hai taaki heavy insights turant mil sakein.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "insights",
+     "do": "emoji",
+     "target": "📊"
+    },
+    {
+     "word": "bika.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Query** ka farq",
+   "visual": {
+    "type": "code",
+    "file": "queries.sql",
+    "lines": [
+     {
+      "code": "-- OLTP (Fast Write)",
+      "at": "OLTP"
+     },
+     {
+      "code": "INSERT INTO orders VALUES (101, 500);",
+      "at": "simple"
+     },
+     {
+      "code": "-- OLAP (Heavy Read)",
+      "at": "OLAP"
+     },
+     {
+      "code": "SELECT city, SUM(amt) FROM history",
+      "at": "complex"
+     },
+     {
+      "code": "GROUP BY city;",
+      "at": "grouped"
+     }
+    ],
+    "output": "OLTP: 0.1ms | OLAP: 45s",
+    "output_at": "scan"
+   },
+   "cap": "Query ka farq dekho! OLTP mein simple INSERT ya UPDATE hota hai, milliseconds ka kaam. Par OLAP mein hum complex aggregates chalate hain jaise SELECT SUM orders grouped by city. Ye queries literally hazaron rows scan karti hain.",
+   "say": "Query ka farq dekho! OLTP mein simple INSERT ya UPDATE hota hai, milliseconds ka kaam. Par OLAP mein hum complex aggregates chalate hain jaise SELECT SUM orders grouped by city. Ye queries literally hazaron rows scan karti hain.",
+   "cues": [
+    {
+     "word": "INSERT",
+     "do": "flash"
+    },
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "hota",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**ETL** Bridge 🌉",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Extract (OLTP)",
+      "at": "Extract"
+     },
+     {
+      "text": "Transform",
+      "at": "Transform"
+     },
+     {
+      "text": "Load (OLAP)",
+      "at": "Load"
+     }
+    ]
+   },
+   "cap": "In dono ke beech ki kadi hai ETL process. Pehle Extract karo OLTP se data, phir Transform karke use clean aur format karo, aur finally Load kar do OLAP warehouse mein. Ab analytics ke liye raasta ekdum clear hai.",
+   "say": "In dono ke beech ki kadi hai ETL process. Pehle Extract karo OLTP se data, phir Transform karke use clean aur format karo, aur finally Load kar do OLAP warehouse mein. Ab analytics ke liye raasta ekdum clear hai.",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "OLTP",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "finally",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti** 🐌",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "DON'T RUN",
+      "at": "server"
+     },
+     {
+      "text": "HEAVY REPORTS",
+      "at": "heavy"
+     },
+     {
+      "text": "ON OLTP",
+      "at": "live"
+     }
+    ]
+   },
+   "cap": "Badi galti: OLTP server pe hi 5 saal ki heavy report chalana. Isse live app slow ho jayegi bro, sach mein! Analytics hamesha OLAP pe karo.",
+   "say": "Badi galti: OLTP server pe hi 5 saal ki heavy report chalana. Isse live app slow ho jayegi bro, sach mein! Analytics hamesha OLAP pe karo.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "heavy",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Summary** Checklist",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "OLTP = Live Actions ⚡",
+      "at": "action"
+     },
+     {
+      "text": "OLAP = History & Stats 📈",
+      "at": "analysis"
+     },
+     {
+      "text": "ETL = The Data Bridge 🌉",
+      "at": "bridge"
+     }
+    ]
+   },
+   "cap": "OLTP live action ke liye, OLAP post-match analysis ke liye. ETL bridge hai. Database ka scene sorted!",
+   "say": "OLTP live action ke liye, OLAP post-match analysis ke liye. ETL bridge hai. Database ka scene sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "liye,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Database ke do chehre: OLTP vs OLAP ⚡📈\n\nKaunsa kab use karna hai? Simple rule:\n✅ OLTP = Fast Writes (Live Orders)\n✅ OLAP = Fast Reads (Data Analytics)\n✅ ETL = Bridge between them\n\nHeavy reports OLTP pe mat chalana warna app hang ho jayegi! 🐌\n\nSQL Series · Part 145\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #oltp #olap #dataengineering #backend #coding #programming #interviewtips #dbms #mysql #postgresql #datavisualization #etl #bigdata #softwareengineer #techindia #hinglish #30secdev #amit #priya #swiggy #zomato #analytics #webdev #computerscience #developerlife #codewithme #datascientist #sqlqueries",
+ "beat_times": [
+  [
+   0.0,
+   5.66
+  ],
+  [
+   5.66,
+   18.29
+  ],
+  [
+   18.29,
+   30.96
+  ],
+  [
+   30.96,
+   44.18
+  ],
+  [
+   44.18,
+   56.31
+  ],
+  [
+   56.31,
+   65.24
+  ],
+  [
+   65.24,
+   71.12
+  ]
+ ],
+ "voice": "gemini"
+}

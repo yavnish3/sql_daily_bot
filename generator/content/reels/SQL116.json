@@ -1,0 +1,377 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a 'query' walkthrough with clear line-by-line Hinglish explanations to demystify the CASE logic, followed by a 'demo' to show the simultaneous flip of rows which visualizes why one query is enough.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Ek query mein gender swap karke dikhao! Scene kya hai?",
+   "say": "Interviewer ne poocha: Ek query mein gender swap karke dikhao! Scene kya hai?",
+   "cues": [
+    {
+     "word": "query",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "swap",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Swap** Challenge",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "SEX"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "m"
+     ],
+     [
+      "2",
+      "Priya",
+      "f"
+     ],
+     [
+      "3",
+      "Amit",
+      "m"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Amit"
+    ],
+    "highlight": [
+     0,
+     1,
+     2
+    ]
+   },
+   "cap": "Dekho, ye hamara Salary table hai jismein Rahul, Priya aur Amit hain. Humein inka gender swap karna hai, literally bina kisi temporary table ke, full on ek hi query mein!",
+   "say": "Dekho, ye hamara Salary table hai jismein Rahul, Priya aur Amit hain. Humein inka gender swap karna hai, literally bina kisi temporary table ke, full on ek hi query mein!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "1 QUERY ONLY"
+    },
+    {
+     "word": "Salary",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "full",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "swap.sql",
+    "lines": [
+     {
+      "code": "UPDATE Salary",
+      "at": "Pehle,",
+      "explain": "Target table select ki humne"
+     },
+     {
+      "code": "SET sex = CASE",
+      "at": "Phir,",
+      "explain": "Sex column update karna hai"
+     },
+     {
+      "code": "  WHEN sex = 'm' THEN 'f'",
+      "at": "Uske",
+      "explain": "M ko F banana hai"
+     },
+     {
+      "code": "  ELSE 'm'",
+      "at": "Phir,",
+      "explain": "F ko M banana hai"
+     },
+     {
+      "code": "END;",
+      "at": "Aakhir",
+      "explain": "Query yahan band kardi"
+     }
+    ],
+    "output": "3 rows updated",
+    "output_at": "khatam"
+   },
+   "cap": "Pehle, target table select ki humne. Phir, sex column update karna hai. Uske baad, M ko F banana hai. Phir, F ko M banana hai. Aakhir mein, query yahan band kardi.",
+   "say": "Pehle, target table select ki humne. Phir, sex column update karna hai. Uske baad, M ko F banana hai. Phir, F ko M banana hai. Aakhir mein, query yahan band kardi.",
+   "cues": [
+    {
+     "word": "column",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "yahan",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "Salary",
+    "columns": [
+     "ID",
+     "NAME",
+     "SEX"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "m"
+     ],
+     [
+      "2",
+      "Priya",
+      "f"
+     ],
+     [
+      "3",
+      "Amit",
+      "m"
+     ]
+    ],
+    "link": "⚡ CASE SWAP",
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "f",
+      "sql": "WHEN 'm' THEN 'f'",
+      "at": "Rahul"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "m",
+      "sql": "ELSE 'm'",
+      "at": "Priya"
+     },
+     {
+      "op": "update",
+      "row_index": 2,
+      "col": 2,
+      "value": "f",
+      "sql": "WHEN 'm' THEN 'f'",
+      "at": "Amit"
+     }
+    ]
+   },
+   "cap": "Live demo dekho! Rahul 'm' se 'f' ho gaya. Priya 'f' thi, toh CASE ne use 'm' kar diya. Amit bhi swap ho gaya. Ek hi pass mein scene sorted hai, no cap!",
+   "say": "Live demo dekho! Rahul 'm' se 'f' ho gaya. Priya 'f' thi, toh CASE ne use 'm' kar diya. Amit bhi swap ho gaya. Ek hi pass mein scene sorted hai, no cap!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "FLIP 🔄"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "gaya.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Logic is **Best**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Old Way",
+     "at": "pass",
+     "points": [
+      {
+       "text": "Temp tables",
+       "at": "pass"
+      },
+      {
+       "text": "Data loss risk",
+       "at": "fire"
+      }
+     ]
+    },
+    "right": {
+     "label": "Smart CASE",
+     "at": "pass",
+     "points": [
+      {
+       "text": "Single Pass",
+       "at": "pass"
+      },
+      {
+       "text": "Readable",
+       "at": "readable"
+      }
+     ]
+    }
+   },
+   "cap": "Ye logic best hai kyunki ye single pass mein kaam karta hai. Performance fire hai aur logic lowkey readable bhi hai. Interviewer yahi smartness dekhta hai, bro.",
+   "say": "Ye logic best hai kyunki ye single pass mein kaam karta hai. Performance fire hai aur logic lowkey readable bhi hai. Interviewer yahi smartness dekhta hai, bro.",
+   "cues": [
+    {
+     "word": "fire",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "UPDATE Salary SET sex='f' WHERE sex='m';",
+      "at": "alag"
+     },
+     {
+      "code": "UPDATE Salary SET sex='m' WHERE sex='f';",
+      "at": "phir"
+     }
+    ],
+    "output": "Result: Everyone is now Male 💀",
+    "output_at": "Disaster"
+   },
+   "cap": "Do alag UPDATE queries mat chalana, warna pehle sab 'f' honge aur phir wahi sab 'm' ban jayenge. Disaster ho jayega!",
+   "say": "Do alag UPDATE queries mat chalana, warna pehle sab 'f' honge aur phir wahi sab 'm' ban jayenge. Disaster ho jayega!",
+   "cues": [
+    {
+     "word": "Disaster",
+     "do": "kinetic",
+     "target": "FAILED ❌"
+    },
+    {
+     "word": "alag",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chalana,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Single UPDATE statement",
+      "at": "solid"
+     },
+     {
+      "text": "CASE logic for flipping",
+      "at": "solid"
+     },
+     {
+      "text": "No temp table needed",
+      "at": "solid"
+     }
+    ]
+   },
+   "cap": "Single UPDATE aur CASE logic se flip karo instantly. Bina temp table ke swapping done. Logic solid hai.",
+   "say": "Single UPDATE aur CASE logic se flip karo instantly. Bina temp table ke swapping done. Logic solid hai.",
+   "cues": [
+    {
+     "word": "solid",
+     "do": "flash"
+    },
+    {
+     "word": "flip",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "temp",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Gender badalna hai? Interviewer ne poocha: 1 query mein swap karke dikhao! 🧠\n\n✅ Single UPDATE statement use karo\n✅ CASE logic se value flip karo\n✅ Bina temp table ke swap ho gaya\n✅ Interview ka classic logic sawal hai\n\nSQL Series · Part 116\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #interviewquestions #sqlqueries #datascience #dataanalytics #coding #programming #mysql #postgresql #sqlserver #tech #hinglish #the30secdev #backend #developer #codinginterview #databasequestions #learntocode #engineering #womenintech #databasemanagement #queryoptimization #performance #casewhen #logic #sqltricks #tipsandtricks #softwareengineering #data",
+ "beat_times": [
+  [
+   0.0,
+   4.61
+  ],
+  [
+   4.61,
+   12.36
+  ],
+  [
+   12.36,
+   21.16
+  ],
+  [
+   21.16,
+   31.66
+  ],
+  [
+   31.66,
+   38.54
+  ],
+  [
+   38.54,
+   44.72
+  ],
+  [
+   44.72,
+   50.12
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,325 @@
+{
+ "format": "MISTAKES",
+ "plan": "We use MISTAKES to tackle the classic DISTINCT vs GROUP BY interview confusion, pairing a DISTINCT query walkthrough with aggregation bars and a clear comparison.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "DISTINCT aur GROUP BY same nahi bro, trap hai! 🪤",
+   "say": "DISTINCT aur GROUP BY same nahi bro, trap hai! 🪤",
+   "cues": [
+    {
+     "word": "trap",
+     "do": "shake",
+     "target": 0
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Amit ki **Table**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "dept",
+     "sale"
+    ],
+    "rows": [
+     [
+      "1",
+      "IT",
+      "500"
+     ],
+     [
+      "2",
+      "IT",
+      "500"
+     ],
+     [
+      "3",
+      "HR",
+      "300"
+     ],
+     [
+      "4",
+      "HR",
+      "400"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "table",
+     "duplicate",
+     "scene"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Amit ki orders table dekho bro. IT rows duplicate hain par HR alag; confusion wala scene hai, samjhati hoon.",
+   "say": "Amit ki orders table dekho bro. IT rows duplicate hain par HR alag; confusion wala scene hai, samjhati hoon.",
+   "cues": [
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "duplicate",
+     "do": "flash"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query A: **DISTINCT**",
+   "visual": {
+    "type": "query",
+    "file": "unique.sql",
+    "lines": [
+     {
+      "code": "SELECT",
+      "at": "Pehle,",
+      "explain": "Display columns screen pe chunne ke liye"
+     },
+     {
+      "code": "DISTINCT dept",
+      "at": "Phir,",
+      "explain": "Duplicate department rows hatane ke liye"
+     },
+     {
+      "code": "FROM orders;",
+      "at": "Aakhir",
+      "explain": "Orders table se saara data uthao"
+     }
+    ],
+    "output": "dept: IT | HR",
+    "output_at": "chill"
+   },
+   "cap": "Pehle, display columns screen pe chunne ke liye. Phir, duplicate department rows hatane ke liye. Aakhir mein, orders table se saara data uthao.",
+   "say": "Pehle, display columns screen pe chunne ke liye. Phir, duplicate department rows hatane ke liye. Aakhir mein, orders table se saara data uthao.",
+   "cues": [
+    {
+     "word": "liye.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "saara",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Query B: **GROUP BY**",
+   "visual": {
+    "type": "bars",
+    "unit": "k",
+    "bars": [
+     {
+      "label": "IT",
+      "value": 1000,
+      "at": "bundles"
+     },
+     {
+      "label": "HR",
+      "value": 700,
+      "at": "maths"
+     }
+    ]
+   },
+   "cap": "GROUP BY dept likhte hi SQL rows ke bundles banata hai, aur SUM unhe jodta hai, full on maths.",
+   "say": "GROUP BY dept likhte hi SQL rows ke bundles banata hai, aur SUM unhe jodta hai, full on maths.",
+   "cues": [
+    {
+     "word": "bundles",
+     "do": "kinetic",
+     "target": "BUNDLES 📦"
+    },
+    {
+     "word": "SUM",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "maths",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Key **Difference**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "DISTINCT 🧼",
+     "at": "DISTINCT",
+     "points": [
+      {
+       "text": "Unique rows filter",
+       "at": "unique"
+      },
+      {
+       "text": "No aggregates",
+       "at": "rows"
+      }
+     ]
+    },
+    "right": {
+     "label": "GROUP BY 📊",
+     "at": "GROUP",
+     "points": [
+      {
+       "text": "Bundles data",
+       "at": "bundles"
+      },
+      {
+       "text": "SUM / AVG math",
+       "at": "calculations"
+      }
+     ]
+    }
+   },
+   "cap": "Scene dekho: DISTINCT sirf unique rows filter karta hai, par GROUP BY calculations ke bundles banata hai, no cap.",
+   "say": "Scene dekho: DISTINCT sirf unique rows filter karta hai, par GROUP BY calculations ke bundles banata hai, no cap.",
+   "cues": [
+    {
+     "word": "DISTINCT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bundles",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🚫🧢"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "DISTINCT + SUM ❌",
+      "at": "SUM"
+     },
+     {
+      "text": "GROUP BY CHAHIYE ✅",
+      "at": "chahiye"
+     }
+    ]
+   },
+   "cap": "DISTINCT ke saath SUM mat lagana, calculations ke liye GROUP BY chahiye, sach mein!",
+   "say": "DISTINCT ke saath SUM mat lagana, calculations ke liye GROUP BY chahiye, sach mein!",
+   "cues": [
+    {
+     "word": "SUM",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chahiye",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Interview **Takeaway**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Cleaning: DISTINCT",
+      "at": "Cleaning"
+     },
+     {
+      "text": "Calculations: GROUP BY",
+      "at": "calculations"
+     },
+     {
+      "text": "Performance is same",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "Cleaning matlab DISTINCT, calculations matlab GROUP BY; interview sorted, lowkey chill!",
+   "say": "Cleaning matlab DISTINCT, calculations matlab GROUP BY; interview sorted, lowkey chill!",
+   "cues": [
+    {
+     "word": "Cleaning",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "🧠"
+    }
+   ]
+  }
+ ],
+ "caption": "DISTINCT vs GROUP BY confusion? Bro, trap mat bano! 🪤\n\n✅ DISTINCT: Unique values nikalne aur cleaning ke liye\n✅ GROUP BY: Data bundling aur math calculations ke liye\n✅ SUM/AVG aggregates sirf GROUP BY ke saath chalte hain\n✅ Dono ki performance generally identical hoti hai\n\n💬 Comment karo: Total nikalne ke liye kya use karoge?\n\nSQL Series · Part 183\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.02
+  ],
+  [
+   3.02,
+   9.65
+  ],
+  [
+   9.65,
+   17.03
+  ],
+  [
+   17.03,
+   23.01
+  ],
+  [
+   23.01,
+   28.62
+  ],
+  [
+   28.62,
+   35.33
+  ],
+  [
+   35.33,
+   38.65
+  ]
+ ],
+ "voice": "gemini"
+}

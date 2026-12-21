@@ -1,0 +1,416 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Top N per category is a classic interview query. We introduce the problem on sample sales data, walk through the CTE query line by line, trace the ranking per partition in a live demo, and contrast DENSE_RANK vs RANK.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: har category ke top three products nikalo, scene kya hai bro?",
+   "say": "Interviewer ne poocha: har category ke top three products nikalo, scene kya hai bro?",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "kinetic",
+     "target": "INTERVIEW 🎯"
+    },
+    {
+     "word": "top",
+     "do": "flash"
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Sales **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "prod",
+     "cat",
+     "rev"
+    ],
+    "rows": [
+     [
+      "Laptop",
+      "Elec",
+      "50k"
+     ],
+     [
+      "Phone",
+      "Elec",
+      "40k"
+     ],
+     [
+      "Mouse",
+      "Elec",
+      "2k"
+     ],
+     [
+      "Shirt",
+      "Fash",
+      "5k"
+     ]
+    ],
+    "row_at": [
+     "sales",
+     "data",
+     "har",
+     "ties"
+    ],
+    "highlight": [
+     0,
+     1,
+     2
+    ]
+   },
+   "cap": "Pehle sales table dekho: Rahul ke paas electronics aur fashion products ka revenue data hai. Humein har category ke top three products dhoondhne hain, ties ko lowkey bina gaps handle karke.",
+   "say": "Pehle sales table dekho: Rahul ke paas electronics aur fashion products ka revenue data hai. Humein har category ke top three products dhoondhne hain, ties ko lowkey bina gaps handle karke.",
+   "cues": [
+    {
+     "word": "sales",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "electronics",
+     "do": "kinetic",
+     "target": "CATEGORY 📦"
+    },
+    {
+     "word": "lowkey",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Window **Query**",
+   "visual": {
+    "type": "query",
+    "file": "top_products.sql",
+    "lines": [
+     {
+      "code": "WITH ranked AS (",
+      "at": "Pehle,",
+      "explain": "CTE banaya readable structure ke liye"
+     },
+     {
+      "code": "  SELECT *, DENSE_RANK() OVER (",
+      "at": "Phir,",
+      "explain": "Ties bina rank gap ke number karega"
+     },
+     {
+      "code": "    PARTITION BY cat ORDER BY rev DESC",
+      "at": "Uske",
+      "explain": "Category-wise groups, highest revenue pehle"
+     },
+     {
+      "code": "  ) AS rnk FROM sales",
+      "at": "Phir,",
+      "explain": "Sales table se rank column assign hua"
+     },
+     {
+      "code": ") SELECT * FROM ranked WHERE rnk <= 3;",
+      "at": "Aakhir",
+      "explain": "Outer query mein top 3 filter kar liya"
+     }
+    ],
+    "output": "Laptop (1), Phone (2), Mouse (3), Shirt (1)",
+    "output_at": "clean"
+   },
+   "cap": "Pehle, CTE banaya readable structure ke liye. Phir, ties bina rank gap ke number karega. Uske baad, category-wise groups, highest revenue pehle. Phir, sales table se rank column assign hua. Aakhir mein, outer query mein top 3 filter kar liya.",
+   "say": "Pehle, CTE banaya readable structure ke liye. Phir, ties bina rank gap ke number karega. Uske baad, category-wise groups, highest revenue pehle. Phir, sales table se rank column assign hua. Aakhir mein, outer query mein top 3 filter kar liya.",
+   "cues": [
+    {
+     "word": "number",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "outer",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Ranking**",
+   "visual": {
+    "type": "demo",
+    "name": "sales",
+    "columns": [
+     "prod",
+     "cat",
+     "rev"
+    ],
+    "rows": [
+     [
+      "Laptop",
+      "Elec",
+      "50k"
+     ],
+     [
+      "Phone",
+      "Elec",
+      "40k"
+     ],
+     [
+      "Mouse",
+      "Elec",
+      "2k"
+     ],
+     [
+      "Shirt",
+      "Fash",
+      "5k"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rnk",
+      "values": [
+       1,
+       2,
+       3,
+       1
+      ],
+      "sql": "DENSE_RANK() OVER(...)",
+      "at": "Laptop"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "at": "ko"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       3
+      ],
+      "at": "Fashion"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "sql": "WHERE rnk <= 3",
+      "at": "numbering"
+     }
+    ]
+   },
+   "cap": "Ab demo dekho: electronics group mein Laptop ko rank one mila, Phone ko rank two, Mouse ko rank three. Fashion group alag hote hi numbering literally one se fresh start hui!",
+   "say": "Ab demo dekho: electronics group mein Laptop ko rank one mila, Phone ko rank two, Mouse ko rank three. Fashion group alag hote hi numbering literally one se fresh start hui!",
+   "cues": [
+    {
+     "word": "Laptop",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "RESET 🔄"
+    },
+    {
+     "word": "fresh",
+     "do": "emoji",
+     "target": "✨"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Rank vs **Dense**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "RANK()",
+     "at": "standard",
+     "points": [
+      {
+       "text": "Leaves gaps",
+       "at": "gaps"
+      },
+      {
+       "text": "1, 1, 3 sequence",
+       "at": "seedha"
+      },
+      {
+       "text": "Skips numbers",
+       "at": "interview"
+      }
+     ]
+    },
+    "right": {
+     "label": "DENSE_RANK()",
+     "at": "DENSE_RANK",
+     "points": [
+      {
+       "text": "No gaps at all",
+       "at": "products"
+      },
+      {
+       "text": "1, 1, 2 sequence",
+       "at": "deta"
+      },
+      {
+       "text": "Best for Top-N",
+       "at": "trap"
+      }
+     ]
+    }
+   },
+   "cap": "DENSE_RANK kyun? Agar do products tie karte hain, toh DENSE_RANK one, one, two deta hai, gaps nahi chhodta! Jabki standard RANK seedha one, one, three karta, jo interview mein full on trap hai.",
+   "say": "DENSE_RANK kyun? Agar do products tie karte hain, toh DENSE_RANK one, one, two deta hai, gaps nahi chhodta! Jabki standard RANK seedha one, one, three karta, jo interview mein full on trap hai.",
+   "cues": [
+    {
+     "word": "tie",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "gaps",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "trap",
+     "do": "kinetic",
+     "target": "TRAP ⚠️"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "WHERE **Galti**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "WHERE DENSE_RANK()",
+      "at": "clause"
+     },
+     {
+      "text": "SQL ERROR ❌",
+      "at": "direct"
+     },
+     {
+      "text": "USE CTE INSTEAD",
+      "at": "execute"
+     }
+    ]
+   },
+   "cap": "WHERE clause mein direct DENSE_RANK mat likhna bro, window functions WHERE ke baad execute hote hain! Pehle CTE banao.",
+   "say": "WHERE clause mein direct DENSE_RANK mat likhna bro, window functions WHERE ke baad execute hote hain! Pehle CTE banao.",
+   "cues": [
+    {
+     "word": "direct",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🛑"
+    },
+    {
+     "word": "DENSE_RANK",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "PARTITION BY creates groups",
+      "at": "PARTITION"
+     },
+     {
+      "text": "DENSE_RANK prevents gaps",
+      "at": "DENSE_RANK"
+     },
+     {
+      "text": "Filter using CTE & rnk <= N",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "PARTITION BY se groups banto, DENSE_RANK se ranking lo, aur CTE filter lagao, sorted bro!",
+   "say": "PARTITION BY se groups banto, DENSE_RANK se ranking lo, aur CTE filter lagao, sorted bro!",
+   "cues": [
+    {
+     "word": "PARTITION",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "banto,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Top N products per category interview question solved! 🚀\n\n✅ PARTITION BY category-wise groups banata hai\n✅ DENSE_RANK() ties ke baad gaps nahi chhodta (1, 1, 2)\n✅ CTE ya Subquery use karo kyunki Window functions WHERE mein directly allow nahi hote\n✅ Filter karo WHERE rnk <= N se\n\nSQL Series · Part 143\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #denserank #windowfunctions #sqlqueries #dataanalytics #datascience #softwareengineering #learnsql #codingtips #techreels #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   4.63
+  ],
+  [
+   4.63,
+   12.35
+  ],
+  [
+   12.35,
+   23.87
+  ],
+  [
+   23.87,
+   32.54
+  ],
+  [
+   32.54,
+   40.83
+  ],
+  [
+   40.83,
+   46.01
+  ],
+  [
+   46.01,
+   50.61
+  ]
+ ],
+ "voice": "gemini"
+}

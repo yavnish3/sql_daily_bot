@@ -1,0 +1,124 @@
+{
+ "id": "SQL134",
+ "part": 134,
+ "module": "Database Design",
+ "topic": "Clustered Index",
+ "next": "Composite Index",
+ "hook": "Data ko [[line]] mein lagao, query fast",
+ "cover_sticker": "📚",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Clustered Index = [[order]]",
+   "sticker": "📐",
+   "points": [
+    "Table ka data **physically** sort karta hai",
+    "Jaise **Dictionary**: A wale pehle, Z baad mein",
+    "Ek table mein sirf **ek hi** ho sakta hai"
+   ],
+   "note": "Bole toh: Ye sirf index nahi, table ka asli dhancha hai 🏗️",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Primary Key ka [[magic]]",
+   "sticker": "🔑",
+   "points": [
+    "Primary Key banate hi ye **auto** ban jata hai",
+    "Data **ID** ke order mein disk par save hota hai",
+    "Iske liye alag se **extra space** nahi chahiye"
+   ],
+   "note": "MySQL (InnoDB) mein PK hi hamesha Clustered Index hoti hai 💡",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Index [[kaise]] kaam karta?",
+   "sticker": "💻",
+   "file": "cluster_logic.sql",
+   "code": "-- SQL Server syntax\nCREATE CLUSTERED INDEX idx_id\nON users(user_id);\n\n-- MySQL automatically uses\n-- the PRIMARY KEY as clustered",
+   "note": "Agar PK nahi hai, toh MySQL pehla UNIQUE NOT NULL column chunega",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "[[Physical]] Storage View",
+   "sticker": "🗄️",
+   "columns": [
+    "ID (Clustered)",
+    "NAME",
+    "CITY"
+   ],
+   "rows": [
+    [
+     "101",
+     "Amit",
+     "Delhi"
+    ],
+    [
+     "102",
+     "Bina",
+     "Pune"
+    ],
+    [
+     "103",
+     "Chetan",
+     "Goa"
+    ]
+   ],
+   "note": "Data hamesha ID ke sequence mein hi store rahega 📏",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "Clustered vs [[Non-Clustered]]",
+   "left": {
+    "label": "Clustered 📚",
+    "points": [
+     "Asli data sorted hai",
+     "Table mein sirf 1",
+     "Dictionary jaisa"
+    ]
+   },
+   "right": {
+    "label": "Non-Clustered 📑",
+    "points": [
+     "Sirf pointers sorted",
+     "Ek se zyada allowed",
+     "Book index jaisa"
+    ]
+   },
+   "note": "Clustered table khud hai, Non-clustered uski alag list hai 📝",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kyun [[use]] karein?",
+   "sticker": "🚀",
+   "points": [
+    "**Range queries** (ID 10-50) bahut fast hain",
+    "Disk **I/O** bachata hai (data wahi milta hai)",
+    "Sorting ki tension khatam ho jati hai"
+   ],
+   "note": "Lekin: Zyada updates hone par ye slow ho sakta hai ⚠️",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Ek table mein 5-6 Clustered Index bana do, fast ho jayega",
+   "right": "Poore table mein sirf 1 hi Clustered Index ho sakta hai",
+   "why": "Aap ek physical line ko height aur weight dono se ek sath sort nahi kar sakte ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Clustered = **Physical order** of data",
+    "Only **ONE** allowed per table",
+    "Usually **Primary Key** hi index hoti hai",
+    "Best for **range** and **sequential** reads"
+   ]
+  }
+ ],
+ "caption": "Data ko line mein lagao, query fast! 📚\n\nIs post mein:\n✅ Clustered Index kya hai (Physical Sorting)\n✅ Primary Key ka connection\n✅ Dictionary vs Book Index analogy\n✅ Clustered vs Non-Clustered ka farq\n\nSQL Series · Part 134\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #clusteredindex #sqlindex #database #learnsql #sqlinhindi #dataanalyst #dbms #backend #coding #programming #sqlinterview #mysql #postgresql #sqlserver #dataengineer #datascience #indexing #performance #techhindi #developer #computer-science #dbadesign #optimization #queries #itjobs #sqlqueries #primarykey #databasemanagement #codingtips"
+}

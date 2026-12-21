@@ -1,0 +1,380 @@
+{
+ "format": "NOBODY TELLS YOU",
+ "plan": "The longest streak problem is an interview classic that uses the 'Date - ROW_NUMBER' logic. We use a query walkthrough to show the nested logic, a live demo for the date math, and bars to show the final result.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Longest streak ke baare mein ye koi nahi batata! 🪤",
+   "say": "Longest streak ke baare mein ye koi nahi batata! 🪤",
+   "cues": [
+    {
+     "word": "streak",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "nahi",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Streak ka **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user",
+     "l_date"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "01-Mar"
+     ],
+     [
+      "Rahul",
+      "02-Mar"
+     ],
+     [
+      "Rahul",
+      "04-Mar"
+     ],
+     [
+      "Amit",
+      "10-Mar"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Mar",
+     "chaar",
+     "Amit"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Rahul ne March 1, 2 aur 4 ko login kiya. Samjhati hoon consecutive logins kaise pakdein, gap pe streak khatam, bro!",
+   "say": "Rahul ne March 1, 2 aur 4 ko login kiya. Samjhati hoon consecutive logins kaise pakdein, gap pe streak khatam, bro!",
+   "cues": [
+    {
+     "word": "khatam",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🤝"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Logic** Query",
+   "visual": {
+    "type": "query",
+    "file": "streak.sql",
+    "lines": [
+     {
+      "code": "SELECT user_id, COUNT(*) AS s",
+      "at": "Pehle,",
+      "explain": "Streak ki length count karo"
+     },
+     {
+      "code": "FROM (SELECT user_id, l_date,",
+      "at": "Phir,",
+      "explain": "Login dates ki list lo"
+     },
+     {
+      "code": "ROW_NUMBER() OVER(PARTITION BY",
+      "at": "Uske",
+      "explain": "Har user ke liye numbering"
+     },
+     {
+      "code": "user_id ORDER BY l_date) AS rn",
+      "at": "Phir,",
+      "explain": "Date wise rank generate ki"
+     },
+     {
+      "code": "FROM logins) sub",
+      "at": "Uske",
+      "explain": "Logins table se data uthaya"
+     },
+     {
+      "code": "GROUP BY user_id, (l_date - rn)",
+      "at": "Phir,",
+      "explain": "Same diff matlab consecutive login"
+     },
+     {
+      "code": "ORDER BY s DESC LIMIT 1;",
+      "at": "Aakhir",
+      "explain": "Sabse badi streak nikaal li"
+     }
+    ],
+    "output": "user_id: Rahul | s: 2",
+    "output_at": "max"
+   },
+   "cap": "Pehle, streak ki length count karo. Phir, login dates ki list lo. Uske baad, har user ke liye numbering. Phir, date wise rank generate ki. Uske baad, logins table se data uthaya. Phir, same diff matlab consecutive login. Aakhir mein, sabse badi streak nikaal li.",
+   "say": "Pehle, streak ki length count karo. Phir, login dates ki list lo. Uske baad, har user ke liye numbering. Phir, date wise rank generate ki. Uske baad, logins table se data uthaya. Phir, same diff matlab consecutive login. Aakhir mein, sabse badi streak nikaal li.",
+   "cues": [
+    {
+     "word": "user",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "Aakhir",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Date **Math** Demo",
+   "visual": {
+    "type": "demo",
+    "name": "logins",
+    "columns": [
+     "Date",
+     "RN",
+     "Diff"
+    ],
+    "rows": [
+     [
+      "01-Mar",
+      "1",
+      "?"
+     ],
+     [
+      "02-Mar",
+      "2",
+      "?"
+     ],
+     [
+      "04-Mar",
+      "3",
+      "?"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "29-Feb",
+      "sql": "01-Mar - 1",
+      "note": "Diff 29-Feb",
+      "at": "ek"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "29-Feb",
+      "sql": "02-Mar - 2",
+      "note": "Same diff!",
+      "at": "do"
+     },
+     {
+      "op": "update",
+      "row_index": 2,
+      "col": 2,
+      "value": "01-Mar",
+      "sql": "04-Mar - 3",
+      "note": "Diff badal gaya",
+      "at": "literally"
+     }
+    ]
+   },
+   "cap": "1st March minus ek bana 29th Feb. 2nd March minus do bhi 29th Feb. Same diff matlab streak pakki, literally!",
+   "say": "1st March minus ek bana 29th Feb. 2nd March minus do bhi 29th Feb. Same diff matlab streak pakki, literally!",
+   "cues": [
+    {
+     "word": "pakki",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "minus",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Max **Streak** Result",
+   "visual": {
+    "type": "bars",
+    "unit": "days",
+    "bars": [
+     {
+      "label": "Rahul",
+      "value": 2,
+      "at": "Rahul"
+     },
+     {
+      "label": "Amit",
+      "value": 1,
+      "at": "chill"
+     }
+    ]
+   },
+   "cap": "Difference pe GROUP BY lagate hi Rahul ki streak aayi 2. Baaki sab chill scene hai, result ekdum clear!",
+   "say": "Difference pe GROUP BY lagate hi Rahul ki streak aayi 2. Baaki sab chill scene hai, result ekdum clear!",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "kinetic",
+     "target": "SMOOTH 🌊"
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Rahul",
+     "do": "emoji",
+     "target": "🏆"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** mat karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "Direct",
+     "points": [
+      {
+       "text": "COUNT(*) GROUP BY user",
+       "at": "Direct"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "subtraction",
+     "points": [
+      {
+       "text": "Date - RN Subtraction",
+       "at": "subtraction"
+      }
+     ]
+    }
+   },
+   "cap": "Direct COUNT mat lagana, consecutive logins ke liye date subtraction zaroori hai, sach mein.",
+   "say": "Direct COUNT mat lagana, consecutive logins ke liye date subtraction zaroori hai, sach mein.",
+   "cues": [
+    {
+     "word": "Direct",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "subtraction",
+     "do": "flash"
+    },
+    {
+     "word": "consecutive",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "ROW_NUMBER generate karo",
+      "at": "Date"
+     },
+     {
+      "text": "Date se RN minus karo",
+      "at": "minus"
+     },
+     {
+      "text": "Diff pe group karke MAX lo",
+      "at": "group"
+     }
+    ]
+   },
+   "cap": "Date minus ROW_NUMBER, group karo, max streak paao!",
+   "say": "Date minus ROW_NUMBER, group karo, max streak paao!",
+   "cues": [
+    {
+     "word": "streak",
+     "do": "flash"
+    },
+    {
+     "word": "paao",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "ROW_NUMBER,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Longest streak ke baare mein ye koi nahi batata! 🪤\n\n✅ ROW_NUMBER se numbering karo\n✅ Date - RN se streak groups banao\n✅ Same difference matlab consecutive login\n✅ MAX streak find karo step-by-step\n\n💬 Comment karo: STREAK\n\nSQL Series · Part 187\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataengineering #analytics #database #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   2.92
+  ],
+  [
+   2.92,
+   9.46
+  ],
+  [
+   9.46,
+   22.86
+  ],
+  [
+   22.86,
+   29.94
+  ],
+  [
+   29.94,
+   37.02
+  ],
+  [
+   37.02,
+   40.32
+  ],
+  [
+   40.32,
+   43.41
+  ]
+ ],
+ "voice": "gemini"
+}

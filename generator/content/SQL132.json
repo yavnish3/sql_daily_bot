@@ -1,0 +1,122 @@
+{
+ "id": "SQL132",
+ "part": 132,
+ "module": "Functions",
+ "topic": "DATEDIFF & EXTRACT",
+ "next": "Cancelation Rate",
+ "revisit_of": null,
+ "hook": "Date se [[panga]]? Yeh do functions seekho",
+ "cover_sticker": "📅",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Date math [[simple]] bhasha mein",
+   "sticker": "⏳",
+   "points": [
+    "Do dates ke beech ka **gap** nikalna",
+    "Date mein se **Year/Month** alag karna",
+    "Reports aur logic mein sabse zyada use"
+   ],
+   "note": "Analogy: Swiggy order kitne **days** mein aaya, ya birthday ka **month**.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "[[DATEDIFF]] se gap nikalo",
+   "sticker": "📐",
+   "file": "days_gap.sql",
+   "code": "SELECT\n  order_id,\n  DATEDIFF(ship_dt, order_dt)\n  AS delivery_days\nFROM orders;",
+   "note": "MySQL: DATEDIFF(end, start). Postgres: end_date - start_date.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Delivery ka [[result]]",
+   "sticker": "📦",
+   "columns": [
+    "ORDER_ID",
+    "ORDER_DT",
+    "SHIP_DT",
+    "DAYS"
+   ],
+   "rows": [
+    [
+     "101",
+     "2024-01-01",
+     "2024-01-04",
+     "3"
+    ],
+    [
+     "102",
+     "2024-01-10",
+     "2024-01-11",
+     "1"
+    ],
+    [
+     "103",
+     "2024-02-15",
+     "2024-02-20",
+     "5"
+    ]
+   ],
+   "note": "DATEDIFF sirf **days** deta hai (MySQL mein).",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[EXTRACT]] se tukde karo",
+   "sticker": "✂️",
+   "file": "split_date.sql",
+   "code": "SELECT\n  name,\n  EXTRACT(YEAR FROM dob) AS yr,\n  EXTRACT(MONTH FROM dob) AS mo\nFROM students;",
+   "note": "Kaam ki cheez: Sales ko **month-wise** group karne ke liye best hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Gap vs [[Part]]",
+   "left": {
+    "label": "DATEDIFF 📏",
+    "points": [
+     "Do dates ka difference",
+     "Result: ek number",
+     "Tenure/Gap ke liye"
+    ]
+   },
+   "right": {
+    "label": "EXTRACT 🔪",
+    "points": [
+     "Ek date ka tukda",
+     "Result: Year/Month etc",
+     "Grouping ke liye"
+    ]
+   },
+   "note": "SQL Server mein DATEDIFF(day, start, end) use hota hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "code",
+   "title": "Interview: [[Age]] nikalo",
+   "sticker": "🎂",
+   "file": "age_calc.sql",
+   "code": "SELECT name,\nEXTRACT(YEAR FROM CURRENT_DATE)\n- EXTRACT(YEAR FROM dob)\nAS age_approx\nFROM users;",
+   "note": "Ye sirf year ka difference dega, exact age nahi.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "mistake",
+   "wrong": "DATEDIFF('2024-01-01', '2024-01-10') hamesha positive 9 dega.",
+   "right": "Pehla date chhota hai toh result -9 aayega.",
+   "why": "MySQL mein formula `date1 - date2` hota hai. Order hamesha check karo!"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**DATEDIFF**: Days ka gap nikalta hai",
+    "**EXTRACT**: Year/Month/Day alag karta hai",
+    "Syntax DB ke hisaab se **badalta** hai",
+    "Reporting aur logic mein **super useful**"
+   ]
+  }
+ ],
+ "caption": "Date se panga? Yeh do functions seekho 📅\n\nIs post mein:\n✅ DATEDIFF se gap nikalna\n✅ EXTRACT se Year/Month alag karna\n✅ DATEDIFF vs EXTRACT difference\n✅ Interview mein Age calculation logic\n\nSQL Series · Part 132\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datediff #sqlextract #learnsql #sqlinhindi #dataanalytics #sqlinterview #coding #techhindi #datascience #mysql #postgresql #sqlqueries #dbms #sqlforbeginners #dataanalyst #programming #engineer #hindi #backend #database #datavisualization #sqlfunction #dates #codinglife #softwareengineer #itjobs #interviewprep #analytics #developer"
+}

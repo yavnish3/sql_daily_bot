@@ -1,0 +1,367 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[story] \"POV: interviewer ne <X> pooch liya 💀\"",
+ "plan": "Using 'INTERVIEWER ASKS' format to simulate a real scenario. 'query' and 'demo' visuals are used to show exactly how the formula handles both active and inactive users (Rahul vs Priya).",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "teaser": {
+    "lines": [
+     "LEFT JOIN confirmations",
+     "AVG(CASE WHEN...)",
+     "ROUND(..., 2)"
+    ],
+    "result": "Priya ✅ (0.00 Rate)",
+    "bad": false
+   },
+   "cap": "POV: interviewer ne Confirmation Rate pooch liya 💀",
+   "say": "POV: interviewer ne Confirmation Rate pooch liya 💀",
+   "cues": [
+    {
+     "word": "interviewer",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Confirmation",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Sample **Story**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_id",
+     "action"
+    ],
+    "rows": [
+     [
+      "3",
+      "confirmed"
+     ],
+     [
+      "3",
+      "timeout"
+     ],
+     [
+      "7",
+      "confirmed"
+     ],
+     [
+      "2",
+      "null"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "requests",
+     "Amit",
+     "Priya"
+    ]
+   },
+   "cap": "Rahul, Amit aur Priya signups hain. Rahul ke do requests, Amit ka ek, par Priya zero pe hai.",
+   "say": "Rahul, Amit aur Priya signups hain. Rahul ke do requests, Amit ka ek, par Priya zero pe hai.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "emoji",
+     "target": "🙋‍♂️"
+    },
+    {
+     "word": "Priya",
+     "do": "emoji",
+     "target": "💁‍♀️"
+    },
+    {
+     "word": "signups",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Final **Query**",
+   "visual": {
+    "type": "query",
+    "file": "rate.sql",
+    "lines": [
+     {
+      "code": "SELECT s.user_id,",
+      "at": "Pehle,",
+      "explain": "Har user ki id select karo"
+     },
+     {
+      "code": "ROUND(AVG(CASE WHEN action='confirmed'",
+      "at": "Phir,",
+      "explain": "Confirmed ko 1, baaki 0 manke avg nikalo"
+     },
+     {
+      "code": "THEN 1 ELSE 0 END), 2) AS rate",
+      "at": "Uske",
+      "explain": "ROUND se result .00 format mein dikhega"
+     },
+     {
+      "code": "FROM signups s LEFT JOIN confirmations c",
+      "at": "Phir,",
+      "explain": "LEFT JOIN se inactive users bhi milenge"
+     },
+     {
+      "code": "ON s.user_id = c.user_id GROUP BY s.user_id;",
+      "at": "Aakhir",
+      "explain": "Har user ka separate rate calculate karo"
+     }
+    ],
+    "output": "user_id: 3 | rate: 0.50, user_id: 2 | rate: 0.00",
+    "output_at": "rate"
+   },
+   "cap": "Pehle, har user ki id select karo. Phir, confirmed ko 1, baaki 0 manke avg nikalo. Uske baad, ROUND se result .00 format mein dikhega. Phir, LEFT JOIN se inactive users bhi milenge. Aakhir mein, har user ka separate rate calculate karo.",
+   "say": "Pehle, har user ki id select karo. Phir, confirmed ko 1, baaki 0 manke avg nikalo. Uske baad, ROUND se result .00 format mein dikhega. Phir, LEFT JOIN se inactive users bhi milenge. Aakhir mein, har user ka separate rate calculate karo.",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "LEFT",
+     "do": "flash"
+    },
+    {
+     "word": "nikalo.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Magic**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "confirmed -> 1",
+      "at": "CASE"
+     },
+     {
+      "text": "timeout -> 0",
+      "at": "baaki"
+     },
+     {
+      "text": "AVG(1, 0) -> 0.5",
+      "at": "mean"
+     }
+    ]
+   },
+   "cap": "CASE logic confirmed ko 1 aur baaki 0 banata hai. AVG inka mean nikaal ke rate de dega, no cap.",
+   "say": "CASE logic confirmed ko 1 aur baaki 0 banata hai. AVG inka mean nikaal ke rate de dega, no cap.",
+   "cues": [
+    {
+     "word": "mean",
+     "do": "kinetic",
+     "target": "MATHS 📈"
+    },
+    {
+     "word": "baaki",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rate",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "user",
+     "math",
+     "rate"
+    ],
+    "rows": [
+     [
+      "3",
+      "(1+0)/2",
+      "0.50"
+     ],
+     [
+      "7",
+      "1/1",
+      "1.00"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "Priya",
+      "values": [
+       "2",
+       "0/1",
+       "0.00"
+      ],
+      "sql": "LEFT JOIN result",
+      "note": "Priya ka rate 0 aaya",
+      "at": "Priya"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "se"
+     }
+    ]
+   },
+   "cap": "Rahul ka 0.50, Amit ka 1.00 aur Priya ka 0.00 rate aaya. ROUND se humne output ekdum clean rakha.",
+   "say": "Rahul ka 0.50, Amit ka 1.00 aur Priya ka 0.00 rate aaya. ROUND se humne output ekdum clean rakha.",
+   "cues": [
+    {
+     "word": "0.50",
+     "do": "flash"
+    },
+    {
+     "word": "clean",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "rate",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Inner** Trap",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "INNER JOIN",
+     "at": "INNER",
+     "points": [
+      {
+       "text": "Priya missing ❌",
+       "at": "gayab"
+      }
+     ]
+    },
+    "right": {
+     "label": "LEFT JOIN",
+     "at": "bro",
+     "points": [
+      {
+       "text": "Priya included ✅",
+       "at": "users"
+      }
+     ]
+    }
+   },
+   "cap": "INNER JOIN mat lagana bro, varna 0 rate wale users list se gayab ho jayenge, sach mein.",
+   "say": "INNER JOIN mat lagana bro, varna 0 rate wale users list se gayab ho jayenge, sach mein.",
+   "cues": [
+    {
+     "word": "INNER",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "varna",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "list",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Rate = Confirmed / Total",
+      "at": "Rate"
+     },
+     {
+      "text": "LEFT JOIN for 0-rates",
+      "at": "shortcut"
+     },
+     {
+      "text": "AVG(CASE) shortcut",
+      "at": "shortcut"
+     }
+    ]
+   },
+   "cap": "Rate matlab Confirmed by Total. LEFT JOIN aur AVG CASE shortcut use karo. Chill scene!",
+   "say": "Rate matlab Confirmed by Total. LEFT JOIN aur AVG CASE shortcut use karo. Chill scene!",
+   "cues": [
+    {
+     "word": "shortcut",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Total.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "CASE",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "User Rate ka formula? 📊\n\n✅ Rate = Confirmed / Total requests\n✅ LEFT JOIN keeps all users (even with 0 rate)\n✅ AVG(CASE) is the pro shortcut\n✅ ROUND(val, 2) for clean output\n\n💬 Comment karo: AGGREGATE\n\nSQL Series · Part 196\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataanalytics #database #coding #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   2.27
+  ],
+  [
+   2.27,
+   7.8
+  ],
+  [
+   7.8,
+   22.04
+  ],
+  [
+   22.04,
+   25.17
+  ],
+  [
+   25.17,
+   32.33
+  ],
+  [
+   32.33,
+   37.22
+  ],
+  [
+   37.22,
+   42.08
+  ]
+ ],
+ "voice": "gemini"
+}

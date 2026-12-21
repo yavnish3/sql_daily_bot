@@ -1,0 +1,124 @@
+{
+ "id": "SQL139",
+ "part": 139,
+ "module": "Database Programming",
+ "topic": "Function vs Proc",
+ "next": "GRANT & REVOKE",
+ "hook": "Function vs Proc ka [[asli farq]]?",
+ "cover_sticker": "🧪",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Farq]] kya hai, bhai?",
+   "sticker": "🤔",
+   "points": [
+    "Function = **Calculator** (sirf value do)",
+    "Proc = **Robot** (kaam karke lao)",
+    "Dono reusable code hote hain 💡"
+   ],
+   "note": "Zomato bill GST = Function, Order process = Proc",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[Function]] ki duniya",
+   "sticker": "🧪",
+   "points": [
+    "Hamesha ek **value** return karega",
+    "**SELECT** ke sath use hota hai",
+    "Table data **change nahi** kar sakta"
+   ],
+   "note": "Pure logic ke liye best: like Tax calculation 💸",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "[[Procedure]] ka power",
+   "sticker": "🛠️",
+   "points": [
+    "Multiple values ya **kuch nahi** return",
+    "**CALL** keyword se chalta hai",
+    "INSERT/UPDATE/DELETE **kar sakta** hai"
+   ],
+   "note": "Badi logic ke liye: like Monthly Cleanup 🧹",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Inhe [[chalana]] seekho",
+   "sticker": "💻",
+   "file": "usage.sql",
+   "code": "-- Function: SELECT ke sath\nSELECT get_tax(salary)\nFROM employees;\n\n-- Proc: CALL ke sath\nCALL update_salary(101);",
+   "note": "Function query ke beech mein fit hota hai 🧩",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Kab [[kya]] chunein?",
+   "left": {
+    "label": "Function 🧪",
+    "points": [
+     "Value calculate",
+     "SELECT mein use",
+     "No DML allowed"
+    ]
+   },
+   "right": {
+    "label": "Procedure 🛠️",
+    "points": [
+     "Business logic",
+     "CALL se run",
+     "DML allowed"
+    ]
+   },
+   "note": "Function hamesha predictable hota hai, Proc nahi",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Head-to-Head]]",
+   "sticker": "📊",
+   "columns": [
+    "Feature",
+    "Function",
+    "Procedure"
+   ],
+   "rows": [
+    [
+     "DML?",
+     "No ❌",
+     "Yes ✅"
+    ],
+    [
+     "SELECT?",
+     "Yes ✅",
+     "No ❌"
+    ],
+    [
+     "Return",
+     "1 Value",
+     "0 or Many"
+    ]
+   ],
+   "note": "Postgres mein Procedure transactions handle karta hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT update_user_status(5) FROM users;",
+   "right": "CALL update_user_status(5);",
+   "why": "Procedure ko SELECT statement mein nahi daal sakte. CALL use karo! 🚫"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Function = **Value**, Proc = **Action**",
+    "Function SELECT mein fit hota hai",
+    "Proc DML (Update/Delete) kar sakta hai",
+    "Function 1 value, Proc many returns"
+   ]
+  }
+ ],
+ "caption": "Function vs Procedure ka asli farq? 🧪 vs 🛠️\n\nInterview mein aksar pucha jata hai, confusion mat rakhna!\n\nIs post mein:\n✅ Function = calculator logic\n✅ Procedure = bulk actions\n✅ SELECT vs CALL ka difference\n✅ Kab kaunsa weapon chuno\n\nSQL Series · Part 139\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlfunction #sqlprocedure #sqltips #learnsql #dataanalyst #dbms #sqlqueries #backend #codinglife #sqlprogramming #storedprocedures #sqlfunctions #datascience #database #itjobs #sqlinterview #devtips #interviewprep #mysql #postgresql #sqlserver #techhindi #coding #programming #softwareengineer #dataanalytics #30secdev #sqlcourse #sqlbasic",
+ "revisit_of": null
+}

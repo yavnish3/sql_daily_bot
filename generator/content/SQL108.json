@@ -1,0 +1,128 @@
+{
+ "id": "SQL108",
+ "part": 108,
+ "module": "Interview Prep",
+ "topic": "Find Missing IDs",
+ "next": "Composite Key",
+ "hook": "Gap in IDs? [[Churao mat]], dhundho!",
+ "cover_sticker": "🕵️‍♂️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Gayab]] IDs ka pata lagao",
+   "sticker": "🔍",
+   "points": [
+    "Sequence mein **gap** kahan hai?",
+    "Interview mein **baar-baar** puchte",
+    "**Recursive CTE** hai iska ilaaj 💡"
+   ],
+   "note": "Bole toh: Attendance register mein roll no. 3 gayab ho 📓",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Yeh hai humara [[data]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "item"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chai"
+    ],
+    [
+     "2",
+     "Samosa"
+    ],
+    [
+     "4",
+     "Cold Coffee"
+    ],
+    [
+     "5",
+     "Bun Maska"
+    ]
+   ],
+   "note": "Dhyan se dekho, ID **3** missing hai! 🕵️‍♂️",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Ye rahi [[query]]",
+   "sticker": "💻",
+   "file": "find_gaps.sql",
+   "code": "WITH RECURSIVE seq AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM seq\n  WHERE n < 5\n)\nSELECT n FROM seq s\nLEFT JOIN orders o ON s.n=o.id\nWHERE o.id IS NULL;",
+   "note": "Pehle 1-5 ki list banayi, phir comparison kiya",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] kiya?",
+   "sticker": "⚙️",
+   "points": [
+    "**seq**: 1 se 5 tak ginti banayi",
+    "**LEFT JOIN**: Dono ko saath rakha",
+    "**IS NULL**: Jo orders mein nahi mila"
+   ],
+   "note": "JOIN se pata chala 3 ke saamne kuch nahi hai 🔍",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Query ka [[Final Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "n"
+   ],
+   "rows": [
+    [
+     "3"
+    ]
+   ],
+   "note": "Sirf wahi ID aayi jo main table mein nahi thi ✅",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "[[Approach]] ka farq",
+   "left": {
+    "label": "Manual 🧐",
+    "points": [
+     "Ek-ek check karo",
+     "Time waste hoga",
+     "Data badha toh mushkil"
+    ]
+   },
+   "right": {
+    "label": "SQL Logic ⚡",
+    "points": [
+     "Full list banai",
+     "JOIN se gap pakda",
+     "Million rows pe fast"
+    ]
+   },
+   "note": "Logic hamesha manual checking se jeetega 🚀",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM orders WHERE id NOT IN (1,2,3,4,5)",
+   "right": "CTE se range banao, phir LEFT JOIN + IS NULL use karo",
+   "why": "Hardcoding nahi chalti yaar, data badlega toh query fail ho jayegi! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**Recursive CTE** se sequence banao",
+    "Table ke saath **LEFT JOIN** karo",
+    "**WHERE id IS NULL** se gap milega",
+    "Sequence analysis ka best way ✅"
+   ]
+  }
+ ],
+ "caption": "Gap in IDs? [[Churao mat]], dhundho! 🕵️‍♂️\n\nIs post mein:\n✅ Missing ID problem statement\n✅ Recursive CTE ka use case\n✅ LEFT JOIN se gap filtering\n✅ Step-by-step logic breakdown\n✅ Interview ready approach\n\nSQL Series · Part 108\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqltips #sqltricks #learnsql #database #missingid #sqlproblems #dataanalyst #datascience #coding #programming #sqlinhindi #techhindi #the30secdev #backend #mysql #postgresql #sqlserver #dataanalytics #interviewprep #codinglife #dbms #sqlcourse #sqlforbeginners #logic #developer #techindia #sqlhelp",
+ "revisit_of": null,
+ "interview": true
+}

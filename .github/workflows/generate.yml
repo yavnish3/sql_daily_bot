@@ -1,0 +1,106 @@
+name: Generate
+
+# user 2026-12-20: every 5 h, taking turns: a quick-reel run, then a full run (carousel + reel).
+# Started by cron-job.org every 5 h (IST 00, 05, 10, 15, 20); the schedule below is only a backup.
+# A run within 3.5 h of the last one does nothing, so two triggers never make two posts.
+# No sleeping, no self-restart: test_in_up was blocked by GitHub (ToS) on 2026-12-21 for its self-restarting loops.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "yes = make it now even if the last run was less than 3.5 h ago"
+        required: false
+        default: "no"
+  schedule:
+    - cron: "40 */5 * * *"
+
+permissions:
+  contents: write
+  issues: write
+  models: read
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+      GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GH_MODELS_TOKEN: ${{ github.token }}
+      REEL_VOICE: gemini
+      REEL_TONE: "Talk like a Gen Z desi Indian tech creator explaining to a friend: casual, energetic Roman Hinglish, short punchy lines, words like bro, scene kya hai, literally, no cap, full on, but every line still teaches the topic clearly and correctly. Keep the whole voiceover 30-45 seconds."
+      MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Due? (3.5 h since the last run's work)
+        id: due
+        run: |
+          last=$(cat scheduler/last_generated.txt 2>/dev/null || echo 0)
+          age=$(( $(date +%s) - last ))
+          if [ "$age" -lt 12600 ] && [ "${{ inputs.force }}" != "yes" ]; then
+            echo "Last run started $(( age / 60 )) min ago: nothing to do now"; echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install renderer
+        if: ${{ steps.due.outputs.ready == 'yes' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji ffmpeg
+          pip install requests playwright edge-tts duckdb
+          python -m playwright install --with-deps chromium
+
+      # takes turns: the kind made last time is in scheduler/last_kind.txt (missing = full, so a quick run comes next)
+      - name: Make this run's part (quick reel, or carousel + reel), then upload
+        if: ${{ steps.due.outputs.ready == 'yes' }}
+        continue-on-error: true
+        run: |
+          date +%s > scheduler/last_generated.txt
+          kind=quick; [ "$(cat scheduler/last_kind.txt 2>/dev/null)" = quick ] && kind=full
+          echo "$kind" > scheduler/last_kind.txt
+          echo "This run makes: $kind"
+          python -u generator/generate.py --kind "$kind" --count 1
+
+      - name: Save
+        if: ${{ !cancelled() && steps.due.outputs.ready == 'yes' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in scheduler/last_generated.txt scheduler/last_kind.txt scheduler/carousels.json scheduler/sql_reel_posts.csv scheduler/quick_posts.csv generator/content generator/topics.csv scheduler/fix_queue.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "Generated new posts"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
+
+      - name: Watchdog (health checks + safe auto-fixes, never starts workflows)
+        if: ${{ !cancelled() && steps.due.outputs.ready == 'yes' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          git pull -q --rebase || true
+          python -u scheduler/watchdog.py

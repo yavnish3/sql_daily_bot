@@ -1,0 +1,410 @@
+{
+ "format": "BUILD UP",
+ "plan": "I chose BUILD-UP because it allows the viewer to see the query evolve clause-by-clause, making it easier to understand how grouping transforms into a filtered result. The visual 'demo' steps in b3 and b4 precisely show the rows aggregating and then being filtered.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek clause at a time: highest average salary wala dept dhoondhte hain! Scene kya hai, dekho.",
+   "say": "SELECT * se shuru, ek clause at a time: highest average salary wala dept dhoondhte hain! Scene kya hai, dekho.",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "SELECT *",
+      "at": "shuru"
+     },
+     {
+      "text": "HIGHEST AVG",
+      "at": "highest"
+     },
+     {
+      "text": "SALARY 💰",
+      "at": "salary"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "shuru",
+     "do": "flash"
+    },
+    {
+     "word": "highest",
+     "do": "zoom",
+     "target": 2
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Example **Table**",
+   "cap": "Hamare paas employees table hai. Rahul-Priya IT mein hain, Suman-Amit HR mein. Hamein woh dept chahiye jiski average salary highest hai, literally full on interview trap hai bro!",
+   "say": "Hamare paas employees table hai. Rahul-Priya IT mein hain, Suman-Amit HR mein. Hamein woh dept chahiye jiski average salary highest hai, literally full on interview trap hai bro!",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME",
+     "DEPT",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "IT",
+      "80000"
+     ],
+     [
+      "Priya",
+      "IT",
+      "60000"
+     ],
+     [
+      "Suman",
+      "HR",
+      "50000"
+     ],
+     [
+      "Amit",
+      "HR",
+      "40000"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Suman",
+     "Amit"
+    ]
+   },
+   "cues": [
+    {
+     "word": "Rahul-Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🧠"
+    },
+    {
+     "word": "bro",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Full** Query",
+   "cap": "Pehle, har dept ki mean salary nikalo. Phir, data isi main source table se lo. Uske baad, dept ke bundles alag-alag karke dikhao. Phir, highest average wala record upar laao. Aakhir mein, sirf pehla winner record select karo.",
+   "say": "Pehle, har dept ki mean salary nikalo. Phir, data isi main source table se lo. Uske baad, dept ke bundles alag-alag karke dikhao. Phir, highest average wala record upar laao. Aakhir mein, sirf pehla winner record select karo.",
+   "visual": {
+    "type": "query",
+    "file": "logic.sql",
+    "lines": [
+     {
+      "code": "SELECT dept, AVG(salary) AS avg_sal",
+      "at": "Pehle,",
+      "explain": "Har dept ki mean salary nikalo"
+     },
+     {
+      "code": "FROM employees",
+      "at": "Phir,",
+      "explain": "Data isi main source table se lo"
+     },
+     {
+      "code": "GROUP BY dept",
+      "at": "Uske",
+      "explain": "Dept ke bundles alag-alag karke dikhao"
+     },
+     {
+      "code": "ORDER BY avg_sal DESC",
+      "at": "Phir,",
+      "explain": "Highest average wala record upar laao"
+     },
+     {
+      "code": "LIMIT 1;",
+      "at": "Aakhir",
+      "explain": "Sirf pehla winner record select karo"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "bundles",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "average",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Grouping **Logic**",
+   "cap": "Live demo dekho! IT ka average 70k aur HR ka 45k calculate hua. GROUP BY ne categories ko alag bundles mein pack kar diya taaki AVG function sahi se run kar sake.",
+   "say": "Live demo dekho! IT ka average 70k aur HR ka 45k calculate hua. GROUP BY ne categories ko alag bundles mein pack kar diya taaki AVG function sahi se run kar sake.",
+   "visual": {
+    "type": "demo",
+    "name": "calc",
+    "columns": [
+     "DEPT",
+     "AVG_SAL"
+    ],
+    "rows": [
+     [
+      "IT",
+      "70000"
+     ],
+     [
+      "HR",
+      "45000"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "70k",
+      "sql": "GROUP BY IT",
+      "note": "IT: (80k+60k)/2"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "45k",
+      "sql": "GROUP BY HR",
+      "note": "HR: (50k+40k)/2"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "alag"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "70k",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bundles",
+     "do": "flash"
+    },
+    {
+     "word": "calculate",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Picking **Winner**",
+   "cap": "Ab sorting ne IT ko top par rakha kyunki uska average zyada hai, aur LIMIT ne HR ko discard kar diya. Lowkey logic ab ekdum sorted hai, sach mein!",
+   "say": "Ab sorting ne IT ko top par rakha kyunki uska average zyada hai, aur LIMIT ne HR ko discard kar diya. Lowkey logic ab ekdum sorted hai, sach mein!",
+   "visual": {
+    "type": "demo",
+    "name": "final",
+    "columns": [
+     "DEPT",
+     "AVG_SAL"
+    ],
+    "rows": [
+     [
+      "IT",
+      "70000"
+     ],
+     [
+      "HR",
+      "45000"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "sort",
+      "order": [
+       0,
+       1
+      ],
+      "at": "sorting",
+      "sql": "ORDER BY avg_sal DESC",
+      "note": "High to Low"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "at": "discard",
+      "sql": "LIMIT 1",
+      "note": "Winner: IT"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "top",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "discard",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "WINNER 🏆"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Nested** Aggregate",
+   "cap": "MAX(AVG(salary)) mat likhna, SQL mein aggregate ke upar aggregate direct nahi chalta bro. ORDER BY aur LIMIT hi sahi rasta hai!",
+   "say": "MAX(AVG(salary)) mat likhna, SQL mein aggregate ke upar aggregate direct nahi chalta bro. ORDER BY aur LIMIT hi sahi rasta hai!",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "mat",
+     "points": [
+      {
+       "text": "MAX(AVG(sal))",
+       "at": "likhna"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "sahi",
+     "points": [
+      {
+       "text": "ORDER + LIMIT",
+       "at": "rasta"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "word": "rasta",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "aggregate",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "nahi",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Final** Recap",
+   "cap": "GROUP BY se bundle, AVG se mean, aur LIMIT 1 se winner pick karo. SQL logic ab ekdum chill hai!",
+   "say": "GROUP BY se bundle, AVG se mean, aur LIMIT 1 se winner pick karo. SQL logic ab ekdum chill hai!",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GROUP BY bundles 📦",
+      "at": "bundle"
+     },
+     {
+      "text": "AVG mean 🧮",
+      "at": "mean"
+     },
+     {
+      "text": "LIMIT 1 winner 🏆",
+      "at": "winner"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "ekdum",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "LIMIT",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Kis department ki average salary highest hai? 💰\n\nInterview mein aksar pooche jaane wala ranking query! Nested aggregation ke chakkar mein mat phasna, direct sorting logic use karo.\n\n✅ GROUP BY se category bundles banao\n✅ AVG() se mean value nikalo\n✅ ORDER BY DESC + LIMIT 1 se winner pick karo\n\nSQL Series · Part 161\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #interviewtips #sqlqueries #backend #codinglife #techindia #hinglish #softwareengineer #mysql #postgresql #sqlserver #dataengineering #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.98
+  ],
+  [
+   4.98,
+   12.35
+  ],
+  [
+   12.35,
+   23.79
+  ],
+  [
+   23.79,
+   32.06
+  ],
+  [
+   32.06,
+   39.31
+  ],
+  [
+   39.31,
+   45.79
+  ],
+  [
+   45.79,
+   50.93
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,60 @@
+{
+ "title": "Customers Who Never [[Order]]",
+ "sub": "Watch the table change",
+ "ask": "How to find all customers who have never placed an order?",
+ "question": "Write a SQL query to report all customers who never place an order. Return the customer name in any order.",
+ "tables": [
+  {
+   "name": "cust",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     1,
+     "Ana"
+    ],
+    [
+     2,
+     "Bob"
+    ],
+    [
+     3,
+     "Dan"
+    ]
+   ]
+  },
+  {
+   "name": "ord",
+   "columns": [
+    "id",
+    "cid"
+   ],
+   "rows": [
+    [
+     10,
+     1
+    ],
+    [
+     20,
+     2
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT name",
+  "FROM cust",
+  "LEFT JOIN ord ON cust.id = ord.cid",
+  "WHERE ord.id IS NULL"
+ ],
+ "caption": "Find missing orders instantly 🚀\nWho never placed an order?\n💬 Comment: Who is the first customer?\nQuick SQL #3 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #interview #coding #database #tech",
+ "qid": "QUK003",
+ "n": 3,
+ "topic": "Customers Who Never Order",
+ "cover_at": 3.29,
+ "has_cover": true,
+ "dur": 17.9,
+ "uploaded": true
+}

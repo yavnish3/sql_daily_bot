@@ -1,0 +1,2 @@
+Sound effects from SoundKit by Soundza (https://github.com/soundza/soundkit), audio licensed CC0 1.0
+(public domain dedication, no attribution needed). Converted to mono MP3; the keystroke is trimmed to 0.22 s.

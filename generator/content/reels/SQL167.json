@@ -1,0 +1,383 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a query walkthrough to explain the subquery ranking logic and a demo table to visually show ranks resetting every month.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "hook": "Monthly topper? Yahan bro log phaste hain 🪤",
+   "say": "Monthly topper? Yahan bro log phaste hain 🪤",
+   "cap": "Monthly topper? Yahan bro log phaste hain 🪤",
+   "cues": [
+    {
+     "word": "topper",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "phaste",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "cat",
+     "amt",
+     "dt"
+    ],
+    "rows": [
+     [
+      "Tech",
+      "500",
+      "2024-01-10"
+     ],
+     [
+      "Food",
+      "800",
+      "2024-01-15"
+     ],
+     [
+      "Tech",
+      "400",
+      "2024-02-05"
+     ],
+     [
+      "Food",
+      "300",
+      "2024-02-12"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "cap",
+     "table",
+     "winner"
+    ]
+   },
+   "cap": "Rahul ko har mahine ki top category dhoondni hai, no cap. Ye table dekho, winner dhoondna chill hoke samjhati hoon.",
+   "say": "Rahul ko har mahine ki top category dhoondni hai, no cap. Ye table dekho, winner dhoondna chill hoke samjhati hoon.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "flash"
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Query**",
+   "visual": {
+    "type": "query",
+    "file": "top_cat.sql",
+    "lines": [
+     {
+      "code": "SELECT m, cat, tot FROM (",
+      "at": "Pehle,",
+      "explain": "Bahar se final columns pick karo"
+     },
+     {
+      "code": "  SELECT MONTH(dt) as m, cat,",
+      "at": "Phir,",
+      "explain": "Date se mahina alag nikalne ke liye"
+     },
+     {
+      "code": "  SUM(amt) as tot,",
+      "at": "Uske",
+      "explain": "Har category ki total kamai jodo"
+     },
+     {
+      "code": "  RANK() OVER(PARTITION BY MONTH(dt)",
+      "at": "Phir,",
+      "explain": "Har mahine ranking restart karne ke liye"
+     },
+     {
+      "code": "  ORDER BY SUM(amt) DESC) as r",
+      "at": "Uske",
+      "explain": "Highest sales wali category upar rakho"
+     },
+     {
+      "code": "  FROM sales GROUP BY 1, 2",
+      "at": "Phir,",
+      "explain": "Month aur category wise group karo"
+     },
+     {
+      "code": ") t WHERE r = 1;",
+      "at": "Aakhir",
+      "explain": "Sirf rank ek ka topper filter karo"
+     }
+    ]
+   },
+   "cap": "Pehle, bahar se final columns pick karo. Phir, date se mahina alag nikalne ke liye. Uske baad, har category ki total kamai jodo. Phir, har mahine ranking restart karne ke liye. Uske baad, highest sales wali category upar rakho. Phir, month aur category wise group karo. Aakhir mein, sirf rank ek ka topper filter karo.",
+   "say": "Pehle, bahar se final columns pick karo. Phir, date se mahina alag nikalne ke liye. Uske baad, har category ki total kamai jodo. Phir, har mahine ranking restart karne ke liye. Uske baad, highest sales wali category upar rakho. Phir, month aur category wise group karo. Aakhir mein, sirf rank ek ka topper filter karo.",
+   "cues": [
+    {
+     "word": "MONTH",
+     "do": "flash"
+    },
+    {
+     "word": "rank",
+     "do": "kinetic",
+     "target": "TOP 1 🏆"
+    },
+    {
+     "word": "baad,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "sales_agg",
+    "columns": [
+     "M",
+     "CAT",
+     "TOT"
+    ],
+    "rows": [
+     [
+      "1",
+      "Food",
+      "800"
+     ],
+     [
+      "1",
+      "Tech",
+      "500"
+     ],
+     [
+      "2",
+      "Tech",
+      "400"
+     ],
+     [
+      "2",
+      "Food",
+      "300"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "r",
+      "values": [
+       1,
+       2,
+       1,
+       2
+      ],
+      "sql": "RANK() OVER(...)",
+      "at": "topper"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "400."
+     }
+    ]
+   },
+   "cap": "Jan mein Food 800 topper bana, aur Feb mein Tech 400. Literally, rank har mahine restart ho gayi.",
+   "say": "Jan mein Food 800 topper bana, aur Feb mein Tech 400. Literally, rank har mahine restart ho gayi.",
+   "cues": [
+    {
+     "word": "Literally",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "restart",
+     "do": "flash"
+    },
+    {
+     "word": "bana,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "chat",
+    "name": "Team",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Query run karti hoon!",
+      "at": "run"
+     },
+     {
+      "side": "r",
+      "text": "Final result check kar lo",
+      "at": "result"
+     },
+     {
+      "side": "l",
+      "text": "Full on accuracy aayi!",
+      "at": "accuracy"
+     }
+    ]
+   },
+   "cap": "Amit ki query run karti hoon aur result dekho. Aggregated totals par rank lagne se full on accuracy aati hai.",
+   "say": "Amit ki query run karti hoon aur result dekho. Aggregated totals par rank lagne se full on accuracy aati hai.",
+   "cues": [
+    {
+     "word": "run",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "accuracy",
+     "do": "kinetic",
+     "target": "100% 🎯"
+    },
+    {
+     "word": "hoon",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MAX() Trap",
+     "at": "MAX",
+     "points": [
+      {
+       "text": "Wrong Category",
+       "at": "galat"
+      }
+     ]
+    },
+    "right": {
+     "label": "RANK() Boss",
+     "at": "king",
+     "points": [
+      {
+       "text": "Exact Topper",
+       "at": "bro"
+      }
+     ]
+    }
+   },
+   "cap": "MAX() grouping mein galat category deta hai, subquery mein window function king hai, bro.",
+   "say": "MAX() grouping mein galat category deta hai, subquery mein window function king hai, bro.",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "king",
+     "do": "flash"
+    },
+    {
+     "word": "category",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Month extract karo",
+      "at": "Month"
+     },
+     {
+      "text": "PARTITION BY rank",
+      "at": "partition"
+     },
+     {
+      "text": "Filter rank 1",
+      "at": "topper"
+     }
+    ]
+   },
+   "cap": "Month nikalo, partition rank lagao, aur topper filter karo. Ekdum sorted.",
+   "say": "Month nikalo, partition rank lagao, aur topper filter karo. Ekdum sorted.",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "SQL PRO 👑"
+    },
+    {
+     "word": "topper",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rank",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Har mahine ka Topper kaun? SQL se dhoondo 🏆\n\n✅ Month extraction zaroori hai\n✅ PARTITION BY month se rank lagao\n✅ WHERE rank = 1 se top chuno\n✅ Window functions grouping mein king hain\n\n💬 Comment karo: Agar sales tie ho toh RANK kya return karega?\n\nSQL Series · Part 167\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #windowfunctions #sqlqueries",
+ "beat_times": [
+  [
+   0.0,
+   3.3
+  ],
+  [
+   3.3,
+   10.58
+  ],
+  [
+   10.58,
+   29.94
+  ],
+  [
+   29.94,
+   36.46
+  ],
+  [
+   36.46,
+   42.66
+  ],
+  [
+   42.66,
+   48.15
+  ],
+  [
+   48.15,
+   52.43
+  ]
+ ],
+ "voice": "gemini"
+}

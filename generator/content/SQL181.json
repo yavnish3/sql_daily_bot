@@ -1,0 +1,142 @@
+{
+ "id": "SQL181",
+ "part": 181,
+ "module": "Interview Prep",
+ "topic": "Find Duplicate Emails",
+ "next": "Max Orders per Cust",
+ "hook": "Ek email, do log? [[Duplicates]] pakdo!",
+ "cover_sticker": "✉️",
+ "revisit_of": "SQL086",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal aur [[Socho]]",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Woh emails dhoondo jo 1 se zyada baar aaye hain.",
+    "**Group**: Saare same emails ko ek saath bundle banao.",
+    "**Count**: Har bundle mein kitni rows hain, wo gino.",
+    "**Filter**: Jinka count > 1 hai, unhe select karo."
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[users]] table",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "EMAIL"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit",
+     "a@b.com"
+    ],
+    [
+     "2",
+     "Rahul",
+     "r@b.com"
+    ],
+    [
+     "3",
+     "Sumit",
+     "a@b.com"
+    ],
+    [
+     "4",
+     "Pooja",
+     "p@b.com"
+    ]
+   ],
+   "note": "Id 1 aur 3 ka email **a@b.com** same hai, matlab duplicate hai!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Query]]",
+   "sticker": "💻",
+   "file": "find_dupes.sql",
+   "code": "SELECT email\nFROM users\nGROUP BY email\nHAVING COUNT(email) > 1;",
+   "note": "Pehle **GROUP BY** chalta hai, phir **HAVING** filter karta hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Logic [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**GROUP BY email**: a@b.com ki row 1 aur 3 ko ek group bana diya 📦",
+    "**COUNT(email)**: Isne bataya ki a@b.com group mein total 2 rows hain ✌️",
+    "**HAVING**: 2 > 1 is true, toh a@b.com result mein select ho gaya ✅"
+   ],
+   "note": "r@b.com ka count 1 hai, isliye **HAVING** ne use bahar nikaal diya.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Dry run: [[Groups]]",
+   "sticker": "🔄",
+   "columns": [
+    "EMAIL",
+    "CNT"
+   ],
+   "rows": [
+    [
+     "a@b.com",
+     "2"
+    ],
+    [
+     "r@b.com",
+     "1"
+    ],
+    [
+     "p@b.com",
+     "1"
+    ]
+   ],
+   "note": "Grouping ke baad internal table aisi dikhti hai. Ab sirf CNT > 1 chahiye.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "EMAIL"
+   ],
+   "rows": [
+    [
+     "a@b.com"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "ID ke saath duplicate kaise dikhayein?",
+    "a": "**Window Function** lagao: `COUNT(*) OVER(PARTITION BY email)` se har row pe uska count mil jayega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT email FROM users WHERE COUNT(email) > 1 GROUP BY email;",
+   "right": "SELECT email FROM users GROUP BY email HAVING COUNT(email) > 1;",
+   "why": "**WHERE** individual rows filter karta hai. Aggregates (COUNT) ke liye **HAVING** zaroori hai 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "GROUP BY se same items ka group banao",
+    "COUNT(*) se unki ginti karo",
+    "HAVING se groups par condition lagao",
+    "Duplicate matlab COUNT > 1"
+   ]
+  }
+ ],
+ "caption": "Ek email, do log? Duplicates pakdo! ✉️\n\nIs post mein:\n✅ Grouping ka asli power\n✅ COUNT() function ka use\n✅ WHERE vs HAVING ka difference\n✅ Duplicate records nikalne ki query\n\n💬 Comment karo: Agar table mein koi duplicate na ho, toh query kya output degi?\n\nSQL Series · Part 181\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalyst #datacleaning #coding #backend #database",
+ "interview": true,
+ "qtype": "query"
+}

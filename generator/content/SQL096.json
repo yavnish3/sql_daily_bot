@@ -1,0 +1,120 @@
+{
+ "id": "SQL096",
+ "part": 96,
+ "module": "Interview Prep",
+ "topic": "No-Order Customers",
+ "next": "COUNT(*) vs COUNT",
+ "hook": "Jisne kabhi [[order]] nahi kiya, unhe dhoondo",
+ "cover_sticker": "🔍",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Problem kya [[hai]]?",
+   "sticker": "🎯",
+   "points": [
+    "Do tables: **customers** aur **orders**",
+    "Pata lagana hai kiske **0 orders** hain",
+    "Interview ki **sabse common** query 🏆"
+   ],
+   "note": "Bole toh: Zomato pe sign-up kiya par **kabhi khana order nahi kiya**",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Apna [[Data]]",
+   "sticker": "📊",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aarav"
+    ],
+    [
+     "2",
+     "Priya"
+    ],
+    [
+     "3",
+     "Kabir"
+    ]
+   ],
+   "note": "Aarav aur Priya ne order diya, **Kabir** ne nahi!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Query]]",
+   "sticker": "💻",
+   "file": "no_orders.sql",
+   "code": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o\n  ON c.id = o.cust_id\nWHERE o.id IS NULL;",
+   "note": "LEFT JOIN + IS NULL ka combo = **Killer Query** ⚡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Clause by [[Clause]]",
+   "sticker": "🧩",
+   "points": [
+    "**LEFT JOIN**: saare customers",
+    "**ON**: id match karo",
+    "**WHERE IS NULL**: unmatched rows"
+   ],
+   "note": "Match na milne par orders ke columns **NULL** ho jaate hain",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "3 ways to [[solve]]",
+   "left": {
+    "label": "LEFT JOIN 🔗",
+    "points": [
+     "Sabse fast",
+     "Most readable",
+     "Interview favourite"
+    ]
+   },
+   "right": {
+    "label": "NOT EXISTS 🚫",
+    "points": [
+     "Subquery approach",
+     "Safe from NULL",
+     "Extremely robust"
+    ]
+   },
+   "note": "NOT IN mein NULL ho toh **0 rows** return karega!",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "code",
+   "title": "NOT EXISTS [[alternative]]",
+   "sticker": "🛡️",
+   "file": "not_exists.sql",
+   "code": "SELECT c.name\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.cust_id = c.id\n);",
+   "note": "Ye bhi **exact same** result dega aur NULL trap se safe hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM customers\nWHERE id NOT IN (SELECT cust_id FROM orders)",
+   "right": "Use LEFT JOIN + IS NULL\nor NOT EXISTS",
+   "why": "NOT IN mein agar **NULL** ho toh query **0 rows** degi! 💀",
+   "wrong_is_code": true,
+   "right_is_code": true
+  },
+  {
+   "type": "recap",
+   "points": [
+    "No-order = **LEFT JOIN + IS NULL**",
+    "Unmatched rows mein **NULL** aata",
+    "NOT IN mein **NULL trap** se bacho",
+    "**NOT EXISTS** ekdum safe option hai"
+   ]
+  }
+ ],
+ "caption": "Jisne kabhi order nahi kiya, unhe dhoondne ki SQL query 🔍\n\nIs post mein:\n✅ Problem statement aur sample tables\n✅ LEFT JOIN + IS NULL wali hero query\n✅ Clause by clause breakdown\n✅ NOT IN vs NOT EXISTS ka interview trap\n\nSQL Series · Part 96\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #sqlinterview #dataanalyst #datascience #coding #sqlqueries #database #techhindi #sqljoins #programming #databasemanagement #softwareengineer #dataengineering #techreels #codehindimain #sqldeveloper #queryoptimization #webdev #analytics #techcommunity #computerscience #interviewprep #learning #code #devlife #SQL096 #sqlqueries",
+ "revisit_of": null,
+ "interview": true
+}

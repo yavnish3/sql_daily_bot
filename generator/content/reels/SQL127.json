@@ -1,0 +1,328 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will explain UPSERT using Amit's stock inventory story to show how one query handles both updates and inserts. I'll use a 'query' walkthrough for the MySQL syntax and a 'demo' to show the data flipping live, ensuring the 'no primary key' mistake is highlighted.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query galat rows de rahi thi, phir maine UPSERT seekha, no cap!",
+   "say": "Meri query galat rows de rahi thi, phir maine UPSERT seekha, no cap!",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 0
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**UPSERT** matlab?",
+   "visual": {
+    "type": "define",
+    "term": "UPSERT",
+    "meaning": "Agar row exist karti hai toh update, warna naya insert",
+    "at": "matlab",
+    "meaning_at": "bhasha"
+   },
+   "cap": "Amit ek stock app bana raha hai. UPSERT matlab simple bhasha mein: agar row exist karti hai toh update kardo, warna naya insert. Swiggy cart jaisa scene hai bro, duplicate entries ka jhanjhat khatam, literally!",
+   "say": "Amit ek stock app bana raha hai. UPSERT matlab simple bhasha mein: agar row exist karti hai toh update kardo, warna naya insert. Swiggy cart jaisa scene hai bro, duplicate entries ka jhanjhat khatam, literally!",
+   "cues": [
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🤝"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**MySQL** Walkthrough",
+   "visual": {
+    "type": "query",
+    "file": "upsert.sql",
+    "lines": [
+     {
+      "code": "INSERT INTO stocks (id, qty)",
+      "at": "INSERT",
+      "explain": "Pehle target table aur columns batati hoon"
+     },
+     {
+      "code": "VALUES (101, 50)",
+      "at": "values",
+      "explain": "Naya data jo humein enter karna hai"
+     },
+     {
+      "code": "ON DUPLICATE KEY UPDATE",
+      "at": "DUPLICATE",
+      "explain": "Agar ID match hui toh update trigger"
+     },
+     {
+      "code": "qty = 50;",
+      "at": "purani",
+      "explain": "Existing row ki quantity overwrite kardo"
+     }
+    ]
+   },
+   "cap": "MySQL ka scene samjhati hoon. INSERT ke baad ON DUPLICATE KEY UPDATE likho. Iska matlab hai, agar Primary Key match hui, toh error mat phenko, bas purani row update kar do. Ekdum smooth logic hai!",
+   "say": "MySQL ka scene samjhati hoon. INSERT ke baad ON DUPLICATE KEY UPDATE likho. Iska matlab hai, agar Primary Key match hui, toh error mat phenko, bas purani row update kar do. Ekdum smooth logic hai!",
+   "cues": [
+    {
+     "word": "smooth",
+     "do": "kinetic",
+     "target": "SMOOTH 🌊"
+    },
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "DUPLICATE",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "stocks",
+    "columns": [
+     "ID",
+     "ITEM",
+     "QTY"
+    ],
+    "rows": [
+     [
+      "101",
+      "Chips",
+      "10"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "50",
+      "sql": "ON DUPLICATE KEY UPDATE qty = 50",
+      "note": "101 match hua toh qty 50!",
+      "at": "update"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "102",
+       "Coke",
+       "20"
+      ],
+      "sql": "INSERT INTO stocks VALUES (102, 'Coke', 20)",
+      "note": "102 naya hai toh insert!",
+      "at": "insert"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "full"
+     }
+    ]
+   },
+   "cap": "Table dekho! ID 101 pehle se hai, toh qty update ho gayi. Par jab naya ID 102 aaya, toh seedha insert ho gaya. Same query, do alag tasks, full on power-up hai ye, sach mein!",
+   "say": "Table dekho! ID 101 pehle se hai, toh qty update ho gayi. Par jab naya ID 102 aaya, toh seedha insert ho gaya. Same query, do alag tasks, full on power-up hai ye, sach mein!",
+   "cues": [
+    {
+     "word": "sach",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "update",
+     "do": "kinetic",
+     "target": "FLIP! 🔄"
+    },
+    {
+     "word": "tasks",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Postgres** Scene",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MySQL",
+     "at": "MySQL",
+     "points": [
+      {
+       "text": "ON DUPLICATE KEY",
+       "at": "syntax"
+      }
+     ]
+    },
+    "right": {
+     "label": "Postgres",
+     "at": "Postgres",
+     "points": [
+      {
+       "text": "ON CONFLICT (id)",
+       "at": "CONFLICT"
+      }
+     ]
+    }
+   },
+   "cap": "Postgres mein syntax thoda alag hai. Wahan hum ON CONFLICT (id) use karte hain. Bas target column batao aur DO UPDATE SET ke baad naya data. Logic bilkul same hai, chill scene hai!",
+   "say": "Postgres mein syntax thoda alag hai. Wahan hum ON CONFLICT (id) use karte hain. Bas target column batao aur DO UPDATE SET ke baad naya data. Logic bilkul same hai, chill scene hai!",
+   "cues": [
+    {
+     "word": "CONFLICT",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "alag",
+     "do": "emoji",
+     "target": "🐘"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "NO UNIQUE KEY",
+      "at": "Bina"
+     },
+     {
+      "text": "NO UPSERT ❌",
+      "at": "kaam"
+     }
+    ]
+   },
+   "cap": "Bina Unique ya Primary Key ke UPSERT kaam nahi karega. Database ko pata hi nahi chalega ki kaunsi row duplicate hai, lowkey disaster ho jayega!",
+   "say": "Bina Unique ya Primary Key ke UPSERT kaam nahi karega. Database ko pata hi nahi chalega ki kaunsi row duplicate hai, lowkey disaster ho jayega!",
+   "cues": [
+    {
+     "word": "disaster",
+     "do": "shake",
+     "target": 0
+    },
+    {
+     "word": "pata",
+     "do": "emoji",
+     "target": "🧐"
+    },
+    {
+     "word": "kaam",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "UPSERT = Insert or Update",
+      "at": "funda"
+     },
+     {
+      "text": "MySQL: ON DUPLICATE",
+      "at": "MySQL"
+     },
+     {
+      "text": "Postgres: ON CONFLICT",
+      "at": "Postgres"
+     },
+     {
+      "text": "Needs Unique Key 🔑",
+      "at": "zaroori"
+     }
+    ]
+   },
+   "cap": "UPSERT funda matlab 2-in-1 power. MySQL mein Duplicate Key, Postgres mein Conflict. Bas Primary Key hona zaroori hai. Scene sorted hai!",
+   "say": "UPSERT funda matlab 2-in-1 power. MySQL mein Duplicate Key, Postgres mein Conflict. Bas Primary Key hona zaroori hai. Scene sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "power",
+     "do": "flash"
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Meri query galat rows de rahi thi, phir maine UPSERT seekha, no cap! 🤝\n\n✅ UPSERT = Insert or Update combo\n✅ MySQL: ON DUPLICATE KEY syntax\n✅ Postgres: ON CONFLICT syntax\n✅ Requires Unique/Primary Key to work\n\nSQL Series · Part 127\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #upsert #mysql #postgresql #datastructures #interviewtips #softwareengineering #programming #techindia #hindi #hinglish #30secdev #backenddeveloper #dbms #sqlqueries #codingbootcamp #developer #computerscience #dataengineering #swiggy #techshorts #reelsindia #codingreels #fullstack #engineering #learntocode #webdev #codinglife",
+ "beat_times": [
+  [
+   0.0,
+   4.35
+  ],
+  [
+   4.35,
+   13.53
+  ],
+  [
+   13.53,
+   24.8
+  ],
+  [
+   24.8,
+   36.23
+  ],
+  [
+   36.23,
+   45.37
+  ],
+  [
+   45.37,
+   53.48
+  ],
+  [
+   53.48,
+   59.15
+  ]
+ ],
+ "voice": "gemini"
+}

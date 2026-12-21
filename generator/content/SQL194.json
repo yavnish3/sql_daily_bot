@@ -1,0 +1,167 @@
+{
+ "id": "SQL194",
+ "part": 194,
+ "module": "Interview Prep",
+ "topic": "New vs Old Customers",
+ "next": "Data Integrity",
+ "hook": "Monthly [[New vs Old]] kitne? 🆕",
+ "cover_sticker": "🆕",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[New vs Old]] customers?",
+   "sticker": "🤔",
+   "points": [
+    "Har month **New** aur **Old** count chahiye",
+    "**New**: Jisne pehli baar order kiya 🛒",
+    "**Old**: Jo pehle bhi aa chuka hai 🔙",
+    "**Logic**: Pehli date (MIN) se compare karo"
+   ],
+   "note": "Bole toh: Amazon pe **first order** vs **returning user** ka report.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[orders]] table",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "cust_id",
+    "dt"
+   ],
+   "rows": [
+    [
+     "1",
+     "101",
+     "2024-01-05"
+    ],
+    [
+     "2",
+     "102",
+     "2024-01-10"
+    ],
+    [
+     "3",
+     "101",
+     "2024-02-15"
+    ],
+    [
+     "4",
+     "103",
+     "2024-02-20"
+    ]
+   ],
+   "note": "User 101 ne do baar order kiya: Jan aur Feb mein.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Query]] likhte hain",
+   "sticker": "💻",
+   "file": "new_vs_old.sql",
+   "code": "SELECT LEFT(dt, 7) as mo,\nSUM(CASE WHEN dt = f_dt\n  THEN 1 ELSE 0 END) new,\nSUM(CASE WHEN dt > f_dt\n  THEN 1 ELSE 0 END) old\nFROM (SELECT dt, MIN(dt)\n  OVER(PARTITION BY cust_id)\n  as f_dt FROM orders) t\nGROUP BY 1;",
+   "note": "Subquery mein **MIN() OVER** se user ka start dhoonda.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Logic [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**MIN() OVER**: Har user ki **first date** nikali",
+    "**Subquery**: Comparison ke liye data ready kiya",
+    "**CASE WHEN**: Match toh **New**, varna **Old**",
+    "**GROUP BY**: Month-wise total count kiya 📊"
+   ],
+   "note": "102 ka '01-10' uski **f_dt** se match hua, toh New.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[Dry run]] steps",
+   "sticker": "🔄",
+   "columns": [
+    "cust",
+    "dt",
+    "f_dt",
+    "type"
+   ],
+   "rows": [
+    [
+     "101",
+     "01-05",
+     "01-05",
+     "New"
+    ],
+    [
+     "102",
+     "01-10",
+     "01-10",
+     "New"
+    ],
+    [
+     "101",
+     "02-15",
+     "01-05",
+     "Old"
+    ],
+    [
+     "103",
+     "02-20",
+     "02-20",
+     "New"
+    ]
+   ],
+   "note": "101 ki Feb row: f_dt '2024-01-05' thi, isliye ye **Old** count hui.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "mo",
+    "new",
+    "old"
+   ],
+   "rows": [
+    [
+     "2024-01",
+     "2",
+     "0"
+    ],
+    [
+     "2024-02",
+     "1",
+     "1"
+    ]
+   ],
+   "highlight": [
+    1
+   ],
+   "followup": {
+    "q": "Agar sirf New users chahiye?",
+    "a": "WHERE **dt = f_dt** filter lagao ya aggregate query mein **MIN(dt)** ka group by karo."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Sirf simple **COUNT** se New aur Old mil jayenge.",
+   "right": "**MIN()** window function use karke history check karo.",
+   "why": "Bina history (first date) ke ye nahi pata chalega ki user **New** hai ya **Old**."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "History ke liye **MIN() OVER** best hai",
+    "**New**: current_date = first_date",
+    "**Old**: current_date > first_date",
+    "Aggregation ke liye **CASE WHEN** use karo"
+   ]
+  }
+ ],
+ "caption": "Monthly [[New vs Old]] customers kitne? 🆕\n\nIs post mein:\n✅ New vs Old customer logic\n✅ Window Function use case\n✅ CASE WHEN aggregation\n✅ Monthly grouping report\n\n💬 Comment karo: Agar user 101 ne March mein order kiya, toh vo New hoga ya Old?\n\nSQL Series · Part 194\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #businessintelligence #windowfunctions #sqltips #learnsql #sqlinhindi #dataanalyst #coding",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

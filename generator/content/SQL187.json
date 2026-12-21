@@ -1,0 +1,161 @@
+{
+ "id": "SQL187",
+ "part": 187,
+ "module": "Interview Prep",
+ "topic": "Longest Streak",
+ "next": "CTE vs Subquery",
+ "hook": "[[Longest Streak]] kaise nikalein? 🔥",
+ "cover_sticker": "🔥",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Streak]] nikalo",
+   "sticker": "🤔",
+   "points": [
+    "User ne kitne **saath mein** login kiya?",
+    "Beech mein ek bhi din **miss** toh streak khatam",
+    "Hamein **max consecutive days** dhoondne hain"
+   ],
+   "note": "Socho: 1. Login sort karo. 2. ROW_NUMBER subtract karo. 3. Same diff = streak!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[logins]] Table",
+   "sticker": "📅",
+   "columns": [
+    "user_id",
+    "l_date"
+   ],
+   "rows": [
+    [
+     "101",
+     "2024-03-01"
+    ],
+    [
+     "101",
+     "2024-03-02"
+    ],
+    [
+     "101",
+     "2024-03-04"
+    ],
+    [
+     "102",
+     "2024-03-10"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "101 ne 1 aur 2 ko login kiya (streak = 2), phir gap aa gaya.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Streak [[Logic]] Query",
+   "sticker": "💻",
+   "file": "streak.sql",
+   "code": "WITH cte AS (\n  SELECT user_id, l_date,\n  ROW_NUMBER() OVER(\n    PARTITION BY user_id\n    ORDER BY l_date) as rn\n  FROM logins\n)\nSELECT user_id, COUNT(*) as s\nFROM cte\nGROUP BY user_id, (l_date - rn)\nORDER BY s DESC LIMIT 1;",
+   "note": "Logic: Agar date aur rn dono +1 ho rahe hain, toh diff constant rahega.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**ROW_NUMBER**: Har login ko rank di 📊",
+    "**l_date - rn**: Date se rank minus kiya 🗓️",
+    "**GROUP BY**: Same difference ko ek saath laya 📦"
+   ],
+   "note": "101 ke liye 02-Mar minus 2 = 29-Feb. Row 1 bhi 29-Feb thi, isliye streak!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Step 5: [[Dry Run]]",
+   "sticker": "🪄",
+   "columns": [
+    "ID",
+    "DATE",
+    "RN",
+    "DIFF"
+   ],
+   "rows": [
+    [
+     "101",
+     "01-Mar",
+     "1",
+     "29-Feb"
+    ],
+    [
+     "101",
+     "02-Mar",
+     "2",
+     "29-Feb"
+    ],
+    [
+     "101",
+     "04-Mar",
+     "3",
+     "01-Mar"
+    ],
+    [
+     "102",
+     "10-Mar",
+     "1",
+     "09-Mar"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "RN badhne ke saath date bhi 1 din badhi, toh DIFF same raha!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "user_id",
+    "longest_streak"
+   ],
+   "rows": [
+    [
+     "101",
+     "2"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar ek din pe 2 login ho toh?",
+    "a": "Pehle **DISTINCT** dates lo, warna row_number logic streak ko galat count karega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT COUNT(*) FROM logins GROUP BY user_id",
+   "right": "ROW_NUMBER subtraction logic se group banao",
+   "why": "Bina grouping ke pata nahi chalega ki dates consecutive hain ya nahi! 🧐"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "ROW_NUMBER se **counting** karo",
+    "Date se RN **minus** karo",
+    "Same difference = **Consecutive** login",
+    "Group by count karke **MAX** chuno"
+   ]
+  }
+ ],
+ "caption": "Streak tootne mat dena! 🔥\n\nIs post mein:\n✅ Longest Streak logic\n✅ Gaps and Islands problem\n✅ ROW_NUMBER ka magic trick\n✅ Step-by-step query breakdown\n✅ Interview follow-up tips\n\n💬 Comment karo: Agar user ne 1, 2, aur 4 date ko login kiya, toh longest streak kya hai?\n\nSQL Series · Part 187\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #learnsql #sqlinhindi #dataanalytics #sqlinterview #coding #database #mysql",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

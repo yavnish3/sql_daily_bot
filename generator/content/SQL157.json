@@ -1,0 +1,145 @@
+{
+ "id": "SQL157",
+ "part": 157,
+ "module": "Interview Prep",
+ "topic": "Bought All Products",
+ "next": "JOIN vs Subquery",
+ "hook": "Shop ka [[har item]] kisne khareeda?",
+ "cover_sticker": "🛒",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[All Products]]",
+   "sticker": "🎯",
+   "points": [
+    "Sawaal: Kisne store ke **saare** items liye?",
+    "Socho 1: Har user ke **unique** items gino",
+    "Socho 2: Store ke **total items** se match karo"
+   ],
+   "note": "Ise SQL mein classic **Relational Division** bolte hain",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Sample Table: [[orders]]",
+   "sticker": "📋",
+   "columns": [
+    "cust_id",
+    "prod_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "P1"
+    ],
+    [
+     "1",
+     "P2"
+    ],
+    [
+     "2",
+     "P1"
+    ],
+    [
+     "3",
+     "P2"
+    ]
+   ],
+   "note": "Shop table `products` mein total **2 products** hain (P1, P2)",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Solution: [[HAVING + Count]]",
+   "sticker": "💻",
+   "file": "all_products.sql",
+   "code": "SELECT cust_id\nFROM orders\nGROUP BY cust_id\nHAVING\n  COUNT(DISTINCT prod_id) = (\n    SELECT COUNT(*)\n    FROM products\n  );",
+   "note": "Subquery store ke **total products** (2) count karti hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**GROUP BY cust_id**: Har user ka alag group",
+    "**COUNT(DISTINCT)**: Cust 1 ne 2, baakiyon ne 1 liya",
+    "**Subquery**: Shop catalog ka total count (2)",
+    "**HAVING**: Match hua toh row result mein aayegi"
+   ],
+   "note": "DISTINCT zaroori hai taaki repeat item count na badhaye",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Dry Run: [[Counts check]]",
+   "sticker": "⚙️",
+   "columns": [
+    "cust_id",
+    "bought",
+    "match?"
+   ],
+   "rows": [
+    [
+     "1",
+     "2",
+     "✅ 2 == 2"
+    ],
+    [
+     "2",
+     "1",
+     "❌ 1 != 2"
+    ],
+    [
+     "3",
+     "1",
+     "❌ 1 != 2"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "Cust 1 ne dono P1 aur P2 liye, isliye match ho gaya!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "cust_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar customer ne same cheez 2 baar li ho to?",
+    "a": "**COUNT(DISTINCT prod_id)** lagaya hai, duplicate khareedne par bhi 1 hi count hoga."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "HAVING COUNT(prod_id) = (SELECT COUNT(*) FROM products)",
+   "right": "HAVING COUNT(DISTINCT prod_id) = (SELECT COUNT(*) FROM products)",
+   "why": "Bina DISTINCT ke, ek hi item 2 baar lene par bhi match maan lega ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Problem ko **Relational Division** kehte hain",
+    "**GROUP BY cust_id** se user bundles banao",
+    "**COUNT(DISTINCT)** se duplicates handle karo",
+    "**HAVING = Subquery** se total items match karo"
+   ]
+  }
+ ],
+ "caption": "Shop ka har item kisne khareeda? 🛒\n\nIs post mein:\n✅ Relational Division ka concept\n✅ GROUP BY + HAVING ka magic\n✅ Subquery se catalog count nikalna\n✅ COUNT(DISTINCT) kyun zaroori hai\n\n💬 Comment karo: Example table mein Cust 1 ne kitne unique products khareede? (1 ya 2)\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #relationaldivision #sqlinterview #sqlinhindi #learnsql",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

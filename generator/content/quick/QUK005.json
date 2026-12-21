@@ -1,0 +1,79 @@
+{
+ "title": "[[Highest]] Dept Salary",
+ "sub": "Watch the tables filter",
+ "ask": "Find the highest earners in every department",
+ "question": "Find employees who have the highest salary in each department. Return department name, employee name, and salary.",
+ "tables": [
+  {
+   "name": "emp",
+   "columns": [
+    "name",
+    "sal",
+    "did"
+   ],
+   "rows": [
+    [
+     "Joe",
+     70000,
+     1
+    ],
+    [
+     "Jim",
+     80000,
+     1
+    ],
+    [
+     "Max",
+     90000,
+     2
+    ],
+    [
+     "Sam",
+     90000,
+     2
+    ],
+    [
+     "Liz",
+     50000,
+     3
+    ]
+   ]
+  },
+  {
+   "name": "dept",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     1,
+     "IT"
+    ],
+    [
+     2,
+     "Sales"
+    ],
+    [
+     3,
+     "HR"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT d.name AS dept, e.name, e.sal",
+  "FROM emp e",
+  "JOIN dept d ON e.did = d.id",
+  "WHERE sal=(SELECT MAX(sal) FROM emp WHERE did=e.did)"
+ ],
+ "caption": "Finding the top earner per department 💰\nFind the highest salary in every department.\n💬 Comment: Which SQL keyword finds the maximum value?\nQuick SQL #5 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #coding #data #interview #dbms",
+ "qid": "QUK005",
+ "n": 5,
+ "topic": "Department Highest Salary",
+ "cover_at": 2.84,
+ "has_cover": true,
+ "dur": 23.12,
+ "uploaded": true,
+ "trick": "JOIN + WHERE = MAX per dept"
+}

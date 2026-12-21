@@ -1,0 +1,139 @@
+{
+ "id": "SQL129",
+ "part": 129,
+ "module": "CTE & Subqueries",
+ "topic": "Scalar Subquery",
+ "next": "Temporary Table",
+ "revisit_of": null,
+ "hook": "Query ke andar query? [[Scalar]] seekho!",
+ "cover_sticker": "🎯",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Scalar = [[Ek akeli value]]",
+   "sticker": "🧪",
+   "points": [
+    "Subquery jo hamesha **ek value** de",
+    "1 Row + 1 Column = **1 Cell** result",
+    "Query ke pet mein **choti query** 🤰"
+   ],
+   "note": "Jaise Swiggy bill mein **total** ke niche discount check",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Kahan [[likh]] sakte hain?",
+   "sticker": "📍",
+   "points": [
+    "**SELECT** clause mein column jaisa",
+    "**WHERE** mein value compare karne ke liye",
+    "**SET** mein value update karne ke liye"
+   ],
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Hamari [[Sales]] Table",
+   "sticker": "🛒",
+   "columns": [
+    "ID",
+    "ITEM",
+    "PRICE"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chai",
+     "20"
+    ],
+    [
+     "2",
+     "Samosa",
+     "30"
+    ],
+    [
+     "3",
+     "Coffee",
+     "100"
+    ]
+   ],
+   "note": "Humein har item ko **Average Price** se compare karna hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "SELECT mein [[Subquery]]",
+   "sticker": "💻",
+   "file": "avg_compare.sql",
+   "code": "SELECT item, price,\n  (SELECT AVG(price)\n   FROM sales) AS avg_p\nFROM sales;",
+   "note": "Ye subquery poori table ke liye **50** return karegi",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Query ka [[Result]]",
+   "sticker": "📊",
+   "columns": [
+    "ITEM",
+    "PRICE",
+    "AVG_P"
+   ],
+   "rows": [
+    [
+     "Chai",
+     "20",
+     "50"
+    ],
+    [
+     "Samosa",
+     "30",
+     "50"
+    ],
+    [
+     "Coffee",
+     "100",
+     "50"
+    ]
+   ],
+   "note": "Dekha? **avg_p** column mein har jagah same value hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "Scalar vs [[Multi-row]]",
+   "left": {
+    "label": "Scalar 1️⃣",
+    "points": [
+     "Sirf 1 value deta hai",
+     "=, <, > use hote",
+     "SELECT/WHERE fit"
+    ]
+   },
+   "right": {
+    "label": "Multi-row 🔢",
+    "points": [
+     "List ya table deta",
+     "IN, ANY, ALL use",
+     "FROM/WHERE fit"
+    ]
+   },
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT item, (SELECT id FROM sales) FROM orders;",
+   "right": "SELECT item, (SELECT MAX(id) FROM sales) FROM orders;",
+   "why": "Scalar subquery ko sirf **ek value** chahiye. 2 rows aayi toh SQL **error** dega 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Scalar = **Single cell** (1x1) result",
+    "SELECT aur WHERE mein useful hai",
+    "Ties handle karne ke liye **Aggregation** use karein",
+    "Multiple rows return hui toh **Query fail** hogi"
+   ]
+  }
+ ],
+ "caption": "Query ke andar query? Scalar subquery seekho! 🎯\n\nIs post mein:\n✅ Scalar Subquery kya hai (1x1 result)\n✅ SELECT clause mein example query\n✅ Source vs Result table logic\n✅ Scalar vs Multi-row difference\n✅ Common error: Multiple rows trap\n\nSQL Series · Part 129\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #scalarsubquery #sqlqueries #learnsql #sqltips #sqlinhindi #database #mysql #postgresql #dataanalytics #sqlinterview #coding #programming #backend #datascience #the30secdev #queries #sqlcourse #dbms #sqlforbeginners #sqlcommands #dataviz #techhindi #codewithfun #sqlserver #dataskills #developer #analyst #bigdata #sqlhelp"
+}

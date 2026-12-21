@@ -1,0 +1,423 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a menu table story with Rahul and Priya to explain why DENSE_RANK is superior to simple sorting for finding the 2nd lowest price, especially when ties exist. Visuals will include a live 'demo' adding rank columns to make the logic visible.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: 2nd lowest price kaise nikaloge? Yeh query likho, ekdum no cap!",
+   "say": "Interviewer ne poocha: 2nd lowest price kaise nikaloge? Yeh query likho, ekdum no cap!",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "emoji",
+     "target": "🤨"
+    },
+    {
+     "word": "lowest",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Interview ka **Gugli**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "ITEM",
+     "PRICE"
+    ],
+    "rows": [
+     [
+      "1",
+      "Chai",
+      "10"
+     ],
+     [
+      "2",
+      "Samosa",
+      "15"
+     ],
+     [
+      "3",
+      "Bun Maska",
+      "15"
+     ],
+     [
+      "4",
+      "Poha",
+      "20"
+     ]
+    ],
+    "row_at": [
+     "Priya",
+     "Samosa",
+     "Maska",
+     "Poha"
+    ],
+    "highlight": [
+     1,
+     2
+    ]
+   },
+   "cap": "Priya ko menu table se doosri sabse sasti item dhoondni hai. Hamare paas Chai 10 ki hai, par Samosa aur Bun Maska dono 15 ke hain. Simple sorting yahan fail ho jayegi, scene thoda complex hai.",
+   "say": "Priya ko menu table se doosri sabse sasti item dhoondni hai. Hamare paas Chai 10 ki hai, par Samosa aur Bun Maska dono 15 ke hain. Simple sorting yahan fail ho jayegi, scene thoda complex hai.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "complex",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "item",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Master** Query",
+   "visual": {
+    "type": "query",
+    "file": "second_lowest.sql",
+    "lines": [
+     {
+      "code": "WITH rnk_table AS (",
+      "at": "Pehle,",
+      "explain": "CTE banake temporary table banayi"
+     },
+     {
+      "code": "SELECT item, price,",
+      "at": "Phir,",
+      "explain": "Columns select kiye table se"
+     },
+     {
+      "code": "DENSE_RANK() OVER(",
+      "at": "Uske",
+      "explain": "Ties ke bina gaps rank do"
+     },
+     {
+      "code": "ORDER BY price ASC) as r",
+      "at": "Phir,",
+      "explain": "Saste se mehenga sort kiya"
+     },
+     {
+      "code": "FROM menu)",
+      "at": "Uske",
+      "explain": "Source table humara menu hai"
+     },
+     {
+      "code": "SELECT * FROM rnk_table WHERE r = 2;",
+      "at": "Aakhir",
+      "explain": "Sirf rank 2 wali rows uthao"
+     }
+    ],
+    "output": "Samosa: 15 | Bun Maska: 15",
+    "output_at": "rows"
+   },
+   "cap": "Pehle, CTE banake temporary table banayi. Phir, columns select kiye table se. Uske baad, ties ke bina gaps rank do. Phir, saste se mehenga sort kiya. Uske baad, source table humara menu hai. Aakhir mein, sirf rank 2 wali rows uthao.",
+   "say": "Pehle, CTE banake temporary table banayi. Phir, columns select kiye table se. Uske baad, ties ke bina gaps rank do. Phir, saste se mehenga sort kiya. Uske baad, source table humara menu hai. Aakhir mein, sirf rank 2 wali rows uthao.",
+   "cues": [
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kiya.",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Rank** Kaise Bana?",
+   "visual": {
+    "type": "demo",
+    "name": "menu",
+    "columns": [
+     "ITEM",
+     "PRICE"
+    ],
+    "rows": [
+     [
+      "Chai",
+      "10"
+     ],
+     [
+      "Samosa",
+      "15"
+     ],
+     [
+      "Bun Maska",
+      "15"
+     ],
+     [
+      "Poha",
+      "20"
+     ]
+    ],
+    "link": "⚡ RANKING",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "r",
+      "values": [
+       1,
+       2,
+       2,
+       3
+      ],
+      "sql": "DENSE_RANK()",
+      "note": "Ties ko same rank!",
+      "at": "kaise"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       2
+      ],
+      "at": "Samosa"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "dono"
+     }
+    ]
+   },
+   "cap": "Dekho kaise DENSE_RANK kaam karta hai. Chai ko rank 1 mila. Samosa aur Bun Maska dono 15 ke hain, toh dono ko rank 2 milega. Koi gap nahi aayega, rank 3 seedha Poha ko milega, literally logically!",
+   "say": "Dekho kaise DENSE_RANK kaam karta hai. Chai ko rank 1 mila. Samosa aur Bun Maska dono 15 ke hain, toh dono ko rank 2 milega. Koi gap nahi aayega, rank 3 seedha Poha ko milega, literally logically!",
+   "cues": [
+    {
+     "word": "DENSE_RANK",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "rank",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "rnk_table",
+    "columns": [
+     "ITEM",
+     "PRICE",
+     "r"
+    ],
+    "rows": [
+     [
+      "Chai",
+      "10",
+      1
+     ],
+     [
+      "Samosa",
+      "15",
+      2
+     ],
+     [
+      "Bun Maska",
+      "15",
+      2
+     ],
+     [
+      "Poha",
+      "20",
+      3
+     ]
+    ],
+    "link": "🔍 FILTER",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       1,
+       2
+      ],
+      "sql": "WHERE r = 2",
+      "note": "Rank 2 rows selected",
+      "at": "main"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "Samosa"
+     }
+    ]
+   },
+   "cap": "Ab main query mein WHERE r equal to 2 likho. Result mein Samosa aur Bun Maska dono aayenge kyunki dono ki price tie hai. DENSE_RANK hamesha aise multiple values handle kar leta hai, sach mein!",
+   "say": "Ab main query mein WHERE r equal to 2 likho. Result mein Samosa aur Bun Maska dono aayenge kyunki dono ki price tie hai. DENSE_RANK hamesha aise multiple values handle kar leta hai, sach mein!",
+   "cues": [
+    {
+     "word": "multiple",
+     "do": "kinetic",
+     "target": "BOTH ROWS ✅"
+    },
+    {
+     "word": "sach",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** Mat Karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "LIMIT ❌",
+     "at": "LIMIT",
+     "points": [
+      {
+       "text": "OFFSET 1 fails ties",
+       "at": "fails"
+      }
+     ]
+    },
+    "right": {
+     "label": "RANK ✅",
+     "at": "RANK",
+     "points": [
+      {
+       "text": "DENSE_RANK handles ties",
+       "at": "handles"
+      }
+     ]
+    }
+   },
+   "cap": "Log LIMIT 1 OFFSET 1 use karte hain, par agar lowest price pe tie ho toh duplicate value hi milegi, bro.",
+   "say": "Log LIMIT 1 OFFSET 1 use karte hain, par agar lowest price pe tie ho toh duplicate value hi milegi, bro.",
+   "cues": [
+    {
+     "word": "LIMIT",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "duplicate",
+     "do": "kinetic",
+     "target": "SAME DATA"
+    },
+    {
+     "word": "hain,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Pro **Checklist**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DENSE_RANK for ties",
+      "at": "ties"
+     },
+     {
+      "text": "ORDER BY price ASC",
+      "at": "ASC"
+     },
+     {
+      "text": "Filter using CTE",
+      "at": "CTE"
+     }
+    ]
+   },
+   "cap": "2nd lowest ke liye DENSE_RANK best hai, ties handle karne ke liye hamesha ASC order use karo. Chill scene hai!",
+   "say": "2nd lowest ke liye DENSE_RANK best hai, ties handle karne ke liye hamesha ASC order use karo. Chill scene hai!",
+   "cues": [
+    {
+     "word": "best",
+     "do": "flash"
+    },
+    {
+     "word": "Chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "liye",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "2nd Lowest Price dhoondna hai? 💸\n\nInterview mein jab tie handle karne ki baat aaye, toh simple LIMIT fail ho jata hai. DENSE_RANK() use karo taaki results ekdum accurate milein!\n\n✅ DENSE_RANK best hai duplicates ke liye\n✅ ASC order saste se start karta hai\n✅ CTE query ko clean rakhta hai\n✅ Ties pe gaps nahi aate\n\nSQL Series · Part 131\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #interviewprep #coding #datanerd #mysql #postgresql #sqlinterview #backend #developer #techindia #hinglish #denserank #windowfunctions #codinglife #learnsql #dbms #engineering #datastructures #programming #softwareengineer #techreels #2ndlowest #sqlcommands #queries #webdev #datascience #dataanalytics #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.74
+  ],
+  [
+   3.74,
+   14.18
+  ],
+  [
+   14.18,
+   26.38
+  ],
+  [
+   26.38,
+   35.97
+  ],
+  [
+   35.97,
+   46.52
+  ],
+  [
+   46.52,
+   51.72
+  ],
+  [
+   51.72,
+   57.02
+  ]
+ ],
+ "voice": "gemini"
+}

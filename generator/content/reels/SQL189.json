@@ -1,0 +1,377 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use a messy table with Rahul's data to show the 'before' state, then walk through the cleaning query line-by-line using a 'query' visual. I'll use 'demo' beats to show TRIM, UPPER, and REPLACE in action on real rows to prove how they standardize data.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Dirty data tumhari SQL query doobayega, no cap!",
+   "say": "Dirty data tumhari SQL query doobayega, no cap!",
+   "cues": [
+    {
+     "word": "doobayega",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🚫"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Messy **Data** Rahul",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "email",
+     "city"
+    ],
+    "rows": [
+     [
+      "101",
+      " raj@ok.com ",
+      "delhi"
+     ],
+     [
+      "102",
+      "aman@ok.com",
+      "MuMbai"
+     ]
+    ]
+   },
+   "cap": "Rahul ne email mein spaces aur mixed casing ka raita failaya hai. Ye table literally messy scene hai!",
+   "say": "Rahul ne email mein spaces aur mixed casing ka raita failaya hai. Ye table literally messy scene hai!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "spaces",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "failaya",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Cleaning **Query**",
+   "visual": {
+    "type": "query",
+    "file": "clean.sql",
+    "lines": [
+     {
+      "code": "SELECT id,",
+      "at": "Pehle,",
+      "explain": "Pehle normal id column ko select karo"
+     },
+     {
+      "code": "TRIM(email) AS email,",
+      "at": "Phir,",
+      "explain": "TRIM leading & trailing space hatata hai"
+     },
+     {
+      "code": "REPLACE(email, ' ', ''),",
+      "at": "Uske",
+      "explain": "REPLACE specific unwanted characters hatata hai"
+     },
+     {
+      "code": "UPPER(city) AS city",
+      "at": "Phir,",
+      "explain": "UPPER casing standard karta hai"
+     },
+     {
+      "code": "FROM users;",
+      "at": "Aakhir",
+      "explain": "Target table se data fetch karo"
+     }
+    ]
+   },
+   "cap": "Pehle, normal id column ko select karo. Phir, TRIM leading & trailing space hatata hai. Uske baad, REPLACE specific unwanted characters hatata hai. Phir, UPPER casing standard karta hai. Aakhir mein, target table se data fetch karo.",
+   "say": "Pehle, normal id column ko select karo. Phir, TRIM leading & trailing space hatata hai. Uske baad, REPLACE specific unwanted characters hatata hai. Phir, UPPER casing standard karta hai. Aakhir mein, target table se data fetch karo.",
+   "cues": [
+    {
+     "word": "TRIM",
+     "do": "flash"
+    },
+    {
+     "word": "standard",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "REPLACE",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Data **Transformed**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "email",
+     "city"
+    ],
+    "rows": [
+     [
+      "101",
+      " raj@ok.com ",
+      "delhi"
+     ],
+     [
+      "102",
+      "aman@ok.com",
+      "MuMbai"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 1,
+      "value": "raj@ok.com",
+      "sql": "TRIM()",
+      "note": "Space clean",
+      "at": "uda"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "MUMBAI",
+      "sql": "UPPER()",
+      "note": "Casing fix",
+      "at": "fix"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "data"
+     }
+    ]
+   },
+   "cap": "Dekho, TRIM ne spaces uda diye aur UPPER ne city fix kar di. Ab data full on clean hai!",
+   "say": "Dekho, TRIM ne spaces uda diye aur UPPER ne city fix kar di. Ab data full on clean hai!",
+   "cues": [
+    {
+     "word": "clean",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "full",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "spaces",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "id",
+     "email",
+     "city"
+    ],
+    "rows": [
+     [
+      "101",
+      "raj@ok.com",
+      "DELHI"
+     ],
+     [
+      "102",
+      "aman@ok.com",
+      "MUMBAI"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "RESULT",
+      "at": "perfect"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "on"
+     }
+    ]
+   },
+   "cap": "Analysis se pehle cleaning zaroori hai. Result ab perfect hai, no issues, full on sahi scene hai.",
+   "say": "Analysis se pehle cleaning zaroori hai. Result ab perfect hai, no issues, full on sahi scene hai.",
+   "cues": [
+    {
+     "word": "perfect",
+     "do": "flash"
+    },
+    {
+     "word": "sahi",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "zaroori",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** mat karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Direct Search",
+     "at": "fail",
+     "points": [
+      {
+       "text": "WHERE email = 'raj@ok.com'",
+       "at": "Direct"
+      }
+     ]
+    },
+    "right": {
+     "label": "Safe Search",
+     "at": "Search",
+     "points": [
+      {
+       "text": "WHERE TRIM(email) = '...'",
+       "at": "TRIM"
+      }
+     ]
+    }
+   },
+   "cap": "Direct match fail hoga hidden spaces se. Search mein TRIM(email) use karo, varna row miss ho jayegi!",
+   "say": "Direct match fail hoga hidden spaces se. Search mein TRIM(email) use karo, varna row miss ho jayegi!",
+   "cues": [
+    {
+     "word": "fail",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "miss",
+     "do": "emoji",
+     "target": "🚫"
+    },
+    {
+     "word": "hoga",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Cleaning **Cheat**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "TRIM() leading & trailing space",
+      "at": "TRIM"
+     },
+     {
+      "text": "REPLACE() unwanted characters",
+      "at": "REPLACE"
+     },
+     {
+      "text": "UPPER() / LOWER() casing",
+      "at": "UPPER"
+     },
+     {
+      "text": "Data analysis se pehle cleaning",
+      "at": "solid"
+     }
+    ]
+   },
+   "cap": "TRIM(), REPLACE(), UPPER() casing. Data analysis se pehle cleaning zaroori hai, report solid bani rahe.",
+   "say": "TRIM(), REPLACE(), UPPER() casing. Data analysis se pehle cleaning zaroori hai, report solid bani rahe.",
+   "cues": [
+    {
+     "word": "solid",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "cleaning",
+     "do": "flash"
+    },
+    {
+     "word": "casing.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Dirty data tumhari SQL query doobayega! 🧼\n\n✅ TRIM() leading & trailing space hatata hai\n✅ REPLACE() specific unwanted characters hatata\n✅ UPPER() / LOWER() casing standard karta hai\n✅ Data analysis se pehle cleaning zaroori hai\n\n💬 Comment karo: Agar text ke beech wale spaces hatane ho toh kya use karoge?\n\nSQL Series · Part 189\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datacleaning #database #backend #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.71
+  ],
+  [
+   3.71,
+   9.22
+  ],
+  [
+   9.22,
+   21.2
+  ],
+  [
+   21.2,
+   26.44
+  ],
+  [
+   26.44,
+   31.8
+  ],
+  [
+   31.8,
+   37.08
+  ],
+  [
+   37.08,
+   42.1
+  ]
+ ],
+ "voice": "gemini"
+}

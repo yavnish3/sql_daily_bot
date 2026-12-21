@@ -1,0 +1,126 @@
+{
+ "id": "SQL142",
+ "part": 142,
+ "module": "Transactions",
+ "topic": "SAVEPOINT",
+ "next": "Top 3 Products",
+ "revisit_of": null,
+ "hook": "Transaction mein [[checkpoint]] chahiye?",
+ "cover_sticker": "🚩",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "SAVEPOINT = [[Checkpoint]]",
+   "sticker": "📍",
+   "points": [
+    "Transaction ke beech mein **mark** lagao",
+    "Poora rollback nahi, sirf **wahan tak** jao",
+    "Badi queries mein **selective undo** power 🛡️"
+   ],
+   "note": "Bole toh: Game mein checkpoint milta hai na? Mare toh wahin se shuru!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Kyun [[zaroori]] hai?",
+   "sticker": "🤔",
+   "points": [
+    "**Error** hua toh saara kaam waste nahi",
+    "Multiple actions ek hi **Transaction** mein",
+    "Logic ke hisaab se **undo** decide karo"
+   ],
+   "note": "Aadhaar update mein address sahi hua par photo fail? Sirf photo undo karo!",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "code",
+   "title": "Syntax aur [[kaam]]",
+   "sticker": "💻",
+   "file": "bank_transfer.sql",
+   "code": "BEGIN;\nUPDATE accounts SET bal = 500;\nSAVEPOINT s1;\nUPDATE accounts SET bal = 400;\n-- Oh no, error!\nROLLBACK TO s1;\nCOMMIT;",
+   "note": "s1 ke pehle wala 500 wala update **safe** rahega!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Transaction ka [[Safar]]",
+   "sticker": "🛤️",
+   "columns": [
+    "STEP",
+    "ACTION",
+    "FINAL_DATA"
+   ],
+   "rows": [
+    [
+     "1",
+     "Update A",
+     "A Saved"
+    ],
+    [
+     "2",
+     "SAVEPOINT s1",
+     "Point Set"
+    ],
+    [
+     "3",
+     "Update B (Fail)",
+     "Rollback to s1"
+    ],
+    [
+     "4",
+     "COMMIT",
+     "Only A Saved"
+    ]
+   ],
+   "note": "B fail hua par A ka kaam **zaya nahi gaya** 🚀",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "ROLLBACK vs [[SAVEPOINT]]",
+   "left": {
+    "label": "ROLLBACK ❌",
+    "points": [
+     "Sab kuch khatam",
+     "Shuru se shuru",
+     "Pura data gone"
+    ]
+   },
+   "right": {
+    "label": "SAVEPOINT 🚩",
+    "points": [
+     "Partial undo",
+     "Checkpoint se shuru",
+     "Pehla data safe"
+    ]
+   },
+   "note": "Interviews mein pucha toh ye difference batana zaroor!",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "code",
+   "title": "Cleanup [[zaroori]] hai",
+   "sticker": "🧹",
+   "file": "cleanup.sql",
+   "code": "SAVEPOINT sp2;\n-- Kuch logic yahan\nRELEASE SAVEPOINT sp2;\nCOMMIT;",
+   "note": "RELEASE matlab checkpoint ko **delete** karna taaki memory bache.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "COMMIT ke baad ROLLBACK TO my_sp chala kar undo kar dunga",
+   "right": "COMMIT ke baad SAVEPOINT gayab ho jaata hai",
+   "why": "COMMIT hote hi transaction khatam! Uske baad checkpoints kaam nahi karte 💀"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "SAVEPOINT = Transaction ka **checkpoint**",
+    "ROLLBACK TO = Sirf wahan tak **undo**",
+    "RELEASE = Checkpoint ko **hatao**",
+    "COMMIT = Sab kuch **final save**"
+   ]
+  }
+ ],
+ "caption": "Transaction mein checkpoint chahiye? SAVEPOINT use karo! 🚩\n\nIs post mein:\n✅ SAVEPOINT kya hota hai\n✅ ROLLBACK vs SAVEPOINT ka farq\n✅ Real-world banking analogy\n✅ RELEASE keyword kyun zaroori hai\n\nSQL Series · Part 142\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlsavepoint #databasemanagement #sqlqueries #learnsql #sqlinhindi #dataanalytics #softwareengineering #codinglife #dbms #transactions #sqlinterview #dataengineer #mysql #postgresql #sqlserver #backenddevelopment #programmingtips #techhindi #the30secdev #computerscience #database #sqlcourse #codingbootcamp #developercommunity #dataanalysis #queryoptimization #sqltricks #savepoint #rollback"
+}

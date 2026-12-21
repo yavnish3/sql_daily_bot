@@ -1,0 +1,338 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a marketing signup story to make the 'duplicate' problem relatable. Visuals move from a raw table to a grouped-and-filtered demo to clearly show why HAVING is the hero for aggregates.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Database mein duplicate emails dhoondne mein log full on fumbli karte hain 🪤",
+   "say": "Database mein duplicate emails dhoondne mein log full on fumbli karte hain 🪤",
+   "cues": [
+    {
+     "word": "emails",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "full",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Sawaal aur **Socho**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "email"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit",
+      "a@b.com"
+     ],
+     [
+      "2",
+      "Rahul",
+      "r@b.com"
+     ],
+     [
+      "3",
+      "Amit",
+      "a@b.com"
+     ]
+    ],
+    "row_at": [
+     "list",
+     "register",
+     "literally"
+    ]
+   },
+   "cap": "Priya ki list dekho, Amit ne do baar register kiya, literally! Main batati hoon kaise repeat emails pakadte hain.",
+   "say": "Priya ki list dekho, Amit ne do baar register kiya, literally! Main batati hoon kaise repeat emails pakadte hain.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "😲"
+    },
+    {
+     "word": "list",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "baar",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "find_dupes.sql",
+    "lines": [
+     {
+      "code": "SELECT email",
+      "at": "Pehle,",
+      "explain": "Email column select karo"
+     },
+     {
+      "code": "FROM users",
+      "at": "Phir,",
+      "explain": "Users table se data uthao"
+     },
+     {
+      "code": "GROUP BY email",
+      "at": "Uske",
+      "explain": "Same emails ka bundle banao"
+     },
+     {
+      "code": "HAVING COUNT(email) > 1;",
+      "at": "Aakhir",
+      "explain": "Duplicates dhoondne ke liye filter lagao"
+     }
+    ]
+   },
+   "cap": "Pehle, email column select karo. Phir, users table se data uthao. Uske baad, same emails ka bundle banao. Aakhir mein, duplicates dhoondne ke liye filter lagao.",
+   "say": "Pehle, email column select karo. Phir, users table se data uthao. Uske baad, same emails ka bundle banao. Aakhir mein, duplicates dhoondne ke liye filter lagao.",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "users",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Breakdown**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "email",
+     "cnt"
+    ],
+    "rows": [
+     [
+      "a@b.com",
+      "2"
+     ],
+     [
+      "r@b.com",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "pass",
+      "note": "Count 2 is > 1"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "at": "out",
+      "sql": "HAVING COUNT(email) > 1",
+      "note": "Rahul ka count 1 hai"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gaya."
+     }
+    ]
+   },
+   "cap": "Amit ka count 2 nikla toh `HAVING` ne pass kiya, par Rahul ka count 1 tha toh woh out ho gaya. Ekdum simple, bro!",
+   "say": "Amit ka count 2 nikla toh `HAVING` ne pass kiya, par Rahul ka count 1 tha toh woh out ho gaya. Ekdum simple, bro!",
+   "cues": [
+    {
+     "word": "2",
+     "do": "kinetic",
+     "target": "COUNT: 2"
+    },
+    {
+     "word": "pass",
+     "do": "flash"
+    },
+    {
+     "word": "nikla",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "amit@a.com",
+      "at": "Output"
+     },
+     {
+      "text": "COUNT > 1",
+      "at": "duplicates"
+     }
+    ]
+   },
+   "cap": "Output mein sirf `amit@a.com` bachega. Base logic yahi hai, duplicates matlab count one se zyada, no cap!",
+   "say": "Output mein sirf `amit@a.com` bachega. Base logic yahi hai, duplicates matlab count one se zyada, no cap!",
+   "cues": [
+    {
+     "word": "bachega",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "`amit@a.com`",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "code",
+    "file": "mistake.sql",
+    "lines": [
+     {
+      "code": "-- GALAT: WHERE COUNT(email) > 1",
+      "at": "aggregates"
+     },
+     {
+      "code": "-- SAHI: HAVING COUNT(email) > 1",
+      "at": "HAVING"
+     }
+    ]
+   },
+   "cap": "Aggregates ke liye `HAVING` use karo, `WHERE` nahi. Ye interview ka top-tier trap hai.",
+   "say": "Aggregates ke liye `HAVING` use karo, `WHERE` nahi. Ye interview ka top-tier trap hai.",
+   "cues": [
+    {
+     "word": "trap",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "HAVING",
+     "do": "kinetic",
+     "target": "HAVING ✅"
+    },
+    {
+     "word": "nahi.",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Duplicate = COUNT > 1",
+      "at": "Duplicate"
+     },
+     {
+      "text": "GROUP BY = Bundles",
+      "at": "Grouping"
+     },
+     {
+      "text": "HAVING = Filter Groups",
+      "at": "filter"
+     }
+    ]
+   },
+   "cap": "Duplicate matlab `COUNT > 1`. Grouping ke baad filter hamesha `HAVING` se karo!",
+   "say": "Duplicate matlab `COUNT > 1`. Grouping ke baad filter hamesha `HAVING` se karo!",
+   "cues": [
+    {
+     "word": "karo",
+     "do": "flash"
+    },
+    {
+     "word": "`COUNT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Ek email, do log? Duplicates pakdo! 🪤\n\n✅ GROUP BY se same items ka bundle banao\n✅ COUNT(*) > 1 matlab duplicate data\n✅ Aggregates filter karne ke liye HAVING use karo\n\n💬 Comment karo: WHERE aggregate functions ke sath chalta hai? (Haan/Nahi)\n\nSQL Series · Part 181\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.76
+  ],
+  [
+   3.76,
+   10.31
+  ],
+  [
+   10.31,
+   16.72
+  ],
+  [
+   16.72,
+   24.85
+  ],
+  [
+   24.85,
+   29.17
+  ],
+  [
+   29.17,
+   34.92
+  ],
+  [
+   34.92,
+   38.52
+  ]
+ ],
+ "voice": "gemini"
+}

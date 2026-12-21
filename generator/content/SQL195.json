@@ -1,0 +1,112 @@
+{
+ "id": "SQL195",
+ "part": 195,
+ "module": "Interview Prep",
+ "topic": "Data Integrity",
+ "revisit_of": null,
+ "next": "Confirmation Rate",
+ "hook": "Kachra data [[roko]]! Data Integrity",
+ "cover_sticker": "🛡️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Integrity = [[Sahi Data]]",
+   "sticker": "🎯",
+   "points": [
+    "Data ki **accuracy** ensure karna ✅",
+    "Gande data ko entry se **rokna** 🚫",
+    "Reliable data ka **simple funda**"
+   ],
+   "note": "Bole toh: Aadhaar pe ek hi photo hona, duplicate nahi.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Example: [[User Table]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "AGE"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj",
+     "25"
+    ],
+    [
+     "2",
+     "Simran",
+     "-5"
+    ]
+   ],
+   "note": "ID 2 ki age **-5**? Integrity isse rokegi! ❌",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] karta hai?",
+   "sticker": "⚙️",
+   "points": [
+    "**Constraints** lagaye jaate hain",
+    "Insert pe **auto-check** hota hai",
+    "Rule toda toh query **fail** 🛑",
+    "DB hamesha **clean** rehta hai"
+   ]
+  },
+  {
+   "type": "concept",
+   "title": "Integrity ke [[Prakar]]",
+   "sticker": "📏",
+   "points": [
+    "**Entity**: PK se har row unique 🆔",
+    "**Domain**: Range sahi ho (CHECK) 📏",
+    "**Referential**: FK se sahi rishta 🤝"
+   ],
+   "note": "ID 101: **PK** unique rakhega, **CHECK** age > 0 dekhega.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "DB level [[zaroori]] hai",
+   "sticker": "🛡️",
+   "points": [
+    "Backend bypass ho toh DB bachata hai",
+    "Direct DB access bhi safe rehta hai",
+    "Reporting ke liye **sahi data** milega"
+   ]
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Answer]]",
+   "sticker": "💬",
+   "points": [
+    "Data accuracy aur reliability ka mechanism",
+    "Constraints + ACID se ensure hota hai"
+   ],
+   "followup": {
+    "q": "NULL values data integrity hai?",
+    "a": "**NOT NULL** constraint lagao - missing data reporting kharab karta hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Data integrity sirf Primary Key lagana hai.",
+   "right": "PK, FK aur CHECK constraints ka combo zaroori hai.",
+   "why": "Sirf PK unique rakhta hai, par wrong values (age -5) nahi rokta."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Accuracy + Reliability = **Integrity**",
+    "**PK, FK, CHECK** constraints heroes hain",
+    "Kachra data ko entry pe hi **roko**",
+    "Database level check **best** hai"
+   ]
+  }
+ ],
+ "caption": "Kachra data ko database mein jaane se kaise rokein? Data Integrity samjho! 🛡️\n\nIs post mein:\n✅ Data Integrity ki crisp definition\n✅ Real example aur types (Entity, Domain, Referential)\n✅ Constraints kaise kaam karte hain\n✅ Interview follow-up question\n\n💬 Comment karo: Kya ID column mein NULL allowed hona chahiye?\n\nSQL Series · Part 195\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataintegrity #database #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlinterview #interviewprep",
+ "interview": true,
+ "qtype": "definition"
+}

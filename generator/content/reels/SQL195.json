@@ -1,0 +1,339 @@
+{
+ "format": "MYTH VS FACT",
+ "hook_formula": "negation",
+ "plan": "Using myth vs fact format with a demo showing a bad insert blocked by constraints, teaching Data Integrity clearly with Gen Z desi energy.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "title": "Data Integrity",
+   "cap": "Myth: Sirf Primary Key data bachati hai. Sach: Constraints ka combo chahiye. No cap!",
+   "say": "Myth: Sirf Primary Key data bachati hai. Sach: Constraints ka combo chahiye. No cap!",
+   "teaser": {
+    "lines": [
+     "INSERT INTO users VALUES (2, 'Simran', -5);"
+    ],
+    "result": "ERROR: Check constraint failed ❌",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Myth:",
+     "do": "kinetic",
+     "target": "MYTH ❌"
+    },
+    {
+     "word": "Sach:",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Define integrity",
+   "cap": "Data Integrity matlab accuracy aur reliability. Yeh kachra data ko entry pe hi roko bolta hai. Literally!",
+   "say": "Data Integrity matlab accuracy aur reliability. Yeh kachra data ko entry pe hi roko bolta hai. Literally!",
+   "visual": {
+    "type": "define",
+    "term": "Data Integrity",
+    "meaning": "Accuracy aur reliability ensure karna, entry pe hi kachra data rokna",
+    "at": "Integrity",
+    "meaning_at": "accuracy"
+   },
+   "cues": [
+    {
+     "word": "matlab",
+     "do": "emoji",
+     "target": "🎯"
+    },
+    {
+     "word": "roko",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "accuracy",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Sample table",
+   "cap": "Dekho ye users table. Raj ki age 25 sahi hai, par Simran ki age minus 5 full on kachra data hai!",
+   "say": "Dekho ye users table. Raj ki age 25 sahi hai, par Simran ki age minus 5 full on kachra data hai!",
+   "visual": {
+    "type": "demo",
+    "columns": [
+     "ID",
+     "NAME",
+     "AGE"
+    ],
+    "rows": [],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "1",
+       "Raj",
+       "25"
+      ],
+      "at": "Raj"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "Simran",
+       "-5"
+      ],
+      "at": "Simran"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "full"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "users",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kachra",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "table.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Kaise kaam kare",
+   "cap": "Database level pe PK, FK aur CHECK constraints lagate hain. Ye insert pe auto check karte hain. Ekdum simple, bro!",
+   "say": "Database level pe PK, FK aur CHECK constraints lagate hain. Ye insert pe auto check karte hain. Ekdum simple, bro!",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "ID",
+     "NAME",
+     "AGE"
+    ],
+    "rows": [
+     [
+      "1",
+      "Raj",
+      "25"
+     ]
+    ],
+    "link": "⚡ CHECK",
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "Simran",
+       "-5"
+      ],
+      "table": 1,
+      "sql": "CHECK (AGE > 0)",
+      "note": "Age -5 fail ho gayi, table clean hai!",
+      "at": "CHECK"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "insert"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "constraints",
+     "do": "kinetic",
+     "target": "RULES 📏"
+    },
+    {
+     "word": "check",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "insert",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Prakar",
+   "cap": "Entity constraint se row unique banti hai, Domain se range sahi rehti hai, aur Referential se rishta pakka hota hai.",
+   "say": "Entity constraint se row unique banti hai, Domain se range sahi rehti hai, aur Referential se rishta pakka hota hai.",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Entity: PK unique 🆔",
+      "at": "unique"
+     },
+     {
+      "text": "Domain: CHECK range 📏",
+      "at": "range"
+     },
+     {
+      "text": "Referential: FK rishta 🤝",
+      "at": "pakka"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "unique",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "pakka",
+     "do": "emoji",
+     "target": "🤝"
+    },
+    {
+     "word": "banti",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common mistake",
+   "cap": "Galti ye hai ki sirf Primary Key sochte hain. Sahi yeh hai ki PK, FK aur CHECK ka combo lagao.",
+   "say": "Galti ye hai ki sirf Primary Key sochte hain. Sahi yeh hai ki PK, FK aur CHECK ka combo lagao.",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat ❌",
+     "at": "hai",
+     "points": [
+      "Sirf Primary Key",
+      "Minus age allowed"
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "Sahi",
+     "points": [
+      "PK, FK, CHECK combo",
+      "Kachra data blocked"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "word": "Galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "combo",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "Primary",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Recap",
+   "cap": "Accuracy aur reliability matlab data integrity. Kachra data ko entry pe hi roko bro.",
+   "say": "Accuracy aur reliability matlab data integrity. Kachra data ko entry pe hi roko bro.",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Accuracy + Reliability = Integrity",
+      "at": "Accuracy"
+     },
+     {
+      "text": "PK, FK, CHECK constraints heroes hain",
+      "at": "constraints"
+     },
+     {
+      "text": "Kachra data ko entry pe roko",
+      "at": "roko"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "integrity",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "roko",
+     "do": "kinetic",
+     "target": "SAFE 🛡️"
+    },
+    {
+     "word": "matlab",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Myth: Sirf Primary Key data bachati hai. Sach: Constraints ka combo chahiye.\n\n✅ Accuracy + Reliability = Integrity\n✅ PK, FK, CHECK constraints heroes hain\n✅ Kachra data ko entry pe roko\n✅ Database level check best hai\n\n💬 Comment karo: Integrity\n\nSQL Series · Part 195\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataintegrity #database #coding #tech",
+ "beat_times": [
+  [
+   0.0,
+   4.32
+  ],
+  [
+   4.32,
+   10.34
+  ],
+  [
+   10.34,
+   16.98
+  ],
+  [
+   16.98,
+   22.27
+  ],
+  [
+   22.27,
+   29.34
+  ],
+  [
+   29.34,
+   34.65
+  ],
+  [
+   34.65,
+   39.2
+  ]
+ ],
+ "voice": "gemini"
+}

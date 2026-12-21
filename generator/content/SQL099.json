@@ -1,0 +1,120 @@
+{
+ "id": "SQL099",
+ "part": 99,
+ "module": "Aggregate Functions",
+ "topic": "NULL in Aggregates",
+ "next": "ORDER BY 2 Columns",
+ "hook": "NULL hai? [[Aggregates]] ka khel bigadega",
+ "cover_sticker": "⚠️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "NULL = [[khaali dibba]]",
+   "sticker": "📦",
+   "points": [
+    "NULL matlab **missing data**",
+    "Aggregate functions ise **ignore** karte",
+    "Calculation mein NULL ka **asardaar** effect"
+   ],
+   "note": "Bole toh: Exam mein absent student ka score **0 nahi, NULL hai**",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Salary ka [[table]]",
+   "sticker": "📊",
+   "columns": [
+    "Name",
+    "Salary"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "100"
+    ],
+    [
+     "Neha",
+     "NULL"
+    ],
+    [
+     "Rohan",
+     "200"
+    ]
+   ],
+   "note": "Neha ki salary missing hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Kaisa [[result]]?",
+   "sticker": "💻",
+   "file": "null_agg.sql",
+   "code": "SELECT COUNT(*),\n       COUNT(salary),\n       SUM(salary),\n       AVG(salary)\nFROM employees;"
+  },
+  {
+   "type": "table",
+   "title": "Maths ka [[jhol]]",
+   "sticker": "🧮",
+   "columns": [
+    "Func",
+    "Val"
+   ],
+   "rows": [
+    [
+     "COUNT(*)",
+     "3"
+    ],
+    [
+     "COUNT(s)",
+     "2"
+    ],
+    [
+     "SUM(s)",
+     "300"
+    ],
+    [
+     "AVG(s)",
+     "150"
+    ]
+   ],
+   "note": "AVG = 300 / 2 (Neha skip hui!)",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Dhyaan [[do]]",
+   "sticker": "🧠",
+   "points": [
+    "COUNT(*) = **sab rows** gino",
+    "COUNT(col) = **sirf non-NULL** gino",
+    "SUM/AVG = **NULL ko skip** karo",
+    "AVG = **Total / count of non-NULLs**"
+   ]
+  },
+  {
+   "type": "code",
+   "title": "Sahi [[average]]?",
+   "sticker": "🛠️",
+   "file": "fix_avg.sql",
+   "code": "SELECT SUM(salary) / 3\nFROM employees;\n-- Ya phir\nSELECT AVG(COALESCE(salary, 0))\nFROM employees;"
+  },
+  {
+   "type": "mistake",
+   "wrong": "AVG(salary) = (100+NULL+200) / 3 = 100",
+   "right": "AVG(salary) = (100+200) / 2 = 150",
+   "why": "SQL NULL ko 0 nahi maanta, **ignore** karta hai 💡"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "COUNT(*) sab rows ginta hai",
+    "Functions NULL ko ignore karte",
+    "AVG mein denominator kam hota",
+    "Fix: COALESCE(col, 0) use karo"
+   ]
+  }
+ ],
+ "caption": "NULL value hai toh AVG aur SUM ka jawab badal jayega! ⚠️\n\nIs post mein:\n✅ NULL ka aggregate functions par impact\n✅ COUNT(*) vs COUNT(col)\n✅ Kyun AVG(salary) 150 hai aur 100 nahi\n✅ COALESCE ka sahi istemaal\n\nSQL Series · Part 99/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nullvalues #sqlaggregates #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #dbms #sqltricks #sqltips #dataanalytics #database #query #tech #learning #codinglife #sqlbasics #null #avg #sum #count #interviewprep #sqllearning #codingtips #computerscience #softwareengineering #the30secdev",
+ "revisit_of": null,
+ "reel_tries": 1
+}

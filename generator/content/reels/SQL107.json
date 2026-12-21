@@ -1,0 +1,330 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use the story of Amit making a pricing mistake at an e-commerce store to explain CHECK constraints. The visuals will move from a strict 'gatekeeper' definition to a step-by-step query walkthrough, a live rejection demo, and a comparison to show why DB-level checks are superior to app-level checks.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Flipkart par item price minus hundred kaise nahi hoti? Scene samjhati hoon, no cap!",
+   "say": "Flipkart par item price minus hundred kaise nahi hoti? Scene samjhati hoon, no cap!",
+   "cues": [
+    {
+     "word": "minus",
+     "do": "emoji",
+     "target": "💸"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Data ka **Gatekeeper**",
+   "visual": {
+    "type": "define",
+    "term": "CHECK Constraint",
+    "meaning": "Table mein galat data ghusne se pehle hi validate karke block karne wala rule",
+    "at": "CHECK",
+    "meaning_at": "block"
+   },
+   "cap": "CHECK constraint matlab ek strict rule jo data ghusne se pehle validate karta hai. Amit agar galti se price negative daal de, toh SQL usse literally entry point par hi rok dega. Ye database ka gatekeeper hai, full on security!",
+   "say": "CHECK constraint matlab ek strict rule jo data ghusne se pehle validate karta hai. Amit agar galti se price negative daal de, toh SQL usse literally entry point par hi rok dega. Ye database ka gatekeeper hai, full on security!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "gatekeeper",
+     "do": "kinetic",
+     "target": "GUARD 🛡️"
+    },
+    {
+     "word": "security!",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "check.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE products (",
+      "at": "CREATE",
+      "explain": "New table structure start karo"
+     },
+     {
+      "code": "  id INT PRIMARY KEY,",
+      "at": "PRIMARY",
+      "explain": "Unique ID set kiya bro"
+     },
+     {
+      "code": "  price INT CHECK (price > 0)",
+      "at": "CHECK",
+      "explain": "Price zero se zyada rakho"
+     },
+     {
+      "code": ");",
+      "at": ");",
+      "explain": "Table definition close karo"
+     }
+    ],
+    "output": "Table created successfully",
+    "output_at": "successfully"
+   },
+   "cap": "Ab query samjhati hoon. CREATE TABLE mein hum CHECK keyword use karke logic define karte hain. SQL har INSERT ya UPDATE par ye rule verify karega. Agar price zero se kam hui, toh entry reject, ekdum safe scene!",
+   "say": "Ab query samjhati hoon. CREATE TABLE mein hum CHECK keyword use karke logic define karte hain. SQL har INSERT ya UPDATE par ye rule verify karega. Agar price zero se kam hui, toh entry reject, ekdum safe scene!",
+   "cues": [
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "verify",
+     "do": "flash"
+    },
+    {
+     "word": "safe",
+     "do": "kinetic",
+     "target": "PROTECTED ✅"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Rejection**",
+   "visual": {
+    "type": "demo",
+    "name": "products",
+    "columns": [
+     "id",
+     "price"
+    ],
+    "rows": [
+     [
+      "1",
+      "500"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "-50"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO products VALUES (2, -50);",
+      "note": "Violation! Logic fail ho gaya.",
+      "at": "koshish"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "error"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "data"
+     }
+    ]
+   },
+   "cap": "Amit ne minus fifty daalne ki koshish ki. Dekho, SQL ne error feka aur row block kar di! Sirf valid data pass hoga. Sach mein, data integrity maintain karne ka ye sabse powerful weapon hai, lowkey essential.",
+   "say": "Amit ne minus fifty daalne ki koshish ki. Dekho, SQL ne error feka aur row block kar di! Sirf valid data pass hoga. Sach mein, data integrity maintain karne ka ye sabse powerful weapon hai, lowkey essential.",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "weapon",
+     "do": "emoji",
+     "target": "⚔️"
+    },
+    {
+     "word": "essential.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Existing **Table**",
+   "visual": {
+    "type": "code",
+    "file": "alter.sql",
+    "lines": [
+     {
+      "code": "ALTER TABLE products",
+      "at": "ALTER"
+     },
+     {
+      "code": "ADD CONSTRAINT chk_price",
+      "at": "CONSTRAINT"
+     },
+     {
+      "code": "CHECK (price > 0);",
+      "at": "CHECK"
+     }
+    ],
+    "output": "Constraint added",
+    "output_at": "added"
+   },
+   "cap": "Agar table pehle se bani hai, toh ALTER TABLE use karke ADD CONSTRAINT karo. Isse existing table par bhi bodyguard baith jayega. Multiple columns par bhi alag rules laga sakte ho, chill scene hai!",
+   "say": "Agar table pehle se bani hai, toh ALTER TABLE use karke ADD CONSTRAINT karo. Isse existing table par bhi bodyguard baith jayega. Multiple columns par bhi alag rules laga sakte ho, chill scene hai!",
+   "cues": [
+    {
+     "word": "bodyguard",
+     "do": "kinetic",
+     "target": "ALWAYS ON"
+    },
+    {
+     "word": "multiple",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "App Logic",
+     "at": "App",
+     "points": [
+      {
+       "text": "Can be bypassed",
+       "at": "bypassed"
+      }
+     ]
+    },
+    "right": {
+     "label": "DB CHECK",
+     "at": "CHECK",
+     "points": [
+      {
+       "text": "100% Guaranteed",
+       "at": "Guaranteed"
+      }
+     ]
+    }
+   },
+   "cap": "Badi galti? Sirf App code mein validation rakhna. Direct scripts ya entry rules bypass kar sakti hain, isliye DB level CHECK lagana ekdum mandatory hai safety ke liye.",
+   "say": "Badi galti? Sirf App code mein validation rakhna. Direct scripts ya entry rules bypass kar sakti hain, isliye DB level CHECK lagana ekdum mandatory hai safety ke liye.",
+   "cues": [
+    {
+     "word": "bypass",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "mandatory",
+     "do": "flash"
+    },
+    {
+     "word": "safety",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Sheet",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CHECK = Validation Rule",
+      "at": "Rule"
+     },
+     {
+      "text": "Auto-runs on Insert/Update",
+      "at": "Insert"
+     },
+     {
+      "text": "Ensures Data Integrity",
+      "at": "Integrity"
+     }
+    ]
+   },
+   "cap": "CHECK matlab data bodyguard. Garbage values ko roko aur integrity maintain karo. Ye rule har important table mein lagana, scene sorted rahega!",
+   "say": "CHECK matlab data bodyguard. Garbage values ko roko aur integrity maintain karo. Ye rule har important table mein lagana, scene sorted rahega!",
+   "cues": [
+    {
+     "word": "bodyguard",
+     "do": "kinetic",
+     "target": "NO ERRORS"
+    },
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "integrity",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Flipkart par item price minus hundred kaise nahi hoti? Scene samjhati hoon! 🛡️\n\n✅ CHECK = Data validation rule\n✅ Insert/Update par auto-run\n✅ Multiple columns par laga sakte\n✅ Data integrity ka best weapon\n\nSQL Series · Part 107\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #coding #programming #dataintegrity #sqltips #techindia #hindi #hinglish #softwareengineer #internship #placement #dbms #mysql #postgresql #sqlserver #dataquality #backenddeveloper #codinglife #learnsql #the30secdev #amit #constraint #sqlqueries #interviewprep #webdevelopment #fullstack #techcreator",
+ "beat_times": [
+  [
+   0.0,
+   4.83
+  ],
+  [
+   4.83,
+   17.19
+  ],
+  [
+   17.19,
+   27.24
+  ],
+  [
+   27.24,
+   39.39
+  ],
+  [
+   39.39,
+   48.68
+  ],
+  [
+   48.68,
+   57.26
+  ],
+  [
+   57.26,
+   63.97
+  ]
+ ],
+ "voice": "gemini"
+}

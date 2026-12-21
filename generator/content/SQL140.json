@@ -1,0 +1,111 @@
+{
+ "id": "SQL140",
+ "part": 140,
+ "module": "Database Security",
+ "topic": "GRANT & REVOKE",
+ "next": "Emp without Bonus",
+ "hook": "DB ki [[chaabi]] kisko deni hai?",
+ "cover_sticker": "🔑",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Permission ka [[control]]",
+   "sticker": "🛡️",
+   "points": [
+    "DB ko **safe** rakhne ke liye zaroori",
+    "Taye karo kaun **read ya write** karega",
+    "Inhe **DCL** commands bolte hain"
+   ],
+   "note": "Bole toh: Office ke server room ka access kisko dena hai. 🏢",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[GRANT]] = Access dena",
+   "sticker": "✅",
+   "points": [
+    "User ko **permission** allow karna",
+    "Specific table ya poora DB",
+    "SELECT, INSERT, UPDATE types"
+   ],
+   "note": "Jaise Netflix ka password dost ko dena. 📺",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Permission [[allow]] karo",
+   "sticker": "💻",
+   "file": "grant_access.sql",
+   "code": "GRANT SELECT, INSERT\nON employees\nTO 'rahul'@'localhost';",
+   "note": "Ab Rahul sirf data dekh aur add kar sakta hai. ✍️",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "[[REVOKE]] = Access wapas",
+   "sticker": "❌",
+   "points": [
+    "Di hui permission **chheen** lena",
+    "User ab woh action nahi kar payega",
+    "Security breach se bachne ke liye"
+   ],
+   "note": "Breakup ke baad password change kar dena. 💔",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "code",
+   "title": "Access [[wapas]] lo",
+   "sticker": "🛠️",
+   "file": "revoke_access.sql",
+   "code": "REVOKE INSERT\nON employees\nFROM 'rahul'@'localhost';",
+   "note": "Ab Rahul sirf data dekh sakta hai, change nahi! 🚫",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Common [[Privileges]]",
+   "sticker": "📋",
+   "columns": [
+    "COMMAND",
+    "ACTION"
+   ],
+   "rows": [
+    [
+     "SELECT",
+     "Data padhna"
+    ],
+    [
+     "INSERT",
+     "Data add karna"
+    ],
+    [
+     "UPDATE",
+     "Data badalna"
+    ],
+    [
+     "ALL",
+     "Sab kuch allow"
+    ]
+   ],
+   "note": "Hamesha 'Least Privilege' rule follow karo. 🛡️",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "REVOKE SELECT TO 'rahul';",
+   "right": "REVOKE SELECT FROM 'rahul';",
+   "why": "GRANT ke saath 'TO' aur REVOKE ke saath 'FROM' use hota hai! 💡"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "GRANT: Permission dene ke liye ✅",
+    "REVOKE: Access wapas lene ke liye ❌",
+    "DCL: Inhe Data Control Language bolte",
+    "Security: DB ko safe rakhne ka funda"
+   ]
+  }
+ ],
+ "caption": "Database ki chaabi kisko deni hai? 🔑\n\nIs post mein:\n✅ GRANT kya hota hai\n✅ REVOKE se permission wapas lena\n✅ DCL commands ka logic\n✅ Syntax aur common mistakes\n\nSQL Series · Part 140\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlgrant #sqlrevoke #sqltutorial #learnsql #sqlinhindi #database #dbms #sqlsecurity #backend #dataengineer #dataanalyst #coding #programming #the30secdev #sqlqueries #interviewtips #mysql #postgresql #sqlserver #codinglife #techindia #developer #sqlforbeginners #datasecurity #infosec #computerscience #softwaredevelopment #itjobs #coder"
+}

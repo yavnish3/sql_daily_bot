@@ -1,0 +1,121 @@
+{
+ "id": "SQL193",
+ "part": 193,
+ "module": "Interview Prep",
+ "topic": "WHERE vs ON filter",
+ "next": "New vs Old Customers",
+ "revisit_of": null,
+ "hook": "JOIN mein [[WHERE]] ya [[ON]]? 🤔",
+ "cover_sticker": "⚖️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[WHERE]] vs [[ON]] filter",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Filter JOIN ke pehle ya baad?",
+    "**ON**: Joining ke waqt condition check.",
+    "**WHERE**: Poori table judne ke baad filter.",
+    "Interviewer yahan aapko **trap** karega! 🪤"
+   ],
+   "note": "Bole toh: Pizza banne ke waqt topping (ON) ya banne ke baad extra sauce (WHERE)",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Employee Table: [[emp]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "DID"
+   ],
+   "rows": [
+    [
+     "1",
+     "Adi",
+     "10"
+    ],
+    [
+     "2",
+     "Bhuvi",
+     "20"
+    ]
+   ],
+   "note": "Maano `dept` table mein sirf **ID 10 (IT)** present hai, 20 nahi hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Method A: [[ON]] filter",
+   "sticker": "🛠️",
+   "file": "on_filter.sql",
+   "code": "SELECT e.name, d.dname\nFROM emp e\nLEFT JOIN dept d\n  ON e.did = d.id\n  AND d.dname = 'IT';",
+   "note": "Result: **Adi (IT)** aur **Bhuvi (NULL)**. Bhuvi filter nahi hua, kyunki vo LEFT row hai! ✅",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Method B: [[WHERE]] filter",
+   "sticker": "🔍",
+   "file": "where_filter.sql",
+   "code": "SELECT e.name, d.dname\nFROM emp e\nLEFT JOIN dept d\n  ON e.did = d.id\nWHERE d.dname = 'IT';",
+   "note": "Result: Sirf **Adi (IT)**. WHERE ne Bhuvi wali NULL row uda di. LEFT JOIN fail ho gaya! ❌",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Key [[Differences]]",
+   "left": {
+    "label": "ON Filter 🛠️",
+    "points": [
+     "Join ke waqt chalta",
+     "Left rows safe rehti",
+     "NULLs result mein aate"
+    ]
+   },
+   "right": {
+    "label": "WHERE Filter 🔍",
+    "points": [
+     "Join ke baad chalta",
+     "NULL rows gayab",
+     "INNER JOIN jaisa kaam"
+    ]
+   },
+   "note": "Performance mein modern DBs mein zyada farq nahi aata, logic main hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[kya]] use karein?",
+   "sticker": "🎯",
+   "points": [
+    "Agar saari left rows chahiye toh filter **ON** mein rakho.",
+    "Agar result se matched data hi chahiye toh **WHERE** use karo.",
+    "Interview Answer: LEFT JOIN + WHERE = **INNER JOIN**. Is trap se bachna zaroori hai!"
+   ],
+   "followup": {
+    "q": "Kya INNER JOIN mein dono ka result alag aata hai?",
+    "a": "Nahi, **INNER JOIN** mein output same rehta hai. Optimizer use apne aap handle kar leta hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "LEFT JOIN use karke RIGHT table par WHERE filter lagana for specific data.",
+   "right": "Use ON filter if you want to keep unmatched rows from left table.",
+   "why": "WHERE filter NULL values ko discard kar deta hai, isse LEFT JOIN ka logic hi khatam ho jata hai ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "ON = filter **during** join process",
+    "WHERE = filter **after** the join result",
+    "LEFT JOIN + WHERE = **INNER JOIN** trap",
+    "Output row count dono mein alag ho sakti hai"
+   ]
+  }
+ ],
+ "caption": "JOIN mein WHERE lagayein ya ON? ⚖️\n\nIs post mein:\n✅ ON filter vs WHERE filter\n✅ LEFT JOIN wala classic interview trap\n✅ Kab kaunsa use karein\n✅ Interview follow-up questions\n\n💬 Comment karo: Agar hum INNER JOIN use karein, toh kya dono ka result same hoga? (Yes/No)\n\nSQL Series · Part 193\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqlinterview #dataanalyst #database #sqlinhindi #learnsql #coding #datascience #programming",
+ "interview": true,
+ "qtype": "difference"
+}

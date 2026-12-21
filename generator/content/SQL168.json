@@ -1,0 +1,126 @@
+{
+ "id": "SQL168",
+ "part": 168,
+ "module": "Interview Prep",
+ "topic": "Clustered vs Non-Clust.",
+ "next": "Students & Exams",
+ "hook": "[[Clustered]] vs Non-Clustered?",
+ "cover_sticker": "📑",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Index ka [[asli farq]]",
+   "sticker": "🤔",
+   "points": [
+    "Interviewer ka favourite DB question",
+    "**Clustered**: table ka physical order",
+    "**Non-Clustered**: alag pointer list"
+   ],
+   "note": "Dictionary vs Book index: funda ekdum simple hai!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[students]] table",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "CITY"
+   ],
+   "rows": [
+    [
+     "103",
+     "Aarav",
+     "Delhi"
+    ],
+    [
+     "101",
+     "Rohan",
+     "Mumbai"
+    ],
+    [
+     "102",
+     "Priya",
+     "Delhi"
+    ]
+   ],
+   "note": "Data disc pe kis sequence mein save hoga? Index batata hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Clustered: [[Physical Sort]]",
+   "sticker": "📖",
+   "file": "clustered.sql",
+   "code": "-- PK bante hi data sort\nALTER TABLE students\nADD PRIMARY KEY (id);\n\n-- Result on disc:\n-- 101, 102, 103 (sorted!)",
+   "note": "Table ka physical order hi badal gaya. Disc pe sorted!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Non-Clust: [[Alag Pointer]]",
+   "sticker": "📑",
+   "file": "non_clustered.sql",
+   "code": "-- Alag pointer index\nCREATE INDEX idx_city\nON students (city);\n\n-- Index stores:\n-- Delhi  -> ID 102, 103\n-- Mumbai -> ID 101",
+   "note": "Original table waise hi rahi, bas alag se index book bani.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Dono ka [[mukabla]]",
+   "sticker": "⚖️",
+   "left": {
+    "label": "Clustered 📖",
+    "points": [
+     "Data physical sort",
+     "Sirf 1 per table",
+     "Dictionary jaisa"
+    ]
+   },
+   "right": {
+    "label": "Non-Clustered 📑",
+    "points": [
+     "Alag pointer table",
+     "Multiple allowed",
+     "Book index jaisa"
+    ]
+   },
+   "note": "Clustered = dictionary (words sorted). Non-clustered = book index.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "Kab kya [[use karein]]?",
+   "sticker": "🎯",
+   "points": [
+    "**Clustered**: Primary key aur range queries",
+    "**Non-Clustered**: Frequent WHERE / JOIN cols",
+    "**Interview**: 1 physical sort vs many pointers"
+   ],
+   "followup": {
+    "q": "Kya bina Clustered index ke table hoti hai?",
+    "a": "Haan, use **Heap table** bolte hain jahan rows bina order ke store hoti hain."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Ek table par 2-3 **Clustered index** bana do speed ke liye",
+   "right": "Clustered sirf **ek** ban sakti hai, baaki Non-Clustered banao",
+   "why": "Table ka physical order sirf ek hi tareeqe se sort ho sakta hai bhai! 📖"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**Clustered** = table ka physical order",
+    "Har table pe sirf **1 clustered index**",
+    "**Non-Clustered** = alag pointers (multiple OK)",
+    "PK clustered hoti hai, filter cols non-clustered"
+   ]
+  }
+ ],
+ "caption": "Clustered vs Non-Clustered Index? 🤔\n\nIs post mein:\n✅ Clustered index kya karta hai\n✅ Non-Clustered kaise alag hai\n✅ Dictionary vs Book index analogy\n✅ Interview mein bolne wali 2 lines\n\n💬 Comment karo: Ek table par maximum kitne Clustered index ho sakte hain?\n\nSQL Series · Part 168\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlindexing #sqlinhindi #sqlinterview",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "difference"
+}

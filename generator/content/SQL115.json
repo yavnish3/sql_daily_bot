@@ -1,0 +1,113 @@
+{
+ "id": "SQL115",
+ "part": 115,
+ "module": "Functions",
+ "topic": "STRING_AGG",
+ "next": "Swap Gender",
+ "hook": "Rows ko [[ek line]] mein laana? STRING_AGG",
+ "cover_sticker": "📜",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Rows to [[Comma String]]",
+   "sticker": "🔗",
+   "points": [
+    "Alag-alag rows ko **ek string** mein jodo",
+    "Beech mein **comma** ya koi bhi separator",
+    "GROUP BY ke saath **kamal** karta hai 🚀"
+   ],
+   "note": "Bole toh: Ek team ke saare players ka naam **ek hi column** mein comma-separated print karna",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Query ka [[sahi tarika]]",
+   "sticker": "💻",
+   "file": "string_agg.sql",
+   "code": "SELECT \n  dept,\n  STRING_AGG(name, ', ') AS names\nFROM employees\nGROUP BY dept;",
+   "note": "MySQL mein **GROUP_CONCAT()**, SQLite mein bhi wahi, Oracle mein **LISTAGG()**",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Output ka [[jaadu]]",
+   "sticker": "📋",
+   "columns": [
+    "DEPT",
+    "NAMES"
+   ],
+   "rows": [
+    [
+     "IT",
+     "Aarav, Kabir,Neha"
+    ],
+    [
+     "HR",
+     "Pooja, Rohan"
+    ]
+   ],
+   "note": "Saare names **ek cell** mein agaye, grouping ke sath ⚡",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "ORDER BY [[zaroori]] hai?",
+   "sticker": "✨",
+   "points": [
+    "WITHIN GROUP se **sorting** control hoti hai",
+    "Jaise: **STRING_AGG(name, ', ') WITHIN GROUP (ORDER BY salary DESC)**",
+    "Result hamesha **consistent** rehta hai"
+   ]
+  },
+  {
+   "type": "code",
+   "title": "Sorted [[Names]]",
+   "sticker": "⚙️",
+   "file": "string_agg_order.sql",
+   "code": "SELECT \n  dept,\n  STRING_AGG(name, ', ' \n    WITHIN GROUP (ORDER BY salary DESC))\nFROM employees\nGROUP BY dept;",
+   "note": "Postgres aur SQL Server mein **WITHIN GROUP** syntax use hota hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Alag-alag [[DB Functions]]",
+   "left": {
+    "label": "Postgres / SQL Server 🐘",
+    "points": [
+     "STRING_AGG",
+     "WITHIN GROUP syntax",
+     "Separator first arg"
+    ]
+   },
+   "right": {
+    "label": "MySQL 🐬",
+    "points": [
+     "GROUP_CONCAT",
+     "ORDER BY andar hi",
+     "Separator optional"
+    ]
+   },
+   "note": "Syntax alag hai, par kaam **ekdum same** hai bhai 🤝",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "mistake",
+   "wrong": "STRING_AGG(name) WITHOUT GROUP BY aur bina separator ke",
+   "right": "STRING_AGG(name, ', ') GROUP BY dept",
+   "why": "Aggregate function hai, isko pata hona chahiye ki **kaunse groups** mein text jodna hai 🛑",
+   "wrong_is_code": true,
+   "right_is_code": true
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**STRING_AGG** rows ko text banata hai",
+    "Separator pass karna **zaroori** hai",
+    "**WITHIN GROUP (ORDER BY)** se sort karo",
+    "MySQL mein **GROUP_CONCAT** use hota hai"
+   ]
+  }
+ ],
+ "caption": "Alag-alag rows ka data ek line mein chahiye? STRING_AGG use karo 📜\n\nIs post mein:\n✅ STRING_AGG kya hai aur kyun chahiye\n✅ PostgreSQL aur SQL Server ka syntax\n✅ WITHIN GROUP se sorting kaise karein\n✅ MySQL ka GROUP_CONCAT alternative\n\nSQL Series · Part 115\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #stringagg #learnsql #sqlinhindi #dataanalyst #datascience #coding #sqlqueries #database #sqlinterview #postgres #mysql #sqldeveloper #techhindi #programming #query #sqltricks #databsedesign #analytics #techreels #learning #devcommunity #softwareengineer #code #sqlserver #data #tech #sqllearning #backend #webdev",
+ "revisit_of": null
+}

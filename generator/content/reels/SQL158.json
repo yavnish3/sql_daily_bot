@@ -1,0 +1,357 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will show the structural difference between merging tables (JOIN) versus nesting results (Subquery). B2 provides a line-by-line explanation of JOIN logic, while B3 explains the inner-to-outer flow of Subqueries to highlight performance and readability trade-offs.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: JOIN aur Subquery mein se asli winner kaun hai? Samjhati hoon, bro!",
+   "say": "Interviewer ne poocha: JOIN aur Subquery mein se asli winner kaun hai? Samjhati hoon, bro!",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "emoji",
+     "target": "🎤"
+    },
+    {
+     "word": "winner",
+     "do": "flash"
+    },
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Problem**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "name",
+     "d_id"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "10"
+     ],
+     [
+      "Amit",
+      "20"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Amit"
+    ]
+   },
+   "cap": "Priya ko Rahul aur Amit ke department names chahiye, par emp table mein sirf IDs hain. Scene ye hai ki do alag tables ka data merge karna padega, literally side-by-side, reports banane ke liye.",
+   "say": "Priya ko Rahul aur Amit ke department names chahiye, par emp table mein sirf IDs hain. Scene ye hai ki do alag tables ka data merge karna padega, literally side-by-side, reports banane ke liye.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "merge",
+     "do": "kinetic",
+     "target": "JOIN 🤝"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "JOIN ka **Tareeka**",
+   "visual": {
+    "type": "query",
+    "file": "merge.sql",
+    "lines": [
+     {
+      "code": "SELECT e.name, d.d_name",
+      "at": "Pehle",
+      "explain": "Dono tables se columns choose karo"
+     },
+     {
+      "code": "FROM emp e",
+      "at": "Phir",
+      "explain": "Apni main employee table batao"
+     },
+     {
+      "code": "JOIN dept d",
+      "at": "Uske",
+      "explain": "Department table ko side-by-side jodo"
+     },
+     {
+      "code": "ON e.d_id = d.d_id;",
+      "at": "Aakhir",
+      "explain": "Common IDs match karke link karo"
+     }
+    ],
+    "output": "name: Rahul | d_name: IT",
+    "output_at": "karo"
+   },
+   "cap": "Pehle SELECT likho taki dono tables se columns mil jayein. Phir FROM mein main employee table define karo. Uske baad JOIN lagake department table ko connect karo. Aakhir mein ON clause use karke matching IDs link karo, full on report ready!",
+   "say": "Pehle SELECT likho taki dono tables se columns mil jayein. Phir FROM mein main employee table define karo. Uske baad JOIN lagake department table ko connect karo. Aakhir mein ON clause use karke matching IDs link karo, full on report ready!",
+   "cues": [
+    {
+     "word": "connect",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Phir",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "ready",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Subquery ka **Flow**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Inner: ID=10",
+      "at": "inner"
+     },
+     {
+      "text": "Outer: Filter",
+      "at": "filtering"
+     },
+     {
+      "text": "Final: Result",
+      "at": "chill"
+     }
+    ]
+   },
+   "cap": "Ab Subquery dekho! Pehle inner query sirf 'IT' ki ID dhoondegi. Phir outer query usi result ke basis par employees ko filter karegi. Simple filtering logic ke liye ye flow ekdum chill hai, no cap!",
+   "say": "Ab Subquery dekho! Pehle inner query sirf 'IT' ki ID dhoondegi. Phir outer query usi result ke basis par employees ko filter karegi. Simple filtering logic ke liye ye flow ekdum chill hai, no cap!",
+   "cues": [
+    {
+     "word": "inner",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "❄️"
+    },
+    {
+     "word": "cap",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Asli **Farq**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "JOIN 🤝",
+     "at": "JOIN",
+     "points": [
+      {
+       "text": "Best for Reports",
+       "at": "Reports"
+      },
+      {
+       "text": "High Speed ⚡",
+       "at": "performance"
+      }
+     ]
+    },
+    "right": {
+     "label": "Subquery 📦",
+     "at": "Subquery",
+     "points": [
+      {
+       "text": "Simple Filters",
+       "at": "filtering"
+      },
+      {
+       "text": "Single Table",
+       "at": "single"
+      }
+     ]
+    }
+   },
+   "cap": "JOIN reports ke liye tables merge karta hai, full on performance milti hai. Subquery nested structure hai jo single table filtering ke liye best hai. Large datasets par JOIN hamesha faster rehta hai, sach mein.",
+   "say": "JOIN reports ke liye tables merge karta hai, full on performance milti hai. Subquery nested structure hai jo single table filtering ke liye best hai. Large datasets par JOIN hamesha faster rehta hai, sach mein.",
+   "cues": [
+    {
+     "word": "performance",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "faster",
+     "do": "kinetic",
+     "target": "SPEED 🏃‍♀️"
+    },
+    {
+     "word": "mein",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Pro **Mistake**",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "name",
+     "d_id"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "10"
+     ],
+     [
+      "Amit",
+      "20"
+     ]
+    ],
+    "link": "🐌 SLOW",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "SELECT (SELECT...)",
+      "at": "har"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "SELECT (SELECT...)",
+      "at": "chalti"
+     },
+     {
+      "op": "add_col",
+      "name": "d_name",
+      "values": [
+       "IT",
+       "HR"
+      ],
+      "sql": "Correlated Subquery",
+      "at": "literally"
+     }
+    ]
+   },
+   "cap": "SELECT clause mein subquery mat likho! Ye har row ke liye chalti hai aur DB slow kar degi, literally. Isse accha JOIN use karo, scene ekdum sorted rahega.",
+   "say": "SELECT clause mein subquery mat likho! Ye har row ke liye chalti hai aur DB slow kar degi, literally. Isse accha JOIN use karo, scene ekdum sorted rahega.",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "slow",
+     "do": "emoji",
+     "target": "🐢"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "JOIN for Reports & Speed",
+      "at": "Reports"
+     },
+     {
+      "text": "Subquery for Filters",
+      "at": "Filters"
+     },
+     {
+      "text": "JOIN is usually Faster",
+      "at": "Faster"
+     }
+    ]
+   },
+   "cap": "Reports ke liye JOIN, simple filtering ke liye Subquery. Performance mein hamesha JOIN jeet-ta hai. Interview set, full chill vibe!",
+   "say": "Reports ke liye JOIN, simple filtering ke liye Subquery. Performance mein hamesha JOIN jeet-ta hai. Interview set, full chill vibe!",
+   "cues": [
+    {
+     "word": "jeet-ta",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "set",
+     "do": "flash"
+    },
+    {
+     "word": "vibe",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "JOIN vs Subquery: Bhed-bhaav? 🤝 vs 📦\n\nInterviewer ka favourite sawaal solve kar diya! \n\n✅ JOIN: Tables ko side-by-side merge karta hai (Best for Reports)\n✅ Subquery: Result-based filtering ke liye useful hai\n✅ Performance: JOIN mostly fast hota hai kyunki DB use optimize karta hai\n✅ Tip: SELECT clause mein subquery likhna avoid karo, JOIN use karo!\n\nSQL Series · Part 158\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #interviewtips #mysql #postgresql #codinghindi #engineering #joinvssubquery #techindia #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.84
+  ],
+  [
+   3.84,
+   14.05
+  ],
+  [
+   14.05,
+   27.3
+  ],
+  [
+   27.3,
+   36.89
+  ],
+  [
+   36.89,
+   47.42
+  ],
+  [
+   47.42,
+   55.86
+  ],
+  [
+   55.86,
+   62.28
+  ]
+ ],
+ "voice": "gemini"
+}

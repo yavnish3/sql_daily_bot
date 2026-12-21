@@ -1,0 +1,405 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use a Swiggy-style scenario with Rahul to show how deleting a user should automatically clean up their related data. This makes the concept of 'orphaned rows' visual and easy to grasp using a two-table demo.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Swiggy account delete karne par tumhare purane orders ka kya hota hai?",
+   "cap": "Swiggy account delete karne par tumhare purane orders ka kya hota hai?",
+   "cues": [
+    {
+     "word": "delete",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "tumhare",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Orphan** Problem",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul"
+     ],
+     [
+      "2",
+      "Priya"
+     ]
+    ],
+    "link": "🔗 FK",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "id",
+      "uid",
+      "item"
+     ],
+     "rows": [
+      [
+       "101",
+       "1",
+       "Chai"
+      ],
+      [
+       "102",
+       "1",
+       "Samosa"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Rahul"
+     },
+     {
+      "op": "highlight",
+      "table": 2,
+      "rows": [
+       0,
+       1
+      ],
+      "at": "orphan"
+     }
+    ]
+   },
+   "say": "Maan lo Rahul ne Swiggy account delete kiya. Bina rule ke uske orders orphan ban jayenge—matlab useless kachra data! Ye literally database cleanup ka scene kharab karta hai.",
+   "cap": "Maan lo Rahul ne Swiggy account delete kiya. Bina rule ke uske orders orphan ban jayenge—matlab useless kachra data! Ye literally database cleanup ka scene kharab karta hai.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "KACHRA DATA 🗑️"
+    },
+    {
+     "word": "orphan",
+     "do": "shake",
+     "target": 2
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Setup the **Rule**",
+   "visual": {
+    "type": "query",
+    "file": "setup.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE orders (",
+      "at": "table",
+      "explain": "Nayi child table create karo"
+     },
+     {
+      "code": "  uid INT,",
+      "at": "FK",
+      "explain": "Foreign key column define karo"
+     },
+     {
+      "code": "  FOREIGN KEY (uid)",
+      "at": "establish",
+      "explain": "Link banane ke liye"
+     },
+     {
+      "code": "  REFERENCES users(id)",
+      "at": "reference",
+      "explain": "Parent table ka address"
+     },
+     {
+      "code": "  ON DELETE CASCADE",
+      "at": "CASCADE",
+      "explain": "Auto-delete rule set kiya"
+     }
+    ],
+    "output": "Table created with CASCADE rule."
+   },
+   "say": "Solution hai ON DELETE CASCADE. orders table mein FK column banao, parent table users ko reference karo, aur ye magic rule jodo. Ye clause cleanup ko automatic bana deta hai, lowkey powerful!",
+   "cap": "Solution hai ON DELETE CASCADE. orders table mein FK column banao, parent table users ko reference karo, aur ye magic rule jodo. Ye clause cleanup ko automatic bana deta hai, lowkey powerful!",
+   "cues": [
+    {
+     "word": "CASCADE",
+     "do": "flash"
+    },
+    {
+     "word": "automatic",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "powerful",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Vanish** Demo",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul"
+     ],
+     [
+      "2",
+      "Priya"
+     ]
+    ],
+    "link": "🌊 CASCADE",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "id",
+      "uid",
+      "item"
+     ],
+     "rows": [
+      [
+       "101",
+       "1",
+       "Chai"
+      ],
+      [
+       "102",
+       "1",
+       "Samosa"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "delete",
+      "row_index": 0,
+      "sql": "DELETE FROM users WHERE id = 1;",
+      "at": "delete"
+     },
+     {
+      "op": "delete",
+      "table": 2,
+      "row_index": 0,
+      "sql": "-- Triggered by CASCADE",
+      "at": "automatically"
+     },
+     {
+      "op": "delete",
+      "table": 2,
+      "row_index": 1,
+      "sql": "-- Triggered by CASCADE",
+      "at": "gayab"
+     }
+    ]
+   },
+   "say": "Demo dekho! Rahul ID 1 hai, aur orders mein uski Chai entry hai. Jaise hi main Rahul ko delete karti hoon, orders table se uske rows automatically gayab ho gaye. No cap!",
+   "cap": "Demo dekho! Rahul ID 1 hai, aur orders mein uski Chai entry hai. Jaise hi main Rahul ko delete karti hoon, orders table se uske rows automatically gayab ho gaye. No cap!",
+   "cues": [
+    {
+     "word": "delete",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "gayab",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Why it **Matters**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "RESTRICT 🚫",
+     "at": "error",
+     "points": [
+      {
+       "text": "Blocks delete",
+       "at": "error"
+      },
+      {
+       "text": "Manual clean",
+       "at": "mehnat"
+      }
+     ]
+    },
+    "right": {
+     "label": "CASCADE 🌊",
+     "at": "consistent",
+     "points": [
+      {
+       "text": "Auto cleaning",
+       "at": "consistent"
+      },
+      {
+       "text": "Zero orphans",
+       "at": "chill"
+      }
+     ]
+    }
+   },
+   "say": "Isse data hamesha consistent rehta hai. Bina iske, ya toh error aayega ya orphans reh jayenge. Ye setup tumhari life tension-free bana deta hai, full on chill vibe!",
+   "cap": "Isse data hamesha consistent rehta hai. Bina iske, ya toh error aayega ya orphans reh jayenge. Ye setup tumhari life tension-free bana deta hai, full on chill vibe!",
+   "cues": [
+    {
+     "word": "consistent",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't **Loop** It",
+   "visual": {
+    "type": "chat",
+    "name": "Dev Bro",
+    "messages": [
+     {
+      "side": "l",
+      "text": "App code mein loop chalaun?",
+      "at": "loop"
+     },
+     {
+      "side": "r",
+      "text": "Nahi bro, CASCADE use kar!",
+      "at": "slow"
+     }
+    ]
+   },
+   "say": "App code mein loop chala kar child rows delete mat karo bro, ye bohot slow hai. CASCADE use karo!",
+   "cap": "App code mein loop chala kar child rows delete mat karo bro, ye bohot slow hai. CASCADE use karo!",
+   "cues": [
+    {
+     "word": "loop",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "slow",
+     "do": "kinetic",
+     "target": "SLOW 🐢"
+    },
+    {
+     "word": "chala",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CASCADE = Auto cleanup",
+      "at": "Recap"
+     },
+     {
+      "text": "Parent gone, Child gone",
+      "at": "consistency"
+     },
+     {
+      "text": "Set in FK definition",
+      "at": "sorted"
+     }
+    ]
+   },
+   "say": "CASCADE matlab auto cleanup. Parent gaya, child gaya. Zero orphans, high consistency. Kaam sorted!",
+   "cap": "CASCADE matlab auto cleanup. Parent gaya, child gaya. Zero orphans, high consistency. Kaam sorted!",
+   "cues": [
+    {
+     "word": "consistency",
+     "do": "flash"
+    },
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "Parent",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Swiggy account delete karne par kya hota hai? CASCADE! 🌊\n\nDatabase mein data cleaning manual kyun karna jab ON DELETE CASCADE hai? Jab parent row delete hoti hai, toh child rows apne aap saaf ho jati hain. No orphans, no kachra! 🧹\n\n✅ CASCADE = Auto cleanup rule\n✅ Parent gone → Child gone\n✅ Data consistency guarantee\n✅ Avoid app-side loops\n\nSQL Series · Part 112\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #coding #interviewtips #ondeletecascade #sqlqueries #dbms #softwareengineering #datacleaning #dataintegrity #mysql #postgresql #hinglish #sqlforbeginners #developerlife #techindia #codewithfun #fullstack #backenddeveloper #sqlserver #databaseadministration #cleancode #RahulSQL #SwiggyData #GenZTech #The30SecDev #CodingShorts #SQLInterview",
+ "beat_times": [
+  [
+   0.0,
+   3.43
+  ],
+  [
+   3.43,
+   12.37
+  ],
+  [
+   12.37,
+   21.56
+  ],
+  [
+   21.56,
+   31.16
+  ],
+  [
+   31.16,
+   39.2
+  ],
+  [
+   39.2,
+   45.25
+  ],
+  [
+   45.25,
+   48.86
+  ]
+ ],
+ "voice": "gemini"
+}

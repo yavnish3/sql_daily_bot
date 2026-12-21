@@ -1,0 +1,367 @@
+{
+ "format": "BUILD-UP",
+ "plan": "Recursive CTE hierarchy is best taught by building the logic step-by-step; I'm using a 'query' walkthrough for the syntax and a 'demo' for the round-by-round dry run to make it concrete.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SQL mein Employee Tree? Bro, Recursive CTE is GOAT!",
+   "say": "SQL mein Employee Tree? Bro, Recursive CTE is GOAT!",
+   "cues": [
+    {
+     "word": "Employee",
+     "do": "emoji",
+     "target": "🌳"
+    },
+    {
+     "word": "GOAT",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Hierarchy **Story**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "MGR_ID"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit",
+      "NULL"
+     ],
+     [
+      "2",
+      "Neha",
+      "1"
+     ],
+     [
+      "3",
+      "Raj",
+      "2"
+     ],
+     [
+      "4",
+      "Sita",
+      "1"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Neha",
+     "Raj",
+     "Sita"
+    ]
+   },
+   "cap": "Amit CEO hai, Neha uske niche, aur Raj Neha ke niche. Aaj ye tree samjhati hoon! Literally!",
+   "say": "Amit CEO hai, Neha uske niche, aur Raj Neha ke niche. Aaj ye tree samjhati hoon! Literally!",
+   "cues": [
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "tree",
+     "do": "kinetic",
+     "target": "TREE 🌳"
+    },
+    {
+     "word": "Raj",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "tree.sql",
+    "lines": [
+     {
+      "code": "WITH RECURSIVE tree AS (",
+      "at": "Pehle,",
+      "explain": "CTE ki recursion shuru karo"
+     },
+     {
+      "code": "SELECT name, CAST(name AS CHAR(200)) as path",
+      "at": "Phir,",
+      "explain": "CEO ka naam aur path"
+     },
+     {
+      "code": "FROM emp WHERE mgr_id IS NULL",
+      "at": "Uske",
+      "explain": "Root node jiska manager nahi"
+     },
+     {
+      "code": "UNION ALL",
+      "at": "Phir,",
+      "explain": "Base aur recursive part jodo"
+     },
+     {
+      "code": "SELECT e.name, CONCAT(t.path, ' > ', e.name)",
+      "at": "Uske",
+      "explain": "Pichle level mein naam jodo"
+     },
+     {
+      "code": "FROM emp e JOIN tree t ON e.mgr_id = t.id )",
+      "at": "Aakhir",
+      "explain": "Child manager ko tree se jodo"
+     }
+    ]
+   },
+   "cap": "Pehle, CTE ki recursion shuru karo. Phir, CEO ka naam aur path. Uske baad, root node jiska manager nahi. Phir, base aur recursive part jodo. Uske baad, pichle level mein naam jodo. Aakhir mein, child manager ko tree se jodo.",
+   "say": "Pehle, CTE ki recursion shuru karo. Phir, CEO ka naam aur path. Uske baad, root node jiska manager nahi. Phir, base aur recursive part jodo. Uske baad, pichle level mein naam jodo. Aakhir mein, child manager ko tree se jodo.",
+   "cues": [
+    {
+     "word": "path",
+     "do": "kinetic",
+     "target": "CONCAT ➡️"
+    },
+    {
+     "word": "root",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Uske",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "tree_build",
+    "columns": [
+     "ROUND",
+     "NAME",
+     "PATH"
+    ],
+    "rows": [],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "1",
+       "Amit",
+       "Amit"
+      ],
+      "sql": "Anchor Part",
+      "note": "Amit CEO hai",
+      "at": "Amit"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "Neha",
+       "Amit > Neha"
+      ],
+      "sql": "JOIN round 1",
+      "note": "Amit ke niche Neha",
+      "at": "Sita"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "3",
+       "Raj",
+       "Amit > Neha > Raj"
+      ],
+      "sql": "JOIN round 2",
+      "note": "Neha ke niche Raj",
+      "at": "Raj"
+     }
+    ]
+   },
+   "cap": "Round 1 mein Amit mila, Round 2 mein Neha aur Sita. Finally, Neha ke niche Raj aaya, literally tree sorted!",
+   "say": "Round 1 mein Amit mila, Round 2 mein Neha aur Sita. Finally, Neha ke niche Raj aaya, literally tree sorted!",
+   "cues": [
+    {
+     "word": "Amit",
+     "do": "flash"
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "⚡"
+    },
+    {
+     "word": "Raj",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "CEO: Amit",
+      "at": "Output"
+     },
+     {
+      "text": "Manager: Neha",
+      "at": "path"
+     },
+     {
+      "text": "Staff: Raj",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "Output mein Raj ka path Amit > Neha > Raj dikhega, scene ekdum sorted hai.",
+   "say": "Output mein Raj ka path Amit > Neha > Raj dikhega, scene ekdum sorted hai.",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "CLEAN ✨"
+    },
+    {
+     "word": "Output",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "path",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't **Flip** it",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "ID",
+     "points": [
+      {
+       "text": "e.id = t.mgr_id",
+       "at": "ID"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "parent",
+     "points": [
+      {
+       "text": "e.mgr_id = t.id",
+       "at": "parent"
+      }
+     ]
+    }
+   },
+   "cap": "JOIN mein ID flip mat karna, manager ID se hi parent connect hoga.",
+   "say": "JOIN mein ID flip mat karna, manager ID se hi parent connect hoga.",
+   "cues": [
+    {
+     "word": "ID",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "parent",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "flip",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The **Rules**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Recursive CTE is boss",
+      "at": "Recursive"
+     },
+     {
+      "text": "Anchor is CEO",
+      "at": "Anchor"
+     },
+     {
+      "text": "JOIN builds the path",
+      "at": "JOIN"
+     }
+    ]
+   },
+   "cap": "Recursive CTE is boss. Anchor se start aur JOIN se path build.",
+   "say": "Recursive CTE is boss. Anchor se start aur JOIN se path build.",
+   "cues": [
+    {
+     "word": "boss",
+     "do": "kinetic",
+     "target": "NO CAP"
+    },
+    {
+     "word": "path",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Anchor",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL mein Employee Tree? Bro, Recursive CTE is GOAT! 🌳\n\n✅ Recursive CTE hierarchy ke liye best hai\n✅ Anchor part se CEO/Root start hota hai\n✅ JOIN se levels connect hote hain\n✅ CONCAT se pura path build hota hai\n\n💬 Comment karo: RECURSIVE\n\nSQL Series · Part 177\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #engineering #backend #dataanalytics",
+ "beat_times": [
+  [
+   0.0,
+   4.0
+  ],
+  [
+   4.0,
+   9.32
+  ],
+  [
+   9.32,
+   21.68
+  ],
+  [
+   21.68,
+   30.59
+  ],
+  [
+   30.59,
+   35.14
+  ],
+  [
+   35.14,
+   39.12
+  ],
+  [
+   39.12,
+   43.19
+  ]
+ ],
+ "voice": "gemini"
+}

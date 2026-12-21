@@ -1,0 +1,85 @@
+{
+ "title": "Earn [[More]] Than Boss",
+ "sub": "Watch the self join in action",
+ "ask": "Which employee earns more than their direct manager?",
+ "question": "Find all employees who earn more than their direct manager. Return the employee name.",
+ "tables": [
+  {
+   "name": "emp",
+   "columns": [
+    "name",
+    "salary",
+    "mgr"
+   ],
+   "rows": [
+    [
+     "Joe",
+     70000,
+     "Sam"
+    ],
+    [
+     "Henry",
+     80000,
+     "Max"
+    ],
+    [
+     "Sam",
+     60000,
+     null
+    ],
+    [
+     "Max",
+     90000,
+     null
+    ]
+   ],
+   "label": "emp e"
+  },
+  {
+   "name": "emp",
+   "columns": [
+    "name",
+    "salary",
+    "mgr"
+   ],
+   "rows": [
+    [
+     "Joe",
+     70000,
+     "Sam"
+    ],
+    [
+     "Henry",
+     80000,
+     "Max"
+    ],
+    [
+     "Sam",
+     60000,
+     null
+    ],
+    [
+     "Max",
+     90000,
+     null
+    ]
+   ],
+   "label": "emp m"
+  }
+ ],
+ "lines": [
+  "SELECT e.name AS employee",
+  "FROM emp e",
+  "JOIN emp m ON e.mgr = m.name",
+  "WHERE e.salary > m.salary"
+ ],
+ "caption": "Earning more than your own boss? 💼\nFind employees earning more than their manager.\n💬 Comment: Which JOIN did we use here?\nQuick SQL #4 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #coding #dataanalytics #database #learnsql",
+ "qid": "QUK004",
+ "n": 4,
+ "topic": "Employee Earning More Than Manager",
+ "cover_at": 3.12,
+ "has_cover": true,
+ "dur": 22.5,
+ "uploaded": true,
+ "trick": "Self JOIN: compare each row to its manager"
+}

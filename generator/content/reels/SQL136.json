@@ -1,0 +1,393 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Interviewer asks how to find busy store days where sales exceed store average. We show the exact query with CTE and AVG OVER PARTITION BY, plus a demo of input and output tables.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Dukaan ke busy din kaise nikaloge? Scene kya hai?",
+   "say": "Interviewer ne poocha: Dukaan ke busy din kaise nikaloge? Scene kya hai?",
+   "cues": [
+    {
+     "word": "Dukaan",
+     "do": "emoji",
+     "target": "Dukaan"
+    },
+    {
+     "word": "busy",
+     "do": "kinetic",
+     "target": "BUSY DAYS 💀"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Input **Table**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "sid",
+     "dt",
+     "amt"
+    ],
+    "rows": [
+     [
+      "1",
+      "2024-01-01",
+      "100"
+     ],
+     [
+      "1",
+      "2024-01-02",
+      "300"
+     ],
+     [
+      "2",
+      "2024-01-01",
+      "500"
+     ],
+     [
+      "2",
+      "2024-01-02",
+      "100"
+     ]
+    ],
+    "row_at": [
+     "1",
+     "1",
+     "2",
+     "2"
+    ],
+    "highlight": [
+     1,
+     2
+    ]
+   },
+   "cap": "Pehle sales table dekho jisme store id, date aur amount diya hai. Har store ka apna average niklega. Literally!",
+   "say": "Pehle sales table dekho jisme store id, date aur amount diya hai. Har store ka apna average niklega. Literally!",
+   "cues": [
+    {
+     "word": "sales",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "average",
+     "do": "emoji",
+     "target": "average"
+    },
+    {
+     "word": "dekho",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "busy_days.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (",
+      "at": "Pehle,",
+      "explain": "Temporary result set banate hain readable code ke liye"
+     },
+     {
+      "code": "  SELECT sid, dt, amt,",
+      "at": "Phir,",
+      "explain": "Columns select karte hain analysis ke liye"
+     },
+     {
+      "code": "  AVG(amt) OVER(",
+      "at": "Uske",
+      "explain": "Store-wise average calculate karte hain window function se"
+     },
+     {
+      "code": "    PARTITION BY sid",
+      "at": "Phir,",
+      "explain": "Partition by se store-wise grouping hoti hai"
+     },
+     {
+      "code": "  ) as avg_amt",
+      "at": "Uske",
+      "explain": "Average amount alias mein store karte hain"
+     },
+     {
+      "code": "  FROM sales",
+      "at": "Phir,",
+      "explain": "Main sales table se data fetch karte hain"
+     },
+     {
+      "code": ")",
+      "at": "Aur",
+      "explain": "CTE block ko yahan close karte hain"
+     },
+     {
+      "code": "SELECT sid, dt, amt",
+      "at": "Aur",
+      "explain": "Final columns select karte hain outer query mein"
+     },
+     {
+      "code": "FROM cte",
+      "at": "Aur",
+      "explain": "CTE se data read karte hain"
+     },
+     {
+      "code": "WHERE amt > avg_amt;",
+      "at": "Aakhir",
+      "explain": "Sirf wahi rows rakhte hain jahan sales average se jyada ho"
+     }
+    ],
+    "output": "1 | 2024-01-02 | 300\n2 | 2024-01-01 | 500",
+    "output_at": "jyada"
+   },
+   "cap": "Pehle, temporary result set banate hain readable code ke liye. Phir, columns select karte hain analysis ke liye. Uske baad, store-wise average calculate karte hain window function se. Phir, partition by se store-wise grouping hoti hai. Uske baad, average amount alias mein store karte hain. Phir, main sales table se data fetch karte hain. Aur CTE block ko yahan close karte hain. Aur final columns select karte hain outer query mein. Aur CTE se data read karte hain. Aakhir mein, sirf wahi rows rakhte hain jahan sales average se jyada ho.",
+   "say": "Pehle, temporary result set banate hain readable code ke liye. Phir, columns select karte hain analysis ke liye. Uske baad, store-wise average calculate karte hain window function se. Phir, partition by se store-wise grouping hoti hai. Uske baad, average amount alias mein store karte hain. Phir, main sales table se data fetch karte hain. Aur CTE block ko yahan close karte hain. Aur final columns select karte hain outer query mein. Aur CTE se data read karte hain. Aakhir mein, sirf wahi rows rakhte hain jahan sales average se jyada ho.",
+   "cues": [
+    {
+     "word": "CTE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "PARTITION",
+     "do": "flash",
+     "target": "PARTITION"
+    },
+    {
+     "word": "window",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Query ka **Logic**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "AVG() OVER",
+      "at": "hero"
+     },
+     {
+      "text": "PARTITION BY",
+      "at": "store"
+     },
+     {
+      "text": "CTE Temp Table",
+      "at": "clean"
+     },
+     {
+      "text": "WHERE Filter",
+      "at": "final"
+     }
+    ]
+   },
+   "cap": "AVG() OVER is the hero here, bro. PARTITION BY se store filter hota hai aur rows merge nahi hoti.",
+   "say": "AVG() OVER is the hero here, bro. PARTITION BY se store filter hota hai aur rows merge nahi hoti.",
+   "cues": [
+    {
+     "word": "store",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "PARTITION",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hota",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "sid",
+     "dt",
+     "amt"
+    ],
+    "rows": [
+     [
+      "1",
+      "2024-01-02",
+      "300"
+     ],
+     [
+      "2",
+      "2024-01-01",
+      "500"
+     ]
+    ],
+    "row_at": [
+     "300",
+     "500"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Store one ka 300 uske average 200 se bada hai, aur store two ka 500 uske average 300 se bada hai. Full on match!",
+   "say": "Store one ka 300 uske average 200 se bada hai, aur store two ka 500 uske average 300 se bada hai. Full on match!",
+   "cues": [
+    {
+     "word": "300",
+     "do": "emoji",
+     "target": "300"
+    },
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bada",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat ❌",
+     "at": "galat",
+     "points": [
+      {
+       "text": "WHERE mein AVG()",
+       "at": "WHERE"
+      },
+      {
+       "text": "GROUP BY sid",
+       "at": "GROUP"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "sahi",
+     "points": [
+      {
+       "text": "CTE with OVER",
+       "at": "CTE"
+      },
+      {
+       "text": "Filter in outer query",
+       "at": "outer"
+      }
+     ]
+    }
+   },
+   "cap": "Galat tareeka ye hai ki WHERE clause mein seedhe AVG use karo. WHERE clause aggregate functions ko directly use nahi kar sakta. Full on clear!",
+   "say": "Galat tareeka ye hai ki WHERE clause mein seedhe AVG use karo. WHERE clause aggregate functions ko directly use nahi kar sakta. Full on clear!",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "nahi",
+     "do": "emoji",
+     "target": "nahi"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Busy day = Sale > Store Avg",
+      "at": "Sale"
+     },
+     {
+      "text": "AVG() OVER is the hero",
+      "at": "hero"
+     },
+     {
+      "text": "PARTITION BY for store group",
+      "at": "store"
+     },
+     {
+      "text": "CTE use karo clean code ke liye",
+      "at": "CTE"
+     }
+    ]
+   },
+   "cap": "Busy day matlab sale store average se jyada. AVG() OVER aur PARTITION BY use karo interview clear karne ke liye.",
+   "say": "Busy day matlab sale store average se jyada. AVG() OVER aur PARTITION BY use karo interview clear karne ke liye.",
+   "cues": [
+    {
+     "word": "Busy",
+     "do": "kinetic",
+     "target": "PRO TIP 💡"
+    },
+    {
+     "word": "interview",
+     "do": "zoom",
+     "target": 4
+    },
+    {
+     "word": "store",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Dukaan ke busy din kaise nikaloge? 📊 Interview ka classic sawal!\n\n✅ Busy day = Sale > Store Avg\n✅ AVG() OVER is the hero here\n✅ PARTITION BY se store filter\n✅ CTE use karo clean code ke liye\n\nSQL Series · Part 136\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datascience #coding #analytics #interview #tech #learnsql #query #database #postgresql #mysql #programming #developer #techshorts #codinglife #sqlqueries #softwareengineer #dataanalyst #computerscience #career #devlife #techtips #codingbootcamp #backend #engineering #dbms #code #learning #databases #webdev",
+ "beat_times": [
+  [
+   0.0,
+   2.92
+  ],
+  [
+   2.92,
+   9.01
+  ],
+  [
+   9.01,
+   35.0
+  ],
+  [
+   35.0,
+   40.44
+  ],
+  [
+   40.44,
+   48.15
+  ],
+  [
+   48.15,
+   55.28
+  ],
+  [
+   55.28,
+   60.89
+  ]
+ ],
+ "voice": "gemini"
+}

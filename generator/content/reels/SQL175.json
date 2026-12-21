@@ -1,0 +1,324 @@
+{
+ "format": "POV",
+ "plan": "I will use a POV format to put the viewer in the shoes of a developer facing a data inconsistency disaster. Using a 'demo' for the live rollback and a 'compare' for the solution makes the abstract concept of isolation levels feel practical.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Uncommitted data padhna literally ek transaction trap hai!",
+   "say": "Uncommitted data padhna literally ek transaction trap hai!",
+   "cues": [
+    {
+     "word": "data",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Dirty Read** matlab?",
+   "visual": {
+    "type": "define",
+    "term": "Dirty Read",
+    "meaning": "Transaction T1 ka uncommitted data T2 padh le aur T1 rollback ho jaaye",
+    "at": "Read",
+    "meaning_at": "uncommitted"
+   },
+   "cap": "Dirty Read matlab uncommitted data padh lena. Aman ka balance 5000 hai, chalo live dikhati hoon.",
+   "say": "Dirty Read matlab uncommitted data padh lena. Aman ka balance 5000 hai, chalo live dikhati hoon.",
+   "cues": [
+    {
+     "word": "uncommitted",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "live",
+     "do": "flash"
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "T1 ka **Update**",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "START T1",
+      "note": "Transaction shuru",
+      "at": "karke"
+     },
+     {
+      "text": "UPDATE BAL",
+      "note": "SET balance = 7000",
+      "at": "update"
+     },
+     {
+      "text": "PENDING",
+      "note": "No Commit yet",
+      "at": "Scene"
+     }
+    ]
+   },
+   "cap": "T1 ne balance update karke 7000 kiya par commit nahi kiya. Scene pending hai, database ne haan nahi bola.",
+   "say": "T1 ne balance update karke 7000 kiya par commit nahi kiya. Scene pending hai, database ne haan nahi bola.",
+   "cues": [
+    {
+     "word": "update",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "pending",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "kiya",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "T2 ka **Trap**",
+   "visual": {
+    "type": "demo",
+    "name": "accounts",
+    "columns": [
+     "User",
+     "Bal"
+    ],
+    "rows": [
+     [
+      "Aman",
+      "5000"
+     ]
+    ],
+    "link": "⚡ LIVE",
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 1,
+      "value": "7000",
+      "sql": "UPDATE accounts SET bal=7000",
+      "at": "7000"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "SELECT bal FROM accounts",
+      "at": "read"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 1,
+      "value": "5000",
+      "sql": "ROLLBACK",
+      "at": "rollback"
+     }
+    ]
+   },
+   "cap": "Priya ne ye 7000 read kiya. Literally bro, T1 rollback ho gayi! Aman ka balance ab bhi 5000 hi hai.",
+   "say": "Priya ne ye 7000 read kiya. Literally bro, T1 rollback ho gayi! Aman ka balance ab bhi 5000 hi hai.",
+   "cues": [
+    {
+     "word": "7000",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rollback",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Literally",
+     "do": "emoji",
+     "target": "📉"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Solution**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Dirty Read",
+     "at": "galat",
+     "points": [
+      {
+       "text": "Uncommitted data",
+       "at": "galat"
+      },
+      {
+       "text": "Data inconsistency",
+       "at": "paas"
+      }
+     ]
+    },
+    "right": {
+     "label": "Read Committed",
+     "at": "Committed",
+     "points": [
+      {
+       "text": "Wait for Commit",
+       "at": "level"
+      },
+      {
+       "text": "100% Accuracy",
+       "at": "cap"
+      }
+     ]
+    }
+   },
+   "cap": "Ab Priya ke paas galat data hai. Isse bachne ke liye Read Committed isolation level set karo, no cap.",
+   "say": "Ab Priya ke paas galat data hai. Isse bachne ke liye Read Committed isolation level set karo, no cap.",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "kinetic",
+     "target": "WRONG ❌"
+    },
+    {
+     "word": "Committed",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "zoom",
+     "target": 2
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Mistake** Alert!",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "PURANA DATA?",
+      "at": "purana"
+     },
+     {
+      "text": "UNCOMMITTED!",
+      "at": "uncommitted"
+     },
+     {
+      "text": "LOWKEY IMP",
+      "at": "lowkey"
+     }
+    ]
+   },
+   "cap": "Log ise purana data bolte hain. Galat! Ye uncommitted data hai, dhyan rakhna, lowkey important hai.",
+   "say": "Log ise purana data bolte hain. Galat! Ye uncommitted data hai, dhyan rakhna, lowkey important hai.",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "uncommitted",
+     "do": "flash"
+    },
+    {
+     "word": "hain.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Scene",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Dirty = Uncommitted data",
+      "at": "committed"
+     },
+     {
+      "text": "Use Read Committed level",
+      "at": "inconsistency"
+     },
+     {
+      "text": "Avoid Inconsistency",
+      "at": "scene"
+     }
+    ]
+   },
+   "cap": "Sirf committed data padho aur inconsistency se bacho. Simple scene hai!",
+   "say": "Sirf committed data padho aur inconsistency se bacho. Simple scene hai!",
+   "cues": [
+    {
+     "word": "Simple",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "inconsistency",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Transaction mein Dirty Read kya hai? 🧐\n\n✅ Dirty Read = Uncommitted data padhna\n✅ Rollback hone par data galat ho jata hai\n✅ Solution: Read Committed isolation level\n✅ Ye DB inconsistency ka bada karan hai\n\n💬 Comment karo: Read Committed ka default level kya hota hai?\n\nSQL Series · Part 175\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #dirtyread #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.58
+  ],
+  [
+   3.58,
+   9.09
+  ],
+  [
+   9.09,
+   15.73
+  ],
+  [
+   15.73,
+   22.07
+  ],
+  [
+   22.07,
+   28.84
+  ],
+  [
+   28.84,
+   34.78
+  ],
+  [
+   34.78,
+   38.5
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,109 @@
+{
+ "id": "SQL150",
+ "part": 150,
+ "module": "Introduction",
+ "topic": "DATE vs DATETIME",
+ "next": "Monthly Revenue",
+ "hook": "Taareekh ya [[time]]? Dono mein farq kya hai?",
+ "cover_sticker": "📅",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "DATE vs [[DATETIME]]",
+   "sticker": "⏳",
+   "points": [
+    "**DATE**: Sirf din (YYYY-MM-DD)",
+    "**DATETIME**: Din + exact time",
+    "Storage me farq hai 💾"
+   ],
+   "note": "Bole toh: Birthday vs Train ka boarding time 🚆",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Table [[Creation]]",
+   "sticker": "🛠️",
+   "file": "events.sql",
+   "code": "CREATE TABLE events (\n  id INT,\n  d DATE,\n  t DATETIME\n);\n\nINSERT INTO events VALUES \n(1, '2023-10-15', '2023-10-15 14:30');",
+   "note": "Format hamesha **YYYY-MM-DD** rakho ⚠️",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Data [[Stored]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "D",
+    "T"
+   ],
+   "rows": [
+    [
+     "1",
+     "2023-10-15",
+     "2023-10-15 14:30"
+    ]
+   ],
+   "note": "DATE me time **00:00:00** ho jata hai ⏱️",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "Kahan [[kya]] use?",
+   "sticker": "🎯",
+   "points": [
+    "**DATE**: DOB, joining date",
+    "**DATETIME**: Login, order time",
+    "Zaroorat ho tabhi time lo"
+   ]
+  },
+  {
+   "type": "compare",
+   "title": "Storage [[Comparison]]",
+   "left": {
+    "label": "DATE 📆",
+    "points": [
+     "Leti 3 bytes",
+     "Sirf 1000-9999",
+     "Fast sorting"
+    ]
+   },
+   "right": {
+    "label": "DATETIME ⏰",
+    "points": [
+     "Leti 8 bytes",
+     "Millisec check",
+     "Thoda heavy"
+    ]
+   },
+   "note": "Timestamp timezone handle karta hai 🌍",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Current time [[nikalo]]",
+   "sticker": "⚡",
+   "file": "now_date.sql",
+   "code": "SELECT \n  CURRENT_DATE,\n  NOW();",
+   "note": "Database ki ghadi se time uthata hai 🕒",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Har jagah TIMESTAMP use karo safety ke liye",
+   "right": "Zaroorat ke hisaab se **DATE** ya DATETIME chuno",
+   "why": "Bina wajah heavy data type se storage waste hota hai 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**DATE** = Sirf din",
+    "**DATETIME** = Din + Time",
+    "Storage ka dhyan rakho",
+    "CURRENT_DATE & NOW()"
+   ]
+  }
+ ],
+ "caption": "Taareekh chahiye ya exact second bhi? DATE vs DATETIME ka simple funda 📅\n\nIs post mein:\n✅ DATE aur DATETIME me farq\n✅ Table creation aur insert\n✅ Storage aur size comparison\n✅ Current date & time nikalna\n\nSQL Series · Part 150\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datetype #learnsql #sqlinhindi #dataanalytics #database #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #techhindi #developer #databasedesign #interviewprep #sqltricks #sqllearning #query #techtips #computerscience #softwareengineer #backend #data #analytics #learning #code #sqldeveloper #webdev",
+ "revisit_of": null
+}

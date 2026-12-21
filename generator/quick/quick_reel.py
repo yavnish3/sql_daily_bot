@@ -1,0 +1,758 @@
+"""Quick reel: 10-30 s, no voice, music only (the faceless "watch the table change" style).
+
+The SQL query is typed one clause per line and the tables on screen change at every line. The AI only writes the
+tables and the query; every state shown on screen (which rows a WHERE removes, how a JOIN matches, the groups,
+the result, its order) is computed by DuckDB, so the reel cannot show a wrong result.
+
+  python quick_reel.py generator/content/SQL161.json [outdir]      # AI plan -> check -> mp4
+  python quick_reel.py --plan plan.json [outdir]                   # render a saved plan
+"""
+
+import asyncio
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GEN = os.path.dirname(HERE)
+sys.path.insert(0, GEN)
+sys.path.insert(0, os.path.join(GEN, "reel"))
+
+FPS = 30
+JOINISH = ("FROM", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "CROSS JOIN")
+STEP = 2.2       # seconds between two typed lines
+CHAR = 0.045     # typing speed: seconds per character (user 2026-12-20: the first speed was right)
+INTRO = 2.2      # minimum time of the topic card alone on screen first (user 2026-12-20)
+QCHAR, Q0 = 0.035, 0.6   # the intro question is typed too: seconds per character, start
+# time to watch each clause's table change before the next line types (the change animations run slower, step by step)
+WATCH = {"SELECT": 0.6, "FROM": 1.4, "JOIN": 3.0, "LEFT JOIN": 3.2, "INNER JOIN": 3.0, "RIGHT JOIN": 3.0, "CROSS JOIN": 2.2,
+         "WHERE": 2.9, "GROUP BY": 2.7, "HAVING": 2.9, "ORDER BY": 2.3, "LIMIT": 2.1}
+RESULT_AFTER = 1.7  # the RESULT table comes in this long after the last FROM / JOIN / WHERE / GROUP BY change
+K = 0.78         # table-change animation speed: 1 = the slow version, 0.78 = a bit faster (user 2026-12-20)
+WATCH = {k: round(v * K, 2) for k, v in WATCH.items()}
+RESULT_AFTER = round(RESULT_AFTER * K, 2)
+KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|AND|OR)\b"
+
+PROMPT = """You plan a QUICK REEL (10-30 s, NO voice, only music) for the Instagram series "Quick SQL" by @the30secdev:
+every day one FAMOUS SQL interview question, solved on screen. EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
+bottom; the tables above change at every line, so the viewer SEES what each clause does. Return ONLY JSON:
+{"title": "<= 24 letters (the [[ ]] brackets do not count; never cut a word): the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
+ "sub": "<= 30 chars English teaser, no emoji, e.g. 'Watch the table change'",
+ "ask": "<= 70 chars: the question in simple English, shown big at the start, e.g. 'Who earns the 2nd highest salary in each dept?'",
+ "question": "the exact interview question in English, <= 200 chars, unambiguous (what to return, ties, order)",
+ "tables": [{"name": "emp", "columns": ["name", "dept", "salary"], "rows": [["Aman", "IT", 90], ...]}],
+ "lines": ["SELECT ...", "FROM ...", "WHERE ...", ...],
+ "trick": "<= 40 chars: the one-line trick to remember, using the query's own keywords, e.g. 'LEFT JOIN + IS NULL = no match'",
+ "caption": "..."}
+Rules:
+- The FEWEST tables the question needs (1, 2 or at most 3). Real table names, lowercase, 3-10 chars (emp, orders).
+  1 table: <= 3 columns, 4-5 rows. 2 tables: <= 3 columns each, 3-5 rows. 3 tables: <= 2 columns each, 3-4 rows.
+  Cell values <= 8 characters; numbers as plain numbers (90, 75000); NULL as null.
+- The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 34 characters, starting with exactly one of
+  SELECT / FROM / JOIN / LEFT JOIN / CROSS JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first),
+  or AND / OR to continue the WHERE / HAVING / ON condition of the line above (one condition per line).
+  NEVER drop a condition of the real answer (e.g. Consecutive Numbers needs BOTH l1.num = l2.num AND l2.num = l3.num).
+  A JOIN line holds its ON condition, a HAVING / WHERE line holds its whole subquery on the SAME line
+  (e.g. "HAVING COUNT(DISTINCT pid) = (SELECT COUNT(*) FROM products)", such a line may be up to 50 characters).
+  Short table aliases (o, c, p). Standard SQL that runs in DuckDB.
+- No CTE, no window functions, no subquery - unless the question cannot be solved without one (then one short line).
+- Use the classic interview answer. Never hard-code a number the answer must compute (e.g. "= 2" instead of
+  "= (SELECT COUNT(*) FROM products)"). Your query is checked against an independent solution on random data.
+- The result: 1-4 rows, <= 3 columns, and it must answer the question.
+- Choose the data so every line visibly changes something: a WHERE removes 1-2 rows, a LEFT JOIN has 1 unmatched row,
+  a GROUP BY makes 2-3 groups, an ORDER BY really reorders, a LIMIT really cuts.
+- caption, in simple ENGLISH (no Hinglish): line 1 = hook (a statement, <= 8 words) + emoji;
+  line 2 = the question in one short line; "💬 Comment: <short question with a one-word answer>";
+  "Quick SQL #N · one famous interview question every day"; "Follow @the30secdev for daily SQL!"; exactly 5 hashtags.
+- The reel may run up to 30 s, so do not cut the logic short.
+"""
+
+REF_PROMPT = """Write the correct SQL (DuckDB dialect) for this interview question on exactly these tables.
+Return ONLY JSON {"sql": "..."}. The result must have exactly these columns, in this order: __COLS__.
+Do not hard-code values that the data decides. Question: __Q__
+Tables (name, columns, rows): __T__
+"""
+
+# the classics, asked again and again (LeetCode SQL 50 / top interview lists); taken in order, then the AI picks
+FAMOUS = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
+          "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
+          "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students", "Biggest Single Number",
+          "Not Boring Movies", "Big Countries", "Game Play: First Login", "Confirmation Rate", "Average Selling Price",
+          "Project Employees Avg Exp", "Immediate Food Delivery", "Monthly Transactions", "Students And Exams",
+          "Count Salary Categories", "Friend With Most Friends", "Last Person In The Bus", "Product Price On A Date",
+          "Exchange Seats", "Repeat Customers", "Top Category Per Month", "Running Total", "Median Salary",
+          "Department Top 3 Salaries", "Trips And Users", "Gaps And Islands", "Year Over Year Growth", "Pivot Rows To Columns"]
+
+
+def pick_topic(covered, failed):
+    """Next famous question not done yet (and not failed twice); after the list, ask the AI for one."""
+    done = {c.lower() for c in covered} | {k.lower() for k, v in failed.items() if v >= 2}
+    nxt = next((t for t in FAMOUS if t.lower() not in done), None)
+    if nxt:
+        return nxt
+    from generate import ask_writer
+    ans = ask_writer("Name ONE famous, frequently asked SQL interview QUERY question (a classic from LeetCode SQL 50 / "
+                     "top interview lists) that is NOT in this list: " + json.dumps(sorted(done)) +
+                     '. Return ONLY JSON {"topic": "<= 26 chars title"}', 1)
+    return str(ans.get("topic", "")).strip()[:26] or None
+
+
+def clean(v):
+    return re.sub(r"\*\*|\[\[|\]\]", "", str(v)).strip()
+
+
+def num(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def show(v):
+    """A value as shown on screen."""
+    if v is None:
+        return "NULL"
+    if isinstance(v, float):
+        return str(int(v)) if v == int(v) else f"{v:.2f}".rstrip("0").rstrip(".")
+    return str(v)
+
+
+# ---------------------------------------------------------------- checking the plan with DuckDB
+
+def load_db(plan):
+    import duckdb
+    db = duckdb.connect()
+    for t in plan["tables"]:
+        cols = [re.sub(r"\W", "_", c).lower() for c in t["columns"]]
+        t["columns"] = cols
+        kinds = []
+        for k in range(len(cols)):
+            vals = [r[k] for r in t["rows"] if k < len(r) and r[k] is not None and str(r[k]).lower() != "null"]
+            if vals and all(num(v) is not None for v in vals):
+                kinds.append("BIGINT" if all(float(num(v)).is_integer() for v in vals) else "DOUBLE")
+            elif vals and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v)) for v in vals):
+                kinds.append("DATE")
+            else:
+                kinds.append("VARCHAR")
+        db.execute(f'CREATE TABLE "{t["name"]}" (' + ", ".join(f'"{c}" {k}' for c, k in zip(cols, kinds)) + ")")
+        for r in t["rows"]:
+            vals = [None if v is None or str(v).lower() == "null" else
+                    (int(num(v)) if k == "BIGINT" else num(v) if k == "DOUBLE" else str(v)) for v, k in zip(r, kinds)]
+            db.execute(f'INSERT INTO "{t["name"]}" VALUES (' + ",".join("?" * len(vals)) + ")", vals)
+    return db
+
+
+def kind(line):
+    m = re.match(KW, line.strip(), re.I)
+    return m.group(1).upper() if m else None
+
+
+def check_plan(plan):
+    """Raise ValueError with a reason the AI can fix; returns the DuckDB connection."""
+    seen = set()  # drop self-join display copies left in a saved plan
+    plan["tables"] = [t for t in plan.get("tables", []) if not (t["name"].lower() in seen or seen.add(t["name"].lower()))]
+    for t in plan["tables"]:
+        t.pop("label", None)
+    if not 1 <= len(plan.get("tables", [])) <= 3:
+        raise ValueError("use 1 to 3 tables")
+    for t in plan["tables"]:
+        if not t.get("rows") or len(t["rows"]) > 5 or len(t["columns"]) > (2 if len(plan["tables"]) == 3 else 3):
+            raise ValueError(f'table {t.get("name")}: too many rows / columns for the screen')
+        if len(t["name"]) < 3 or any(len(c) < 2 for c in t["columns"]):
+            raise ValueError(f'table "{t["name"]}": use real names (table >= 3 letters like products, columns >= 2 letters)')
+        if any(len(show(v)) > 9 for r in t["rows"] for v in r):
+            raise ValueError(f'table {t["name"]}: a value is longer than 8 characters')
+    lines = [l.rstrip().rstrip(";") for l in plan.get("lines", []) if l.strip()]
+    if not 3 <= len(lines) <= 8:
+        raise ValueError("the query needs 3-8 lines")
+    for l in lines:
+        if not kind(l):
+            raise ValueError(f'line "{l}" must start with SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT')
+        if len(l) > (52 if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else 36):
+            raise ValueError(f'line "{l}" is too long (34 characters, 50 with a subquery)')
+        if l.count("(") != l.count(")"):
+            raise ValueError(f'line "{l}": keep a subquery / function call on ONE line (brackets must close on the same line)')
+    for a, b in zip(lines, lines[1:]):
+        if kind(b) in ("AND", "OR") and kind(a) not in ("WHERE", "HAVING", "JOIN", "LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "AND", "OR"):
+            raise ValueError(f'line "{b}": AND / OR must follow a WHERE / HAVING / JOIN ... ON line')
+    if kind(lines[0]) != "SELECT" or any(kind(l) == "SELECT" for l in lines[1:]):
+        raise ValueError("SELECT only on the first line; a subquery stays on the line of its clause")
+    q = " ".join(lines)
+    for t in plan["tables"]:
+        if not re.search(rf'\b{re.escape(t["name"])}\b', q, re.I):
+            raise ValueError(f'table {t["name"]} is shown but the query does not use it: drop it or use it')
+    plan["lines"] = lines
+    db = load_db(plan)
+    try:
+        cur = db.execute("\n".join(lines))
+    except Exception as e:  # noqa: BLE001
+        raise ValueError(f"the query does not run: {str(e).splitlines()[0][:160]}")
+    rows = cur.fetchall()
+    if not 1 <= len(rows) <= 4 or len(cur.description) > 3:
+        raise ValueError(f"the result must be 1-4 rows and <= 3 columns, it is {len(rows)} rows x {len(cur.description)} columns")
+    return db
+
+
+# ---------------------------------------------------------------- same answer as the real (carousel) query
+
+def rows_of(db, sql):
+    return sorted(tuple(show(v) for v in r) for r in db.execute(sql).fetchall())
+
+
+def random_plan(plan, seed):
+    """Same tables / columns, 8-10 rows mixed from each column's own values (+ small number changes)."""
+    import random
+    rnd = random.Random(seed)
+    out = {**plan, "tables": []}
+    for t in plan["tables"]:
+        cols = list(zip(*t["rows"]))
+        rows = []
+        for _ in range(rnd.randint(8, 10)):
+            row = []
+            for vals in cols:
+                v = rnd.choice(vals)
+                n = num(v)
+                if n is not None and rnd.random() < 0.3 and str(v).lower() != "null":
+                    v = int(n) + rnd.choice([-1, 1, 2]) if float(n).is_integer() else round(n + rnd.choice([-1, 1]), 2)
+                row.append(v)
+            rows.append(row)
+        out["tables"].append({**t, "rows": rows + [list(r) for r in t["rows"]]})
+    return out
+
+
+def same_answer(plan, ref_sql, tries=5):
+    """The quick query must give the SAME result as the verified carousel query, on the reel's own tables and on
+    random mixes of them - so a dropped condition (e.g. half of Consecutive Numbers' WHERE) is caught."""
+    ref = re.sub(r";\s*$", "", ref_sql.strip())
+    mine = "\n".join(plan["lines"])
+    if re.search(r"\bLIMIT\b|\bTOP\b", ref + mine, re.I):
+        tries = 0  # ties on random data make LIMIT answers ambiguous: check on the reel's own tables only
+    for k in range(tries + 1):
+        p = plan if k == 0 else random_plan(plan, k)
+        db = load_db({**p, "tables": [dict(t, columns=list(t["columns"])) for t in p["tables"]]})
+        try:
+            want = rows_of(db, ref)
+        except Exception as e:  # noqa: BLE001
+            raise ValueError("use the SAME table and column names as the carousel query, so I can check your query "
+                             f"against it (the carousel query does not run on your tables: {str(e).splitlines()[0][:100]})")
+        got = rows_of(db, mine)
+        if got != want:
+            where = "your tables" if k == 0 else "other data with the same columns"
+            raise ValueError(f"on {where} your query returns {got[:4]} but the real answer (carousel query) returns "
+                             f"{want[:4]}: a condition or step of the real answer is missing - keep ALL of its logic")
+
+
+# ---------------------------------------------------------------- what happens on screen at each line
+
+def run(db, lines):
+    cur = db.execute("\n".join(lines))
+    return [d[0] for d in cur.description], cur.fetchall()
+
+
+def aliases(plan, lines):
+    """alias -> table index, plus the FROM alias."""
+    names = {t["name"].lower(): i for i, t in enumerate(plan["tables"])}
+    out, first = {}, None
+    for l in lines:
+        m = re.match(r"\s*(?:FROM|(?:LEFT |RIGHT |INNER |CROSS )?JOIN)\s+(\w+)(?:\s+(?:AS\s+)?(\w+))?", l, re.I)
+        if m and m.group(1).lower() in names:
+            al = m.group(2) if m.group(2) and m.group(2).upper() not in ("ON", "WHERE", "USING") else m.group(1)
+            ti = names[m.group(1).lower()]
+            if ti in out.values():  # self join: show a second copy of the table on screen (display only)
+                src = plan["tables"][ti]
+                plan["tables"].append({**src, "rows": [list(r) for r in src["rows"]], "label": f'{src["name"]} {al}'})
+                src.setdefault("label", f'{src["name"]} {next(a for a, i in out.items() if i == ti)}')
+                ti = len(plan["tables"]) - 1
+            out[al.lower()] = ti
+            first = first or al.lower()
+    return out, first
+
+
+SELECT_STEP = round(1.9 * K, 2)   # the SELECT step: unasked columns leave the RESULT (SQL runs SELECT after WHERE / GROUP BY)
+COUNTDOWN = 2.4                   # "Pause & guess 3 2 1" before the last change (user 2026-12-20)
+ANSWER_HOLD = 3.4                 # the ANSWER card (answer + query + trick), then the loop back to the topic card
+LOOP = 0.7
+
+
+def build_events(plan, db):
+    """Every state of the live RESULT table, computed by DuckDB (user 2026-12-20: the result filters live while the
+    query is typed - rows and columns leave as the clauses run)."""
+    lines = plan["lines"]
+    kinds = [kind(l) for l in lines]
+    for i, k in enumerate(kinds):  # an AND / OR line belongs to the clause above it
+        if k in ("AND", "OR") and i:
+            kinds[i] = kinds[i - 1]
+    cont = [kind(l) in ("AND", "OR") for l in lines]
+    al, base = aliases(plan, lines)
+    base_t = al[base]
+    tabs = plan["tables"]
+    qual = lambda a: a if a != tabs[al[a]]["name"].lower() else f'"{tabs[al[a]]["name"]}"'
+    allnames = [c for a in al for c in tabs[al[a]]["columns"]]
+
+    def state(upto_alias, extra_lines):
+        """RESULT rows (id, values) + headers for the FROM / JOIN rows of the given aliases, filtered by extra_lines."""
+        heads, exprs, keys = [], [], []
+        for a in upto_alias:
+            for c in tabs[al[a]]["columns"]:
+                heads.append(c if allnames.count(c) == 1 else f"{a}.{c}")
+                exprs.append(f'{qual(a)}."{c}"')
+            keys.append(f"{qual(a)}.rowid")
+        src = [l for j, (l, k) in enumerate(zip(lines, kinds)) if k in JOINISH and j <= last_src(upto_alias)]
+        rows = db.execute("SELECT " + ", ".join(exprs + keys) + "\n" + "\n".join(src + extra_lines)).fetchall()
+        n = len(exprs)
+        return heads, [{"id": "k" + "_".join("n" if x is None else str(int(x)) for x in r[n:]),
+                        "v": [show(v) for v in r[:n]]} for r in rows]
+
+    alias_line = {}  # alias -> index of the FROM / JOIN line that brings it in
+    for j, (l, k) in enumerate(zip(lines, kinds)):
+        if k in JOINISH and not cont[j]:
+            m = re.match(r"\s*(?:FROM|(?:LEFT |RIGHT |INNER |CROSS )?JOIN)\s+(\w+)(?:\s+(?:AS\s+)?(\w+))?", l, re.I)
+            if m:
+                a = (m.group(2) if m.group(2) and m.group(2).upper() not in ("ON", "WHERE", "USING") else m.group(1)).lower()
+                alias_line[a] = j
+
+    def last_src(upto_alias):
+        last = max(alias_line[a] for a in upto_alias)
+        while last + 1 < len(lines) and cont[last + 1] and kinds[last + 1] in JOINISH:
+            last += 1  # an AND line of the ON condition
+        return last
+
+    order_al = sorted(al, key=lambda a: alias_line.get(a, 0))
+    where_lines = lambda i: [l for j, (l, k) in enumerate(zip(lines, kinds)) if j <= i and k == "WHERE"]
+    without = lambda drop: [l for l, k in zip(lines, kinds) if k not in drop]
+    res_cols, final = run(db, lines)
+    grouped = "GROUP BY" in kinds or (re.search(r"\b(COUNT|SUM|AVG|MIN|MAX)\s*\(", lines[0], re.I) and "GROUP BY" not in kinds)
+    plain = not grouped and not re.match(r"\s*SELECT\s+DISTINCT\b", lines[0], re.I)
+
+    # ---- what each line does to the RESULT table
+    acts = {i: [] for i in range(len(lines))}   # line -> [(offset, event)]
+    cur = None                                   # current rows (list of dicts) for value matching
+    present = [base]
+    for i, (l, k) in enumerate(zip(lines, kinds)):
+        if k == "FROM":
+            heads, rows = state([base], [])
+            acts[i] += [(0, {"do": "focus", "table": base_t}), (0.15, {"do": "r_init", "cols": heads, "rows": rows})]
+            cur = rows
+        elif k in JOINISH and k != "FROM" and not cont[i]:
+            new = next((a for a, j in alias_line.items() if j == i), None)
+            if new is None:
+                continue
+            present.append(new)
+            if k == "CROSS JOIN":
+                acts[i].append((0, {"do": "cross", "a": base_t, "b": al[new]}))
+            else:
+                refs = [a.lower() for a in re.findall(r"(\w+)\.\w+", l.split(" ON ", 1)[-1] if re.search(r"\bON\b", l, re.I) else "")]
+                left = next((a for a in refs if a != new and a in al), base)
+                pairs = db.execute(f"SELECT {qual(left)}.rowid, {qual(new)}.rowid " + "\n".join(
+                    [x for j, (x, kk) in enumerate(zip(lines, kinds)) if kk in JOINISH and j <= last_src(present)])).fetchall()
+                acts[i].append((0, {"do": "links", "a": al[left], "b": al[new],
+                                    "pairs": [[int(x), int(y)] for x, y in pairs if x is not None and y is not None],
+                                    "unmatched": sorted({int(x) for x, y in pairs if y is None and x is not None}) if k == "LEFT JOIN" else []}))
+            heads, rows = state(order_al[:len(present)] if len(present) == len(order_al) else present, [])
+            acts[i].append((1.6 * K, {"do": "r_reshape", "cols": heads, "rows": rows}))
+            cur = rows
+        elif k == "WHERE":
+            heads, rows = state(present, where_lines(i))
+            if len(present) > 0:
+                keep = {r["id"] for r in rows}
+                acts[i].append((0, {"do": "r_filter", "gone": [r["id"] for r in cur if r["id"] not in keep]}))
+                cur = [r for r in cur if r["id"] in keep]
+            for ti, tt in enumerate(tabs):  # a subquery on this line reads another table
+                if ti != base_t and "label" not in tt and re.search(rf"\(\s*SELECT\b.*\bFROM\s+{re.escape(tt['name'])}\b", l, re.I):
+                    acts[i].append((-0.15, {"do": "flash", "table": ti}))
+        elif k == "GROUP BY" and not cont[i]:
+            expr = re.sub(r"^\s*GROUP BY\s+", "", l, flags=re.I)
+            sel = [c.strip() for c in re.sub(r"^\s*SELECT\s+(DISTINCT\s+)?", "", lines[0], flags=re.I).split(",")]
+            if re.fullmatch(r"[\d,\s]+", expr):
+                expr = ", ".join(sel[int(x) - 1] for x in re.findall(r"\d+", expr))
+            keysql = ", ".join(f"{qual(a)}.rowid" for a in present)
+            got = db.execute(f"SELECT {keysql}, {expr} " + "\n".join(
+                [x for j, (x, kk) in enumerate(zip(lines, kinds)) if kk in JOINISH] + where_lines(len(lines)))).fetchall()
+            npres, gk, gmap = len(present), [], {}
+            for r in got:
+                key = tuple(show(v) for v in r[npres:])
+                if key not in gk:
+                    gk.append(key)
+                gmap["k" + "_".join("n" if x is None else str(int(x)) for x in r[:npres])] = gk.index(key)
+            _, pre = run(db, without({"HAVING", "ORDER BY", "LIMIT"}))
+            prows = [{"id": f"p{j}", "v": [show(v) for v in r],
+                      "g": next((g for g, key in enumerate(gk) if all(v in [show(x) for x in r] for v in key)), -1)}
+                     for j, r in enumerate(pre)]
+            acts[i] += [(0, {"do": "r_group", "groups": gmap}),
+                        (1.3 * K, {"do": "r_collapse", "cols": res_cols, "rows": prows, "groups": gmap})]
+            cur = prows
+        elif k == "HAVING":
+            _, after = run(db, [x for j, (x, kk) in enumerate(zip(lines, kinds)) if kk not in ("ORDER BY", "LIMIT") and (kk != "HAVING" or j <= i)])
+            left_rows, keep = list(cur), []
+            for r in after:
+                hit = next((x for x in left_rows if x["v"] == [show(v) for v in r]), None)
+                if hit:
+                    keep.append(hit["id"])
+                    left_rows.remove(hit)
+            acts[i].append((0, {"do": "r_filter", "gone": [r["id"] for r in cur if r["id"] not in keep]}))
+            cur = [r for r in cur if r["id"] in keep]
+
+    # ---- the SELECT step (columns), after the last FROM / JOIN / WHERE / GROUP BY / HAVING line
+    sel_at = max(j for j, k in enumerate(kinds) if k in JOINISH + ("WHERE", "GROUP BY", "HAVING"))
+    _, shaped = run(db, without({"ORDER BY", "LIMIT"}))
+    select_ev = None
+    if not grouped:
+        cur_heads = None
+        for j in range(sel_at, -1, -1):
+            for _, e in acts[j]:
+                if e["do"] in ("r_init", "r_reshape"):
+                    cur_heads = cur_heads or e["cols"]
+        names = [c.split(".")[-1].lower() for c in (cur_heads or [])]
+        want = [c.lower() for c in res_cols]
+        if plain and cur_heads and all(w in names for w in want) and len(shaped) == len(cur):
+            keepi = [names.index(w) for w in want]
+            remap = {}
+            left_rows = list(cur)
+            for j, r in enumerate(shaped):
+                hit = next((x for x in left_rows if [x["v"][q] for q in keepi] == [show(v) for v in r]), None)
+                if hit:
+                    remap[hit["id"]] = f"p{j}"
+                    left_rows.remove(hit)
+            if len(remap) == len(cur):
+                select_ev = {"do": "r_cols", "drop": [q for q in range(len(names)) if q not in keepi], "order": keepi,
+                             "remap": remap, "cols": res_cols}
+        if select_ev is None:
+            select_ev = {"do": "r_reshape", "cols": res_cols, "rows": [{"id": f"p{j}", "v": [show(v) for v in r]} for j, r in enumerate(shaped)]}
+        cur = [{"id": f"p{j}", "v": [show(v) for v in r]} for j, r in enumerate(shaped)]
+    elif "GROUP BY" not in kinds:  # COUNT / MAX ... without GROUP BY: every row squeezes into one at the SELECT step
+        select_ev = {"do": "r_collapse", "cols": res_cols, "groups": {r["id"]: 0 for r in cur},
+                     "rows": [{"id": f"p{j}", "v": [show(v) for v in r], "g": 0} for j, r in enumerate(shaped)]}
+        cur = select_ev["rows"]
+    for i, k in enumerate(kinds):
+        if k == "ORDER BY":
+            _, after = run(db, without({"LIMIT"}))
+            left_rows, order = list(cur), []
+            for r in after:
+                hit = next((x for x in left_rows if x["v"] == [show(v) for v in r]), None)
+                order.append(hit["id"])
+                left_rows.remove(hit)
+            acts[i].append((0, {"do": "r_sort", "order": order}))
+            cur = [next(x for x in cur if x["id"] == o) for o in order]
+        elif k == "LIMIT":  # which rows stay is decided by the real answer (LIMIT n OFFSET m skips rows too)
+            left_rows, keep = list(cur), []
+            for r in final:
+                hit = next((x for x in left_rows if x["v"] == [show(v) for v in r]), None)
+                if hit:
+                    keep.append(hit["id"])
+                    left_rows.remove(hit)
+            acts[i].append((0, {"do": "r_limit", "keep": keep}))
+            cur = [x for x in cur if x["id"] in keep]
+    # safety net: what stays on screen must be exactly the real answer, or the plan is rejected
+    want = sorted([show(v) for v in r] for r in final)
+    if sorted(x["v"] for x in cur) != want:
+        raise ValueError(f"the on-screen result {sorted(x['v'] for x in cur)[:4]} differs from the real answer {want[:4]}; "
+                         "use a simpler query shape")
+
+    # ---- times: each line is typed, its change lands right after; the countdown comes before the last change
+    question = plan.get("ask") or plan.get("sub", "")
+    intro = round(max(INTRO, Q0 + len(question) * QCHAR + 1.2), 2)
+    ev, t_line, d_line, t = [], [], [], intro + 0.5
+    last = len(lines) - 1
+    for i, (l, k) in enumerate(zip(lines, kinds)):
+        d = min(1.6, len(l) * CHAR)
+        t_line.append(round(t, 2))
+        d_line.append(d)
+        at = t + d + 0.25
+        if i == last:
+            ev.append({"t": round(t + d + 0.2, 2), "do": "countdown"})
+            at += COUNTDOWN
+            t += COUNTDOWN
+        for off, e in acts[i]:
+            ev.append({**e, "t": round(at + off, 2)})
+        t = t + d + (WATCH.get(k, 2.4) if acts[i] else 0.45) + (1.3 * K if any(e["do"] == "r_collapse" for _, e in acts[i]) else 0)
+        if i == sel_at and select_ev is not None:
+            ev.append({"t": round(t, 2), "do": "hl_select"})
+            ev.append({**select_ev, "t": round(t + 0.35, 2)})
+            t += SELECT_STEP
+    if len(cur) > 7:
+        raise ValueError(f"the result shows {len(cur)} rows at one step; keep it <= 7 so it fits")
+    for e in ev:
+        if e["do"] in ("r_init", "r_reshape", "r_collapse") and (len(e["rows"]) > 7 or len(e["cols"]) > 6):
+            raise ValueError(f"after one line the result has {len(e['rows'])} rows x {len(e['cols'])} columns; keep it <= 7 x 6 (fewer rows / columns)")
+    vals = [show(r[0]) if len(r) == 1 else " ".join(show(v) for v in r[:2]) for r in final]
+    chip = " · ".join(vals)
+    if len(chip) > 30:
+        chip = f"{len(final)} rows"
+    end = round(t + 0.3, 2)
+    ev.append({"t": end, "do": "chip", "text": chip, "cols": res_cols, "rows": [[show(v) for v in r] for r in final]})
+    dur = round(end + ANSWER_HOLD + LOOP, 2)
+    if dur > 32:
+        raise ValueError(f"the reel would be {dur:.0f} s; keep it <= 30 s (fewer / shorter lines)")
+    order = list(range(len(tabs)))
+    links = [e for e in ev if e["do"] in ("links", "cross")]
+    if len(order) == 3 and links and all(e["a"] == base_t for e in links):
+        others = [x for x in order if x != base_t]
+        order = [others[0], base_t, others[1]]      # the FROM table in the middle, a JOIN on each side
+    elif len(order) >= 2:
+        chain = [base_t] + [e["b"] for e in links if e["b"] != base_t]
+        order = chain + [x for x in order if x not in chain]
+    return {"order": order, "lines": lines, "t_line": t_line, "d_line": d_line, "intro": intro, "k": K,
+            "question": question, "q0": Q0, "qchar": QCHAR, "events": ev, "dur": dur, "loop": LOOP,
+            "title": plan.get("title", ""), "sub": plan.get("sub", ""), "n": plan.get("n"), "trick": plan.get("trick", ""),
+            "tables": [{"name": t.get("label", t["name"]), "cols": t["columns"],
+                        "rows": [[show(v if str(v).lower() != "null" else None) for v in r] for r in t["rows"]]} for t in tabs]}
+
+
+# ---------------------------------------------------------------- rendering
+
+async def capture(html, out_mp4, dur):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        errors = []
+        pg.on("pageerror", lambda e: errors.append(str(e)))
+        await pg.goto("file://" + html)
+        await pg.evaluate("document.fonts.ready.then(() => true)")
+        await pg.wait_for_function("window.ready === true")
+        await pg.wait_for_timeout(300)
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg",
+                               "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21", "-preset", "medium",
+                               "-r", str(FPS), out_mp4], stdin=subprocess.PIPE)
+        for i in range(round(dur * FPS)):
+            await pg.evaluate(f"window.renderFrame({i / FPS})")
+            ff.stdin.write(await pg.screenshot(type="jpeg", quality=92))
+            if errors:
+                break
+        ff.stdin.close()
+        ff.wait()
+        await b.close()
+    if errors:  # a broken animation must never be uploaded
+        raise RuntimeError(f"quick reel page error: {errors[0][:200]}")
+
+
+SFX = os.path.join(HERE, "sfx")   # CC0 sounds from SoundKit (see sfx/LICENSE.txt)
+
+
+# 4 sound packs, one per reel in turn (user 2026-12-20: the sounds must not be the same every time)
+PACKS = [
+    {"name": "arcade", "key": "mechanical-keyboard-keystroke", "space": "spacebar-keystroke", "intro": "cute-pop-up-zip",
+     "out": "swipe-ui-transition", "focus": "plop-2", "link": "bubble-1", "err": "sci-fi-glitch-blip", "strike": "light-rope-whoosh",
+     "leave": "punch-swish", "group": "plop-2", "result": "bubble-1", "sort": "fast-cloth-whoosh", "click": "retro-menu-click",
+     "win": "uplifting-success-stinger"},
+    {"name": "cartoon", "key": "mechanical-keyboard-click", "space": "spacebar-keystroke", "intro": "cartoon-pop-up-appearance",
+     "out": "space-swoosh", "focus": "crisp-mouth-pop", "link": "cartoon-balloon-pop", "err": "digital-glitch-transition",
+     "strike": "bamboo-swoosh-3", "leave": "fast-metal-whoosh", "group": "crisp-mouth-pop", "result": "cartoon-balloon-pop",
+     "sort": "air-whoosh", "click": "toggle-1", "win": "level-up-success-fanfare"},
+    {"name": "clean-ui", "key": "mechanical-keyboard-keystroke", "space": "spacebar-keystroke", "intro": "swipe-ui-transition",
+     "out": "air-whoosh", "focus": "toggle-1", "link": "waterdrop-ui-click", "err": "glitchy-impact", "strike": "glassy-reverse-sweep",
+     "leave": "quick-air-whoosh", "group": "waterdrop-ui-click", "result": "toggle-1", "sort": "fast-cloth-swish",
+     "click": "retro-menu-click", "win": "level-complete-stinger"},
+    {"name": "punchy", "key": "mechanical-keyboard-click", "space": "spacebar-keystroke", "intro": "party-popper-pop-with-air-rush",
+     "out": "space-swoosh", "focus": "clean-mouth-pop", "link": "short-pop", "err": "sci-fi-glitch-blip",
+     "strike": "high-cello-bow-swoosh", "leave": "fast-metal-whoosh", "group": "clean-mouth-pop", "result": "short-pop",
+     "sort": "fast-cloth-swish", "click": "toggle-1", "win": "pizzicato-jingle-6"},
+]
+PITCH = [0.94, 1.0, 1.07, 0.97, 1.04]   # keystrokes vary a little, like real typing
+
+
+def sound_events(spec):
+    """(time, sound, gain) for everything that moves: no background music (user 2026-12-20)."""
+    P = PACKS[(spec.get("n") or 0) % len(PACKS)]
+    key = lambda i: f'{P["key"]}@{PITCH[(i * 7) % len(PITCH)]}'
+    out = [(0.05, P["intro"], 0.7)]
+    for i, ch in enumerate(spec.get("question", "")):  # the intro question is typed
+        if ch.strip():
+            out.append((spec["q0"] + i * spec["qchar"], key(i), 0.28 + 0.05 * (i % 3)))
+    out.append((spec["intro"] - 0.4, P["out"], 0.8))
+    for l, t, d in zip(spec["lines"], spec["t_line"], spec["d_line"]):
+        step = d / max(1, len(l))
+        for i, ch in enumerate(l):
+            out.append((t + i * step, P["space"] if ch == " " else key(i), 0.32 if ch == " " else 0.38 + 0.06 * (i % 3)))
+    for e in spec["events"]:
+        t, do, k = e["t"], e["do"], spec.get("k", 1)
+        if do == "focus":
+            out.append((t, P["focus"], 0.6))
+        elif do == "links":
+            st = min(.38, 2.2 / max(1, len(e["pairs"])))
+            out += [(t + (i * st + .45) * k, P["link"], 0.55) for i in range(len(e["pairs"]))]
+            tu = t + (len(e["pairs"]) * st + .4) * k
+            out += [(tu + i * .25 * k, P["err"], 0.6) for i in range(len(e["unmatched"]))]
+        elif do == "r_init":
+            out += [(t + .12 * i, P["result"], 0.45) for i in range(len(e["rows"]))]
+        elif do == "r_reshape":
+            out += [(t, P["sort"], 0.6)] + [(t + .35 + .1 * i, P["result"], 0.4) for i in range(len(e["rows"]))]
+        elif do == "r_filter":
+            for i in range(len(e["gone"])):
+                out += [(t + i * .15 * k, P["err"], 0.55), (t + (.5 + i * .15) * k, P["strike"], 0.55), (t + (1.3 + i * .15) * k, P["leave"], 0.6)]
+        elif do == "r_group":
+            out += [(t + .45 * g * k, P["group"], 0.7) for g in sorted(set(e["groups"].values()))]
+        elif do == "r_collapse":
+            out += [(t, P["sort"], 0.65), (t + .55 * k, P["result"], 0.5)]
+        elif do == "r_cols":
+            out += [(t, P["err"], 0.5), (t + .6 * k, P["leave"], 0.6)]
+        elif do == "r_sort":
+            out.append((t, P["sort"], 0.7))
+        elif do == "r_limit":
+            out += [(t, P["err"], 0.45), (t + .7 * k, P["leave"], 0.6)]
+        elif do in ("flash", "cross", "hl_select"):
+            out.append((t, P["click"], 0.6))
+        elif do == "countdown":
+            out += [(t + .1 + .7 * i, P["click"], 0.75) for i in range(3)]
+        elif do == "chip":
+            out += [(t + .05, P["win"], 0.75)]
+    if spec.get("loop"):
+        out.append((spec["dur"] - spec["loop"], P["out"], 0.5))
+    return out
+
+
+def mix_sfx(events, dur, out_wav):
+    """Mix the sounds sample by sample (16-bit mono, 44.1 kHz), soft-limited; plain Python, no numpy."""
+    import array
+    import wave
+    sr = 44100
+    cache, buf = {}, array.array("f", bytes(4 * int(dur * sr + sr)))
+    for t, name, gain in events:
+        if name not in cache:  # "sound@1.07" = that sound pitched up 7 %
+            base, _, rate = name.partition("@")
+            fx = ["-af", f"asetrate={int(sr * float(rate))},aresample={sr}"] if rate else []
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(SFX, f"{base}.mp3"), *fx, "-f", "s16le",
+                                  "-ac", "1", "-ar", str(sr), "-"], capture_output=True, check=True).stdout
+            cache[name] = array.array("h", raw)
+        src, at = cache[name], int(max(0.0, t) * sr)
+        n = min(len(src), len(buf) - at)
+        for i in range(n):
+            buf[at + i] += src[i] * gain
+    peak = max(1.0, max(abs(x) for x in buf) / 30000)
+    pcm = array.array("h", (int(x / peak) for x in buf[:int(dur * sr)]))
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+
+
+def render(spec, wd, name):
+    wd = os.path.abspath(wd)
+    os.makedirs(wd, exist_ok=True)
+    shutil.copy(os.path.join(GEN, "reel", "gsap.min.js"), wd)
+    html = open(os.path.join(HERE, "quick.html"), encoding="utf-8").read().replace("__SPEC__", json.dumps(spec, ensure_ascii=False))
+    page = os.path.join(wd, "quick.html")
+    open(page, "w", encoding="utf-8").write(html)
+    silent = os.path.join(wd, "silent.mp4")
+    asyncio.run(capture(page, silent, spec["dur"]))
+    dur = spec["dur"]
+    sfx = os.path.join(wd, "sfx.wav")
+    mix_sfx(sound_events(spec), dur, sfx)
+    out = os.path.join(wd, f"{name}.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", sfx,
+                    "-af", f"afade=t=out:st={dur - 0.4:.2f}:d=0.4", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-shortest", out], check=True)
+    os.remove(silent)
+    os.remove(sfx)
+    return out
+
+
+def reference_sql(plan, db):
+    """An independent solution from a DIFFERENT AI writer (Groq first), for the random-data answer check."""
+    from generate import ask_writer
+    cols = [d[0] for d in db.execute("\n".join(plan["lines"])).description]
+    tables = [{"name": t["name"], "columns": t["columns"], "rows": t["rows"]} for t in plan["tables"]]
+    prompt = (REF_PROMPT.replace("__COLS__", ", ".join(cols)).replace("__Q__", plan.get("question", plan.get("title", "")))
+              .replace("__T__", json.dumps(tables, ensure_ascii=False)))
+    for attempt in (3, 4, 1):  # Groq, GitHub Models, then Gemini
+        try:
+            ans = ask_writer(prompt, attempt)
+            if ans and ans.get("sql"):
+                return ans["sql"]
+        except Exception as e:  # noqa: BLE001
+            print(f"  reference writer {attempt} failed ({e})", flush=True)
+    raise ValueError("no independent solution available to check the query; try again later")
+
+
+SQL_WORDS = r"\b(SELECT|DISTINCT|JOIN|LEFT JOIN|RIGHT JOIN|CROSS JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|IS NULL|IS NOT NULL|COUNT|SUM|AVG|MIN|MAX|IN|NOT IN|EXISTS|UNION|CASE)\b"
+
+
+def check_trick(plan):
+    """The trick line must exist, be short, and only name SQL words the query really uses."""
+    tr = str(plan.get("trick", "")).strip()
+    if not tr or len(tr) > 44:
+        raise ValueError('add "trick": one line <= 40 chars with the key idea, e.g. "LEFT JOIN + IS NULL = no match"')
+    q = " ".join(plan.get("lines", [])).upper()
+    bad = [w for w in re.findall(SQL_WORDS, tr.upper()) if not re.search(rf"\b{w}\b", q)]
+    if bad:
+        raise ValueError(f'the trick names {bad}, but the query does not use it - the trick must describe THIS query')
+
+
+def ask_plan(item, tries=3):
+    """item = {"qid": "QUK001", "n": 1, "topic": "Consecutive Numbers"}"""
+    from generate import ask_writer
+    prompt = PROMPT + f"\nThe question for Quick SQL #{item['n']}: {item['topic']}\n"
+    last = None
+    for attempt in range(1, tries + 1):
+        p = prompt + (f"\n\nYour last plan was rejected: {last[0]}\nFix it. Last plan: {json.dumps(last[1], ensure_ascii=False)}" if last else "")
+        plan = ask_writer(p, attempt if attempt != 3 else 5)  # keep Groq free for the reference solution
+        try:
+            plan.update(qid=item["qid"], n=item["n"], topic=item["topic"])
+            if not plan.get("question"):
+                raise ValueError('add "question": the exact interview question')
+            check_trick(plan)
+            db = check_plan(plan)
+            ref = reference_sql(plan, db)
+            print(f"  reference solution: {ref.strip()[:160]!r}", flush=True)
+            same_answer(plan, ref)
+            try:
+                spec = build_events(plan, db)
+            except Exception as e:  # noqa: BLE001 - a DuckDB error in a step query: let the AI simplify
+                if isinstance(e, ValueError):
+                    raise
+                raise ValueError(f"a step of the query could not be shown ({str(e).splitlines()[0][:120]}); simplify the query")
+            return plan, spec
+        except (ValueError, KeyError, TypeError, StopIteration, AttributeError) as e:
+            print(f"  quick plan rejected (attempt {attempt}): {e}", flush=True)
+            last = (str(e) or type(e).__name__, plan)
+    raise ValueError("no usable quick-reel plan")
+
+
+def quick_cover(plan, out_jpg):
+    """Designed cover like the full reels' (reel/thumb.html), in English: series pill, title + emoji, topic, query."""
+    import make_reel
+    names = ["neon", "ocean", "fire", "candy", "matrix", "gold"]
+    emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", (plan.get("caption") or "").split("\n")[0])
+    data = {"part": plan.get("n"), "hook": clean(plan.get("title", "")).rstrip("?") + "?" if "?" in plan.get("title", "") else clean(plan.get("title", "")),
+            "emoji": emo[0] if emo else "⚡", "topic": plan.get("topic", ""),
+            "code": " ".join(plan["lines"])[:150], "theme": make_reel.THEMES[names[(plan.get("n") or 0) % len(names)]],
+            "interview": False, "pill": f"⚡ QUICK SQL<i>·</i>#{plan.get('n')}",
+            "foot": "Save it<i>·</i>Asked in interviews 🔥"}
+    asyncio.run(make_reel.render_thumb(data, out_jpg))
+    return out_jpg
+
+
+def make_quick(item, out_root):
+    qid = item["qid"]
+    wd = os.path.join(out_root, f"quick_{qid}")
+    plan, spec = ask_plan(item)
+    plan["cover_at"] = round(spec["intro"] - 0.5, 2)  # cover = the topic card (question typed, no answer) - user 2026-12-20
+    os.makedirs(wd, exist_ok=True)
+    json.dump(plan, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"  quick reel {qid}: {len(plan['tables'])} table(s), mode {spec['mode']}, {spec['dur']} s", flush=True)
+    video = render(spec, wd, qid)
+    try:
+        plan["cover_jpg"] = quick_cover(plan, os.path.join(wd, f"{qid}.jpg"))
+    except Exception as e:  # noqa: BLE001 - no designed cover: the topic-card frame is used instead
+        print(f"  quick cover failed ({e})", flush=True)
+    return video, plan
+
+
+if __name__ == "__main__":
+    from generate import load_env
+    load_env()
+    args = sys.argv[1:]
+    out = os.path.join(GEN, "out")
+    if args[:1] == ["--plan"]:  # re-render a saved plan
+        plan = json.load(open(args[1], encoding="utf-8"))
+        db = check_plan(plan)
+        spec = build_events(plan, db)
+        wd = args[2] if len(args) > 2 else os.path.dirname(os.path.abspath(args[1]))
+        print(render(spec, wd, plan.get("qid", "QUK000")))
+    else:  # python quick_reel.py "Consecutive Numbers" [n]
+        n = int(args[1]) if len(args) > 1 else 0
+        print(make_quick({"qid": f"QUK{n:03d}", "n": n, "topic": args[0]}, out)[0])

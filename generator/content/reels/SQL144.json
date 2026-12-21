@@ -1,0 +1,326 @@
+{
+ "format": "BEFORE AFTER",
+ "plan": "Comparing SQL and NoSQL side by side with architectural differences, data structures, and scaling logic makes the choice instantly clear for developers.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SQL architecture pehle rigid thi, ab NoSQL flexible kaise? Dekho.",
+   "say": "SQL architecture pehle rigid thi, ab NoSQL flexible kaise? Dekho.",
+   "cues": [
+    {
+     "word": "rigid",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "flexible",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Data ka **chakkar**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "SQL (RDBMS)",
+     "at": "SQL",
+     "points": [
+      {
+       "text": "Structured tables",
+       "at": "Structured"
+      },
+      {
+       "text": "Fixed schema design",
+       "at": "schema"
+      },
+      {
+       "text": "Strict ACID compliance",
+       "at": "ACID"
+      }
+     ]
+    },
+    "right": {
+     "label": "NoSQL",
+     "at": "NoSQL",
+     "points": [
+      {
+       "text": "Flexible JSON docs",
+       "at": "Flexible"
+      },
+      {
+       "text": "Dynamic schema flow",
+       "at": "Dynamic"
+      },
+      {
+       "text": "BASE model speed",
+       "at": "BASE"
+      }
+     ]
+    }
+   },
+   "cap": "SQL = Structured, fixed schema 🏛️ aur NoSQL = Flexible, schema-less ☁️ hai bro, jisse data management ekdum alag ho jata hai.",
+   "say": "SQL = Structured, fixed schema 🏛️ aur NoSQL = Flexible, schema-less ☁️ hai bro, jisse data management ekdum alag ho jata hai.",
+   "cues": [
+    {
+     "word": "Structured",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Flexible",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "fixed",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Data **dikhta** kaise hai",
+   "visual": {
+    "type": "code",
+    "file": "data.json",
+    "lines": [
+     {
+      "code": "-- SQL: | id | name | city |",
+      "at": "SQL"
+     },
+     {
+      "code": "-- NoSQL: {\"id\": 1, \"city\": \"Delhi\"}",
+      "at": "NoSQL"
+     }
+    ],
+    "output": "SQL uses tables, NoSQL uses JSON 📄",
+    "output_at": "uses"
+   },
+   "cap": "SQL uses tables, NoSQL uses JSON 📄 jisme har document alag ho sakta hai sach mein, aur rows ki koi strict limit nahi hoti.",
+   "say": "SQL uses tables, NoSQL uses JSON 📄 jisme har document alag ho sakta hai sach mein, aur rows ki koi strict limit nahi hoti.",
+   "cues": [
+    {
+     "word": "tables",
+     "do": "emoji",
+     "target": "tables"
+    },
+    {
+     "word": "JSON",
+     "do": "shake",
+     "target": "JSON"
+    },
+    {
+     "word": "NoSQL",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Scaling ka **funda**",
+   "visual": {
+    "type": "bars",
+    "unit": "x",
+    "bars": [
+     {
+      "label": "SQL",
+      "value": 80,
+      "at": "Vertical"
+     },
+     {
+      "label": "NoSQL",
+      "value": 100,
+      "at": "Horizontal"
+     }
+    ]
+   },
+   "cap": "SQL mein hota hai Vertical scaling, aur NoSQL mein Horizontal scaling 📈 ekdum best hai jab heavy traffic handle karna ho.",
+   "say": "SQL mein hota hai Vertical scaling, aur NoSQL mein Horizontal scaling 📈 ekdum best hai jab heavy traffic handle karna ho.",
+   "cues": [
+    {
+     "word": "Vertical",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Horizontal",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "ACID vs **BASE**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "SQL: ACID",
+      "at": "ACID"
+     },
+     {
+      "text": "NoSQL: BASE",
+      "at": "BASE"
+     },
+     {
+      "text": "Accuracy vs Speed",
+      "at": "Speed"
+     }
+    ]
+   },
+   "cap": "ACID (SQL) vs BASE (NoSQL) logic ⚖️ follow hota hai for strict accuracy versus speed, ensuring zero data mismatch.",
+   "say": "ACID (SQL) vs BASE (NoSQL) logic ⚖️ follow hota hai for strict accuracy versus speed, ensuring zero data mismatch.",
+   "cues": [
+    {
+     "word": "ACID",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "BASE",
+     "do": "flash",
+     "target": 2
+    },
+    {
+     "word": "(NoSQL)",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "GALAT",
+     "points": [
+      {
+       "text": "No SQL matlab query nahi",
+       "at": "matlab"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "SAHI",
+     "points": [
+      {
+       "text": "NoSQL = Not Only SQL",
+       "at": "Only"
+      }
+     ]
+    }
+   },
+   "cap": "Galti mat karo: NoSQL = Not Only SQL. Iska apna query style hota hai lowkey.",
+   "say": "Galti mat karo: NoSQL = Not Only SQL. Iska apna query style hota hai lowkey.",
+   "cues": [
+    {
+     "word": "Galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Only",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "NoSQL",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SQL = Structured, NoSQL = Flexible",
+      "at": "Structured"
+     },
+     {
+      "text": "Tables vs JSON documents",
+      "at": "Tables"
+     },
+     {
+      "text": "Vertical vs Horizontal scaling",
+      "at": "Vertical"
+     },
+     {
+      "text": "ACID versus BASE logic",
+      "at": "ACID"
+     }
+    ]
+   },
+   "cap": "SQL aur NoSQL ka farq ab crystal clear hai, full on scene sorted hai.",
+   "say": "SQL aur NoSQL ka farq ab crystal clear hai, full on scene sorted hai.",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "farq",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "crystal",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SQL architecture pehle rigid thi, ab NoSQL flexible kaise? Dekho 🧐\n\n✅ SQL = Structured, NoSQL = Flexible 🔄\n✅ SQL uses tables, NoSQL uses JSON 📄\n✅ SQL = Vertical, NoSQL = Horizontal scaling 📈\n✅ ACID (SQL) vs BASE (NoSQL) logic ⚖️\n\nSQL Series · Part 144\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nosql #database #coding #programming #webdev #interview #learnsql #mongodb #mysql #techreels #devlife #hindi #hinglish #softwareengineering #backend #fullstack #data #bigdata #schema #acid #base #scaling #tables #json #query #tech #computerscience #code #developer",
+ "beat_times": [
+  [
+   0.0,
+   3.8
+  ],
+  [
+   3.8,
+   10.17
+  ],
+  [
+   10.17,
+   19.26
+  ],
+  [
+   19.26,
+   25.74
+  ],
+  [
+   25.74,
+   32.78
+  ],
+  [
+   32.78,
+   38.18
+  ],
+  [
+   38.18,
+   41.95
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,380 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a 'query' walkthrough to break down the CTE structure and a 'demo' to show how rows are ranked and filtered chronologically. The 'ocean' theme fits the relational data flow.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Past date ki price nikaalna real interview trap hai 🪤",
+   "say": "Past date ki price nikaalna real interview trap hai 🪤",
+   "cues": [
+    {
+     "word": "price",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "real",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Rahul ka **Task**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "pid",
+     "price",
+     "p_date"
+    ],
+    "rows": [
+     [
+      "101",
+      "500",
+      "2024-05-01"
+     ],
+     [
+      "101",
+      "550",
+      "2024-05-10"
+     ],
+     [
+      "102",
+      "300",
+      "2024-05-15"
+     ],
+     [
+      "102",
+      "350",
+      "2024-05-20"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "price",
+     "15th",
+     "irrelevant"
+    ],
+    "highlight": [
+     3
+    ]
+   },
+   "cap": "Rahul ke prices table mein 15th May ki price dhoondhni hai. 20th May wala data literally irrelevant hai, usey filter out karna padega.",
+   "say": "Rahul ke prices table mein 15th May ki price dhoondhni hai. 20th May wala data literally irrelevant hai, usey filter out karna padega.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "IGNORE IT"
+    },
+    {
+     "word": "15th",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "price_finder.sql",
+    "lines": [
+     {
+      "code": "WITH rnk_prices AS (",
+      "at": "Pehle,",
+      "explain": "CTE banake logic saaf rakho"
+     },
+     {
+      "code": "SELECT *, RANK() OVER(",
+      "at": "Phir,",
+      "explain": "Window function se ranking lagao"
+     },
+     {
+      "code": "PARTITION BY pid ORDER BY p_date DESC)",
+      "at": "Uske",
+      "explain": "Product wise latest date top pe"
+     },
+     {
+      "code": "FROM prices WHERE p_date <= '2024-05-15')",
+      "at": "Phir,",
+      "explain": "Target date ke baad ka data uda do"
+     },
+     {
+      "code": "SELECT * FROM rnk_prices WHERE r = 1;",
+      "at": "Aakhir",
+      "explain": "Sirf winner row uthao"
+     }
+    ]
+   },
+   "cap": "Pehle, CTE banake logic saaf rakho. Phir, window function se ranking lagao. Uske baad, product wise latest date top pe. Phir, target date ke baad ka data uda do. Aakhir mein, sirf winner row uthao.",
+   "say": "Pehle, CTE banake logic saaf rakho. Phir, window function se ranking lagao. Uske baad, product wise latest date top pe. Phir, target date ke baad ka data uda do. Aakhir mein, sirf winner row uthao.",
+   "cues": [
+    {
+     "word": "function",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "date",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Query **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "rnk_prices",
+    "columns": [
+     "pid",
+     "p_date",
+     "r"
+    ],
+    "rows": [
+     [
+      "101",
+      "2024-05-10",
+      "1"
+     ],
+     [
+      "101",
+      "2024-05-01",
+      "2"
+     ],
+     [
+      "102",
+      "2024-05-15",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "10th",
+      "sql": "WHERE p_date <= '2024-05-15'",
+      "note": "101 ka latest"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "at": "winner",
+      "sql": "WHERE r = 1",
+      "note": "Rank 1 winners"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "discard."
+     }
+    ]
+   },
+   "cap": "101 ke do rows bache: 10th May rank 1 hai. 102 ki 15th May wali row winner hai, baaki sab lowkey discard.",
+   "say": "101 ke do rows bache: 10th May rank 1 hai. 102 ki 15th May wali row winner hai, baaki sab lowkey discard.",
+   "cues": [
+    {
+     "word": "winner",
+     "do": "flash"
+    },
+    {
+     "word": "lowkey",
+     "do": "kinetic",
+     "target": "BYE BYE"
+    },
+    {
+     "word": "rank",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "pid",
+     "price"
+    ],
+    "rows": [
+     [
+      "101",
+      "550"
+     ],
+     [
+      "102",
+      "300"
+     ]
+    ],
+    "row_at": [
+     "Rank",
+     "perfect"
+    ]
+   },
+   "cap": "Bas Rank 1 filter karo aur result ready! Har product ki perfect price mil gayi, scene ekdum sorted hai bro!",
+   "say": "Bas Rank 1 filter karo aur result ready! Har product ki perfect price mil gayi, scene ekdum sorted hai bro!",
+   "cues": [
+    {
+     "word": "ready",
+     "do": "emoji",
+     "target": "🎯"
+    },
+    {
+     "word": "sorted",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "result",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Ye **Galti** Mat Karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MAX(price)",
+     "at": "MAX",
+     "points": [
+      {
+       "text": "Wrong result",
+       "at": "gir"
+      }
+     ]
+    },
+    "right": {
+     "label": "RANK()",
+     "at": "Hamesha",
+     "points": [
+      {
+       "text": "Correct latest",
+       "at": "uthao"
+      }
+     ]
+    }
+   },
+   "cap": "MAX(price) mat nikaalna, price gir bhi sakta hai. Hamesha RANK se latest date wali row hi uthao.",
+   "say": "MAX(price) mat nikaalna, price gir bhi sakta hai. Hamesha RANK se latest date wali row hi uthao.",
+   "cues": [
+    {
+     "word": "gir",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sakta",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "latest",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Filter future dates",
+      "at": "Future"
+     },
+     {
+      "text": "Partition by Product",
+      "at": "Partition"
+     },
+     {
+      "text": "Pick Rank 1",
+      "at": "Rank"
+     }
+    ]
+   },
+   "cap": "Future filter, Partition aur Rank 1. Simple logic, full on accuracy!",
+   "say": "Future filter, Partition aur Rank 1. Simple logic, full on accuracy!",
+   "cues": [
+    {
+     "word": "accuracy",
+     "do": "kinetic",
+     "target": "100% NO CAP"
+    },
+    {
+     "word": "Partition",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Simple",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Past date ki price nikaalna real interview trap hai 🪤\n\n✅ Future data filter out karo\n✅ PARTITION BY product zaroori hai\n✅ RANK() se latest date pick karo\n✅ CTE use karo clean code ke liye\n\n💬 Comment karo: Agar ek hi din 2 prices ho, toh kya use karoge?\n\nSQL Series · Part 172\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #sqlqueries #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   2.86
+  ],
+  [
+   2.86,
+   10.36
+  ],
+  [
+   10.36,
+   20.73
+  ],
+  [
+   20.73,
+   27.76
+  ],
+  [
+   27.76,
+   33.63
+  ],
+  [
+   33.63,
+   39.08
+  ],
+  [
+   39.08,
+   42.83
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,423 @@
+{
+ "format": "BUILD-UP",
+ "hook_formula": "specificity",
+ "plan": "Build-up format suits this query walkthrough best because we reveal the clauses one by one and dry-run the result on real rows, keeping it crystal clear.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "teaser": {
+    "lines": [
+     "SELECT dt, MIN(dt)",
+     "OVER(PARTITION BY cust_id)"
+    ],
+    "result": "2024-01 | 2 | 0",
+    "bad": false
+   },
+   "cap": "New vs Old customers count karne ki ekdum sahi query dekho!",
+   "say": "New vs Old customers count karne ki ekdum sahi query dekho!",
+   "cues": [
+    {
+     "word": "sahi",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "customers",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "[[Orders]] table",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "cust_id",
+     "dt"
+    ],
+    "rows": [
+     [
+      "1",
+      "101",
+      "2024-01-05"
+     ],
+     [
+      "2",
+      "102",
+      "2024-01-10"
+     ],
+     [
+      "3",
+      "101",
+      "2024-02-15"
+     ],
+     [
+      "4",
+      "103",
+      "2024-02-20"
+     ]
+    ],
+    "row_at": [
+     "orders",
+     "table",
+     "mein",
+     "hai"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Orders table mein user 101 ne do baar order kiya, toh scene kya hai?",
+   "say": "Orders table mein user 101 ne do baar order kiya, toh scene kya hai?",
+   "cues": [
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kiya,",
+     "do": "emoji",
+     "target": "🛒"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "[[Query]] likhte hain",
+   "visual": {
+    "type": "query",
+    "file": "new_vs_old.sql",
+    "lines": [
+     {
+      "code": "SELECT LEFT(dt, 7) as mo,",
+      "at": "Pehle,",
+      "explain": "Pehle month extract karo reporting ke liye"
+     },
+     {
+      "code": "SUM(CASE WHEN dt = f_dt",
+      "at": "Phir,",
+      "explain": "New: current_date = first_date"
+     },
+     {
+      "code": "  THEN 1 ELSE 0 END) new,",
+      "at": "Uske",
+      "explain": "New count increment karo"
+     },
+     {
+      "code": "SUM(CASE WHEN dt > f_dt",
+      "at": "Phir,",
+      "explain": "Old: current_date > first_date"
+     },
+     {
+      "code": "  THEN 1 ELSE 0 END) old,",
+      "at": "Uske",
+      "explain": "Old count increment karo"
+     },
+     {
+      "code": "FROM (SELECT dt, MIN(dt)",
+      "at": "Phir,",
+      "explain": "History ke liye MIN() OVER best hai"
+     },
+     {
+      "code": "  OVER(PARTITION BY cust_id)",
+      "at": "Aur",
+      "explain": "Partition by se group nikalo"
+     },
+     {
+      "code": "  as f_dt FROM orders) t",
+      "at": "Aur",
+      "explain": "First date f_dt ban gayi"
+     },
+     {
+      "code": "GROUP BY 1;",
+      "at": "Aakhir",
+      "explain": "Aggregation ke liye CASE WHEN use karo"
+     }
+    ],
+    "output": "2024-01 | 2 | 0\n2024-02 | 1 | 1",
+    "output_at": "total"
+   },
+   "cap": "Pehle, month extract karo reporting ke liye. Phir, new: current_date = first_date. Uske baad, new count increment karo. Phir, old: current_date > first_date. Uske baad, old count increment karo. Phir, history ke liye MIN() OVER best hai. Aur partition by se group nikalo. Aur first date f_dt ban gayi. Aakhir mein, aggregation ke liye CASE WHEN use karo.",
+   "say": "Pehle, month extract karo reporting ke liye. Phir, new: current_date = first_date. Uske baad, new count increment karo. Phir, old: current_date > first_date. Uske baad, old count increment karo. Phir, history ke liye MIN() OVER best hai. Aur partition by se group nikalo. Aur first date f_dt ban gayi. Aakhir mein, aggregation ke liye CASE WHEN use karo.",
+   "cues": [
+    {
+     "word": "new",
+     "do": "flash",
+     "target": 2
+    },
+    {
+     "word": "baad,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "[[Dry run]] steps",
+   "visual": {
+    "type": "demo",
+    "name": "dry_run",
+    "columns": [
+     "cust",
+     "dt",
+     "f_dt",
+     "type"
+    ],
+    "rows": [
+     [
+      "101",
+      "01-05",
+      "01-05",
+      "New"
+     ],
+     [
+      "102",
+      "01-10",
+      "01-10",
+      "New"
+     ],
+     [
+      "101",
+      "02-15",
+      "01-05",
+      "Old"
+     ]
+    ],
+    "link": "⚡ DRY RUN",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "current_date = first_date",
+      "at": "current_date"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       2
+      ],
+      "sql": "current_date > first_date",
+      "at": "wahan"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀"
+     }
+    ]
+   },
+   "cap": "Jahan current_date = first_date ho wahan New, aur current_date > first_date ho toh Old mark karo! Ekdum simple, bro!",
+   "say": "Jahan current_date = first_date ho wahan New, aur current_date > first_date ho toh Old mark karo! Ekdum simple, bro!",
+   "cues": [
+    {
+     "word": "New,",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "Old",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "wahan",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final [[Result]]",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "mo",
+     "new",
+     "old"
+    ],
+    "rows": [
+     [
+      "2024-01",
+      "2",
+      "0"
+     ],
+     [
+      "2024-02",
+      "1",
+      "1"
+     ]
+    ],
+    "row_at": [
+     "output",
+     "milti"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Ye lo output! Jan mein 2 new users, aur Feb mein 1 new aur 1 old user mila!",
+   "say": "Ye lo output! Jan mein 2 new users, aur Feb mein 1 new aur 1 old user mila!",
+   "cues": [
+    {
+     "word": "output!",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "old",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common [[Galti]]",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "sirf",
+     "points": [
+      "Sirf COUNT",
+      "Bina history",
+      "Galat counts"
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "history",
+     "points": [
+      "MIN() OVER",
+      "Check history",
+      "Exact new/old"
+     ]
+    }
+   },
+   "cap": "Sirf simple COUNT se kaam nahi chalega, history ke liye MIN() window function zaroori hai! Full on clear!",
+   "say": "Sirf simple COUNT se kaam nahi chalega, history ke liye MIN() window function zaroori hai! Full on clear!",
+   "cues": [
+    {
+     "word": "zaroori",
+     "do": "emoji",
+     "target": "⚠️"
+    },
+    {
+     "word": "kaam",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "history",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick [[Recap]]",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "History ke liye MIN() OVER best hai",
+      "at": "history"
+     },
+     {
+      "text": "New: current_date = first_date",
+      "at": "new"
+     },
+     {
+      "text": "Old: current_date > first_date",
+      "at": "old"
+     },
+     {
+      "text": "Aggregation ke liye CASE WHEN",
+      "at": "case"
+     }
+    ]
+   },
+   "cap": "History ke liye MIN() OVER use karo, aur CASE WHEN se new old alag nikalo!",
+   "say": "History ke liye MIN() OVER use karo, aur CASE WHEN se new old alag nikalo!",
+   "cues": [
+    {
+     "word": "MIN()",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "nikalo!",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "OVER",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Monthly New vs Old customers count karne ka best SQL trick! 🆕\n\n✅ History ke liye MIN() OVER use karo\n✅ New: current_date = first_date\n✅ Old: current_date > first_date\n✅ Aggregation ke liye CASE WHEN use karo\n\n💬 Comment karo: Intersects?\n\nSQL Series · Part 194\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataanalytics #interviewtips #coding #learntocode",
+ "beat_times": [
+  [
+   0.0,
+   2.97
+  ],
+  [
+   2.97,
+   7.06
+  ],
+  [
+   7.06,
+   22.63
+  ],
+  [
+   22.63,
+   27.55
+  ],
+  [
+   27.55,
+   33.07
+  ],
+  [
+   33.07,
+   37.22
+  ],
+  [
+   37.22,
+   41.3
+  ]
+ ],
+ "voice": "gemini"
+}

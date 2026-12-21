@@ -1,0 +1,378 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a chat interaction to set up the interview scenario, followed by a query walkthrough of a table with both keys, and two demo beats to visually prove how NULLs behave differently in PK vs Unique.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Primary aur Unique dono duplicates block karte hain, toh farq kya hai? No cap!",
+   "say": "Interviewer ne poocha: Primary aur Unique dono duplicates block karte hain, toh farq kya hai? No cap!",
+   "cues": [
+    {
+     "word": "Unique",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "block",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "King vs **Rule**",
+   "visual": {
+    "type": "chat",
+    "name": "Priya",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Dono same lag rahe hain bro?",
+      "at": "Priya"
+     },
+     {
+      "side": "r",
+      "text": "Ek King hai, doosra sirf Rule! 👑",
+      "at": "King"
+     }
+    ]
+   },
+   "cap": "Priya ne poocha: Primary aur Unique mein farq kya hai? Simple bro! Ek table ka King hai, doosra sirf rule follow karta hai. Chalo table setup karke samajhte hain.",
+   "say": "Priya ne poocha: Primary aur Unique mein farq kya hai? Simple bro! Ek table ka King hai, doosra sirf rule follow karta hai. Chalo table setup karke samajhte hain.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "King",
+     "do": "kinetic",
+     "target": "KING 👑"
+    },
+    {
+     "word": "samajhte",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Keys ka **Setup**",
+   "visual": {
+    "type": "query",
+    "file": "setup.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE users (",
+      "at": "Query",
+      "explain": "Users table create kar rahe hain"
+     },
+     {
+      "code": "  id INT PRIMARY KEY,",
+      "at": "id",
+      "explain": "Identity: Unique aur NOT NULL"
+     },
+     {
+      "code": "  email VARCHAR(50) UNIQUE,",
+      "at": "email",
+      "explain": "Unique rule: Multiple allowed"
+     },
+     {
+      "code": "  phone VARCHAR(15) UNIQUE",
+      "at": "phone",
+      "explain": "Ek aur unique column"
+     },
+     {
+      "code": ");",
+      "at": "cap",
+      "explain": "Table structure ready hai"
+     }
+    ]
+   },
+   "cap": "Query dekho! `id` Primary Key hai aur `email` Unique. PK table ki identity hai, toh ye NOT NULL hona chahiye aur poore table mein sirf ek hi allowed hai, no cap!",
+   "say": "Query dekho! `id` Primary Key hai aur `email` Unique. PK table ki identity hai, toh ye NOT NULL hona chahiye aur poore table mein sirf ek hi allowed hai, no cap!",
+   "cues": [
+    {
+     "word": "id",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "NULL ka **Scene**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "email",
+     "status"
+    ],
+    "rows": [
+     [
+      "1",
+      "a@b.com",
+      "✅"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "NULL",
+       "c@d.com",
+       "❌ ERROR"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO users VALUES (NULL, ...);",
+      "note": "PK cannot be NULL!",
+      "at": "error"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "NULL",
+       "✅ OK"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO users VALUES (2, NULL);",
+      "note": "Unique allows NULL",
+      "at": "allow"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "allowed!"
+     }
+    ]
+   },
+   "cap": "Live demo! Rahul ne `id` mein NULL daala toh error aaya because PK khali nahi ho sakti. Par `email` mein NULL insert kiya toh SQL ne allow kar diya. Unique matlab NULL allowed! Ekdum simple, bro!",
+   "say": "Live demo! Rahul ne `id` mein NULL daala toh error aaya because PK khali nahi ho sakti. Par `email` mein NULL insert kiya toh SQL ne allow kar diya. Unique matlab NULL allowed! Ekdum simple, bro!",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "allow",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "demo",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Multiple **NULLs**?",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "email"
+    ],
+    "rows": [
+     [
+      "1",
+      "a@b.com"
+     ],
+     [
+      "2",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "3",
+       "NULL"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO users (id, email) VALUES (3, NULL);",
+      "note": "2nd NULL allowed!",
+      "at": "allowed"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       2
+      ],
+      "at": "maane"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "jaate!"
+     }
+    ]
+   },
+   "cap": "Unique columns multiple ho sakte hain. Plus, Unique key mein multiple NULLs allowed hain because SQL mein NULL = NULL unknown hota hai. Multiple NULLs duplicate nahi maane jaate!",
+   "say": "Unique columns multiple ho sakte hain. Plus, Unique key mein multiple NULLs allowed hain because SQL mein NULL = NULL unknown hota hai. Multiple NULLs duplicate nahi maane jaate!",
+   "cues": [
+    {
+     "word": "multiple",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unknown",
+     "do": "kinetic",
+     "target": "UNKNOWN ❓"
+    },
+    {
+     "word": "maane",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Myth ❌",
+     "at": "Galti",
+     "points": [
+      {
+       "text": "Only 1 NULL in Unique",
+       "at": "sochna"
+      }
+     ]
+    },
+    "right": {
+     "label": "Fact ✅",
+     "at": "Fact",
+     "points": [
+      {
+       "text": "Multiple NULLs allowed",
+       "at": "Standard"
+      }
+     ]
+    }
+   },
+   "cap": "Ye mat sochna ki Unique key mein sirf ek NULL allowed hai. Standard SQL multiple NULLs allow karta hai.",
+   "say": "Ye mat sochna ki Unique key mein sirf ek NULL allowed hai. Standard SQL multiple NULLs allow karta hai.",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Standard",
+     "do": "emoji",
+     "target": "🧠"
+    },
+    {
+     "word": "sirf",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Takeaway**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "PK: 1 per table + NOT NULL",
+      "at": "table"
+     },
+     {
+      "text": "Unique: Multiple + NULL OK",
+      "at": "Multiple"
+     },
+     {
+      "text": "Both block duplicates",
+      "at": "block"
+     }
+    ]
+   },
+   "cap": "Primary: 1 per table + NOT NULL. Unique: Multiple + NULL allowed. Dono duplicates block karte hain. Logic clear!",
+   "say": "Primary: 1 per table + NOT NULL. Unique: Multiple + NULL allowed. Dono duplicates block karte hain. Logic clear!",
+   "cues": [
+    {
+     "word": "Primary",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clear",
+     "do": "kinetic",
+     "target": "SORTED 💯"
+    },
+    {
+     "word": "Multiple",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Primary Key vs Unique Key: Farq kya hai? ⚖️\n\nInterview mein aksar log NULLs ke scene mein phans jaate hain. \n\n✅ Primary Key: Table ka identity, NOT NULL aur sirf ek.\n✅ Unique Key: NULL allow karta hai aur multiple ho sakte hain.\n✅ Pro Tip: Unique key mein multiple NULLs aa sakte hain kyunki NULL != NULL.\n\nSQL Series · Part 110\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #primarykey #uniquekey #sqltips #backend #coding #interviewprep #dbms #mysql #postgresql #sqlqueries #webdevelopment #techindia #hinglish #softwareengineer #datacleaning #sqlserver #dataanalytics #programming #coderlife #codingmemes #fullstack #internshiptips #techjobs #developer #queries #engineering #the30secdev #learnsql",
+ "beat_times": [
+  [
+   0.0,
+   3.86
+  ],
+  [
+   3.86,
+   11.66
+  ],
+  [
+   11.66,
+   20.46
+  ],
+  [
+   20.46,
+   30.0
+  ],
+  [
+   30.0,
+   38.21
+  ],
+  [
+   38.21,
+   43.02
+  ],
+  [
+   43.02,
+   49.17
+  ]
+ ],
+ "voice": "gemini"
+}

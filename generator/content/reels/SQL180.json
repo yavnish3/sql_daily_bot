@@ -1,0 +1,335 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a 'definition' start in b1 to explain constraints as security rules, followed by a 'query' walkthrough in b2 and a 'demo' in b3 to show them blocking bad data. b4 compares NOT NULL and DEFAULT for variety, while the galti beat corrects the myth that constraints are permanent after creation.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Tumhara data safe nahi hai bina SQL constraints ke! 🔒",
+   "say": "Tumhara data safe nahi hai bina SQL constraints ke! 🔒",
+   "cues": [
+    {
+     "word": "safe",
+     "do": "flash"
+    },
+    {
+     "word": "constraints",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Constraint **matlab**?",
+   "visual": {
+    "type": "define",
+    "term": "SQL Constraints",
+    "meaning": "Database column par rules taaki sirf valid data hi insert ho sake",
+    "at": "Constraints",
+    "meaning_at": "column"
+   },
+   "cap": "Constraints matlab column rules, taaki sirf valid data hi insert ho sake, isliye scene samjhati hoon, literally data security bro.",
+   "say": "Constraints matlab column rules, taaki sirf valid data hi insert ho sake, isliye scene samjhati hoon, literally data security bro.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "SECURITY 🛡️"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sirf",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Table mein **rules**",
+   "visual": {
+    "type": "query",
+    "file": "schema.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE users (",
+      "at": "Pehle,",
+      "explain": "Nayi users table banane ke liye"
+     },
+     {
+      "code": "  id INT PRIMARY KEY,",
+      "at": "Phir,",
+      "explain": "ID hamesha unique aur mandatory rakho"
+     },
+     {
+      "code": "  email VARCHAR UNIQUE,",
+      "at": "Uske",
+      "explain": "Duplicate email block karne ke liye"
+     },
+     {
+      "code": "  age INT CHECK (age >= 18)",
+      "at": "Phir,",
+      "explain": "Rule ki age limit verify karo"
+     },
+     {
+      "code": ");",
+      "at": "Aakhir",
+      "explain": "Query finish karke table banao"
+     }
+    ],
+    "output": "Table 'users' created with rules",
+    "output_at": "cap"
+   },
+   "cap": "Pehle, nayi users table banane ke liye. Phir, ID hamesha unique aur mandatory rakho. Uske baad, duplicate email block karne ke liye. Phir, rule ki age limit verify karo. Aakhir mein, query finish karke table banao.",
+   "say": "Pehle, nayi users table banane ke liye. Phir, ID hamesha unique aur mandatory rakho. Uske baad, duplicate email block karne ke liye. Phir, rule ki age limit verify karo. Aakhir mein, query finish karke table banao.",
+   "cues": [
+    {
+     "word": "unique",
+     "do": "flash"
+    },
+    {
+     "word": "mandatory",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Rule **demo**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "email",
+     "age"
+    ],
+    "rows": [
+     [
+      "1",
+      "rahul@x.com",
+      "20"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "amit@x.com",
+       "15"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO users VALUES (2, 'amit@x.com', 15);",
+      "note": "Age 15 is too low!",
+      "at": "insert"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "reject"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "safety!"
+     }
+    ]
+   },
+   "cap": "Amit ne jab 15 saal ki age insert karni chahi, toh CHECK constraint ne query reject kardi, full on safety!",
+   "say": "Amit ne jab 15 saal ki age insert karni chahi, toh CHECK constraint ne query reject kardi, full on safety!",
+   "cues": [
+    {
+     "word": "reject",
+     "do": "kinetic",
+     "target": "ERROR ⛔"
+    },
+    {
+     "word": "safety",
+     "do": "emoji",
+     "target": "🛡️"
+    },
+    {
+     "word": "karni",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Constraint **types**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "NOT NULL",
+     "at": "khali",
+     "points": [
+      {
+       "text": "No empty cells",
+       "at": "khali"
+      }
+     ]
+    },
+    "right": {
+     "label": "DEFAULT",
+     "at": "Default",
+     "points": [
+      {
+       "text": "Auto-fills value",
+       "at": "bhar"
+      }
+     ]
+    }
+   },
+   "cap": "NOT NULL khali cell block karta hai aur DEFAULT value khud bhar deta hai, scene ekdum chill hai.",
+   "say": "NOT NULL khali cell block karta hai aur DEFAULT value khud bhar deta hai, scene ekdum chill hai.",
+   "cues": [
+    {
+     "word": "block",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "khud",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** mat karna",
+   "visual": {
+    "type": "code",
+    "file": "alter.sql",
+    "lines": [
+     {
+      "code": "ALTER TABLE users",
+      "at": "ALTER"
+     },
+     {
+      "code": "ADD CONSTRAINT chk_age",
+      "at": "baad"
+     },
+     {
+      "code": "CHECK (age >= 18);",
+      "at": "sakte"
+     }
+    ]
+   },
+   "cap": "Sirf CREATE TABLE nahi, ALTER TABLE se baad mein bhi constraints add kar sakte hain, sach mein.",
+   "say": "Sirf CREATE TABLE nahi, ALTER TABLE se baad mein bhi constraints add kar sakte hain, sach mein.",
+   "cues": [
+    {
+     "word": "ALTER",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "kinetic",
+     "target": "TRUE FACT"
+    },
+    {
+     "word": "nahi,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Final** checklist",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Security Rules",
+      "at": "rules"
+     },
+     {
+      "text": "Data Integrity",
+      "at": "integrity"
+     },
+     {
+      "text": "Interview Ready",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "Constraints data integrity maintain karte hain. Interview mein rules aur security bol dena, scene sorted!",
+   "say": "Constraints data integrity maintain karte hain. Interview mein rules aur security bol dena, scene sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "integrity",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "maintain",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Tumhara data safe nahi hai bina SQL constraints ke! 🔒\n\n✅ Constraints = Data security rules\n✅ PK, Unique, Check, Not Null, Default\n✅ Maintain Data Integrity\n✅ ALTER TABLE se baad mein bhi add ho sakte hain\n\n💬 Comment karo: PRIMARY KEY null values allow karti hai? (Yes/No)\n\nSQL Series · Part 180\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #dataengineering #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.08
+  ],
+  [
+   3.08,
+   9.9
+  ],
+  [
+   9.9,
+   20.94
+  ],
+  [
+   20.94,
+   27.8
+  ],
+  [
+   27.8,
+   34.26
+  ],
+  [
+   34.26,
+   39.23
+  ],
+  [
+   39.23,
+   44.41
+  ]
+ ],
+ "voice": "gemini"
+}

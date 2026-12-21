@@ -1,0 +1,348 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the Interviewer format to pit CTE against Temp Table. Visuals will transition from a 'define' card for scope to 'query' walkthroughs with detailed clause explanations, ending with a 'demo' to show the classic mistake of CTE scope.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne Amit se poocha: CTE aur Temp Table mein kya difference hai? 👀",
+   "say": "Interviewer ne Amit se poocha: CTE aur Temp Table mein kya difference hai? 👀",
+   "cues": [
+    {
+     "word": "poocha:",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "Table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Scope ka **Khel**",
+   "visual": {
+    "type": "define",
+    "term": "Scope Difference",
+    "meaning": "CTE sirf ek query ka guest hai, Temp Table poore session ka saathi",
+    "at": "CTE",
+    "meaning_at": "ek"
+   },
+   "cap": "CTE matlab ek temporary result jo sirf usi query ke liye zinda rehta hai, bro. Iska scope ekdum short hai. Wahi Temp Table poore session tak chalta hai, literally connection close hone tak. Ye scope ka hi saara scene hai, no cap!",
+   "say": "CTE matlab ek temporary result jo sirf usi query ke liye zinda rehta hai, bro. Iska scope ekdum short hai. Wahi Temp Table poore session tak chalta hai, literally connection close hone tak. Ye scope ka hi saara scene hai, no cap!",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "SESSION 🕒"
+    },
+    {
+     "word": "scene",
+     "do": "emoji",
+     "target": "✨"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Method A: **CTE**",
+   "visual": {
+    "type": "query",
+    "file": "cte_demo.sql",
+    "lines": [
+     {
+      "code": "WITH sasta AS (",
+      "at": "Priya",
+      "explain": "Result set ko temporary naam do"
+     },
+     {
+      "code": "  SELECT * FROM orders",
+      "at": "filter",
+      "explain": "Main table se columns uthao"
+     },
+     {
+      "code": "  WHERE price < 20",
+      "at": "vibe",
+      "explain": "Sirf sasta data filter karo"
+     },
+     {
+      "code": ") SELECT * FROM sasta;",
+      "at": "memory",
+      "explain": "Turant result display karke khatam"
+     }
+    ],
+    "output": "ID: 101 | ITEM: Chai | PRICE: 15",
+    "output_at": "memory"
+   },
+   "cap": "Priya ne CTE try kiya. WITH clause se logic define kiya aur SELECT se result nikala. Scene ye hai ki query execute hote hi memory clear ho jayegi, full on temporary vibe hai, sach mein! Isse code ekdum clean dikhta hai.",
+   "say": "Priya ne CTE try kiya. WITH clause se logic define kiya aur SELECT se result nikala. Scene ye hai ki query execute hote hi memory clear ho jayegi, full on temporary vibe hai, sach mein! Isse code ekdum clean dikhta hai.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "memory",
+     "do": "kinetic",
+     "target": "GAYAB 💨"
+    },
+    {
+     "word": "vibe",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Method B: **Temp Table**",
+   "visual": {
+    "type": "query",
+    "file": "temp_table.sql",
+    "lines": [
+     {
+      "code": "CREATE TEMPORARY TABLE t_s AS",
+      "at": "Table",
+      "explain": "Physical temporary storage table banao"
+     },
+     {
+      "code": "SELECT * FROM orders",
+      "at": "store",
+      "explain": "Source table se data select"
+     },
+     {
+      "code": "WHERE price < 20;",
+      "at": "indexes",
+      "explain": "Filtered rows table mein bharo"
+     },
+     {
+      "code": "SELECT * FROM t_s;",
+      "at": "zinda",
+      "explain": "Jab tak session hai chalao"
+     }
+    ],
+    "output": "ID: 101 | ITEM: Chai | PRICE: 15",
+    "output_at": "zinda"
+   },
+   "cap": "Ab Temp Table dekho. CREATE TEMPORARY TABLE likh kar data physically store kiya. Isme hum indexes bhi add kar sakte hain speed ke liye. Ye session end tak zinda rahega, full on persistent scene hai, bar-bar reuse karo chill hoke!",
+   "say": "Ab Temp Table dekho. CREATE TEMPORARY TABLE likh kar data physically store kiya. Isme hum indexes bhi add kar sakte hain speed ke liye. Ye session end tak zinda rahega, full on persistent scene hai, bar-bar reuse karo chill hoke!",
+   "cues": [
+    {
+     "word": "indexes",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "zinda",
+     "do": "kinetic",
+     "target": "PERSISTENT 🧱"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "🤙"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Kab **Kya** Karein?",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "CTE 📄",
+     "at": "sundar",
+     "points": [
+      {
+       "text": "Readability king",
+       "at": "logic"
+      },
+      {
+       "text": "Recursion support",
+       "at": "recursion"
+      }
+     ]
+    },
+    "right": {
+     "label": "Temp Table 🗄️",
+     "at": "massive",
+     "points": [
+      {
+       "text": "Supports Indexes",
+       "at": "indexing"
+      },
+      {
+       "text": "Multi-query use",
+       "at": "heavy"
+      }
+     ]
+    }
+   },
+   "cap": "Simple logic ya recursion ke liye CTE best hai, code sundar lagta hai. Par massive data ya multi-step heavy processing ke liye Temp Table use karo kyunki wahan indexing ka support milta hai. Dono ka use case ekdum alag hai!",
+   "say": "Simple logic ya recursion ke liye CTE best hai, code sundar lagta hai. Par massive data ya multi-step heavy processing ke liye Temp Table use karo kyunki wahan indexing ka support milta hai. Dono ka use case ekdum alag hai!",
+   "cues": [
+    {
+     "word": "recursion",
+     "do": "flash"
+    },
+    {
+     "word": "massive",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sundar",
+     "do": "emoji",
+     "target": "✨"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "ID",
+     "ITEM",
+     "PRICE"
+    ],
+    "rows": [
+     [
+      "101",
+      "Chai",
+      "15"
+     ],
+     [
+      "102",
+      "Poha",
+      "30"
+     ]
+    ],
+    "link": "🚫 ERROR",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "WITH sasta AS (...)",
+      "note": "Query 1: Sahi chala ✅",
+      "at": "karna"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "SELECT * FROM sasta;",
+      "note": "Query 2: CTE not found! ❌",
+      "at": "khatam"
+     }
+    ]
+   },
+   "cap": "Sabse badi galti: CTE ko doosri query mein call karna. Query khatam toh memory se CTE bhi khatam, dobara nahi milega! Interview mein ye galti mat karna, scene kharab ho jayega 💀.",
+   "say": "Sabse badi galti: CTE ko doosri query mein call karna. Query khatam toh memory se CTE bhi khatam, dobara nahi milega! Interview mein ye galti mat karna, scene kharab ho jayega 💀.",
+   "cues": [
+    {
+     "word": "galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "khatam",
+     "do": "kinetic",
+     "target": "404 ERROR"
+    },
+    {
+     "word": "call",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The **Answer**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CTE: Single Query Scope",
+      "at": "query"
+     },
+     {
+      "text": "Temp: Full Session Scope",
+      "at": "session"
+     },
+     {
+      "text": "Recursion? Always CTE",
+      "at": "Recursion"
+     },
+     {
+      "text": "Indexing? Temp Table",
+      "at": "Indexing"
+     }
+    ]
+   },
+   "cap": "CTE query-bound hai, Temp Table session-bound. Recursion ke liye CTE, heavy indexing ke liye Temp Table. Short-lived vs Long-lived ka khel hai. Done scene!",
+   "say": "CTE query-bound hai, Temp Table session-bound. Recursion ke liye CTE, heavy indexing ke liye Temp Table. Short-lived vs Long-lived ka khel hai. Done scene!",
+   "cues": [
+    {
+     "word": "Recursion",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "flash"
+    },
+    {
+     "word": "Temp",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "CTE ya Temp Table? Confused mat ho 📄 vs 🗄️\n\nInterviewer ka favourite sawaal solve kar diya! \n\n✅ CTE = Short-lived, query level scope\n✅ Temp Table = Long-lived, session level scope\n✅ Recursion ke liye CTE king hai 👑\n✅ Indexing chahiye toh Temp Table use karo\n\nSQL Series · Part 163\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #dataanalytics #backend #interviewtips #coding #programming #mysql #postgresql #sqlserver #the30secdev #hinglish #techindia #genzcoding #dbms",
+ "beat_times": [
+  [
+   0.0,
+   4.56
+  ],
+  [
+   4.56,
+   14.77
+  ],
+  [
+   14.77,
+   27.88
+  ],
+  [
+   27.88,
+   37.97
+  ],
+  [
+   37.97,
+   49.27
+  ],
+  [
+   49.27,
+   59.54
+  ],
+  [
+   59.54,
+   66.25
+  ]
+ ],
+ "voice": "gemini"
+}

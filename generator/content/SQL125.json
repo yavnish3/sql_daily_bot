@@ -1,0 +1,129 @@
+{
+ "id": "SQL125",
+ "part": 125,
+ "module": "Modify Data",
+ "topic": "DELETE with JOIN",
+ "next": "Project Deadlines",
+ "hook": "Delete rows using [[JOIN]]? 🧹",
+ "cover_sticker": "🗑️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "DELETE with [[JOIN]]",
+   "sticker": "🤝",
+   "points": [
+    "Doosri table ke basis par **delete**",
+    "Condition doosri table mein chhupi hai",
+    "Sirf **target table** se rows jayengi"
+   ],
+   "note": "Bole toh: Bina order wale customers ka data saaf karna 🧹",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj"
+    ],
+    [
+     "2",
+     "Simran"
+    ],
+    [
+     "3",
+     "Bunny"
+    ]
+   ],
+   "note": "Orders table mein ID 2 (Simran) missing hai. 📉",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Magic]] Query",
+   "sticker": "💻",
+   "file": "cleanup.sql",
+   "code": "DELETE u\nFROM users u\nLEFT JOIN orders o\n  ON u.id = o.user_id\nWHERE o.user_id IS NULL;",
+   "note": "MySQL syntax: Alias 'u' ko DELETE ke baad likhna zaroori hai 🎯",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**DELETE u**: Users table se hatana hai",
+    "**LEFT JOIN**: Dono tables ko joda",
+    "**WHERE IS NULL**: Jinka koi order nahi"
+   ],
+   "note": "Isse sirf target table ke records jayenge, JOINed table safe rahegi 🛡️",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "The [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj"
+    ],
+    [
+     "3",
+     "Bunny"
+    ]
+   ],
+   "note": "Simran ki row delete ho gayi kyunki usne order nahi kiya tha. 💁‍♂️",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "MySQL vs [[Postgres]]",
+   "left": {
+    "label": "MySQL 🐬",
+    "points": [
+     "DELETE u FROM users u",
+     "Standard JOIN use",
+     "Alias mandatory hai"
+    ]
+   },
+   "right": {
+    "label": "Postgres 🐘",
+    "points": [
+     "DELETE FROM users u",
+     "USING orders o",
+     "WHERE u.id = o.id"
+    ]
+   },
+   "note": "Postgres mein 'USING' keyword ka khel hai, logic same hai ✨",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "DELETE FROM users JOIN orders ON ...",
+   "right": "DELETE u FROM users u JOIN orders o ON ...",
+   "why": "MySQL ko batana padega ki 'u' (users) table se delete karna hai, warna confuse ho jayega! 🎯"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "DELETE + JOIN = Cross table cleanup",
+    "MySQL: Alias DELETE ke turant baad",
+    "Postgres: USING keyword ka istemal",
+    "Practice: Pehle SELECT chala kar dekho"
+   ]
+  }
+ ],
+ "caption": "Delete rows using [[JOIN]]? 🧹\n\nIs post mein:\n✅ Doosri table se link karke delete\n✅ MySQL vs Postgres syntax\n✅ LEFT JOIN + NULL filter\n✅ Full query breakdown\n\nSQL Series · Part 125\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqldelete #sqltips #learnsql #sqlinhindi #database #mysql #postgresql #dataanalytics #codinglife #backend #sqlqueries #interviewprep #dbms #sqlforbeginners #the30secdev #databasemanagement #programmer #softwareengineer #dataengineer #datascience #itjobs #sqlinterview #coding #webdevelopment #techhindi #sqlcommands #joins #datacleaning",
+ "revisit_of": null
+}

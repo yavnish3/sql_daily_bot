@@ -1,0 +1,386 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a real-world story of a 4-person team to show how an outlier (Pooja's salary) breaks Average but not Median. I'll use a 'query' walkthrough to explain the CTE logic and a 'demo' to show how the Even/Odd math works visually on the ranks.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Interviewer ne poocha: Average vs Median salary mein kya difference hai? Bro, ye literal trap hai!",
+   "cap": "Interviewer ne poocha: Average vs Median salary mein kya difference hai? Bro, ye literal trap hai!",
+   "cues": [
+    {
+     "word": "Average",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Median ka **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Salary"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "40000"
+     ],
+     [
+      "Neha",
+      "50000"
+     ],
+     [
+      "Raj",
+      "60000"
+     ],
+     [
+      "Pooja",
+      "90000"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Neha",
+     "Raj",
+     "Pooja"
+    ],
+    "highlight": [
+     1,
+     2
+    ]
+   },
+   "say": "Scene kya hai, samjhati hoon. Amit, Neha, Raj aur Pooja ki salaries dekho. Average toh sum by count hai, par Median matlab sorted data ki middle value jo outliers se nahi darti, sach mein!",
+   "cap": "Scene kya hai, samjhati hoon. Amit, Neha, Raj aur Pooja ki salaries dekho. Average toh sum by count hai, par Median matlab sorted data ki middle value jo outliers se nahi darti, sach mein!",
+   "cues": [
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "middle",
+     "do": "kinetic",
+     "target": "MIDDLE 📍"
+    },
+    {
+     "word": "outliers",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "median.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (",
+      "at": "Pehle,",
+      "explain": "Temporary table define karo"
+     },
+     {
+      "code": "SELECT salary,",
+      "at": "Phir,",
+      "explain": "Salaries fetch karne ke liye"
+     },
+     {
+      "code": "ROW_NUMBER() OVER(ORDER BY salary) r,",
+      "at": "Uske",
+      "explain": "Sort karke unique rank do"
+     },
+     {
+      "code": "COUNT(*) OVER() c FROM employees)",
+      "at": "Phir,",
+      "explain": "Total count bhi nikaal lo"
+     },
+     {
+      "code": "SELECT AVG(salary) FROM cte",
+      "at": "Uske",
+      "explain": "Filtered rows ka mean lo"
+     },
+     {
+      "code": "WHERE r BETWEEN c/2.0 AND c/2.0+1;",
+      "at": "Aakhir",
+      "explain": "Middle rows capture logic"
+     }
+    ],
+    "output": "median: 55000",
+    "output_at": "logic"
+   },
+   "say": "Pehle, temporary table define karo. Phir, salaries fetch karne ke liye. Uske baad, sort karke unique rank do. Phir, total count bhi nikaal lo. Uske baad, filtered rows ka mean lo. Aakhir mein, middle rows capture logic.",
+   "cap": "Pehle, temporary table define karo. Phir, salaries fetch karne ke liye. Uske baad, sort karke unique rank do. Phir, total count bhi nikaal lo. Uske baad, filtered rows ka mean lo. Aakhir mein, middle rows capture logic.",
+   "cues": [
+    {
+     "word": "sort",
+     "do": "flash"
+    },
+    {
+     "word": "middle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "liye.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Even/Odd **Logic**",
+   "visual": {
+    "type": "demo",
+    "name": "calc",
+    "columns": [
+     "Rank",
+     "Salary",
+     "Count"
+    ],
+    "rows": [
+     [
+      "1",
+      "40k",
+      "4"
+     ],
+     [
+      "2",
+      "50k",
+      "4"
+     ],
+     [
+      "3",
+      "60k",
+      "4"
+     ],
+     [
+      "4",
+      "90k",
+      "4"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       2
+      ],
+      "sql": "WHERE r BETWEEN 2.0 AND 3.0",
+      "note": "Middle rows found",
+      "at": "middle"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       1,
+       2
+      ],
+      "sql": "AVG(50k, 60k)",
+      "note": "Median = 55000",
+      "at": "average"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "values"
+     }
+    ]
+   },
+   "say": "Demo dekho! 4 rows hain toh rank 2 aur 3 middle hain. Query inka average legi. Even count mein do middle values ka average hi median hota hai, chill scene hai!",
+   "cap": "Demo dekho! 4 rows hain toh rank 2 aur 3 middle hain. Query inka average legi. Even count mein do middle values ka average hi median hota hai, chill scene hai!",
+   "cues": [
+    {
+     "word": "Demo",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "average",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Median vs **Average**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Average",
+     "at": "Average",
+     "points": [
+      {
+       "text": "Outliers se hilta hai",
+       "at": "hilta"
+      },
+      {
+       "text": "Result: 60000",
+       "at": "pagal"
+      }
+     ]
+    },
+    "right": {
+     "label": "Median",
+     "at": "Median",
+     "points": [
+      {
+       "text": "Outliers se chill",
+       "at": "wahi"
+      },
+      {
+       "text": "Result: 55000",
+       "at": "picture"
+      }
+     ]
+    }
+   },
+   "say": "Agar Pooja 10 Crore kamaye, Average pagal ho jayega par Median wahi rahega. Median asli picture dikhata hai kyunki middle value change nahi hoti, literally!",
+   "cap": "Agar Pooja 10 Crore kamaye, Average pagal ho jayega par Median wahi rahega. Median asli picture dikhata hai kyunki middle value change nahi hoti, literally!",
+   "cues": [
+    {
+     "word": "10",
+     "do": "kinetic",
+     "target": "10 CRORE!! 💸"
+    },
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "jayega",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "SELECT AVG(salary) FROM employees;",
+      "at": "AVG"
+     }
+    ],
+    "output": "Wrong: This is Mean, not Median!",
+    "output_at": "mistake"
+   },
+   "say": "Interviewer ke saamne sirf AVG mat likhna. Median ke liye sorting aur window functions compulsory hain, literal mistake!",
+   "cap": "Interviewer ke saamne sirf AVG mat likhna. Median ke liye sorting aur window functions compulsory hain, literal mistake!",
+   "cues": [
+    {
+     "word": "AVG",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "mistake",
+     "do": "flash"
+    },
+    {
+     "word": "likhna.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Recap **Cheat Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Median = sorted middle",
+      "at": "Median"
+     },
+     {
+      "text": "CTE + ROW_NUMBER best",
+      "at": "best"
+     },
+     {
+      "text": "Immune to Outliers",
+      "at": "Outliers"
+     }
+    ]
+   },
+   "say": "Median sorted middle value hai jo outliers se nahi hilti. Ye logic interviewer ko full on impress kar dega!",
+   "cap": "Median sorted middle value hai jo outliers se nahi hilti. Ye logic interviewer ko full on impress kar dega!",
+   "cues": [
+    {
+     "word": "impress",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "value",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Median Salary? AVG se kaam nahi chalega bro 💀\n\nInterviewer ka favorite trap! 🏆\n✅ Median = Sorted data ki middle value\n✅ Outliers (crazy high salaries) se Median ko farq nahi padta\n✅ CTE + ROW_NUMBER() handle karta hai Even aur Odd rows dono\n\nSQL Series · Part 111\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #median #datascience #analytics #interviewtips #sqlqueries #backend #coding #hinglish #softwareengineer #dataanalysis #mysql #postgresql #windowfunctions #learnsql #techtips #programming #dbms #interviewprep #desicreator #codinglife #techindia #developer #sqlserver #data #outliers #statistics #bigdata #engineering",
+ "beat_times": [
+  [
+   0.0,
+   4.43
+  ],
+  [
+   4.43,
+   15.62
+  ],
+  [
+   15.62,
+   26.66
+  ],
+  [
+   26.66,
+   36.76
+  ],
+  [
+   36.76,
+   43.62
+  ],
+  [
+   43.62,
+   49.73
+  ],
+  [
+   49.73,
+   54.88
+  ]
+ ],
+ "voice": "gemini"
+}

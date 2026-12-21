@@ -1,0 +1,147 @@
+{
+ "id": "SQL166",
+ "part": 166,
+ "module": "Interview Prep",
+ "topic": "Request Accept Rate",
+ "next": "Top Category per Month",
+ "hook": "LinkedIn wala [[Accept Rate]] query?",
+ "cover_sticker": "📈",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Accept Rate]]",
+   "sticker": "❓",
+   "points": [
+    "Friend requests ka **acceptance rate** nikalo.",
+    "Socho: 1. Kitni unique requests bheji?",
+    "2. Kitni requests accept hui?",
+    "3. Dono ko divide karke **ROUND** karo."
+   ],
+   "note": "Formula: (Unique Accepts / Unique Requests). Simple funda hai!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📊",
+   "columns": [
+    "TABLE",
+    "SENDER",
+    "RECEIVER"
+   ],
+   "rows": [
+    [
+     "Requests",
+     "101",
+     "102"
+    ],
+    [
+     "Requests",
+     "101",
+     "103"
+    ],
+    [
+     "Requests",
+     "104",
+     "105"
+    ],
+    [
+     "Accepted",
+     "101",
+     "102"
+    ]
+   ],
+   "note": "101 ne 2 bheji, 104 ne 1. Par accept sirf (101-102) wali hui.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Final]] Query",
+   "sticker": "💻",
+   "file": "accept_rate.sql",
+   "code": "SELECT ROUND(IFNULL(\n  (SELECT COUNT(DISTINCT \n   requester_id, accepter_id) \n   FROM accepted) /\n  (SELECT COUNT(DISTINCT \n   sender_id, send_to_id) \n   FROM requests), \n0), 2) AS rate;",
+   "note": "MySQL mein **IFNULL**, Postgres mein **COALESCE** use karein.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Code [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**COUNT(DISTINCT)**: 101 ne 102 ko 2 baar bheja toh bhi 1 ginega.",
+    "**Subqueries**: Alag tables se counts nikaale (1 accept / 3 total).",
+    "**IFNULL**: Agar 0 requests hain toh error nahi, 0 dikhayega."
+   ],
+   "note": "Humare example mein: 1 accepted / 3 sent = 0.33",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Logic ka [[Dry Run]]",
+   "sticker": "🧪",
+   "columns": [
+    "METRIC",
+    "COUNT",
+    "REASON"
+   ],
+   "rows": [
+    [
+     "Unique Req",
+     "3",
+     "(101,102), (101,103), (104,105)"
+    ],
+    [
+     "Unique Acc",
+     "1",
+     "Sirf (101,102) match hua"
+    ],
+    [
+     "Calculation",
+     "1 / 3",
+     "Result: 0.333..."
+    ]
+   ],
+   "note": "DISTINCT ne duplicates hataye, tabhi sahi rate mila.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "rate"
+   ],
+   "rows": [
+    [
+     "0.33"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar 0 requests ho toh output kya aayega?",
+    "a": "**IFNULL** ki wajah se result **0.00** aayega, warna division by zero error ho sakta tha."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT COUNT(*) FROM accepted / COUNT(*) FROM requests",
+   "right": "COUNT(DISTINCT sender_id, send_to_id) use karo",
+   "why": "Agar ek user ne same bande ko galti se 2 baar request bhej di, toh simple COUNT rate bigad dega. 🚫"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Accept Rate = **Unique Accepts / Total Requests**",
+    "**COUNT(DISTINCT)** se duplicates handle karo",
+    "**IFNULL** lagao division error se bachne ke liye",
+    "**ROUND** se result ko clean (0.00) format do"
+   ]
+  }
+ ],
+ "caption": "LinkedIn/Facebook wala Accept Rate query! 📈\n\nIs post mein:\n✅ Interview question: Request Accept Rate\n✅ COUNT(DISTINCT) ka sahi use\n✅ Subqueries se calculation kaise karein\n✅ Division by zero error se bachne ka tarika\n\n💬 Comment karo: Is query mein DISTINCT hatane se rate badhega ya kam hoga?\n\nSQL Series · Part 166\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalytics #sqltips #learnsql #sqlinhindi #coding #database #mysql #postgresql",
+ "interview": true,
+ "qtype": "query"
+}

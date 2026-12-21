@@ -1,0 +1,124 @@
+{
+ "id": "SQL144",
+ "part": 144,
+ "module": "Database Design",
+ "topic": "SQL vs NoSQL",
+ "revisit_of": null,
+ "next": "OLTP vs OLAP",
+ "hook": "SQL ya NoSQL? [[Confuse]] mat ho bhai",
+ "cover_sticker": "⚔️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Dono mein [[farq]] kya hai?",
+   "sticker": "🧐",
+   "points": [
+    "SQL = Structured, fixed schema 🏛️",
+    "NoSQL = Flexible, schema-less ☁️",
+    "SQL mein **tables**, NoSQL mein **JSON**"
+   ],
+   "note": "Bole toh: Fixed Thali (SQL) vs Unlimited Buffet (NoSQL) 🍱",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "compare",
+   "title": "Schema ka [[chakkar]]",
+   "left": {
+    "label": "SQL (RDBMS)",
+    "points": [
+     "Pre-defined schema",
+     "Rows aur Columns",
+     "Relational data"
+    ]
+   },
+   "right": {
+    "label": "NoSQL",
+    "points": [
+     "Dynamic schema",
+     "Documents/Key-value",
+     "Unstructured data"
+    ]
+   },
+   "note": "SQL mein columns pehle se fixed hote hain 📌",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Data [[dikhta]] kaise hai?",
+   "sticker": "📄",
+   "file": "sql_vs_nosql.txt",
+   "code": "-- SQL (Table)\n| id | name | city |\n| 1  | Dev  | Delhi |\n\n-- NoSQL (JSON Document)\n{\n  \"id\": 1,\n  \"name\": \"Dev\",\n  \"city\": \"Delhi\",\n  \"tags\": [\"SQL\", \"Dev\"]\n}",
+   "note": "NoSQL mein har row (document) alag ho sakti hai ⚡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Scaling ka [[funda]]",
+   "sticker": "📈",
+   "points": [
+    "SQL: **Vertical** (Bada server)",
+    "NoSQL: **Horizontal** (Zyada servers)",
+    "NoSQL distributed data ke liye best 🌍"
+   ],
+   "note": "SQL = Ek bada haathi, NoSQL = Bahut saare ghode 🐎",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Kahan [[kaunsa]] use karein?",
+   "sticker": "🎯",
+   "columns": [
+    "Feature",
+    "SQL (MySQL)",
+    "NoSQL (Mongo)"
+   ],
+   "rows": [
+    [
+     "ACID",
+     "Kattar ✅",
+     "Thoda loose"
+    ],
+    [
+     "Joins",
+     "Makkhan 🧈",
+     "Mushkil"
+    ],
+    [
+     "App",
+     "Banking/ERP",
+     "Social/Feeds"
+    ]
+   ],
+   "note": "Bank transaction? SQL. Instagram feed? NoSQL. 🏦",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "ACID vs [[BASE]]",
+   "sticker": "⚖️",
+   "points": [
+    "SQL follow karta hai **ACID** rules",
+    "NoSQL follow karta hai **BASE**",
+    "SQL = Accuracy, NoSQL = Speed/Scalability ⚡"
+   ],
+   "note": "SQL kabhi data galat nahi hone dega, guarantee hai! ✅",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "NoSQL ka matlab hai 'No SQL' - isme query nahi chalti",
+   "right": "NoSQL = Not Only SQL. Iska apna query style hota hai",
+   "why": "Modern NoSQL (jaise MongoDB) ke apne powerful query drivers hote hain 🛠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "SQL = Structured, NoSQL = Flexible 🔄",
+    "SQL uses tables, NoSQL uses JSON 📄",
+    "SQL = Vertical, NoSQL = Horizontal scaling 📈",
+    "ACID (SQL) vs BASE (NoSQL) logic ⚖️"
+   ]
+  }
+ ],
+ "caption": "SQL ya NoSQL? Confuse mat ho bhai ⚔️\n\nIs post mein:\n✅ SQL vs NoSQL ka main difference\n✅ Schema aur Data format\n✅ Vertical vs Horizontal Scaling\n✅ ACID vs BASE properties\n✅ Kaunsa kab use karein\n\nSQL Series · Part 144\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nosql #mongodb #mysql #database #postgresql #dbms #backend #coding #sqlinhindi #learnsql #dataanalyst #datascience #programming #softwareengineer #bigdata #techhindi #sqlqueries #fullstack #webdevelopment #datadesign #systemdesign #acidproperties #scalability #json #developer #databasemanagement #interviewprep #dataengineering #the30secdev"
+}

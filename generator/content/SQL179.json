@@ -1,0 +1,184 @@
+{
+ "id": "SQL179",
+ "part": 179,
+ "module": "Interview Prep",
+ "topic": "Exchange Seats",
+ "next": "Types of Constraints",
+ "revisit_of": null,
+ "hook": "Adjacent seats [[swap]] karo: Logic samjho",
+ "cover_sticker": "💺",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Exchange Seats]]",
+   "sticker": "🤔",
+   "points": [
+    "Adjacent students ke **naam swap** karo",
+    "1st with 2nd, 3rd with 4th... 🔄",
+    "Agar aakhri seat **odd** hai, no swap",
+    "Result **ID order** mein chahiye"
+   ],
+   "note": "Bole toh: Amit 1 pe hai aur Priya 2 pe, toh Priya 1 pe aa jaye.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample Table: [[seats]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "student"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit"
+    ],
+    [
+     "2",
+     "Priya"
+    ],
+    [
+     "3",
+     "Raj"
+    ],
+    [
+     "4",
+     "Simran"
+    ],
+    [
+     "5",
+     "Vijay"
+    ]
+   ],
+   "note": "Humein id 1 aur 2 ke naam swap karne hain, 3 aur 4 ke bhi.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Logic in [[SQL]]",
+   "sticker": "💻",
+   "file": "swap_seats.sql",
+   "code": "SELECT id,\n  CASE\n    WHEN id % 2 = 1 \n      AND id = (SELECT MAX(id) FROM seats)\n      THEN student\n    WHEN id % 2 = 1 \n      THEN LEAD(student) OVER(ORDER BY id)\n    ELSE LAG(student) OVER(ORDER BY id)\n  END AS student\nFROM seats;",
+   "note": "LEAD aur LAG ka perfect combination hai ye query.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Clause [[Breakdown]]",
+   "sticker": "🛠️",
+   "points": [
+    "**MAX(id)**: 5 (last odd) ke liye same naam rakho",
+    "**id % 2 = 1**: Odd row (1,3) → agli row (LEAD)",
+    "**ELSE**: Even row (2,4) → pichli row (LAG)",
+    "**OVER**: ID ke sequence mein check karo"
+   ],
+   "note": "ID 1 (odd) ko 2 ka naam milega, aur 2 (even) ko 1 ka.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Logic ka [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "id",
+    "LEAD",
+    "LAG",
+    "Final"
+   ],
+   "rows": [
+    [
+     "1",
+     "Priya",
+     "NULL",
+     "Priya"
+    ],
+    [
+     "2",
+     "Raj",
+     "Amit",
+     "Amit"
+    ],
+    [
+     "3",
+     "Simran",
+     "Priya",
+     "Simran"
+    ],
+    [
+     "4",
+     "Vijay",
+     "Raj",
+     "Raj"
+    ],
+    [
+     "5",
+     "NULL",
+     "Simran",
+     "Vijay"
+    ]
+   ],
+   "note": "ID 5 last odd hai, isliye uska naam change nahi hua.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "id",
+    "student"
+   ],
+   "rows": [
+    [
+     "1",
+     "Priya"
+    ],
+    [
+     "2",
+     "Amit"
+    ],
+    [
+     "3",
+     "Simran"
+    ],
+    [
+     "4",
+     "Raj"
+    ],
+    [
+     "5",
+     "Vijay"
+    ]
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "followup": {
+    "q": "Agar LEAD/LAG use nahi karna ho toh?",
+    "a": "**CASE** logic mein ID+1 aur ID-1 karke Self JOIN ya Subquery se bhi ye solve ho sakta hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Update id: SET id = id + 1 WHERE id % 2 = 1",
+   "right": "Always swap **values (student)**, not IDs",
+   "why": "Primary Key (id) badalne se relationships toot sakti hain aur order bigad sakta hai. 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Problem: **Adjacent** student names swap karo",
+    "Odd ID: **LEAD** se aage wala naam lao",
+    "Even ID: **LAG** se peeche wala naam lao",
+    "Edge Case: Last **odd ID** ko waisa hi rakho"
+   ]
+  }
+ ],
+ "caption": "Adjacent seats swap karne ka logic! 💺\n\nIs post mein:\n✅ Exchange Seats problem logic\n✅ LEAD aur LAG ka combination\n✅ Edge case: Last odd ID handling\n✅ Full query breakdown\n\n💬 Comment karo: Agar total 6 rows hoti, toh kya Vijay ka seat swap hota?\n\nSQL Series · Part 179\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #windowfunctions #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlqueries",
+ "interview": true,
+ "qtype": "query"
+}

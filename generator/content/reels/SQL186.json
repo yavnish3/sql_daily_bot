@@ -1,0 +1,351 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Explain Window Frames as a calculation boundary using a running total scenario for a sales table, using a query walkthrough and a live row-by-row demo to visualize the 'sliding window'.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Running total ke liye calculator mat uthao, SQL frame samjho!",
+   "say": "Running total ke liye calculator mat uthao, SQL frame samjho!",
+   "cues": [
+    {
+     "word": "liye",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "uthao,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Sales **Table**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "dt",
+     "amt"
+    ],
+    "rows": [
+     [
+      "01-01",
+      "100"
+     ],
+     [
+      "01-02",
+      "200"
+     ],
+     [
+      "01-03",
+      "150"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "cumulative",
+     "scene"
+    ]
+   },
+   "cap": "Rahul ki sales table dekho. Humein cumulative total chahiye, aaj tak ki kamai, full on scene!",
+   "say": "Rahul ki sales table dekho. Humein cumulative total chahiye, aaj tak ki kamai, full on scene!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kamai",
+     "do": "emoji",
+     "target": "💰"
+    },
+    {
+     "word": "dekho.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "run_total.sql",
+    "lines": [
+     {
+      "code": "SELECT dt, amt, SUM(amt) OVER (",
+      "at": "Pehle,",
+      "explain": "Amount ka total nikaalo"
+     },
+     {
+      "code": "ORDER BY dt",
+      "at": "Phir,",
+      "explain": "Date ke sequence mein"
+     },
+     {
+      "code": "ROWS BETWEEN UNBOUNDED PRECEDING",
+      "at": "Uske",
+      "explain": "Ekdum shuru wali row se"
+     },
+     {
+      "code": "AND CURRENT ROW",
+      "at": "Phir,",
+      "explain": "Abhi wali row tak"
+     },
+     {
+      "code": ") AS total FROM sales;",
+      "at": "Aakhir",
+      "explain": "Column ko total naam do"
+     }
+    ]
+   },
+   "cap": "Pehle, amount ka total nikaalo. Phir, date ke sequence mein. Uske baad, ekdum shuru wali row se. Phir, abhi wali row tak. Aakhir mein, column ko total naam do.",
+   "say": "Pehle, amount ka total nikaalo. Phir, date ke sequence mein. Uske baad, ekdum shuru wali row se. Phir, abhi wali row tak. Aakhir mein, column ko total naam do.",
+   "cues": [
+    {
+     "word": "sequence",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "wali",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "sales",
+    "columns": [
+     "dt",
+     "amt"
+    ],
+    "rows": [
+     [
+      "01-01",
+      "100"
+     ],
+     [
+      "01-02",
+      "200"
+     ],
+     [
+      "01-03",
+      "150"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "total",
+      "values": [
+       100,
+       300,
+       450
+      ],
+      "sql": "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+      "at": "stretch"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "degi."
+     }
+    ]
+   },
+   "cap": "Pehli row pe 100. Doosri tak 300 ban gaya. Teesri tak window stretch hoke total 450 degi.",
+   "say": "Pehli row pe 100. Doosri tak 300 ban gaya. Teesri tak window stretch hoke total 450 degi.",
+   "cues": [
+    {
+     "word": "300",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "stretch",
+     "do": "kinetic",
+     "target": "EXPANDING 🔄"
+    },
+    {
+     "word": "gaya.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Logic**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Start Row",
+      "at": "shuru"
+     },
+     {
+      "text": "Calculation",
+      "at": "Boundary"
+     },
+     {
+      "text": "Current Row",
+      "at": "abhi"
+     }
+    ]
+   },
+   "cap": "UNBOUNDED PRECEDING matlab ekdum shuru se aur CURRENT ROW matlab abhi tak. Boundary set, result chill hai!",
+   "say": "UNBOUNDED PRECEDING matlab ekdum shuru se aur CURRENT ROW matlab abhi tak. Boundary set, result chill hai!",
+   "cues": [
+    {
+     "word": "shuru",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "ekdum",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Mistake** Alert",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "SUM() OVER()",
+     "at": "grand",
+     "points": [
+      {
+       "text": "Fixed Total",
+       "at": "mil"
+      }
+     ]
+    },
+    "right": {
+     "label": "OVER(ORDER BY)",
+     "at": "running",
+     "points": [
+      {
+       "text": "Moving Total",
+       "at": "bro"
+      }
+     ]
+    }
+   },
+   "cap": "ORDER BY bhool gaye to grand total mil jayega, running total nahi. Ye trap hai, bro!",
+   "say": "ORDER BY bhool gaye to grand total mil jayega, running total nahi. Ye trap hai, bro!",
+   "cues": [
+    {
+     "word": "trap",
+     "do": "kinetic",
+     "target": "DONT FORGET ⚠️"
+    },
+    {
+     "word": "grand",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "running",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Frame = Calculation Boundary",
+      "at": "boundary"
+     },
+     {
+      "text": "ROWS = Physical Count",
+      "at": "ginta"
+     },
+     {
+      "text": "Running Total = Sorted Sum",
+      "at": "cap"
+     }
+    ]
+   },
+   "cap": "Window frame boundary hai. ROWS physical rows ginta hai. Calculation sorted, no cap!",
+   "say": "Window frame boundary hai. ROWS physical rows ginta hai. Calculation sorted, no cap!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "boundary",
+     "do": "emoji",
+     "target": "📏"
+    },
+    {
+     "word": "rows",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Window Frame logic ka funda samjho 📏\n\n✅ Window Frame = Calculation boundary\n✅ ROWS BETWEEN = Physical rows count\n✅ UNBOUNDED PRECEDING = Start line\n✅ CURRENT ROW = Stop line\n\n💬 Comment karo: AGGREGATE\n\nSQL Series · Part 186\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datascience #dataanalytics #database #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.17
+  ],
+  [
+   3.17,
+   7.07
+  ],
+  [
+   7.07,
+   15.96
+  ],
+  [
+   15.96,
+   21.0
+  ],
+  [
+   21.0,
+   24.36
+  ],
+  [
+   24.36,
+   29.95
+  ],
+  [
+   29.95,
+   32.87
+  ]
+ ],
+ "voice": "gemini"
+}

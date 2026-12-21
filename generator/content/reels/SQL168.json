@@ -1,0 +1,347 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use the students table to show how a Clustered index physically moves rows into sorted order, while a Non-Clustered index creates a separate pointer list. This 'sorting vs pointing' contrast is the best way to explain the physical storage difference.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Table ka physical order hi badal gaya, no cap!",
+   "say": "Table ka physical order hi badal gaya, no cap!",
+   "cues": [
+    {
+     "word": "physical",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "badal",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Unsorted **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "CITY"
+    ],
+    "rows": [
+     [
+      "103",
+      "Aarav",
+      "Delhi"
+     ],
+     [
+      "101",
+      "Rohan",
+      "Mumbai"
+     ],
+     [
+      "102",
+      "Priya",
+      "Delhi"
+     ]
+    ],
+    "row_at": [
+     "dekho",
+     "Rohan",
+     "Priya"
+    ]
+   },
+   "cap": "Students table dekho, Rohan aur Priya ke IDs randomly stored hain. Clustered index matlab poore data ka physical order change hona.",
+   "say": "Students table dekho, Rohan aur Priya ke IDs randomly stored hain. Clustered index matlab poore data ka physical order change hona.",
+   "cues": [
+    {
+     "word": "randomly",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "physical",
+     "do": "kinetic",
+     "target": "STORAGE 💾"
+    },
+    {
+     "word": "matlab",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Clustered **Sort**",
+   "visual": {
+    "type": "demo",
+    "name": "students",
+    "columns": [
+     "ID",
+     "NAME",
+     "CITY"
+    ],
+    "rows": [
+     [
+      "103",
+      "Aarav",
+      "Delhi"
+     ],
+     [
+      "101",
+      "Rohan",
+      "Mumbai"
+     ],
+     [
+      "102",
+      "Priya",
+      "Delhi"
+     ]
+    ],
+    "link": "⚡ CLUSTERED",
+    "steps": [
+     {
+      "op": "sort",
+      "order": [
+       1,
+       2,
+       0
+      ],
+      "sql": "ALTER TABLE students ADD PRIMARY KEY (id);",
+      "note": "Physical row movement",
+      "at": "sort"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "103"
+     }
+    ]
+   },
+   "cap": "Pehle Primary Key lagao, SQL table ko physically sort kar dega. Ab IDs 101, 102, 103 ek line mein hain, literally.",
+   "say": "Pehle Primary Key lagao, SQL table ko physically sort kar dega. Ab IDs 101, 102, 103 ek line mein hain, literally.",
+   "cues": [
+    {
+     "word": "sort",
+     "do": "flash"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Non-Clustered **Pointer**",
+   "visual": {
+    "type": "code",
+    "file": "index.sql",
+    "lines": [
+     {
+      "code": "CREATE INDEX idx_city ON students(city);",
+      "at": "CREATE"
+     }
+    ],
+    "output": "Delhi -> ID 102, 103 | Mumbai -> ID 101",
+    "output_at": "pointer"
+   },
+   "cap": "Ab City ke liye CREATE INDEX chalao, ye Non-Clustered index banayega. Ye data ko bina chede alag se pointer list maintain karta hai.",
+   "say": "Ab City ke liye CREATE INDEX chalao, ye Non-Clustered index banayega. Ye data ko bina chede alag se pointer list maintain karta hai.",
+   "cues": [
+    {
+     "word": "pointer",
+     "do": "kinetic",
+     "target": "ALAG LIST 📑"
+    },
+    {
+     "word": "bina",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chalao,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Dono ka **Mukabla**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Clustered",
+     "at": "Clustered",
+     "points": [
+      {
+       "text": "Dictionary style",
+       "at": "dictionary"
+      },
+      {
+       "text": "Only 1 allowed",
+       "at": "sorted"
+      }
+     ]
+    },
+    "right": {
+     "label": "Non-Clustered",
+     "at": "Non-Clustered",
+     "points": [
+      {
+       "text": "Book Index style",
+       "at": "book"
+      },
+      {
+       "text": "Multiple allowed",
+       "at": "chill"
+      }
+     ]
+    }
+   },
+   "cap": "Clustered matlab dictionary jahan words khud sorted hain; Non-Clustered matlab book index jo page number batata hai, ekdum chill scene hai.",
+   "say": "Clustered matlab dictionary jahan words khud sorted hain; Non-Clustered matlab book index jo page number batata hai, ekdum chill scene hai.",
+   "cues": [
+    {
+     "word": "dictionary",
+     "do": "emoji",
+     "target": "📖"
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "khud",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Interview **Trap**",
+   "visual": {
+    "type": "chat",
+    "name": "Interviewer",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Can I have 3 Clustered indexes?",
+      "at": "teen"
+     },
+     {
+      "side": "r",
+      "text": "No way bro, physical sort is unique!",
+      "at": "physical"
+     }
+    ]
+   },
+   "cap": "Interviewer ko mat bolna ki teen clustered index banaungi; physical order sirf ek hi ho sakta hai!",
+   "say": "Interviewer ko mat bolna ki teen clustered index banaungi; physical order sirf ek hi ho sakta hai!",
+   "cues": [
+    {
+     "word": "teen",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "ek",
+     "do": "kinetic",
+     "target": "ONLY 1 ☝️"
+    },
+    {
+     "word": "clustered",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Summary** Checklist",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Clustered = Physical Sort",
+      "at": "physically"
+     },
+     {
+      "text": "Non-Clustered = Pointers",
+      "at": "pointers"
+     },
+     {
+      "text": "Max 1 Clustered per table",
+      "at": "clustered"
+     }
+    ]
+   },
+   "cap": "Clustered physically sorts, Non-Clustered uses pointers. Ek clustered, baki sab non-clustered. Scene sorted!",
+   "say": "Clustered physically sorts, Non-Clustered uses pointers. Ek clustered, baki sab non-clustered. Scene sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "Non-Clustered",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clustered,",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Clustered vs Non-Clustered? 📖\n\n✅ Clustered = Table ka physical order\n✅ Non-Clustered = Separate pointer list\n✅ Har table par sirf 1 Clustered index ho sakta hai\n\n💬 Comment karo: Kya Primary Key hamesha clustered hoti hai?\n\nSQL Series · Part 168\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #indexing #backend #programming",
+ "beat_times": [
+  [
+   0.0,
+   3.16
+  ],
+  [
+   3.16,
+   10.04
+  ],
+  [
+   10.04,
+   17.15
+  ],
+  [
+   17.15,
+   24.79
+  ],
+  [
+   24.79,
+   31.57
+  ],
+  [
+   31.57,
+   36.34
+  ],
+  [
+   36.34,
+   41.63
+  ]
+ ],
+ "voice": "gemini"
+}

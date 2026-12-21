@@ -1,0 +1,124 @@
+{
+ "id": "SQL104",
+ "part": 104,
+ "module": "Create & Insert",
+ "topic": "INSERT INTO SELECT",
+ "next": "AUTO_INCREMENT",
+ "hook": "Data [[copy paste]]? Ek-ek karke nahi, bulk mein",
+ "cover_sticker": "📋",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Ek table se [[doosri]] mein",
+   "sticker": "🚚",
+   "points": [
+    "Ek saath **bulk data** copy karo 📦",
+    "Query ka result **insert** ho jayega",
+    "Manual typing ki **zarurat nahi** ✍️"
+   ],
+   "note": "Bole toh: Ek register se data doosre mein copy karna.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Source: [[old_users]]",
+   "sticker": "📄",
+   "columns": [
+    "ID",
+    "NAME",
+    "CITY"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj",
+     "Delhi"
+    ],
+    [
+     "2",
+     "Simran",
+     "Mumbai"
+    ]
+   ],
+   "note": "Maano hamein sirf Delhi waale users chahiye.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Copy-Paste]]",
+   "sticker": "💻",
+   "file": "migration.sql",
+   "code": "INSERT INTO active_users (id, name)\nSELECT id, name\nFROM old_users\nWHERE city = 'Delhi';",
+   "note": "Values ki jagah seedha **SELECT query** likho! 🚀",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[kaise]] chalti hai?",
+   "sticker": "⚙️",
+   "points": [
+    "**SELECT** pehle data fetch karta hai 🔍",
+    "**INSERT** usey naye table mein daalta hai",
+    "Column **order** match hona chahiye ✅"
+   ],
+   "note": "Columns ke naam alag ho sakte hain, par type same ho.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Target: [[active_users]]",
+   "sticker": "✅",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj"
+    ]
+   ],
+   "note": "Simran skip ho gayi kyunki wo Mumbai se thi. 🛑",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "Direct vs [[Select]]",
+   "left": {
+    "label": "VALUES ✍️",
+    "points": [
+     "Ek-ek row insert",
+     "Manual values",
+     "Chote data ke liye"
+    ]
+   },
+   "right": {
+    "label": "SELECT ⚡",
+    "points": [
+     "Bulk rows copy",
+     "Query se data",
+     "Migration ke liye"
+    ]
+   },
+   "note": "Migration aur Backup ke liye hamesha SELECT use karo.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "INSERT INTO t1 SELECT * FROM t2 (Bina columns check kiye)",
+   "right": "INSERT INTO t1 (c1, c2) SELECT c1, c2 FROM t2",
+   "why": "Agar tables ke columns match nahi hue toh SQL error dega. ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "INSERT INTO SELECT = **bulk copy**",
+    "Select ka result **target table** mein",
+    "WHERE filter use kar sakte ho 🎯",
+    "Column order aur type **match** karein"
+   ]
+  }
+ ],
+ "caption": "Data copy-paste karne ka pro tarika! Ek-ek karke insert mat karo 📋\n\nIs post mein:\n✅ INSERT INTO SELECT kya hai\n✅ Table migration ka simple funda\n✅ SELECT vs VALUES ka difference\n✅ Common column mismatch mistake\n\nSQL Series · Part 104\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #database #learnsql #sqlinhindi #dataanalyst #sqlinterview #backend #coding #programming #mysql #postgresql #sqlserver #datamigration #insertintoselect #the30secdev #databasemanagement #dbms #sqlforbeginners #datascience #softwareengineering #engineer #techhindi #codinglife #sqlcommands #datacleaning #etl #dataengineering #developer #sqllearning",
+ "revisit_of": null
+}

@@ -1,0 +1,342 @@
+{
+ "format": "BUILD UP",
+ "plan": "I will explain the 4 pillars of SQL by building a startup shop from scratch. DDL builds the walls, DML handles the staff, DCL manages keys, and TCL is the save button, using a live query walkthrough to show how they combine.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek command at a time... SQL ke 4 pillars samjhati hoon!",
+   "say": "SELECT * se shuru, ek command at a time... SQL ke 4 pillars samjhati hoon!",
+   "cues": [
+    {
+     "word": "pillars",
+     "do": "flash"
+    },
+    {
+     "word": "samjhati",
+     "do": "emoji",
+     "target": "💡"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "DDL: **Structure**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "CREATE TABLE",
+      "at": "CREATE"
+     },
+     {
+      "text": "ALTER COLUMN",
+      "at": "ALTER"
+     },
+     {
+      "text": "DROP / TRUNCATE",
+      "at": "structural"
+     }
+    ]
+   },
+   "cap": "Rahul ko startup ke liye table chahiye. DDL yaani Data Definition Language. CREATE se table banayi aur ALTER se column joda. Ye permanent, auto-commit structural changes hain, no cap!",
+   "say": "Rahul ko startup ke liye table chahiye. DDL yaani Data Definition Language. CREATE se table banayi aur ALTER se column joda. Ye permanent, auto-commit structural changes hain, no cap!",
+   "cues": [
+    {
+     "word": "permanent",
+     "do": "kinetic",
+     "target": "FIXED 🏗️"
+    },
+    {
+     "word": "cap",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Data",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "DML: **Data** Rows",
+   "visual": {
+    "type": "demo",
+    "name": "shop",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "Amit"
+      ],
+      "sql": "INSERT INTO shop VALUES (2, 'Amit');",
+      "note": "Amit ka data add kiya",
+      "at": "INSERT"
+     },
+     {
+      "op": "delete",
+      "row_index": 1,
+      "sql": "DELETE FROM shop WHERE id = 2;",
+      "note": "Amit ko remove kiya",
+      "at": "DELETE"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "par"
+     }
+    ]
+   },
+   "cap": "Ab rows ki baari! DML yaani Manipulation. INSERT se Amit ka data daalo aur DELETE se extra rows hatao. Ye commands rows par kaam karti hain, full on flexible scene hai bro!",
+   "say": "Ab rows ki baari! DML yaani Manipulation. INSERT se Amit ka data daalo aur DELETE se extra rows hatao. Ye commands rows par kaam karti hain, full on flexible scene hai bro!",
+   "cues": [
+    {
+     "word": "flexible",
+     "do": "flash"
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "DCL & **TCL**",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "GRANT SELECT",
+      "note": "Priya gets access",
+      "at": "GRANT"
+     },
+     {
+      "text": "COMMIT",
+      "note": "Save changes",
+      "at": "COMMIT"
+     },
+     {
+      "text": "ROLLBACK",
+      "note": "Undo mistake",
+      "at": "ROLLBACK"
+     }
+    ]
+   },
+   "cap": "Security ke liye DCL se permissions GRANT karo Priya ko. Phir aata hai TCL yaani Transaction Control. COMMIT se save aur ROLLBACK se undo karo. Safety ke liye ye lowkey best hain!",
+   "say": "Security ke liye DCL se permissions GRANT karo Priya ko. Phir aata hai TCL yaani Transaction Control. COMMIT se save aur ROLLBACK se undo karo. Safety ke liye ye lowkey best hain!",
+   "cues": [
+    {
+     "word": "undo",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Full **Build-Up**",
+   "visual": {
+    "type": "query",
+    "file": "startup.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE shop (id INT, boss TEXT);",
+      "at": "CREATE",
+      "explain": "DDL: Structure khada kiya"
+     },
+     {
+      "code": "INSERT INTO shop VALUES (1, 'Rahul');",
+      "at": "INSERT",
+      "explain": "DML: Rahul ki entry ki"
+     },
+     {
+      "code": "GRANT SELECT ON shop TO priya;",
+      "at": "GRANT",
+      "explain": "DCL: Priya ko access diya"
+     },
+     {
+      "code": "COMMIT;",
+      "at": "COMMIT",
+      "explain": "TCL: Sab permanent save kiya"
+     }
+    ],
+    "output": "Table created + Row inserted + Permission granted",
+    "output_at": "permanent"
+   },
+   "cap": "CREATE se table banayi, INSERT se Rahul ko add kiya, GRANT se Priya ko access di aur COMMIT se sab permanent kiya. Chaaro pillars ek saath, ekdum sorted logic hai!",
+   "say": "CREATE se table banayi, INSERT se Rahul ko add kiya, GRANT se Priya ko access di aur COMMIT se sab permanent kiya. Chaaro pillars ek saath, ekdum sorted logic hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "LEVEL UP 🚀"
+    },
+    {
+     "word": "permanent",
+     "do": "flash"
+    },
+    {
+     "word": "kiya,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Log sochte",
+     "at": "sochte",
+     "points": [
+      {
+       "text": "TRUNCATE is DML",
+       "at": "DML"
+      }
+     ]
+    },
+    "right": {
+     "label": "Asliyat",
+     "at": "Asliyat",
+     "points": [
+      {
+       "text": "TRUNCATE is DDL",
+       "at": "DDL"
+      }
+     ]
+    }
+   },
+   "cap": "Log TRUNCATE ko DML bolte hain. Galat! TRUNCATE table ka structure reset karta hai, isliye ye DDL command hai, sach mein!",
+   "say": "Log TRUNCATE ko DML bolte hain. Galat! TRUNCATE table ka structure reset karta hai, isliye ye DDL command hai, sach mein!",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "reset",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "SQL **Pillars**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DDL: Structure (Permanent)",
+      "at": "DDL"
+     },
+     {
+      "text": "DML: Data Rows (Flexible)",
+      "at": "DML"
+     },
+     {
+      "text": "DCL: Access Control",
+      "at": "DCL"
+     },
+     {
+      "text": "TCL: Save & Undo",
+      "at": "TCL"
+     }
+    ]
+   },
+   "cap": "DDL structure, DML rows, DCL access, TCL safety. Foundations strong rakho aur interview chill hoke phodo!",
+   "say": "DDL structure, DML rows, DCL access, TCL safety. Foundations strong rakho aur interview chill hoke phodo!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "phodo",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "safety.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL ke 4 pillars! Interview ka favorite 🧩\n\n✅ DDL: CREATE, DROP, ALTER (Structure)\n✅ DML: INSERT, UPDATE, DELETE (Data)\n✅ DCL: GRANT, REVOKE (Access)\n✅ TCL: COMMIT, ROLLBACK (Safety)\n\nSQL Series · Part 117\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #dataanalytics #mysql #postgresql #interviewtips #coding #programming #webdevelopment #tech #genztech #hinglish #sqlqueries #backend #developer #internship #placement #dbms #4pillars #ddl #dml #dcl #tcl #rahul #amit #priya #startup #interviewpreperation #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.68
+  ],
+  [
+   4.68,
+   12.85
+  ],
+  [
+   12.85,
+   22.41
+  ],
+  [
+   22.41,
+   33.77
+  ],
+  [
+   33.77,
+   43.06
+  ],
+  [
+   43.06,
+   49.63
+  ],
+  [
+   49.63,
+   54.8
+  ]
+ ],
+ "voice": "gemini"
+}

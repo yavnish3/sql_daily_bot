@@ -1,0 +1,355 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Explain INTERSECT using a relatable Alice-Bob friendship scenario. Use a 'query' walkthrough for line-by-line logic and a 'demo' to visualize the set intersection physically.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ye pakka poochega: Alice aur Bob ke mutual friends dhoondho! 🤝",
+   "say": "Interviewer ye pakka poochega: Alice aur Bob ke mutual friends dhoondho! 🤝",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "flash"
+    },
+    {
+     "word": "mutual",
+     "do": "emoji",
+     "target": "🤝"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Friendship **Logic**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "u_id",
+     "f_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "2",
+      "3"
+     ]
+    ],
+    "row_at": [
+     "Alice",
+     "Alice",
+     "Alice",
+     "Bob"
+    ]
+   },
+   "cap": "Alice aur Bob ke common friends chahiye. Table dekho, f_id compare karke batati hoon, no cap!",
+   "say": "Alice aur Bob ke common friends chahiye. Table dekho, f_id compare karke batati hoon, no cap!",
+   "cues": [
+    {
+     "word": "Alice",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "batati",
+     "do": "kinetic",
+     "target": "WATCH 🎥"
+    },
+    {
+     "word": "cap!",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "mutual.sql",
+    "lines": [
+     {
+      "code": "SELECT f_id FROM friends WHERE u_id=1",
+      "at": "Pehle,",
+      "explain": "Alice ke friends ki list uthao"
+     },
+     {
+      "code": "INTERSECT",
+      "at": "Phir,",
+      "explain": "Common rows ko filter karo"
+     },
+     {
+      "code": "SELECT f_id FROM friends WHERE u_id=2;",
+      "at": "Aakhir",
+      "explain": "Bob ke friends se compare karo"
+     }
+    ],
+    "output": "f_id: 3"
+   },
+   "cap": "Pehle, alice ke friends ki list uthao. Phir, common rows ko filter karo. Aakhir mein, bob ke friends se compare karo.",
+   "say": "Pehle, alice ke friends ki list uthao. Phir, common rows ko filter karo. Aakhir mein, bob ke friends se compare karo.",
+   "cues": [
+    {
+     "word": "Pehle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "emoji",
+     "target": "🔍"
+    },
+    {
+     "word": "Aakhir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Set **Theory**",
+   "visual": {
+    "type": "demo",
+    "name": "friends",
+    "columns": [
+     "u_id",
+     "f_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "1",
+      "3"
+     ],
+     [
+      "1",
+      "4"
+     ],
+     [
+      "2",
+      "3"
+     ]
+    ],
+    "link": "🔗 INTERSECT",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1,
+       2
+      ],
+      "sql": "SELECT f_id WHERE u_id=1",
+      "note": "Alice: {2,3,4}",
+      "at": "Alice"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       1
+      ],
+      "sql": "INTERSECT",
+      "note": "Common: {3}",
+      "at": "pick"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "theory"
+     }
+    ]
+   },
+   "cap": "Alice ke pas 2, 3, 4 aur Bob ke pas 3. INTERSECT ne 3 pick kiya. Literally set theory bro!",
+   "say": "Alice ke pas 2, 3, 4 aur Bob ke pas 3. INTERSECT ne 3 pick kiya. Literally set theory bro!",
+   "cues": [
+    {
+     "word": "pick",
+     "do": "flash"
+    },
+    {
+     "word": "Literally",
+     "do": "kinetic",
+     "target": "SETS ⭕"
+    },
+    {
+     "word": "theory",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "MySQL **Version**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MySQL 8.0.31+",
+     "at": "chalta",
+     "points": [
+      {
+       "text": "INTERSECT works",
+       "at": "works"
+      }
+     ]
+    },
+    "right": {
+     "label": "Older DBs",
+     "at": "scene",
+     "points": [
+      {
+       "text": "Use INNER JOIN",
+       "at": "JOIN"
+      }
+     ]
+    }
+   },
+   "cap": "Column count match hona zaroori hai. Aur ye MySQL 8.0.31+ mein chalta hai, scene sorted!",
+   "say": "Column count match hona zaroori hai. Aur ye MySQL 8.0.31+ mein chalta hai, scene sorted!",
+   "cues": [
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "sorted!",
+     "do": "kinetic",
+     "target": "V 8.0.31"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Mistake **Trap**",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM friends...",
+      "at": "star"
+     },
+     {
+      "code": "-- Columns mismatch!",
+      "at": "mismatch"
+     }
+    ],
+    "output": "Result: 0 rows ❌"
+   },
+   "cap": "SELECT star mat lagana, u_id mismatch se result zero aayega. Hamesha specific column hi rakho.",
+   "say": "SELECT star mat lagana, u_id mismatch se result zero aayega. Hamesha specific column hi rakho.",
+   "cues": [
+    {
+     "word": "star",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "zero",
+     "do": "kinetic",
+     "target": "ZERO 💀"
+    },
+    {
+     "word": "column",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "INTERSECT for common data",
+      "at": "common"
+     },
+     {
+      "text": "Columns must match",
+      "at": "match"
+     },
+     {
+      "text": "MySQL 8.0.31+ only",
+      "at": "version"
+     }
+    ]
+   },
+   "cap": "INTERSECT common data nikalta hai. Columns match karo aur version check karo. Chill scene!",
+   "say": "INTERSECT common data nikalta hai. Columns match karo aur version check karo. Chill scene!",
+   "cues": [
+    {
+     "word": "common",
+     "do": "flash"
+    },
+    {
+     "word": "Chill",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "nikalta",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Alice aur Bob ke Mutual Friends? 🤝\n\nINTERSECT operator do result sets ka common part dhoondhne ke liye perfect hai. Interview mein ye set theory ka logic pakka pucha jata hai!\n\n✅ INTERSECT common rows nikalta hai\n✅ MySQL 8.0.31+ required\n✅ Both SELECT queries must match columns\n\n💬 Comment karo: Agar Alice, Bob aur Priya teeno ke mutual friends chahiye, toh kya query likhoge?\n\nSQL Series · Part 192\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #mysql #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   3.53
+  ],
+  [
+   3.53,
+   9.15
+  ],
+  [
+   9.15,
+   16.43
+  ],
+  [
+   16.43,
+   22.4
+  ],
+  [
+   22.4,
+   26.55
+  ],
+  [
+   26.55,
+   31.92
+  ],
+  [
+   31.92,
+   36.23
+  ]
+ ],
+ "voice": "gemini"
+}

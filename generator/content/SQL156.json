@@ -1,0 +1,152 @@
+{
+ "id": "SQL156",
+ "part": 156,
+ "module": "Interview Prep",
+ "topic": "Managers with 5+ Reports",
+ "next": "Bought All Products",
+ "revisit_of": null,
+ "hook": "[[5+ Reports]]? Query likho boss 💼",
+ "cover_sticker": "👨‍💼",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal aur [[Socho]]",
+   "sticker": "🤔",
+   "points": [
+    "Wo managers dhoondo jinke **5+ reports** hain",
+    "Data sirf **employees** table mein hi hai",
+    "Logic: **manager_id** ko count karna hai",
+    "Count ke baad unke **naam** return karo"
+   ],
+   "note": "Socho: Kis manager ke team mein 5+ log hain? 101 ke 5 ya 102 ke?",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[employees]] Table",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "MGR_ID"
+   ],
+   "rows": [
+    [
+     "101",
+     "Rahul",
+     "NULL"
+    ],
+    [
+     "102",
+     "Amit",
+     "101"
+    ],
+    [
+     "103",
+     "Sia",
+     "101"
+    ],
+    [
+     "104",
+     "Adi",
+     "101"
+    ],
+    [
+     "105",
+     "Tina",
+     "101"
+    ],
+    [
+     "106",
+     "Raj",
+     "101"
+    ],
+    [
+     "107",
+     "Pooja",
+     "102"
+    ]
+   ],
+   "note": "Yahan **101** (Rahul) ke neeche 5 log hain (102-106) 📊",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Query [[likhte]] hain",
+   "sticker": "💻",
+   "file": "manager_count.sql",
+   "code": "SELECT name\nFROM employees\nWHERE id IN (\n  SELECT mgr_id\n  FROM employees\n  GROUP BY mgr_id\n  HAVING COUNT(*) >= 5\n);",
+   "note": "Pehle IDs filter karo, phir unke **naam** select karo",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**GROUP BY**: manager_id ke bundles banaye",
+    "**HAVING**: Jinke reports >= 5 hain (ID: 101)",
+    "**WHERE IN**: Sirf wo IDs filter kiye",
+    "**SELECT**: Manager 101 ka naam **'Rahul'** aya"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Inner Query [[Dry run]]",
+   "sticker": "🔄",
+   "columns": [
+    "MGR_ID",
+    "REPORTS"
+   ],
+   "rows": [
+    [
+     "101",
+     "5"
+    ],
+    [
+     "102",
+     "1"
+    ]
+   ],
+   "note": "101 ke liye 5 rows mili, isliye ye **pass** ho gaya ✅",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "NAME"
+   ],
+   "rows": [
+    [
+     "Rahul"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "Sirf Rahul ke under **5 log** kaam karte hain",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE COUNT(*) >= 5 likhna grouping ke bina",
+   "right": "GROUP BY ke baad **HAVING** use karna",
+   "why": "Aggregates (COUNT) ke liye **HAVING** zaroori hai, WHERE nahi chalta ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**manager_id** par grouping zaroori hai",
+    "**HAVING COUNT(*)** se filter lagao",
+    "Subquery se **IDs** collect karo",
+    "Main query se **Manager Name** fetch karo"
+   ]
+  }
+ ],
+ "caption": "5+ team members? Query likho boss 💼\n\nIs post mein:\n✅ Manager with 5+ reports logic\n✅ GROUP BY aur HAVING ka combo\n✅ Subquery se result nikalna\n✅ Dry run with real values\n\nSQL Series · Part 156\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #interviewprep #sqlinhindi #learnsql #dataanalyst #database #coding #programming #sqlqueries #management #datascience #mysql #postgresql #sqlserver #businessintelligence #dataanalytics #softwareengineering #webdevelopment #techhindi #codewithfun #dataskills #careeradvice #techinterview #dbms #sqltricks #querying #backend #the30secdev #leetcodesql",
+ "interview": true,
+ "qtype": "query"
+}

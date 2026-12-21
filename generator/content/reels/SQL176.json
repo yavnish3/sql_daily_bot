@@ -1,0 +1,365 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a hierarchical tree table to show how CASE logic and subqueries work together. A 'query' walkthrough in b2 and a 'demo' in b3 will visually map the table rows to the logic steps.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Tree nodes pehchanne mein 90% log interview mein phaste hain 🌳",
+   "say": "Tree nodes pehchanne mein 90% log interview mein phaste hain 🌳",
+   "cues": [
+    {
+     "word": "pehchanne",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "interview",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Hierarchy ka **Logic**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "p_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "null"
+     ],
+     [
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "node",
+     "parent",
+     "Inner"
+    ]
+   },
+   "cap": "Rahul ko ye tree solve karna hai. Scene ye hai ki p_id NULL matlab Root, aur jo khud parent hai woh Inner node.",
+   "say": "Rahul ko ye tree solve karna hai. Scene ye hai ki p_id NULL matlab Root, aur jo khud parent hai woh Inner node.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Root",
+     "do": "kinetic",
+     "target": "🌳 TOP BOSS"
+    },
+    {
+     "word": "karna",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Full **Query**",
+   "visual": {
+    "type": "query",
+    "file": "tree.sql",
+    "lines": [
+     {
+      "code": "SELECT id, CASE",
+      "at": "Pehle,",
+      "explain": "ID lo aur logic start karo"
+     },
+     {
+      "code": "WHEN p_id IS NULL THEN 'Root'",
+      "at": "Phir,",
+      "explain": "Jiska koi baap nahi wo Root"
+     },
+     {
+      "code": "WHEN id IN (SELECT p_id FROM tree)",
+      "at": "Uske",
+      "explain": "Check karo kya ye parent hai"
+     },
+     {
+      "code": "THEN 'Inner' ELSE 'Leaf' END",
+      "at": "Aakhir",
+      "explain": "Inner varna bacha-kucha Leaf"
+     }
+    ],
+    "output": "1: Root, 2: Inner, 3: Leaf, 4: Leaf",
+    "output_at": "label"
+   },
+   "cap": "Pehle, ID lo aur logic start karo. Phir, jiska koi baap nahi wo Root. Uske baad, check karo kya ye parent hai. Aakhir mein, inner varna bacha-kucha Leaf.",
+   "say": "Pehle, ID lo aur logic start karo. Phir, jiska koi baap nahi wo Root. Uske baad, check karo kya ye parent hai. Aakhir mein, inner varna bacha-kucha Leaf.",
+   "cues": [
+    {
+     "word": "Root",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "baap",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karo",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "tree",
+    "columns": [
+     "id",
+     "p_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "null"
+     ],
+     [
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "WHEN p_id IS NULL",
+      "at": "NULL"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "WHEN id IN (SELECT p_id...)",
+      "at": "list"
+     },
+     {
+      "op": "add_col",
+      "name": "type",
+      "values": [
+       "Root",
+       "Inner",
+       "Leaf",
+       "Leaf"
+      ],
+      "sql": "END AS type",
+      "at": "Leaf"
+     }
+    ]
+   },
+   "cap": "Demo dekho! ID 1 ka parent NULL hai toh Root. ID 2 parents ki list mein mil gaya toh Inner. Baaki literally Seedha Leaf ban gaye.",
+   "say": "Demo dekho! ID 1 ka parent NULL hai toh Root. ID 2 parents ki list mein mil gaya toh Inner. Baaki literally Seedha Leaf ban gaye.",
+   "cues": [
+    {
+     "word": "Root",
+     "do": "emoji",
+     "target": "🌳"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Inner.",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Logic **Check**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Check p_id NULL",
+      "at": "order"
+     },
+     {
+      "text": "Check Parent List",
+      "at": "logic"
+     },
+     {
+      "text": "Mark Leaf",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "CASE statement hamesha order mein chalta hai, toh top-down logic ekdum sorted hai, full on chill scene.",
+   "say": "CASE statement hamesha order mein chalta hai, toh top-down logic ekdum sorted hai, full on chill scene.",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "EASY ✅"
+    },
+    {
+     "word": "order",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Mistake** Alert",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "fail",
+     "points": [
+      {
+       "text": "NOT IN with NULL",
+       "at": "NULL"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "ELSE",
+     "points": [
+      {
+       "text": "Use ELSE / NULL safe",
+       "at": "SAFE"
+      }
+     ]
+    }
+   },
+   "cap": "NOT IN with NULL hamesha fail hota hai. Seedha ELSE use karo, safe rahoge bro.",
+   "say": "NOT IN with NULL hamesha fail hota hai. Seedha ELSE use karo, safe rahoge bro.",
+   "cues": [
+    {
+     "word": "fail",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "ELSE",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "safe",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "p_id NULL = Root",
+      "at": "NULL"
+     },
+     {
+      "text": "id in p_id = Inner",
+      "at": "Inner"
+     },
+     {
+      "text": "Rest = Leaf",
+      "at": "Leaf"
+     }
+    ]
+   },
+   "cap": "Root ka p_id NULL hai. Inner list mein hai. SQL traps se bacho aur chill karo!",
+   "say": "Root ka p_id NULL hai. Inner list mein hai. SQL traps se bacho aur chill karo!",
+   "cues": [
+    {
+     "word": "traps",
+     "do": "flash"
+    },
+    {
+     "word": "Inner",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Tree nodes pehchano: Root ya Leaf? 🌳\n\nInterview mein ye hierarchy wala sawaal aksar pucha jaata hai. Logic simple hai:\n✅ p_id IS NULL matlab Root node\n✅ id agar p_id ki list mein hai toh Inner node\n✅ Baaki sab default Leaf nodes\n⚠️ Danger: Subquery mein NULL ho toh NOT IN kabhi use mat karna!\n\n💬 Comment karo: AGAR table mein 1 hi row ho toh uska type kya hoga?\n\nSQL Series · Part 176\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #interviewprep #coding #techhindi",
+ "beat_times": [
+  [
+   0.0,
+   3.66
+  ],
+  [
+   3.66,
+   10.68
+  ],
+  [
+   10.68,
+   19.77
+  ],
+  [
+   19.77,
+   27.98
+  ],
+  [
+   27.98,
+   33.89
+  ],
+  [
+   33.89,
+   39.14
+  ],
+  [
+   39.14,
+   43.77
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,123 @@
+{
+ "id": "SQL158",
+ "part": 158,
+ "module": "Interview Prep",
+ "topic": "JOIN vs Subquery",
+ "next": "Rising Temperature",
+ "hook": "JOIN vs Subquery: [[Bhed-bhaav]]?",
+ "cover_sticker": "⚔️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Interviewer ka [[favourite]]",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Dono mein kya farq hai?",
+    "JOIN: Tables ko side-by-side jodo 🤝",
+    "Subquery: Query ke andar query 📦",
+    "Performance aur logic ka khel hai bhai!"
+   ],
+   "note": "Bole toh: JOIN team work hai, Subquery self-study 📖",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📊",
+   "columns": [
+    "ID",
+    "NAME",
+    "D_ID",
+    "D_NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj",
+     "10",
+     "IT"
+    ],
+    [
+     "2",
+     "Sim",
+     "20",
+     "HR"
+    ]
+   ],
+   "note": "Emp table: ID, Name, D_ID | Dept table: D_ID, D_NAME",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "JOIN ka [[tareeka]]",
+   "sticker": "🔗",
+   "file": "join_style.sql",
+   "code": "SELECT e.name, d.d_name\nFROM emp e\nJOIN dept d\nON e.d_id = d.d_id;",
+   "note": "Result: Raj-IT aur Sim-HR dono tables se data aya ✅",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Subquery ka [[tareeka]]",
+   "sticker": "📦",
+   "file": "sub_style.sql",
+   "code": "SELECT name FROM emp\nWHERE d_id IN (\n  SELECT d_id FROM dept\n  WHERE d_name = 'IT'\n);",
+   "note": "Pehle IT ki id (10) nikli, phir Raj filter hua 🔍",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "Asli [[Farq]] samjho",
+   "left": {
+    "label": "JOIN 🤝",
+    "points": [
+     "Fast performance ⚡",
+     "Output: Both tables",
+     "Complex connections"
+    ]
+   },
+   "right": {
+    "label": "Subquery 📦",
+    "points": [
+     "Easy to read 📖",
+     "Output: Single table",
+     "Nested structure"
+    ]
+   },
+   "note": "Modern DBs dono ko internally optimize kar lete hain 🧠",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[kya]] use karein?",
+   "sticker": "🎯",
+   "points": [
+    "Multiple tables ka data chahiye? **JOIN** ✅",
+    "Simple filtering logic hai? **Subquery** ✅",
+    "Interview answer: **JOIN** usually fast hai,",
+    "kyunki DB use optimized plan deta hai."
+   ],
+   "note": "Logic simple rakhna hai toh Subquery best hai yaar 🤝",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT name, (SELECT d_name FROM dept...) FROM emp",
+   "right": "SELECT name, d_name FROM emp JOIN dept ON ...",
+   "why": "Har row ke liye subquery chalanaslow hai. JOIN bulk data ke liye bana hai! 🚀"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "JOIN: Tables merge karta hai 🤝",
+    "Subquery: Result-based filtering 📦",
+    "Performance: JOIN mostly jeet-ta hai ⚡",
+    "Reports ke liye JOIN best weapon hai 🎯"
+   ]
+  }
+ ],
+ "caption": "JOIN vs Subquery: Kaunsa best hai? 🤔\n\nInterviewer ko confuse mat hone dena, ye funda yaad rakho!\n\nIs post mein:\n✅ JOIN vs Subquery difference\n✅ Dono ka code example step-by-step\n✅ Performance aur Readability tips\n✅ Kab kya use karein (Kab JOIN, kab Subquery)\n✅ Interview ready answer\n\nSQL Series · Part 158\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqlsubquery #sqlinterview #dbms #sqlqueries #learnsql #sqltips #dataanalyst #datascience #backend #programming #coding #sqlhindi #interviewprep #databasemanagement #mysql #postgresql #sqlserver #dataengineering #techhindi #sqltutorial #webdevelopment #softwareengineering #fullstack #coder #dataskills #sqltraining #the30secdev #sqlquestions",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "difference"
+}

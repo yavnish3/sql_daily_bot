@@ -1,0 +1,116 @@
+{
+ "id": "SQL095",
+ "part": 95,
+ "module": "Database Design",
+ "topic": "Covering Index Part 3",
+ "next": "No-Order Customers",
+ "hook": "Query fast? [[Covering Index]] se magic karo",
+ "cover_sticker": "✨",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Covering Index = [[Mastery]]",
+   "sticker": "🏆",
+   "points": [
+    "Index mein **sara data** maujood",
+    "Table tak jaane ki **zaroorat nahi**",
+    "Query sirf index padh ke **return** ⚡"
+   ],
+   "note": "Bole toh: Exam mein book kholne ke bajaye **notes** yaad hona",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Index [[create]] karo",
+   "sticker": "🛠️",
+   "file": "create_idx.sql",
+   "code": "CREATE INDEX idx_emp_sal\nON employees (dept, salary);\n\n-- Covering Index check!",
+   "note": "Index mein **dept** aur **salary** dono hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Yeh query [[fast]] hogi",
+   "sticker": "🚀",
+   "file": "query_idx.sql",
+   "code": "SELECT dept, salary\nFROM employees\nWHERE dept = 'IT';"
+  },
+  {
+   "type": "table",
+   "title": "Index ke [[andar]] ka khel",
+   "sticker": "🗂️",
+   "columns": [
+    "DEPT",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "IT",
+     "50k"
+    ],
+    [
+     "IT",
+     "60k"
+    ],
+    [
+     "Sales",
+     "40k"
+    ]
+   ],
+   "note": "Database ko **original table** table tak nahi jana padta 🚫",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Normal vs [[Covering]]",
+   "left": {
+    "label": "Normal Index",
+    "points": [
+     "ID dhundti hai",
+     "Table lookup zaroori",
+     "Thoda slow"
+    ]
+   },
+   "right": {
+    "label": "Covering",
+    "points": [
+     "Data index mein",
+     "No table lookup",
+     "Super fast"
+    ]
+   },
+   "note": "Bina table lookup = **Index Only Scan**",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[use]] karein?",
+   "sticker": "🎯",
+   "points": [
+    "Jab **SELECT** mein wahi cols hon",
+    "Jo **WHERE** aur **INDEX** mein hain",
+    "Bar-bar chalne wali **SELECT** queries"
+   ]
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM employees WHERE dept = 'IT'",
+   "right": "SELECT dept, salary FROM employees WHERE dept = 'IT'",
+   "why": "SELECT * mein sari columns index mein nahi hoti, **table lookup** karna hi padta hai 💀",
+   "wrong_is_code": true,
+   "right_is_code": true
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Index mein **saara required data**",
+    "Table lookup **skip** ho jaata hai",
+    "SELECT * se **bachna** zaroori",
+    "Sirf zaroori cols **select** karein"
+   ]
+  }
+ ],
+ "caption": "Query slow? Covering Index use karke speed 10x badhao! 🚀\n\nIs post mein:\n✅ Covering Index ka concept\n✅ Table lookup kaise bachayein\n✅ Normal index vs Covering index\n✅ SELECT * ka khatra\n\nSQL Series · Part 95/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coveringindex #databaseperformance #sqltips #sqlinhindi #learnsql #sqlperformance #coding #dataanalyst #database #sqlinterview #queryoptimization #datascience #techhindi #sqloptimization #dbdesign #programming #querytuning #sqllearning #backend #devtips #dbindex #databasemanagement #computerscience #sqldesign #performance #efficientcode #codingtips #engineering #tech",
+ "revisit_of": "SQL046",
+ "reel_tries": 1
+}

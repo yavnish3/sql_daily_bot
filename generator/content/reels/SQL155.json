@@ -1,0 +1,325 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use a banking scenario with Rahul and Simran to illustrate how two transactions locking rows in different orders creates a circular wait. I'll use a 'define' visual to start, a 'timeline' to show the sequence of events, a live 'demo' to visualize the jam, and a detailed 'query' walkthrough to explain the fix through consistent locking order.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri queries achanak se jaam ho gayi thi, phir deadlock ka scene samjha.",
+   "say": "Meri queries achanak se jaam ho gayi thi, phir deadlock ka scene samjha.",
+   "cues": [
+    {
+     "word": "achanak",
+     "do": "emoji",
+     "target": "🛑"
+    },
+    {
+     "word": "jaam",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Deadlock** kya hai?",
+   "visual": {
+    "type": "define",
+    "term": "Deadlock",
+    "meaning": "Queries ka loop jahan do transactions ek doosre ke locks ka wait karte hain",
+    "at": "Deadlock",
+    "meaning_at": "queries"
+   },
+   "cap": "Deadlock matlab queries ka wo waiting loop hai jahan do transactions ek doosre ke locks ka wait karte hain, main samjhati hoon. Rahul aur Simran ke transactions ka scene literally ek circular jaam hai bro!",
+   "say": "Deadlock matlab queries ka wo waiting loop hai jahan do transactions ek doosre ke locks ka wait karte hain, main samjhati hoon. Rahul aur Simran ke transactions ka scene literally ek circular jaam hai bro!",
+   "cues": [
+    {
+     "word": "waiting",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "transactions",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Locking the **Rows**",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "T1 locks Rahul",
+      "note": "ID 1 locked",
+      "at": "Transaction"
+     },
+     {
+      "text": "T2 locks Simran",
+      "note": "ID 2 locked",
+      "at": "Immediately"
+     }
+    ]
+   },
+   "cap": "Pehle Transaction 1 ne Rahul ki row lock ki. Immediately Transaction 2 ne Simran ki row lock kar li. Ab tak scene ekdum chill hai, dono ke paas apne-apne resources ke locks hain, koi clash nahi.",
+   "say": "Pehle Transaction 1 ne Rahul ki row lock ki. Immediately Transaction 2 ne Simran ki row lock kar li. Ab tak scene ekdum chill hai, dono ke paas apne-apne resources ke locks hain, koi clash nahi.",
+   "cues": [
+    {
+     "word": "Transaction",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "dono",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "The **Circular** Wait",
+   "visual": {
+    "type": "demo",
+    "name": "accounts",
+    "columns": [
+     "id",
+     "name",
+     "bal"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "500"
+     ],
+     [
+      "2",
+      "Simran",
+      "800"
+     ]
+    ],
+    "link": "🔄 WAIT LOOP",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "T1: UPDATE accounts WHERE id = 2",
+      "at": "maangta"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "T2: UPDATE accounts WHERE id = 1",
+      "at": "deadlock"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gaya!"
+     }
+    ]
+   },
+   "cap": "Asli twist! Ab T1 Simran ki row maangta hai aur wait karta hai. Phir T2 Rahul ki row maangta hai jo T1 ne lock ki hai. Dono ek doosre ke bharose phase hain, deadlock ho gaya!",
+   "say": "Asli twist! Ab T1 Simran ki row maangta hai aur wait karta hai. Phir T2 Rahul ki row maangta hai jo T1 ne lock ki hai. Dono ek doosre ke bharose phase hain, deadlock ho gaya!",
+   "cues": [
+    {
+     "word": "twist",
+     "do": "flash"
+    },
+    {
+     "word": "deadlock",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "karta",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Fix**",
+   "visual": {
+    "type": "query",
+    "file": "fix.sql",
+    "lines": [
+     {
+      "code": "UPDATE accounts",
+      "at": "keyword",
+      "explain": "Pehle target table select karo"
+     },
+     {
+      "code": "SET balance = 600",
+      "at": "clause",
+      "explain": "Naya balance value assign karo"
+     },
+     {
+      "code": "WHERE id = 1;",
+      "at": "important",
+      "explain": "Hamesha choti ID pehle lock karo"
+     }
+    ],
+    "output": "Query runs safely without circular loop"
+   },
+   "cap": "Hamesha logic fix karo. Pehle UPDATE keyword se target table chuno, phir SET clause se balance values update karo. Sabse important WHERE clause hai, jahan hume hamesha choti ID pehle lock karni hai; isse sequence fix hota hai aur circular dependency ka loop break ho jata hai, literally no cap!",
+   "say": "Hamesha logic fix karo. Pehle UPDATE keyword se target table chuno, phir SET clause se balance values update karo. Sabse important WHERE clause hai, jahan hume hamesha choti ID pehle lock karni hai; isse sequence fix hota hai aur circular dependency ka loop break ho jata hai, literally no cap!",
+   "cues": [
+    {
+     "word": "important",
+     "do": "kinetic",
+     "target": "FIX ORDER 🔑"
+    },
+    {
+     "word": "loop",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clause",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't **Confuse** it",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Slow Server",
+     "at": "slow",
+     "points": [
+      {
+       "text": "Internet/CPU issue",
+       "at": "slow"
+      }
+     ]
+    },
+    "right": {
+     "label": "Deadlock",
+     "at": "loop",
+     "points": [
+      {
+       "text": "Logical lock loop",
+       "at": "bro"
+      }
+     ]
+    }
+   },
+   "cap": "Log sochte hain server slow hai ya internet down. Sach ye hai ki deadlock ek logical loop hai jahan queries hamesha ke liye phasi hain bro.",
+   "say": "Log sochte hain server slow hai ya internet down. Sach ye hai ki deadlock ek logical loop hai jahan queries hamesha ke liye phasi hain bro.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "phasi",
+     "do": "emoji",
+     "target": "🕸️"
+    },
+    {
+     "word": "internet",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Deadlock = Waiting Loop",
+      "at": "Loop"
+     },
+     {
+      "text": "DB kills one query",
+      "at": "kills"
+     },
+     {
+      "text": "Lock in same order",
+      "at": "order"
+     }
+    ]
+   },
+   "cap": "Deadlock ek waiting loop hai, DB khud ek query kill karke jaam kholta hai. Hamesha same order mein lock lo, tension chill hai!",
+   "say": "Deadlock ek waiting loop hai, DB khud ek query kill karke jaam kholta hai. Hamesha same order mein lock lo, tension chill hai!",
+   "cues": [
+    {
+     "word": "tension",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "chill",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "query",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Deadlock bole toh query ka jaam! 🛑\n\nEver wondered why your SQL query suddenly dies with a 'Deadlock found' error? It's not a slow server, it's a circular dependency loop where two queries are waiting for each other forever!\n\n✅ Deadlock is a logical loop of locks\n✅ DB engine kills one query to break the jam\n✅ Prevention: Always lock rows in the same order\n✅ Solution: Keep transactions short & use indexes\n\nSQL Series · Part 155\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #deadlock #backend #developer #coding #interviewtips #mysql #postgresql #databasemanagement #softwareengineering #techindia #hinglish #sqlqueries #programminglife #systemdesign #codingtips #computerscience #dbms #backenddeveloper #indianengineers #genztech #RahulSimran #transactions #acid #codingbootcamp #learntocode #databaseadmin #sqlserver",
+ "beat_times": [
+  [
+   0.0,
+   3.75
+  ],
+  [
+   3.75,
+   13.83
+  ],
+  [
+   13.83,
+   23.45
+  ],
+  [
+   23.45,
+   34.7
+  ],
+  [
+   34.7,
+   48.92
+  ],
+  [
+   48.92,
+   55.87
+  ],
+  [
+   55.87,
+   62.24
+  ]
+ ],
+ "voice": "gemini"
+}

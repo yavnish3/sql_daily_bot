@@ -1,0 +1,133 @@
+{
+ "id": "SQL114",
+ "part": 114,
+ "module": "Functions",
+ "topic": "ROUND, CEIL, FLOOR",
+ "next": "STRING_AGG",
+ "hook": "Number [[points]] mein hai? Round karo!",
+ "cover_sticker": "🔢",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Numbers ki [[safai]]",
+   "sticker": "🧹",
+   "points": [
+    "Price ya ratings **decimal** mein aate hain",
+    "Reporting ke liye **whole number** chahiye",
+    "SQL ke **3 heroes**: ROUND, CEIL, FLOOR",
+    "Chai ka bill ho ya Swiggy ka, kaam aayenge"
+   ],
+   "note": "Bole toh: ₹99.40 ko ₹99 banana ya ₹100, yeh aap decide karo",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Chatt vs [[Zameen]]",
+   "sticker": "🏠",
+   "points": [
+    "**CEIL**: Hamesha upar (Chatt/Ceiling) ⬆️",
+    "**FLOOR**: Hamesha neeche (Zameen) ⬇️",
+    "**ROUND**: Jo paas padega wahan jayega 🎯"
+   ],
+   "note": "CEIL(10.1) = 11 hoga, bhale hi woh 10 ke paas hai!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Query]] Hero",
+   "sticker": "💻",
+   "file": "rounding.sql",
+   "code": "SELECT \n  item, price,\n  ROUND(price) AS r,\n  CEIL(price) AS c,\n  FLOOR(price) AS f\nFROM bills;",
+   "note": "Note: Kuch DBs mein CEIL ko CEILING() bhi likhte hain",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Result [[Table]]",
+   "sticker": "📊",
+   "columns": [
+    "ITEM",
+    "PRICE",
+    "R",
+    "C",
+    "F"
+   ],
+   "rows": [
+    [
+     "Chai",
+     "12.4",
+     "12",
+     "13",
+     "12"
+    ],
+    [
+     "Samosa",
+     "15.6",
+     "16",
+     "16",
+     "15"
+    ],
+    [
+     "Bun",
+     "20.5",
+     "21",
+     "21",
+     "20"
+    ]
+   ],
+   "note": "Notice karo: ROUND ne .5 ko upar (21) bhej diya 🚀",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "ROUND with [[decimels]]",
+   "sticker": "📍",
+   "points": [
+    "ROUND(val, n) se **n places** tak limit",
+    "**ROUND(10.556, 2)** → 10.56 banega",
+    "Paisa calculate karne mein bahut useful 💰"
+   ],
+   "note": "Agar n nahi doge, toh default 0 (whole number) hota hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Kaunsa [[kab]] use karein?",
+   "left": {
+    "label": "CEIL ⬆️",
+    "points": [
+     "Delivery charges",
+     "Tax calculations",
+     "Hamesha next integer"
+    ]
+   },
+   "right": {
+    "label": "FLOOR ⬇️",
+    "points": [
+     "Discount calculation",
+     "Age from DOB",
+     "Hamesha peeche"
+    ]
+   },
+   "note": "Negative numbers mein CEIL/FLOOR ulta behave karte hain!",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT ROUND(10.1) -- result 11",
+   "right": "SELECT CEIL(10.1) -- result 11",
+   "why": "ROUND hamesha paas wale number pe jata hai. 10.1 ke liye woh 10 hoga 🎯"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**ROUND**: Closest number (0.5 pe upar)",
+    "**CEIL**: Hamesha upar wala integer",
+    "**FLOOR**: Hamesha neeche wala integer",
+    "Use: **Price**, **Ratings**, aur **Stats** clean karne ke liye"
+   ]
+  }
+ ],
+ "caption": "Number points mein hai? Round karo! 🔢\n\nIs post mein:\n✅ ROUND vs CEIL vs FLOOR\n✅ Chatt vs Zameen analogy\n✅ Decimal places handle karna\n✅ Real example with code\n\nSQL Series · Part 114\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlround #sqlmath #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlserver #database #mathfunctions #backend #webdev #100daysofcode #techhindi #sqlqueries #dbms #datavisualization #analytics #softwareengineer #codinglife #dost #engineering #sqlinterview #the30secdev"
+}

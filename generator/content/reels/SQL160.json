@@ -1,0 +1,350 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the Interviewer format to tackle the classic key confusion. A 'define' card starts b1, then a 'table' and 'demo' visually prune columns to teach 'minimal unique', finishing with a 'compare' for the theory.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Super Key vs Candidate Key? No cap, aaj clarify karti hoon!",
+   "say": "Interviewer ne poocha: Super Key vs Candidate Key? No cap, aaj clarify karti hoon!",
+   "cues": [
+    {
+     "word": "Super",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "clarify",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Bada **Jhola**",
+   "visual": {
+    "type": "define",
+    "term": "Super Key",
+    "meaning": "Unique columns ka set jisme extra columns bhi chalte hain",
+    "at": "Key",
+    "meaning_at": "unique"
+   },
+   "cap": "Super Key matlab unique combo. Rahul ki ID 101 unique hai, toh ID Super Key hai. Par ID plus Name combo bhi ekdum unique hai, toh wo bhi Super Key hi kehlayegi.",
+   "say": "Super Key matlab unique combo. Rahul ki ID 101 unique hai, toh ID Super Key hai. Par ID plus Name combo bhi ekdum unique hai, toh wo bhi Super Key hi kehlayegi.",
+   "cues": [
+    {
+     "word": "Super",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "ekdum",
+     "do": "flash"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Minimal **Unique**",
+   "visual": {
+    "type": "demo",
+    "columns": [
+     "ID",
+     "AADHAAR",
+     "NAME"
+    ],
+    "rows": [],
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "101",
+       "A1",
+       "Priya"
+      ],
+      "at": "Priya"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "102",
+       "B2",
+       "Rahul"
+      ],
+      "at": "ID"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "103",
+       "C3",
+       "Amit"
+      ],
+      "at": "literally"
+     }
+    ]
+   },
+   "cap": "Table dekho, Priya ki ID 101 aur Aadhaar A1 hai. ID plus Name Super Key hai par Name literally extra hai. Minimal unique pane ke liye hum extra fat columns hata dete hain.",
+   "say": "Table dekho, Priya ki ID 101 aur Aadhaar A1 hai. ID plus Name Super Key hai par Name literally extra hai. Minimal unique pane ke liye hum extra fat columns hata dete hain.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "EXTRA ❌"
+    },
+    {
+     "word": "Name",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Key **Hunting**",
+   "visual": {
+    "type": "demo",
+    "name": "Students",
+    "columns": [
+     "ID",
+     "AADHAAR",
+     "NAME"
+    ],
+    "rows": [
+     [
+      "101",
+      "A1",
+      "Priya"
+     ],
+     [
+      "102",
+      "B2",
+      "Rahul"
+     ]
+    ],
+    "link": "🔍 MINIMAL?",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "SELECT ID, NAME",
+      "note": "Super Key (Extra Name)",
+      "at": "ID"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "SELECT ID",
+      "note": "Minimal! Candidate Key",
+      "at": "Candidate"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "Aadhaar"
+     }
+    ]
+   },
+   "cap": "Jab sirf ID bachti hai jo row ko uniquely pehchan sake, wo Candidate Key banti hai. Yahan ID aur Aadhaar lowkey dono alag-alag Candidate Keys hain kyunki dono minimal aur unique hain.",
+   "say": "Jab sirf ID bachti hai jo row ko uniquely pehchan sake, wo Candidate Key banti hai. Yahan ID aur Aadhaar lowkey dono alag-alag Candidate Keys hain kyunki dono minimal aur unique hain.",
+   "cues": [
+    {
+     "word": "bachti",
+     "do": "flash"
+    },
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "banti",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Winner**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Super Key",
+     "at": "Super",
+     "points": [
+      {
+       "text": "Unique Combo",
+       "at": "Combo"
+      },
+      {
+       "text": "Extra Cols OK",
+       "at": "Extra"
+      }
+     ]
+    },
+    "right": {
+     "label": "Candidate",
+     "at": "Candidate",
+     "points": [
+      {
+       "text": "Minimal Unique",
+       "at": "Minimal"
+      },
+      {
+       "text": "Subset of Super",
+       "at": "Subset"
+      }
+     ]
+    }
+   },
+   "cap": "Scene kya hai? Har Candidate Key ek Super Key hai. In Candidate Keys mein se winner ko hum Primary Key banate hain jo table ka boss hota hai. Correct logic, no confusion!",
+   "say": "Scene kya hai? Har Candidate Key ek Super Key hai. In Candidate Keys mein se winner ko hum Primary Key banate hain jo table ka boss hota hai. Correct logic, no confusion!",
+   "cues": [
+    {
+     "word": "boss",
+     "do": "kinetic",
+     "target": "🏆 PK"
+    },
+    {
+     "word": "confusion",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Keys",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Sabse badi **Galti**",
+   "visual": {
+    "type": "chat",
+    "name": "Amit",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Sirf ek hi Candidate Key hoti hai?",
+      "at": "hamesha"
+     },
+     {
+      "side": "r",
+      "text": "Nahi bro, ID and Aadhaar both! 💎",
+      "at": "multiple"
+     }
+    ]
+   },
+   "cap": "Galti mat karna, Candidate Key hamesha ek nahi hoti. Ek table mein multiple Candidate Keys ho sakti hain!",
+   "say": "Galti mat karna, Candidate Key hamesha ek nahi hoti. Ek table mein multiple Candidate Keys ho sakti hain!",
+   "cues": [
+    {
+     "word": "hamesha",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "multiple",
+     "do": "flash"
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Super = Unique (Extra OK)",
+      "at": "Super"
+     },
+     {
+      "text": "Candidate = Minimal Unique",
+      "at": "Candidate"
+     },
+     {
+      "text": "Primary Key = Winner CK",
+      "at": "winner"
+     }
+    ]
+   },
+   "cap": "Super Key unique hai, Candidate minimal unique, aur winner Primary Key. Full on keys sorted!",
+   "say": "Super Key unique hai, Candidate minimal unique, aur winner Primary Key. Full on keys sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "minimal",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Primary",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Key ka chakkar khatam! 🔑\n\nSuper Key vs Candidate Key interview mein hamesha pucha jata hai. \n\n✅ Super Key = Unique ID (Extra columns allowed)\n✅ Candidate Key = Minimal unique pehchan\n✅ Primary Key = Winner among Candidate Keys\n✅ Har Candidate Key ek Super Key hoti hai\n\nSQL Series · Part 160\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dbms #sqlqueries #interviewprep #codingindia #techhindi #sqltips #databasemanagement #backenddeveloper #programming #softwareengineer #sqlserver #postgresql #mysql #datainterview #candidatekey #superkey #primarykey #relationaldatabase #engineering #csestudents #hinglish #sqlforbeginners #the30secdev #techtips #dbmsinterview #developerlife #codingbootcamp #techshorts",
+ "beat_times": [
+  [
+   0.0,
+   4.65
+  ],
+  [
+   4.65,
+   14.38
+  ],
+  [
+   14.38,
+   24.16
+  ],
+  [
+   24.16,
+   33.73
+  ],
+  [
+   33.73,
+   42.54
+  ],
+  [
+   42.54,
+   48.1
+  ],
+  [
+   48.1,
+   52.95
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,140 @@
+{
+ "id": "SQL189",
+ "part": 189,
+ "module": "Interview Prep",
+ "topic": "SQL Data Cleaning",
+ "next": "What is Surrogate Key",
+ "hook": "Dirty data? Query se [[clean]] karo!",
+ "cover_sticker": "🧹",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: Dirty data [[clean]]",
+   "sticker": "🔍",
+   "points": [
+    "Email ke **extra spaces** hatane hain",
+    "Phone number se **dash (-)** hatana hai",
+    "Socho: **TRIM()** space gayab karega",
+    "Socho: **REPLACE()** dash hatayega"
+   ],
+   "note": "Swiggy jaisi apps mein dirty inputs clean karna roz ka kaam hai 🛵",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Raw [[users]] table",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "email",
+    "phone"
+   ],
+   "rows": [
+    [
+     "101",
+     " raj@ok.com ",
+     "987-65"
+    ],
+    [
+     "102",
+     "aman@ok.com",
+     "123-45"
+    ]
+   ],
+   "note": "101 ki email mein side spaces hain aur phone mein dash ⚠️",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Data cleaning [[query]]",
+   "sticker": "💻",
+   "file": "clean_users.sql",
+   "code": "SELECT id,\n  TRIM(email) AS email,\n  REPLACE(phone, '-', '')\n    AS phone\nFROM users;"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**TRIM(email)**: ' raj@ok.com ' bana 'raj@ok.com'",
+    "**REPLACE(phone)**: '987-65' se '-' hata kar '98765'",
+    "**AS**: result columns ko clean readable naam diya"
+   ],
+   "note": "TRIM sirf aage aur peeche ke space hatata hai, beech ke nahi 💡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Step-by-step [[Dry run]]",
+   "sticker": "⚙️",
+   "columns": [
+    "id",
+    "TRIM(email)",
+    "REPLACE(...)"
+   ],
+   "rows": [
+    [
+     "101",
+     "raj@ok.com",
+     "98765"
+    ],
+    [
+     "102",
+     "aman@ok.com",
+     "12345"
+    ]
+   ],
+   "note": "Har column ka raw format standard clean format mein badal gaya ✅",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "id",
+    "email",
+    "phone"
+   ],
+   "rows": [
+    [
+     "101",
+     "raj@ok.com",
+     "98765"
+    ],
+    [
+     "102",
+     "aman@ok.com",
+     "12345"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Agar text ke beech ke spaces hatane hon to?",
+    "a": "**REPLACE**(col, ' ', '') use karo, kyunki TRIM sirf aage-peeche ke spaces hatata hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM users WHERE email = 'raj@ok.com'",
+   "right": "SELECT * FROM users WHERE TRIM(email) = 'raj@ok.com'",
+   "why": "Hidden spaces ki wajah se exact match fail ho jayega aur row nahi milegi 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**TRIM()** leading & trailing space hatata hai",
+    "**REPLACE()** specific unwanted characters hatata",
+    "**UPPER() / LOWER()** casing standard karta hai",
+    "Data analysis se pehle **cleaning** zaroori hai"
+   ]
+  }
+ ],
+ "caption": "Dirty data analysis ko kharab karta hai! 🧹\n\nIs post mein:\n✅ TRIM() se extra spaces hatayein\n✅ REPLACE() se unwanted characters remove\n✅ Real-world cleaning breakdown\n✅ WHERE clause mein space handling\n\n💬 Comment karo: Agar ' a b ' pe TRIM lagayein toh length kitni bachegi?\n\nSQL Series · Part 189\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datacleaning #sqlinterview #sqlinhindi #learnsql",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

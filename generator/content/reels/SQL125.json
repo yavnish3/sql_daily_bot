@@ -1,0 +1,353 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use a data cleanup scenario where Priya (an admin) needs to remove users who haven't ordered. A 'demo' will show Simran's row being removed after a 'query' walkthrough explains the MySQL syntax requirement for aliases.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy inactive users ko apni list se kaise clean karta hai? 🧹",
+   "say": "Swiggy inactive users ko apni list se kaise clean karta hai? 🧹",
+   "cues": [
+    {
+     "word": "clean",
+     "do": "kinetic",
+     "target": "CLEANUP 🧹"
+    },
+    {
+     "word": "Swiggy",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Cleanup** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Raj"
+     ],
+     [
+      "2",
+      "Simran"
+     ],
+     [
+      "3",
+      "Amit"
+     ]
+    ],
+    "row_at": [
+     "Raj",
+     "Simran",
+     "Amit"
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "cap": "Maano Priya ke paas teen users hain: Raj, Simran aur Amit. Simran ne ek bhi order nahi diya. Scene ye hai ki hamein users table se sirf use hatana hai. DELETE with JOIN matlab cross-table cleanup, ekdum chill!",
+   "say": "Maano Priya ke paas teen users hain: Raj, Simran aur Amit. Simran ne ek bhi order nahi diya. Scene ye hai ki hamein users table se sirf use hatana hai. DELETE with JOIN matlab cross-table cleanup, ekdum chill!",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hatana",
+     "do": "emoji",
+     "target": "❌"
+    },
+    {
+     "word": "Amit.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Magic** Query",
+   "visual": {
+    "type": "query",
+    "file": "cleanup.sql",
+    "lines": [
+     {
+      "code": "DELETE u",
+      "at": "u",
+      "explain": "Batata hai kis table se row jayegi"
+     },
+     {
+      "code": "FROM users u",
+      "at": "users",
+      "explain": "Main data source pakdo"
+     },
+     {
+      "code": "LEFT JOIN orders o ON u.id = o.user_id",
+      "at": "JOIN",
+      "explain": "Orders ke saath mismatch check karo"
+     },
+     {
+      "code": "WHERE o.user_id IS NULL;",
+      "at": "NULL",
+      "explain": "Jinka koi record nahi mila"
+     }
+    ],
+    "output": "Query OK, 1 row affected",
+    "output_at": "affected"
+   },
+   "cap": "MySQL mein `DELETE u` se shuru karo, ye alias batati hoon kyunki delete sirf users se hoga. `LEFT JOIN` se orders jodo aur `WHERE IS NULL` se unhe pakdo jinhone literally kuch nahi khareeda. Target locked, no cap!",
+   "say": "MySQL mein `DELETE u` se shuru karo, ye alias batati hoon kyunki delete sirf users se hoga. `LEFT JOIN` se orders jodo aur `WHERE IS NULL` se unhe pakdo jinhone literally kuch nahi khareeda. Target locked, no cap!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "locked",
+     "do": "kinetic",
+     "target": "LOCKED 🎯"
+    },
+    {
+     "word": "kyunki",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Raj"
+     ],
+     [
+      "2",
+      "Simran"
+     ],
+     [
+      "3",
+      "Amit"
+     ]
+    ],
+    "link": "⚡ DELETE",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "WHERE o.user_id IS NULL",
+      "note": "Match missing!",
+      "at": "dekha"
+     },
+     {
+      "op": "delete",
+      "row_index": 1,
+      "sql": "DELETE u",
+      "note": "Simran removed",
+      "at": "gayab"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai."
+     }
+    ]
+   },
+   "cap": "Demo dekho! SQL ne dekha Raj aur Amit ke toh orders hain, par Simran ke liye entry NULL mili. Boom! Simran ki row table se gayab ho gayi, par orders table full on safe hai. Sach mein magic hai!",
+   "say": "Demo dekho! SQL ne dekha Raj aur Amit ke toh orders hain, par Simran ke liye entry NULL mili. Boom! Simran ki row table se gayab ho gayi, par orders table full on safe hai. Sach mein magic hai!",
+   "cues": [
+    {
+     "word": "Boom",
+     "do": "flash"
+    },
+    {
+     "word": "safe",
+     "do": "emoji",
+     "target": "🛡️"
+    },
+    {
+     "word": "Simran",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "SQL **Dialects**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MySQL 🐬",
+     "at": "MySQL",
+     "points": [
+      {
+       "text": "DELETE u FROM...",
+       "at": "alias"
+      }
+     ]
+    },
+    "right": {
+     "label": "Postgres 🐘",
+     "at": "Postgres",
+     "points": [
+      {
+       "text": "USING orders o",
+       "at": "USING"
+      }
+     ]
+    }
+   },
+   "cap": "Postgres mein scene lowkey different hai. Wahan `USING` keyword lagta hai aur alias delete ke baad nahi aata. But bro, logic same hi rehta hai dono jagah. Syntax badlega, par data cleaning ka funda nahi!",
+   "say": "Postgres mein scene lowkey different hai. Wahan `USING` keyword lagta hai aur alias delete ke baad nahi aata. But bro, logic same hi rehta hai dono jagah. Syntax badlega, par data cleaning ka funda nahi!",
+   "cues": [
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "funda",
+     "do": "kinetic",
+     "target": "SAME LOGIC"
+    },
+    {
+     "word": "keyword",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Fatal **Mistake**",
+   "visual": {
+    "type": "code",
+    "file": "error.sql",
+    "lines": [
+     {
+      "code": "-- GALAT: DELETE FROM users JOIN...",
+      "at": "bhool"
+     },
+     {
+      "code": "-- SAHI: DELETE u FROM users u...",
+      "at": "likho"
+     }
+    ]
+   },
+   "cap": "Sabse badi galti? Log alias bhool jaate hain. MySQL mein agar `DELETE u` nahi likho toh query confuse ho jayegi aur error degi!",
+   "say": "Sabse badi galti? Log alias bhool jaate hain. MySQL mein agar `DELETE u` nahi likho toh query confuse ho jayegi aur error degi!",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "jaate",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "`DELETE",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The **Takeaway**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DELETE + JOIN = Cleanup",
+      "at": "cleanup"
+     },
+     {
+      "text": "MySQL needs Alias first",
+      "at": "Alias"
+     },
+     {
+      "text": "Postgres uses USING",
+      "at": "USING"
+     }
+    ]
+   },
+   "cap": "Cross-table cleanup ke liye JOIN use karo. Pehle SELECT chalao phir DELETE. Query sorted hai, scene set!",
+   "say": "Cross-table cleanup ke liye JOIN use karo. Pehle SELECT chalao phir DELETE. Query sorted hai, scene set!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE! ✅"
+    },
+    {
+     "word": "JOIN",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chalao",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Swiggy inactive users ko apni list se kaise clean karta hai? 🧹\n\nCross-table cleanup is a life saver when you need to remove data based on conditions in another table. No cap, it's easier than it looks! 🎯\n\n✅ MySQL uses Alias right after DELETE\n✅ Postgres uses the USING keyword\n✅ Pro Tip: Always run a SELECT first to check what you're deleting!\n\nSQL Series · Part 125\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #mysql #postgresql #coding #backend #webdevelopment #datacleaning #softwareengineering #interviewtips #techhindi #hinglish #sqlqueries #programming #learnsql #dataskills #coderlife #developer #mysqlquery #dbms #engineering #computerscience #codinglife #techshorts #reelsindia #the30secdev #datacleanup #crossjoin #deletejoin",
+ "beat_times": [
+  [
+   0.0,
+   3.63
+  ],
+  [
+   3.63,
+   14.94
+  ],
+  [
+   14.94,
+   26.88
+  ],
+  [
+   26.88,
+   38.53
+  ],
+  [
+   38.53,
+   48.97
+  ],
+  [
+   48.97,
+   55.96
+  ],
+  [
+   55.96,
+   61.08
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,122 @@
+{
+ "id": "SQL149",
+ "part": 149,
+ "module": "Introduction",
+ "topic": "CHAR vs VARCHAR",
+ "next": "DATE vs DATETIME",
+ "hook": "CHAR vs VARCHAR: [[Length]] ka chakkar",
+ "cover_sticker": "📏",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[CHAR]] = Fixed Length",
+   "sticker": "🔒",
+   "points": [
+    "Hamesha **fixed size** lega",
+    "Khaali jagah **spaces** se bharega",
+    "Speed mein **thoda fast** ⚡"
+   ],
+   "note": "Jaise cricket kit bag: kitna bhi samaan ho, bag ka size wahi rahega",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[VARCHAR]] = Variable",
+   "sticker": "🎈",
+   "points": [
+    "Jitna data, **utni space**",
+    "Size limit **flexible** hai",
+    "Storage **save** karta hai 💾"
+   ],
+   "note": "Jaise polybag: jitna ration, bag utna hi phulega",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "[[Farq]] samjho yaar",
+   "left": {
+    "label": "CHAR(10) 🔒",
+    "points": [
+     "3 chars + 7 spaces",
+     "Pure 10 bytes lega",
+     "Speed fast 🚀"
+    ]
+   },
+   "right": {
+    "label": "VARCHAR(10) 🎈",
+    "points": [
+     "Sirf 3 chars lega",
+     "Sirf 4 bytes lega",
+     "Thoda slow 🐢"
+    ]
+   },
+   "note": "VARCHAR mein **1 extra byte** length record karne ke liye lagta hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Table mein [[definition]]",
+   "sticker": "💻",
+   "file": "data_types.sql",
+   "code": "CREATE TABLE users (\n  country_code CHAR(2),\n  user_name VARCHAR(50)\n);\n\n-- Fixed length code\n-- Variable length name\nINSERT INTO users \nVALUES ('IN', 'Rahul');",
+   "note": "Country code fixed hai, Name badalta rehta hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Memory mein [[storage]]",
+   "sticker": "💾",
+   "columns": [
+    "Value",
+    "Type",
+    "Storage",
+    "Result"
+   ],
+   "rows": [
+    [
+     "'SQL'",
+     "CHAR(5)",
+     "5 bytes",
+     "'SQL  '"
+    ],
+    [
+     "'SQL'",
+     "VARCHAR(5)",
+     "4 bytes",
+     "'SQL'"
+    ]
+   ],
+   "note": "CHAR piche se spaces bhar deta hai, VARCHAR nahi",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "Kab kya [[chunein]]?",
+   "sticker": "🎯",
+   "points": [
+    "**CHAR**: Pincode, Gender (M/F)",
+    "**CHAR**: Fixed length IDs",
+    "**VARCHAR**: Names, Emails",
+    "**VARCHAR**: Addresses, Comments"
+   ],
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Har jagah **CHAR** use karna, space ki tension nahi",
+   "right": "Flexible text ke liye **VARCHAR** hi best hai",
+   "why": "CHAR mein waste space se DB ka size faltu badh jaata hai 📉"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "CHAR fixed, VARCHAR variable",
+    "CHAR speed, VARCHAR storage",
+    "Fixed data? Use CHAR ✅",
+    "Flexible data? Use VARCHAR ✅"
+   ]
+  }
+ ],
+ "caption": "CHAR vs VARCHAR: [[Length]] ka chakkar, babu bhaiya 📏\n\nIs post mein:\n✅ CHAR fixed length storage\n✅ VARCHAR flexible storage\n✅ Memory mein storage ka farq\n✅ Kab kaunsa use karna hai\n\nSQL Series · Part 149\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlchar #sqlvarchar #sqldatatypes #sqlinhindi #learnsql #dataanalyst #datascience #coding #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #techhindi #codewithhindi #dbms #sqlinterview #backend #developer #dataskills #storage #efficiency #interviewprep #softwareengineer #codinglife #sqlqueries #fullstack #dataengineer"
+}

@@ -1,0 +1,111 @@
+{
+ "id": "SQL175",
+ "part": 175,
+ "module": "Interview Prep",
+ "topic": "Dirty Read",
+ "next": "Tree Node Type",
+ "hook": "Transaction mein [[Dirty Read]] kya hai? 🧐",
+ "cover_sticker": "⚠️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Dirty Read kya [[hai]]?",
+   "sticker": "📉",
+   "points": [
+    "Ek transaction ka **uncommitted** data",
+    "Doosri transaction ka **padh lena**",
+    "Agar pehli transaction **rollback** hui",
+    "Toh doosri ke paas **galat data** bacha"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Data [[Scenario]]",
+   "sticker": "💸",
+   "columns": [
+    "User",
+    "Balance"
+   ],
+   "rows": [
+    [
+     "Aman",
+     "5000"
+    ]
+   ],
+   "note": "Aman ka account: 5000 rs abhi balance hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] karta hai?",
+   "sticker": "🔄",
+   "points": [
+    "T1: Aman ke 5000 ko 7000 **update** kiya",
+    "T2: T1 commit hone se pehle 7000 **read** kiya",
+    "T1: Error aayi toh **rollback** karke 5000 kiya",
+    "T2: Aman ke paas ab bhi 7000 (galat) dikh raha"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Result: [[Wrong Data]]",
+   "sticker": "❌",
+   "columns": [
+    "User",
+    "Aman's Bal"
+   ],
+   "rows": [
+    [
+     "T2 Read",
+     "7000"
+    ]
+   ],
+   "note": "Aman ka asli balance 5000 hai, par T2 ne 7000 padh liya (Dirty Read).",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Rule: [[Read Committed]]",
+   "sticker": "🛡️",
+   "points": [
+    "Dirty Read ko **rokne** ka tareeka",
+    "Isolation level ko **Read Committed** rakho",
+    "Sirf **committed** data hi read hoga",
+    "Database default mein yahi deta hai"
+   ]
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Answer]]",
+   "sticker": "🎤",
+   "points": [
+    "Dirty read tab hota hai jab transaction A uncommitted data update karti hai, aur transaction B usse read kar leti hai.",
+    "Ise rokne ke liye **Read Committed** isolation level use karte hain taaki sirf saved data mile."
+   ],
+   "followup": {
+    "q": "Isse bachne ka high level solution?",
+    "a": "Database ka **Isolation Level** badha kar 'Read Committed' ya 'Serializable' set karein."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Dirty read ka matlab hai **purana data** read karna",
+   "right": "Dirty read matlab **uncommitted (galat)** data read karna",
+   "why": "Purana data read karna 'Non-repeatable read' ya 'Phantom' ho sakta hai, dirty nahi ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Dirty Read = **Uncommitted** data padhna",
+    "Rollback hua toh **data galat** ho gaya",
+    "Solution: **Read Committed** isolation level",
+    "DB inconsistency ka **sabse bada** karan"
+   ]
+  }
+ ],
+ "caption": "Dirty Read transaction ka sabse bada dushman hai ⚠️\n\nIs post mein:\n✅ Dirty read ka matlab (uncommitted data)\n✅ Real life example (Aman ka balance)\n✅ Kaise kaam karta hai (T1 vs T2)\n✅ Interview mein crisp jawab\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 175\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dirtyread #sqlinterview #dbms #transactions #learnsql #sqlinhindi #coding #dataengineering #techhindi",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "definition"
+}

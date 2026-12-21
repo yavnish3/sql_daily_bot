@@ -1,0 +1,150 @@
+{
+ "id": "SQL124",
+ "part": 124,
+ "module": "Modify Data",
+ "topic": "UPDATE with JOIN",
+ "next": "DELETE with JOIN",
+ "revisit_of": null,
+ "hook": "Doosri table dekh ke [[UPDATE]]? Seekho!",
+ "cover_sticker": "🔄",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Ek table, [[doosra]] data",
+   "sticker": "🤝",
+   "points": [
+    "Update ek table ko karna hai 📝",
+    "Par condition **doosri table** mein hai",
+    "JOIN karke dono ko **sync** karo ⚡",
+    "Reports aur status updates mein useful"
+   ],
+   "note": "Bole toh: Swiggy order 'Done' tab hoga jab Delivery table 'Success' kahe",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Tables]]",
+   "sticker": "📊",
+   "columns": [
+    "id",
+    "status",
+    "oid",
+    "stage"
+   ],
+   "rows": [
+    [
+     "101",
+     "Pending",
+     "101",
+     "Deliv"
+    ],
+    [
+     "102",
+     "Pending",
+     "102",
+     "Ship"
+    ],
+    [
+     "103",
+     "Pending",
+     "103",
+     "Deliv"
+    ]
+   ],
+   "note": "Orders (id, status) aur Tracking (oid, stage) tables hain 📂",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[JOIN]] Update",
+   "sticker": "💻",
+   "file": "update_join.sql",
+   "code": "UPDATE orders o\nJOIN tracking t\n  ON o.id = t.oid\nSET o.status = 'DONE'\nWHERE t.stage = 'Deliv';",
+   "note": "MySQL syntax hai; Postgres mein **UPDATE...FROM** use hota hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] kiya?",
+   "sticker": "⚙️",
+   "points": [
+    "**JOIN**: Dono tables ko link kiya 🔗",
+    "**SET**: Orders ka status badla",
+    "**WHERE**: Sirf 'Deliv' waali rows pakdi 🎯",
+    "Result: Matching rows update ho gayi"
+   ],
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Update ke [[baad]]",
+   "sticker": "✅",
+   "columns": [
+    "id",
+    "status",
+    "stage"
+   ],
+   "rows": [
+    [
+     "101",
+     "DONE",
+     "Deliv"
+    ],
+    [
+     "102",
+     "Pending",
+     "Ship"
+    ],
+    [
+     "103",
+     "DONE",
+     "Deliv"
+    ]
+   ],
+   "highlight": [
+    0,
+    2
+   ],
+   "note": "Sirf 101 aur 103 update huye kyunki unka stage 'Deliv' tha 🚀",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "UPDATE vs [[JOIN]] Update",
+   "left": {
+    "label": "Simple 📝",
+    "points": [
+     "Single table focus",
+     "Direct values",
+     "Simple WHERE"
+    ]
+   },
+   "right": {
+    "label": "With JOIN 🔗",
+    "points": [
+     "Multi-table logic",
+     "Dynamic updates",
+     "Cross-table filter"
+    ]
+   },
+   "note": "Bade apps mein data hamesha alag tables mein hota hai, JOIN hi kaam aata hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "UPDATE orders SET status = 'DONE' WHERE stage = 'Deliv'",
+   "right": "UPDATE orders o JOIN tracking t ON o.id = t.oid SET o.status = 'DONE' WHERE t.stage = 'Deliv'",
+   "why": "Bina JOIN ke SQL ko pata nahi chalega ki 'stage' column doosri table ka hai! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "UPDATE + JOIN = **Cross-table sync**",
+    "MySQL: **UPDATE...JOIN...SET**",
+    "Postgres: **UPDATE...SET...FROM**",
+    "Hamesha **WHERE** use karein ⚠️"
+   ]
+  }
+ ],
+ "caption": "Doosri table ka data dekh kar pehli table update karni hai? UPDATE with JOIN seekho! 🔄\n\nIs post mein:\n✅ UPDATE with JOIN kya hai\n✅ MySQL vs Postgres syntax\n✅ Real-world order tracking example\n✅ Common mistakes to avoid\n\nSQL Series · Part 124\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlupdate #sqljoin #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #database #mysql #postgresql #sqlserver #backend #webdevelopment #programming #sqltips #sqlinterview #datacleaning #techindia #hindi #sqltricks #dbms #codinglife #softwareengineer #dataskills #analytics #developer #the30secdev"
+}

@@ -1,0 +1,349 @@
+{
+ "format": "MISTAKES",
+ "plan": "I will compare two queries side-by-side to show how filtering on the right table of a LEFT JOIN changes row counts. Using a 'query' walkthrough for both methods and a 'demo' for the mistake highlights the logic difference clearly.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "LEFT JOIN + WHERE is a trap jisme sab phaste hain! 🪤",
+   "say": "LEFT JOIN + WHERE is a trap jisme sab phaste hain! 🪤",
+   "cues": [
+    {
+     "word": "WHERE",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "jisme",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Emp **Table**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "DID"
+    ],
+    "rows": [
+     [
+      "1",
+      "Adi",
+      "10"
+     ],
+     [
+      "2",
+      "Bhuvi",
+      "20"
+     ]
+    ],
+    "row_at": [
+     "Adi",
+     "Bhuvi"
+    ]
+   },
+   "cap": "Adi aur Bhuvi ki table hai, join karke IT filter lagana hai. Scene kya hai samjhati hoon, bro!",
+   "say": "Adi aur Bhuvi ki table hai, join karke IT filter lagana hai. Scene kya hai samjhati hoon, bro!",
+   "cues": [
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "join",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Method: **ON** Filter",
+   "visual": {
+    "type": "query",
+    "file": "on.sql",
+    "lines": [
+     {
+      "code": "SELECT e.name, d.dname",
+      "at": "Pehle,",
+      "explain": "Name aur department columns uthao"
+     },
+     {
+      "code": "FROM emp e LEFT JOIN dept d",
+      "at": "Phir,",
+      "explain": "Adi-Bhuvi dono ko safe rakho"
+     },
+     {
+      "code": "ON e.did = d.id",
+      "at": "Uske",
+      "explain": "Common ID se tables jodo"
+     },
+     {
+      "code": "AND d.dname = 'IT';",
+      "at": "Aakhir",
+      "explain": "Joining ke waqt IT filter karo"
+     }
+    ],
+    "output": "Adi: IT | Bhuvi: NULL",
+    "output_at": "karo"
+   },
+   "cap": "Pehle, name aur department columns uthao. Phir, adi-Bhuvi dono ko safe rakho. Uske baad, common ID se tables jodo. Aakhir mein, joining ke waqt IT filter karo.",
+   "say": "Pehle, name aur department columns uthao. Phir, adi-Bhuvi dono ko safe rakho. Uske baad, common ID se tables jodo. Aakhir mein, joining ke waqt IT filter karo.",
+   "cues": [
+    {
+     "word": "safe",
+     "do": "flash"
+    },
+    {
+     "word": "common",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "adi-Bhuvi",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Method: **WHERE** Filter",
+   "visual": {
+    "type": "query",
+    "file": "where.sql",
+    "lines": [
+     {
+      "code": "SELECT e.name, d.dname",
+      "at": "Pehle,",
+      "explain": "Columns select karo no cap"
+     },
+     {
+      "code": "FROM emp e LEFT JOIN dept d",
+      "at": "Phir,",
+      "explain": "Pehle poora join hone do"
+     },
+     {
+      "code": "ON e.did = d.id",
+      "at": "Uske",
+      "explain": "Bina filter ke tables connect karo"
+     },
+     {
+      "code": "WHERE d.dname = 'IT';",
+      "at": "Aakhir",
+      "explain": "Poore result pe IT filter maaro"
+     }
+    ],
+    "output": "Adi: IT",
+    "output_at": "gayab"
+   },
+   "cap": "Pehle, columns select karo no cap. Phir, poora join hone do. Uske baad, bina filter ke tables connect karo. Aakhir mein, poore result pe IT filter maaro.",
+   "say": "Pehle, columns select karo no cap. Phir, poora join hone do. Uske baad, bina filter ke tables connect karo. Aakhir mein, poore result pe IT filter maaro.",
+   "cues": [
+    {
+     "word": "join",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "tables",
+     "do": "emoji",
+     "target": "👀"
+    },
+    {
+     "word": "poore",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Difference**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "ON Filter",
+     "at": "chalta",
+     "points": [
+      {
+       "text": "During Join",
+       "at": "waqt"
+      },
+      {
+       "text": "Keeps NULLs",
+       "at": "chalta"
+      }
+     ]
+    },
+    "right": {
+     "label": "WHERE Filter",
+     "at": "baad",
+     "points": [
+      {
+       "text": "After Join",
+       "at": "baad"
+      },
+      {
+       "text": "Acts like INNER",
+       "at": "literally"
+      }
+     ]
+    }
+   },
+   "cap": "ON joining ke waqt chalta hai, WHERE result banne ke baad. WHERE lagaya toh LEFT JOIN literally INNER JOIN ban gaya. Full on logic!",
+   "say": "ON joining ke waqt chalta hai, WHERE result banne ke baad. WHERE lagaya toh LEFT JOIN literally INNER JOIN ban gaya. Full on logic!",
+   "cues": [
+    {
+     "word": "INNER",
+     "do": "flash"
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "💡"
+    },
+    {
+     "word": "banne",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Big **Mistake**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "Name",
+     "Dept"
+    ],
+    "rows": [
+     [
+      "Adi",
+      "IT"
+     ],
+     [
+      "Bhuvi",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "WHERE dname = 'IT'",
+      "note": "NULL row filter ho gayi!",
+      "at": "uda"
+     }
+    ]
+   },
+   "cap": "Right table par WHERE filter unmatched rows uda deta hai. Hamesha ON use karo if rows bachani hain, sach mein.",
+   "say": "Right table par WHERE filter unmatched rows uda deta hai. Hamesha ON use karo if rows bachani hain, sach mein.",
+   "cues": [
+    {
+     "word": "uda",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unmatched",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Checklist",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "ON: During joining",
+      "at": "ON"
+     },
+     {
+      "text": "WHERE: Post joining",
+      "at": "WHERE"
+     },
+     {
+      "text": "Avoid WHERE for LEFT",
+      "at": "chill"
+     }
+    ]
+   },
+   "cap": "ON matlab during join, WHERE matlab after join. Interview sorted hai, chill karo.",
+   "say": "ON matlab during join, WHERE matlab after join. Interview sorted hai, chill karo.",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "TOPPER 🏆"
+    },
+    {
+     "word": "WHERE",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "LEFT JOIN + WHERE is a trap! 🪤\n\n✅ ON = filter during the join process\n✅ WHERE = filter after the join result\n✅ LEFT JOIN + WHERE drops NULLs (acts like INNER)\n✅ Use ON to keep unmatched left rows\n\n💬 Comment karo: Kya INNER JOIN mein output badlega? (Haan/Nahi)\n\nSQL Series · Part 193\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.17
+  ],
+  [
+   3.17,
+   8.1
+  ],
+  [
+   8.1,
+   17.31
+  ],
+  [
+   17.31,
+   25.49
+  ],
+  [
+   25.49,
+   32.48
+  ],
+  [
+   32.48,
+   38.49
+  ],
+  [
+   38.49,
+   42.71
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,119 @@
+{
+ "id": "SQL111",
+ "part": 111,
+ "module": "Interview Prep",
+ "topic": "Median Salary",
+ "next": "ON DELETE CASCADE",
+ "hook": "Median Salary? [[AVG]] se kaam nahi chalega",
+ "cover_sticker": "📊",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Median vs [[Average]]",
+   "sticker": "🤔",
+   "points": [
+    "Average = sabka **sum / count**",
+    "Median = bilkul **beech wali** value",
+    "Outliers (badi values) se Median nahi hilta"
+   ],
+   "note": "Interview mein interviewer ka favorite trap question hai ye! 🏆",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "40000"
+    ],
+    [
+     "Neha",
+     "50000"
+    ],
+    [
+     "Raj",
+     "60000"
+    ],
+    [
+     "Pooja",
+     "90000"
+    ]
+   ],
+   "note": "Salaries sorted honi chahiye tabhi median milta hai 📈",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Median ki [[Query]]",
+   "sticker": "💻",
+   "file": "median.sql",
+   "code": "WITH cte AS (\n  SELECT salary,\n  ROW_NUMBER() OVER(\n    ORDER BY salary) r,\n  COUNT(*) OVER() c\n  FROM employees\n)\nSELECT AVG(salary) AS median\nFROM cte\nWHERE r BETWEEN c/2.0 AND c/2.0+1;",
+   "note": "Ye logic Odd aur Even dono rows ke liye kaam karta hai! ⚡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query kaise [[kaam]] karti?",
+   "sticker": "⚙️",
+   "points": [
+    "**CTE**: Salaries ko sort karke rank di",
+    "**COUNT**: Total rows ka count nikala",
+    "**BETWEEN**: Middle rows ko pakda",
+    "**AVG**: Middle values ka average nikala"
+   ],
+   "note": "Agar 4 rows hain, toh rank 2 aur 3 ka average median hoga 🔢",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "MEDIAN"
+   ],
+   "rows": [
+    [
+     "55000.0"
+    ]
+   ],
+   "note": "Pichle table mein (50k + 60k) / 2 = 55k aaya! ✅",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kyun [[zaroori]] hai?",
+   "sticker": "💡",
+   "points": [
+    "Ek employee ki salary **10 Crore** ho?",
+    "Average salary **bohot zyada** dikhegi",
+    "Median hamesha **asli picture** dikhayega"
+   ],
+   "note": "Bole toh: Median data ka true 'middle point' hota hai 📍",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT AVG(salary) FROM employees; -- Ye median nahi hai",
+   "right": "Window function ya PERCENTILE_CONT() use karna",
+   "why": "AVG sirf mean nikalta hai, Median ke liye rows ki sorting zaroori hai ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Median = **sorted data** ki middle value",
+    "Outliers se **farq nahi** padta",
+    "CTE + **ROW_NUMBER** best approach hai",
+    "Interview mein **Even/Odd** ka logic samjhao"
+   ]
+  }
+ ],
+ "caption": "Median Salary nikalna hai? AVG se kaam nahi chalega 📊\n\nIs post mein:\n✅ Median vs Average ka asli farq\n✅ Row Number aur Count ka combo\n✅ Even vs Odd rows logic\n✅ Interview mein query likhne ka sahi tarika\n\nSQL Series · Part 111\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #mediansalary #learnsql #sqlinhindi #dataanalytics #database #mysql #postgresql #coding #softwareengineering #dataanalyst #sqlqueries #interviewprep #dsalgo #techhindi #programmer #backend #sqlbasics #sqladvanced #data #science #engineering #queries #tips #tricks #career #jobs #placement #30secdev",
+ "revisit_of": null,
+ "interview": true
+}

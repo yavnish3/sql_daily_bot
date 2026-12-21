@@ -1,0 +1,328 @@
+{
+ "format": "BUILD UP",
+ "plan": "We start with a real-world problem (manual ID management) and build up the solution line-by-line using a 'query' walkthrough and a live 'demo' to show how IDs are assigned and what happens when they are skipped or customized.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT star se shuru, ek clause at a time: ID manual likhna abhi band karo! No cap!",
+   "say": "SELECT star se shuru, ek clause at a time: ID manual likhna abhi band karo! No cap!",
+   "cues": [
+    {
+     "word": "clause",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "likhna",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "ID khud **banega**!",
+   "visual": {
+    "type": "define",
+    "term": "AUTO_INCREMENT",
+    "meaning": "SQL ka auto-pilot mode jo har new row ko automatic unique ID deta hai",
+    "at": "headache",
+    "meaning_at": "simple"
+   },
+   "cap": "Rahul ko gym members ka record rakhna hai, par manual ID dena literally headache hai. AUTO_INCREMENT matlab SQL khud har row ko +1 karta hai, main batati hoon ye bank token machine jaisa simple scene hai.",
+   "say": "Rahul ko gym members ka record rakhna hai, par manual ID dena literally headache hai. AUTO_INCREMENT matlab SQL khud har row ko +1 karta hai, main batati hoon ye bank token machine jaisa simple scene hai.",
+   "cues": [
+    {
+     "word": "headache",
+     "do": "emoji",
+     "target": "🤯"
+    },
+    {
+     "word": "batati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simple",
+     "do": "kinetic",
+     "target": "EASY ⚡"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Table mein **setup**",
+   "visual": {
+    "type": "query",
+    "file": "members.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE members (",
+      "at": "table",
+      "explain": "Members list ke liye table create"
+     },
+     {
+      "code": " id INT AUTO_INCREMENT PRIMARY KEY,",
+      "at": "PRIMARY",
+      "explain": "ID ko unique aur automatic set kiya"
+     },
+     {
+      "code": " name VARCHAR(50)",
+      "at": "name",
+      "explain": "Member ka naam store karne ka column"
+     },
+     {
+      "code": "INSERT INTO members (name)",
+      "at": "skip",
+      "explain": "ID column ko skip karke insert"
+     },
+     {
+      "code": "VALUES ('Amit'), ('Priya');",
+      "at": "Priya",
+      "explain": "Data provide kiya bina manual ID ke"
+     }
+    ],
+    "output": "Query OK, 2 rows affected",
+    "output_at": "magic"
+   },
+   "cap": "Pehle table banao jahan ID AUTO_INCREMENT aur PRIMARY KEY ho. Phir INSERT mein main ID skip karke dikhati hoon. SQL backend mein auto-magic se unique ID de dega, no cap!",
+   "say": "Pehle table banao jahan ID AUTO_INCREMENT aur PRIMARY KEY ho. Phir INSERT mein main ID skip karke dikhati hoon. SQL backend mein auto-magic se unique ID de dega, no cap!",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "PRIMARY",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Result **dekho**",
+   "visual": {
+    "type": "demo",
+    "name": "members",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [],
+    "link": "⚡ INSERT",
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       1,
+       "Amit"
+      ],
+      "sql": "INSERT INTO members (name) VALUES ('Amit')",
+      "note": "Amit ko auto 1 mila",
+      "at": "insert"
+     },
+     {
+      "op": "insert",
+      "row": [
+       2,
+       "Priya"
+      ],
+      "sql": "INSERT INTO members (name) VALUES ('Priya')",
+      "note": "Priya ko auto 2 mila",
+      "at": "Priya"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "at": "numeric"
+     }
+    ]
+   },
+   "cap": "Dekho, humne Amit aur Priya ko bina ID ke insert kiya. Amit ko ID 1 aur Priya ko automatic 2 mil gayi. Table mein sirf ek hi auto-column allowed hai, wo bhi hamesha numeric type par.",
+   "say": "Dekho, humne Amit aur Priya ko bina ID ke insert kiya. Amit ko ID 1 aur Priya ko automatic 2 mil gayi. Table mein sirf ek hi auto-column allowed hai, wo bhi hamesha numeric type par.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "numeric",
+     "do": "kinetic",
+     "target": "INT ONLY 🔢"
+    },
+    {
+     "word": "insert",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Number **badalna** hai?",
+   "visual": {
+    "type": "code",
+    "file": "custom_id.sql",
+    "lines": [
+     {
+      "code": "ALTER TABLE members AUTO_INCREMENT = 100;",
+      "at": "ALTER"
+     },
+     {
+      "code": "INSERT INTO members (name) VALUES ('Kabir');",
+      "at": "Kabir"
+     }
+    ],
+    "output": "id: 100 | name: Kabir",
+    "output_at": "power"
+   },
+   "cap": "Agar series 100 se shuru karni hai, toh ALTER TABLE use karo. Ab Kabir ki entry seedha 100 se shuru hogi. Postgres mein isse SERIAL aur SQL Server mein IDENTITY bolte hain, full on power move!",
+   "say": "Agar series 100 se shuru karni hai, toh ALTER TABLE use karo. Ab Kabir ki entry seedha 100 se shuru hogi. Postgres mein isse SERIAL aur SQL Server mein IDENTITY bolte hain, full on power move!",
+   "cues": [
+    {
+     "word": "100",
+     "do": "flash"
+    },
+    {
+     "word": "SERIAL",
+     "do": "kinetic",
+     "target": "POSTGRES 🐘"
+    },
+    {
+     "word": "power",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galti ❌",
+     "at": "reuse",
+     "points": [
+      {
+       "text": "ID reuse hogi",
+       "at": "reuse"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "gaps",
+     "points": [
+      {
+       "text": "Gaps are normal",
+       "at": "gaps"
+      }
+     ]
+    }
+   },
+   "cap": "Sab sochte hain row delete karne pe ID reuse hogi, par sach ye hai ki SQL gaps chhod deta hai data consistency ke liye.",
+   "say": "Sab sochte hain row delete karne pe ID reuse hogi, par sach ye hai ki SQL gaps chhod deta hai data consistency ke liye.",
+   "cues": [
+    {
+     "word": "reuse",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "consistency",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karne",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Unique IDs auto-generate",
+      "at": "auto-generate"
+     },
+     {
+      "text": "Gaps are perfectly normal",
+      "at": "normal"
+     },
+     {
+      "text": "One auto-column per table",
+      "at": "ninja"
+     }
+    ]
+   },
+   "cap": "AUTO_INCREMENT se IDs auto-generate hoti hain aur gaps are normal. SQL ki ninja technique hai ye.",
+   "say": "AUTO_INCREMENT se IDs auto-generate hoti hain aur gaps are normal. SQL ki ninja technique hai ye.",
+   "cues": [
+    {
+     "word": "ninja",
+     "do": "kinetic",
+     "target": "PRO DEV 🥷"
+    },
+    {
+     "word": "hoti",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "gaps",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SELECT star se shuru, ek clause at a time! 🤖\n\nSQL mein AUTO_INCREMENT use karke boring manual numbering se bachao khud ko. SQL har entry pe automatically +1 karke unique ID de deta hai. \n\n✅ AUTO_INCREMENT = automatic numbering\n✅ INSERT mein ID column skip karo\n✅ Deleted rows ke baad gaps normal hain\n✅ Postgres mein SERIAL, SQL Server mein IDENTITY\n\nSQL Series · Part 105\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #coding #programming #mysql #postgresql #webdev #datascience #softwareengineer #tech #interviewtips #sqlqueries #fullstack #genztech #hinglish #the30secdev #buildinpublic #dbms #autoincrement #codinglife #developer #computerscience #dataskills #careerintech #sqlforbeginners #codingbootcamp #techreels #codingreels #sqltricks",
+ "beat_times": [
+  [
+   0.0,
+   5.35
+  ],
+  [
+   5.35,
+   14.41
+  ],
+  [
+   14.41,
+   24.78
+  ],
+  [
+   24.78,
+   35.23
+  ],
+  [
+   35.23,
+   46.13
+  ],
+  [
+   46.13,
+   52.53
+  ],
+  [
+   52.53,
+   57.74
+  ]
+ ],
+ "voice": "gemini"
+}

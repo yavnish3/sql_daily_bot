@@ -1,0 +1,406 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a query walkthrough in b2 to explain the complex cancellation rate logic, followed by a flow for filtering and a live demo for the calculation. This makes the multi-step SQL problem easy to follow for a friend.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Uber interview scene kya hai? Interviewer ne poocha: unbanned users ki daily cancellation rate nikaalo!",
+   "cap": "Uber interview scene kya hai? Interviewer ne poocha: unbanned users ki daily cancellation rate nikaalo!",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "users",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Statement**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "u_id",
+     "status",
+     "day"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "cancelled",
+      "Oct-01"
+     ],
+     [
+      "2",
+      "10",
+      "completed",
+      "Oct-01"
+     ],
+     [
+      "3",
+      "11",
+      "completed",
+      "Oct-01"
+     ],
+     [
+      "4",
+      "12",
+      "completed",
+      "Oct-02"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Amit",
+     "Rahul",
+     "Rahul"
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "say": "Dekho, table mein Amit aur Rahul ki trips hain. Rate matlab cancelled trips divided by total trips. Twist ye hai, agar koi user banned hai toh filter karna padega, no cap.",
+   "cap": "Dekho, table mein Amit aur Rahul ki trips hain. Rate matlab cancelled trips divided by total trips. Twist ye hai, agar koi user banned hai toh filter karna padega, no cap.",
+   "cues": [
+    {
+     "word": "twist",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "banned",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Full **Query**",
+   "visual": {
+    "type": "query",
+    "file": "cancel_rate.sql",
+    "lines": [
+     {
+      "code": "SELECT day,",
+      "at": "Pehle,",
+      "explain": "Har din ka rate nikalna hai"
+     },
+     {
+      "code": "ROUND(SUM(CASE WHEN status != ",
+      "at": "Phir,",
+      "explain": "Cancelled ko 1 count karte hain"
+     },
+     {
+      "code": "'completed' THEN 1 ELSE 0 END)",
+      "at": "Uske",
+      "explain": "Taaki total cancelled mil sakein"
+     },
+     {
+      "code": "/ COUNT(*), 2) AS rate",
+      "at": "Phir,",
+      "explain": "Total trips se divide kiya"
+     },
+     {
+      "code": "FROM Trips t",
+      "at": "Aakhir",
+      "explain": "Base data trips table hai"
+     }
+    ],
+    "output": "day: Oct-01 | rate: 0.50",
+    "output_at": "ready"
+   },
+   "say": "Pehle, har din ka rate nikalna hai. Phir, cancelled ko 1 count karte hain. Uske baad, taaki total cancelled mil sakein. Phir, total trips se divide kiya. Aakhir mein, base data trips table hai.",
+   "cap": "Pehle, har din ka rate nikalna hai. Phir, cancelled ko 1 count karte hain. Uske baad, taaki total cancelled mil sakein. Phir, total trips se divide kiya. Aakhir mein, base data trips table hai.",
+   "cues": [
+    {
+     "word": "hain.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "total",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "base",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Banned **Filter**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "JOIN Users Client",
+      "at": "JOIN"
+     },
+     {
+      "text": "JOIN Users Driver",
+      "at": "baar"
+     },
+     {
+      "text": "WHERE Banned='No'",
+      "at": "WHERE"
+     },
+     {
+      "text": "Discard Banned",
+      "at": "pro"
+     }
+    ]
+   },
+   "say": "Trips ko Users se do baar JOIN karo. WHERE mein client aur driver dono ka banned status 'No' rakho. Jo banned hai woh discard ho jayenge, full on pro logic!",
+   "cap": "Trips ko Users se do baar JOIN karo. WHERE mein client aur driver dono ka banned status 'No' rakho. Jo banned hai woh discard ho jayenge, full on pro logic!",
+   "cues": [
+    {
+     "word": "baar",
+     "do": "kinetic",
+     "target": "DOUBLE JOIN"
+    },
+    {
+     "word": "discard",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "🧠"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "trips",
+    "columns": [
+     "id",
+     "status",
+     "day"
+    ],
+    "rows": [
+     [
+      "1",
+      "cancelled",
+      "Oct-01"
+     ],
+     [
+      "2",
+      "completed",
+      "Oct-01"
+     ],
+     [
+      "4",
+      "completed",
+      "Oct-02"
+     ]
+    ],
+    "link": "Calculated",
+    "table2": {
+     "name": "result",
+     "columns": [
+      "day",
+      "rate"
+     ],
+     "rows": [
+      [
+       "Oct-01",
+       "0.50"
+      ],
+      [
+       "Oct-02",
+       "0.00"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "GROUP BY day",
+      "at": "Oct"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       2
+      ],
+      "sql": "GROUP BY day",
+      "at": "completed"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai!"
+     }
+    ]
+   },
+   "say": "Last mein GROUP BY day karo. Oct 1st ko do trips thi, ek cancel hui, toh rate zero point five zero aaya. Oct 2nd sab completed tha. Result ekdum accurate hai!",
+   "cap": "Last mein GROUP BY day karo. Oct 1st ko do trips thi, ek cancel hui, toh rate zero point five zero aaya. Oct 2nd sab completed tha. Result ekdum accurate hai!",
+   "cues": [
+    {
+     "word": "accurate",
+     "do": "flash"
+    },
+    {
+     "word": "zero",
+     "do": "kinetic",
+     "target": "0.00 RATE"
+    },
+    {
+     "word": "trips",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong",
+     "at": "COUNT",
+     "points": [
+      {
+       "text": "COUNT(status!='comp')",
+       "at": "condition"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right",
+     "at": "SUM",
+     "points": [
+      {
+       "text": "SUM(CASE...)",
+       "at": "Hamesha"
+      }
+     ]
+    }
+   },
+   "say": "Log COUNT mein condition daal dete hain. COUNT sirf non-null ginta hai. Hamesha SUM CASE use karo, sach mein.",
+   "cap": "Log COUNT mein condition daal dete hain. COUNT sirf non-null ginta hai. Hamesha SUM CASE use karo, sach mein.",
+   "cues": [
+    {
+     "word": "ginta",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "kinetic",
+     "target": "SACH MEIN 💯"
+    },
+    {
+     "word": "dete",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Rate = Cancelled / Total",
+      "at": "Formula"
+     },
+     {
+      "text": "Exclude Banned Users",
+      "at": "Banned"
+     },
+     {
+      "text": "Use SUM(CASE) logic",
+      "at": "SUM"
+     },
+     {
+      "text": "ROUND to 2 decimals",
+      "at": "ROUND"
+     }
+    ]
+   },
+   "say": "Rate formula. Banned hatao. SUM CASE aur ROUND use karo. Interview scene sorted hai!",
+   "cap": "Rate formula. Banned hatao. SUM CASE aur ROUND use karo. Interview scene sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "Interview",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "hatao.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Ola/Uber Interview Query? Rate nikalo! 📊\n\n✅ Rate = Cancelled / Total trips\n✅ Banned users ko JOIN + WHERE se hatao\n✅ SUM(CASE) count karne ka mast shortcut hai\n✅ ROUND(..., 2) decimal fix karne ke liye\n\nSQL Series · Part 133\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #uber #interviewprep #coding #hinglish #backend #programming #dataanalytics #mysql #postgresql #leetcode #techindia #womenintech #genztech #sqlqueries #queryoptimization #sqlinterview #datastructures #internship #placement #softwareengineer #coder #dbms #sqlforbeginners #uberinterview #techjobs #development #codinglife #30secdev",
+ "beat_times": [
+  [
+   0.0,
+   5.13
+  ],
+  [
+   5.13,
+   13.54
+  ],
+  [
+   13.54,
+   22.54
+  ],
+  [
+   22.54,
+   29.75
+  ],
+  [
+   29.75,
+   37.76
+  ],
+  [
+   37.76,
+   43.93
+  ],
+  [
+   43.93,
+   47.18
+  ]
+ ],
+ "voice": "gemini"
+}

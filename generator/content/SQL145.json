@@ -1,0 +1,124 @@
+{
+ "id": "SQL145",
+ "part": 145,
+ "module": "Database Design",
+ "topic": "OLTP vs OLAP",
+ "next": "Recent Order",
+ "hook": "Database ke [[do chehre]]: OLTP vs OLAP",
+ "cover_sticker": "🎭",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[OLTP]] = Live Action",
+   "sticker": "🏃",
+   "points": [
+    "**Online Transactional** Processing ⚡",
+    "Daily live operations handle karta 🏃",
+    "Bahut **fast writes** aur updates ✍️"
+   ],
+   "note": "Bole toh: ATM se paise nikaalna OLTP hai 🏧",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[OLAP]] = Post-match",
+   "sticker": "📊",
+   "points": [
+    "**Online Analytical** Processing 📈",
+    "Data analyse karke insights 🔍",
+    "Bahut **fast reads** (heavy queries) 📖"
+   ],
+   "note": "Bank ka 'Saal bhar ka kharcha' report OLAP hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "table",
+   "title": "[[Asli]] Examples",
+   "sticker": "💼",
+   "columns": [
+    "App",
+    "OLTP",
+    "OLAP"
+   ],
+   "rows": [
+    [
+     "UPI",
+     "Send Money",
+     "Spend %"
+    ],
+    [
+     "Uber",
+     "Book Ride",
+     "Busy Area"
+    ],
+    [
+     "Amazon",
+     "Buy Item",
+     "Top Seller"
+    ]
+   ],
+   "note": "OLTP se data OLAP mein move hota hai 🚚",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Kaunsa [[behtar]] hai?",
+   "left": {
+    "label": "OLTP ⚡",
+    "points": [
+     "Fast Writes",
+     "Current Data",
+     "Normalized"
+    ]
+   },
+   "right": {
+    "label": "OLAP 📈",
+    "points": [
+     "Fast Reads",
+     "History Data",
+     "Star Schema"
+    ]
+   },
+   "note": "OLTP 'Row' wise, OLAP 'Columnar' hota hai 💡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Query ka [[farq]]",
+   "sticker": "💻",
+   "file": "queries.sql",
+   "code": "-- OLTP (Simple Write)\nINSERT INTO orders (id, amt)\nVALUES (101, 500);\n\n-- OLAP (Heavy Read)\nSELECT region, SUM(amt)\nFROM sales_history\nGROUP BY region;",
+   "note": "OLTP milliseconds, OLAP minutes le sakta hai ⏳",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Bridge: [[ETL]] Process",
+   "sticker": "🌉",
+   "points": [
+    "**Extract**: OLTP se data nikalo 📥",
+    "**Transform**: Clean aur calculate ⚙️",
+    "**Load**: OLAP mein daalo 📤"
+   ],
+   "note": "ETL in dono ke beech ka bridge hai 🛠️",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "OLTP server pe hi 5 saal ki heavy report chalana",
+   "right": "OLAP (Data Warehouse) use karo analytics ke liye",
+   "why": "Heavy queries live app (OLTP) ko slow kar dengi 🐌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "OLTP = Live Data (Fast Writes) ⚡",
+    "OLAP = History (Fast Reads) 📈",
+    "OLTP simple, OLAP complex queries",
+    "ETL inke beech ki kadi hai 🌉"
+   ]
+  }
+ ],
+ "caption": "Database ke do chehre: OLTP vs OLAP 🎭\n\nIs post mein:\n✅ OLTP (Daily transactions)\n✅ OLAP (Data analysis)\n✅ Dono ke beech ka farq\n✅ ETL kya hota hai\n✅ Interview tips for System Design\n\nSQL Series · Part 145\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #oltp #olap #database #databasemanagement #dataanalytics #bi #sqlinterview #learnsql #coding #programming #dataengineering #etl #backend #mysql #postgresql #bigquery #snowflake #datascience #dataanalyst #techhindi #sqltips #developer #dbms #systemdesign #softwareengineering #interviewprep #data #businessintelligence #tech",
+ "revisit_of": null
+}

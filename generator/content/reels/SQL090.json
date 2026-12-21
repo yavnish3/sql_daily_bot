@@ -1,0 +1,355 @@
+{
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "NoSQL chhoddo, JSON data ab SQL mein rakhne ka scene kya hai bro?",
+   "say": "NoSQL chhoddo, JSON data ab SQL mein rakhne ka scene kya hai bro?",
+   "cues": [
+    {
+     "word": "NoSQL",
+     "do": "kinetic",
+     "target": "NoSQL 🚀"
+    },
+    {
+     "word": "JSON",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "JSON Column",
+   "visual": {
+    "type": "define",
+    "term": "JSON column",
+    "meaning": "JSON column matlab modern databases mein JSON data store karna jisse NoSQL ki flexibility aur SQL ki safety milti hai",
+    "at": "matlab",
+    "meaning_at": "flexibility"
+   },
+   "cap": "JSON column matlab modern databases mein JSON data store karna, full on NoSQL ki flexibility aur SQL ki safety milti hai sach mein.",
+   "say": "JSON column matlab modern databases mein JSON data store karna, full on NoSQL ki flexibility aur SQL ki safety milti hai sach mein.",
+   "cues": [
+    {
+     "word": "matlab",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "safety",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "column",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query Access",
+   "visual": {
+    "type": "query",
+    "file": "query_json.sql",
+    "lines": [
+     {
+      "code": "SELECT meta->>'city' AS city,",
+      "at": "Pehle,",
+      "explain": "Arrow operators se seedha text value nikalte hain"
+     },
+     {
+      "code": "meta->'skills'->0 AS first_skill",
+      "at": "Phir,",
+      "explain": "Single arrow object ya array deta hai"
+     },
+     {
+      "code": "FROM users",
+      "at": "Uske",
+      "explain": "Users table se data fetch karo bro"
+     },
+     {
+      "code": "WHERE meta->>'lang' = 'Hindi';",
+      "at": "Aakhir",
+      "explain": "JSON field ke basis pe filtering karo"
+     }
+    ],
+    "output": "city: Delhi | first_skill: SQL",
+    "output_at": "WHERE"
+   },
+   "cap": "Pehle, arrow operators se seedha text value nikalte hain. Phir, single arrow object ya array deta hai. Uske baad, users table se data fetch karo bro. Aakhir mein, JSON field ke basis pe filtering karo.",
+   "say": "Pehle, arrow operators se seedha text value nikalte hain. Phir, single arrow object ya array deta hai. Uske baad, users table se data fetch karo bro. Aakhir mein, JSON field ke basis pe filtering karo.",
+   "cues": [
+    {
+     "word": "arrow",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "users",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live Demo",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "meta"
+    ],
+    "rows": [
+     [
+      1,
+      "{\"city\": \"Delhi\", \"skills\": [\"SQL\"]}"
+     ],
+     [
+      2,
+      "{\"city\": \"Mumbai\", \"skills\": [\"Python\"]}"
+     ]
+    ],
+    "link": "⚡ EXECUTE",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "SELECT meta->>'city'",
+      "note": "Pehla row highlight",
+      "at": "Pehla"
+     },
+     {
+      "op": "add_col",
+      "name": "city",
+      "values": [
+       "Delhi",
+       "Mumbai"
+      ],
+      "sql": "->> 'city'",
+      "note": "City text column add",
+      "at": "text"
+     },
+     {
+      "op": "add_col",
+      "name": "first_skill",
+      "values": [
+       "SQL",
+       "Python"
+      ],
+      "sql": "meta->'skills'->0",
+      "note": "First skill from array",
+      "at": "result"
+     }
+    ]
+   },
+   "cap": "Pehla row highlight karo, meta->>'city' se Delhi text milta hai, phir meta->'skills'->0 se first_skill SQL aata hai, dono columns add ho jaate hain, result ready.",
+   "say": "Pehla row highlight karo, meta->>'city' se Delhi text milta hai, phir meta->'skills'->0 se first_skill SQL aata hai, dono columns add ho jaate hain, result ready.",
+   "cues": [
+    {
+     "word": "Pehla",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "text",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "aata",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final Output",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "CITY",
+     "FIRST_SKILL"
+    ],
+    "rows": [
+     [
+      "Delhi",
+      "SQL"
+     ],
+     [
+      "Mumbai",
+      "Python"
+     ]
+    ],
+    "row_at": [
+     "Delhi",
+     "Mumbai"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Result mein Delhi SQL aur Mumbai Python mila, index zero se array ka pehla item nikal gaya no cap.",
+   "say": "Result mein Delhi SQL aur Mumbai Python mila, index zero se array ka pehla item nikal gaya no cap.",
+   "cues": [
+    {
+     "word": "Delhi",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Mumbai",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common Mistake",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "dot",
+     "points": [
+      {
+       "text": "SELECT meta.city",
+       "at": "meta"
+      },
+      {
+       "text": "Dot operator fails",
+       "at": "fails"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "arrow",
+     "points": [
+      {
+       "text": "SELECT meta->>'city'",
+       "at": "city"
+      },
+      {
+       "text": "Arrow operator works",
+       "at": "works"
+      }
+     ]
+    }
+   },
+   "cap": "Dot operator mat use karo bro, SQL column dot notation JSON ke andar kaam nahi karta, arrow operators lagao!",
+   "say": "Dot operator mat use karo bro, SQL column dot notation JSON ke andar kaam nahi karta, arrow operators lagao!",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "lagao",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "notation",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Summary",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Modern DBs mein JSON column type",
+      "at": "Modern"
+     },
+     {
+      "text": "-> object deta hai, ->> text deta hai",
+      "at": "object"
+     },
+     {
+      "text": "Dynamic data ke liye best",
+      "at": "Dynamic"
+     },
+     {
+      "text": "NoSQL ki flexibility, SQL ki safety",
+      "at": "NoSQL"
+     }
+    ]
+   },
+   "cap": "Modern DBs mein JSON column type rakho, arrow operators use karo aur dynamic data ko easily query karo.",
+   "say": "Modern DBs mein JSON column type rakho, arrow operators use karo aur dynamic data ko easily query karo.",
+   "cues": [
+    {
+     "word": "type",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karo",
+     "do": "emoji",
+     "target": "⚡"
+    },
+    {
+     "word": "easily",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "NoSQL chhoddo, JSON data ab SQL mein rakho 🚀\n\n✅ Modern DBs mein JSON column type\n✅ -> object deta hai, ->> text deta hai\n✅ Dynamic data ke liye best\n✅ NoSQL ki flexibility, SQL ki safety\n\nSQL Series · Part 90\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #json #nosql #coding #programming #webdev #techreels #learnsql #sqlqueries #postgres #mysql #developer #softwareengineer #data #tech",
+ "beat_times": [
+  [
+   0.0,
+   4.34
+  ],
+  [
+   4.34,
+   12.17
+  ],
+  [
+   12.17,
+   22.63
+  ],
+  [
+   22.63,
+   31.5
+  ],
+  [
+   31.5,
+   38.24
+  ],
+  [
+   38.24,
+   44.53
+  ],
+  [
+   44.53,
+   50.12
+  ]
+ ]
+}

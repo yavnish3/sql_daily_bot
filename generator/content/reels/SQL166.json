@@ -1,0 +1,349 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Interviewer ka favorite LinkedIn query question hai, toh table se setup dekar query line-by-line samjhana aur edge cases handle karna best rahega.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Interviewer ye LinkedIn accept rate pakka poochega! 💼",
+   "cap": "Interviewer ye LinkedIn accept rate pakka poochega! 💼",
+   "cues": [
+    {
+     "word": "LinkedIn",
+     "do": "kinetic",
+     "target": "ACCEPT RATE"
+    },
+    {
+     "word": "poochega!",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Friend** Requests",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "table",
+     "sender",
+     "receiver"
+    ],
+    "rows": [
+     [
+      "requests",
+      "Rahul",
+      "Amit"
+     ],
+     [
+      "requests",
+      "Rahul",
+      "Priya"
+     ],
+     [
+      "requests",
+      "Kabir",
+      "Neha"
+     ],
+     [
+      "accepted",
+      "Rahul",
+      "Amit"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Kabir",
+     "accepted"
+    ],
+    "highlight": [
+     3
+    ]
+   },
+   "say": "Scene kya hai bro, Rahul ne do requests bheji, par Amit ne sirf ek accept ki, samjhati hoon!",
+   "cap": "Scene kya hai bro, Rahul ne do requests bheji, par Amit ne sirf ek accept ki, samjhati hoon!",
+   "cues": [
+    {
+     "word": "Scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "ek",
+     "do": "kinetic",
+     "target": "1 ACCEPT"
+    },
+    {
+     "word": "samjhati",
+     "do": "emoji",
+     "target": "💡"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Accept** Query",
+   "visual": {
+    "type": "query",
+    "file": "rate.sql",
+    "lines": [
+     {
+      "code": "SELECT ROUND(IFNULL(",
+      "at": "Pehle,",
+      "explain": "null safe round format"
+     },
+     {
+      "code": " (SELECT COUNT(DISTINCT req_id, acc_id)",
+      "at": "Phir,",
+      "explain": "unique accepted pairs count"
+     },
+     {
+      "code": "  FROM accepted) /",
+      "at": "Uske",
+      "explain": "accepted table se divide"
+     },
+     {
+      "code": " (SELECT COUNT(DISTINCT snd_id, rcv_id)",
+      "at": "Phir,",
+      "explain": "unique sent requests count"
+     },
+     {
+      "code": "  FROM requests), 0), 2) AS rate;",
+      "at": "Aakhir",
+      "explain": "divide karke rounded result"
+     }
+    ],
+    "output": "rate: 0.33",
+    "output_at": "rate"
+   },
+   "say": "Pehle, null safe round format. Phir, unique accepted pairs count. Uske baad, accepted table se divide. Phir, unique sent requests count. Aakhir mein, divide karke rounded result.",
+   "cap": "Pehle, null safe round format. Phir, unique accepted pairs count. Uske baad, accepted table se divide. Phir, unique sent requests count. Aakhir mein, divide karke rounded result.",
+   "cues": [
+    {
+     "word": "ROUND",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "accepted",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Query ka **Dry Run**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "1 Unique Accept",
+      "at": "accepted"
+     },
+     {
+      "text": "3 Sent Requests",
+      "at": "requests"
+     },
+     {
+      "text": "1 / 3 = 0.33",
+      "at": "divide"
+     }
+    ]
+   },
+   "say": "Dry run dekho bro: ek accepted request ko teen sent requests se divide kiya, mila ekdum zero point three-three!",
+   "cap": "Dry run dekho bro: ek accepted request ko teen sent requests se divide kiya, mila ekdum zero point three-three!",
+   "cues": [
+    {
+     "word": "Dry",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "teen",
+     "do": "kinetic",
+     "target": "1 / 3"
+    },
+    {
+     "word": "ekdum",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**IFNULL** Safety",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Without IFNULL",
+     "at": "requests",
+     "points": [
+      {
+       "text": "0 / 0 causes error",
+       "at": "error"
+      },
+      {
+       "text": "Crash in production",
+       "at": "error"
+      }
+     ]
+    },
+    "right": {
+     "label": "With IFNULL",
+     "at": "IFNULL",
+     "points": [
+      {
+       "text": "Returns 0.00 cleanly",
+       "at": "return"
+      },
+      {
+       "text": "Division safe",
+       "at": "karta."
+      }
+     ]
+    }
+   },
+   "say": "Agar requests zero hoti, toh IFNULL bina kisi error ke chill hoke zero return karta.",
+   "cap": "Agar requests zero hoti, toh IFNULL bina kisi error ke chill hoke zero return karta.",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "zero",
+     "do": "kinetic",
+     "target": "SAFE 0.00"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "code",
+    "file": "mistake.sql",
+    "lines": [
+     {
+      "code": "-- GALAT: duplicates count honge",
+      "at": "Simple"
+     },
+     {
+      "code": "SELECT COUNT(*) FROM accepted",
+      "at": "COUNT"
+     },
+     {
+      "code": "  / COUNT(*) FROM requests;",
+      "at": "galat"
+     }
+    ],
+    "output": "Duplicate spam invalidates rate!",
+    "output_at": "DISTINCT"
+   },
+   "say": "Simple COUNT mat lagao bro, duplicate requests aate hi rate galat aayega, DISTINCT use karo.",
+   "cap": "Simple COUNT mat lagao bro, duplicate requests aate hi rate galat aayega, DISTINCT use karo.",
+   "cues": [
+    {
+     "word": "Simple",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "galat",
+     "do": "kinetic",
+     "target": "WRONG RATE"
+    },
+    {
+     "word": "DISTINCT",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Accepts / Requests formula",
+      "at": "Formula"
+     },
+     {
+      "text": "COUNT(DISTINCT) for duplicates",
+      "at": "accepts"
+     },
+     {
+      "text": "IFNULL to avoid 0 errors",
+      "at": "sorted!"
+     }
+    ]
+   },
+   "say": "Formula yaad rakho: unique accepts divided by unique requests, full on sorted!",
+   "cap": "Formula yaad rakho: unique accepts divided by unique requests, full on sorted!",
+   "cues": [
+    {
+     "word": "Formula",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted!",
+     "do": "flash"
+    },
+    {
+     "word": "unique",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Interviewer ye LinkedIn accept rate pakka poochega! 💼\n\nFriend request accept rate calculate karte waqt 90% log DISTINCT lagana bhool jaate hain:\n✅ Formula = Unique Accepts / Unique Requests\n✅ COUNT(DISTINCT) se duplicate pairs ignore hote hain\n✅ IFNULL lagane se division by zero error nahi aata\n✅ ROUND(..., 2) se clean decimal output milta hai\n\n💬 Comment karo: Agar requests table empty ho toh output kya aana chahiye?\n\nSQL Series · Part 166\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataanalytics #database #interviewprep #datascience",
+ "beat_times": [
+  [
+   0.0,
+   2.79
+  ],
+  [
+   2.79,
+   8.72
+  ],
+  [
+   8.72,
+   18.81
+  ],
+  [
+   18.81,
+   24.66
+  ],
+  [
+   24.66,
+   29.51
+  ],
+  [
+   29.51,
+   35.36
+  ],
+  [
+   35.36,
+   39.78
+  ]
+ ],
+ "voice": "gemini"
+}

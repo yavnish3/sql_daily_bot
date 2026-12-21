@@ -1,0 +1,162 @@
+{
+ "id": "SQL164",
+ "part": 164,
+ "module": "Interview Prep",
+ "topic": "Same Salary Employees",
+ "next": "Isolation Levels",
+ "hook": "Salary [[same]], par kaam alag? query likho",
+ "cover_sticker": "💰",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Same Salary]]",
+   "sticker": "❓",
+   "points": [
+    "Un employees ki list chahiye jinka salary **match** hota ho",
+    "**Socho:** Pehle repeat hone wali salaries dhoondo",
+    "Phir un salaries ke saare rows dikhao"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Employee [[Data]]",
+   "sticker": "📊",
+   "columns": [
+    "ID",
+    "NAME",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "1",
+     "Rohit",
+     "50000"
+    ],
+    [
+     "2",
+     "Amit",
+     "60000"
+    ],
+    [
+     "3",
+     "Karan",
+     "50000"
+    ],
+    [
+     "4",
+     "Sara",
+     "70000"
+    ],
+    [
+     "5",
+     "Pooja",
+     "60000"
+    ]
+   ],
+   "note": "Rohit aur Karan ki salary 50k hai, Amit aur Pooja ki 60k.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[FULL]] Query",
+   "sticker": "💻",
+   "file": "same_salary.sql",
+   "code": "SELECT * FROM emps\nWHERE salary IN (\n  SELECT salary\n  FROM emps\n  GROUP BY salary\n  HAVING COUNT(*) > 1\n);",
+   "note": "Subquery pehle salaries 50000 aur 60000 ki list nikalegi.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**GROUP BY**: Salaries ke bundles banaye",
+    "**HAVING**: Sirf wahi chuna jinka count > 1",
+    "**WHERE IN**: Main table se match kiya"
+   ],
+   "note": "Sara (70000) ka count 1 hai, isliye subquery use ignore karegi.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Dry Run: [[Subquery]]",
+   "sticker": "🧪",
+   "columns": [
+    "SALARY",
+    "COUNT"
+   ],
+   "rows": [
+    [
+     "50000",
+     "2"
+    ],
+    [
+     "60000",
+     "2"
+    ]
+   ],
+   "note": "50000 do baar hai (id 1, 3), isliye count 2 aaya.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "ID",
+    "NAME",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "1",
+     "Rohit",
+     "50000"
+    ],
+    [
+     "3",
+     "Karan",
+     "50000"
+    ],
+    [
+     "2",
+     "Amit",
+     "60000"
+    ],
+    [
+     "5",
+     "Pooja",
+     "60000"
+    ]
+   ],
+   "highlight": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "note": "70000 unique thi, isliye Sara result mein nahi aayi.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM emps GROUP BY salary HAVING COUNT(*) > 1",
+   "right": "SELECT * FROM emps WHERE salary IN (SELECT salary FROM emps...)",
+   "why": "GROUP BY se rows merge ho jaati hain, humein har employee ki detail chahiye."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Pehle repeating salaries dhoondo",
+    "GROUP BY + HAVING COUNT > 1 use karo",
+    "Subquery se main table filter karo",
+    "Unique values apne aap bahar ho jayengi"
+   ]
+  }
+ ],
+ "caption": "Salary same, par kaam alag? query likho 💰\n\nIs post mein:\n✅ Same salary employees dhoondna\n✅ Subquery ka logic\n✅ GROUP BY + HAVING ka combo\n✅ Intermediate table dry run\n\nSQL Series · Part 164\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #techhindi #interviewprep #samesalary #subqueries #groupby #sqltricks #backenddevelopment #dataskills #hindi #softwareengineering #codinglife #dbms #sqlquestions #careeradvice #dataanalysis",
+ "interview": true,
+ "qtype": "query"
+}

@@ -1,0 +1,328 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use a story about Rahul and Amit's bank balance clash to explain Isolation. A timeline will show the overlapping transactions, and a demo will prove how different levels change what Amit sees.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Data clash? Isolation levels samjho bhai, no cap! 🛑",
+   "say": "Data clash? Isolation levels samjho bhai, no cap! 🛑",
+   "cues": [
+    {
+     "word": "clash?",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "levels",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Visibility **Rules**",
+   "visual": {
+    "type": "define",
+    "term": "Isolation Levels",
+    "meaning": "Ek transaction dusre transaction ka unfinished data kab dekh sakta hai, uske visibility rules.",
+    "at": "Isolation",
+    "meaning_at": "transaction"
+   },
+   "cap": "Simple bhasha mein samjhati hoon, Isolation matlab transaction visibility rules; ek transaction dusre ka data kab dekh sakta hai, ye wahi decide karta hai.",
+   "say": "Simple bhasha mein samjhati hoon, Isolation matlab transaction visibility rules; ek transaction dusre ka data kab dekh sakta hai, ye wahi decide karta hai.",
+   "cues": [
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rules",
+     "do": "flash"
+    },
+    {
+     "word": "Isolation",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Rahul ka **Update**",
+   "visual": {
+    "type": "query",
+    "file": "iso.sql",
+    "lines": [
+     {
+      "code": "SET TRANSACTION ISOLATION LEVEL...",
+      "at": "Pehle,",
+      "explain": "Rules set karo visibility ke liye"
+     },
+     {
+      "code": "START TRANSACTION;",
+      "at": "Phir,",
+      "explain": "Naya kaam shuru karo"
+     },
+     {
+      "code": "UPDATE accounts SET bal = 1000;",
+      "at": "Aakhir",
+      "explain": "Data change kiya par save nahi"
+     }
+    ],
+    "output": "Query OK, 1 row affected",
+    "output_at": "update"
+   },
+   "cap": "Pehle, rules set karo visibility ke liye. Phir, naya kaam shuru karo. Aakhir mein, data change kiya par save nahi.",
+   "say": "Pehle, rules set karo visibility ke liye. Phir, naya kaam shuru karo. Aakhir mein, data change kiya par save nahi.",
+   "cues": [
+    {
+     "word": "Phir,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Aakhir",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "kiya",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Amit ka **Scene**",
+   "visual": {
+    "type": "demo",
+    "name": "accounts",
+    "columns": [
+     "id",
+     "name",
+     "bal"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul",
+      "500"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "uncommitted",
+      "note": "Read Uncommitted: 1000 dikhega"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "1000",
+      "at": "dikhega",
+      "sql": "Dirty Read"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "500",
+      "at": "committed",
+      "sql": "Read Committed"
+     }
+    ]
+   },
+   "cap": "Read Uncommitted mein Amit ko direct 1000 dikhega, par Read Committed mein wahi purana 500, jab tak Rahul save na karde, literally safety first!",
+   "say": "Read Uncommitted mein Amit ko direct 1000 dikhega, par Read Committed mein wahi purana 500, jab tak Rahul save na karde, literally safety first!",
+   "cues": [
+    {
+     "word": "1000",
+     "do": "kinetic",
+     "target": "DIRTY READ 😱"
+    },
+    {
+     "word": "safety",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "wahi",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Speed vs **Safety**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Read Comm",
+     "at": "standard",
+     "points": [
+      {
+       "text": "Fast speed",
+       "at": "fast"
+      },
+      {
+       "text": "Safe data",
+       "at": "safe"
+      }
+     ]
+    },
+    "right": {
+     "label": "Serial",
+     "at": "strict",
+     "points": [
+      {
+       "text": "Slowest",
+       "at": "slow"
+      },
+      {
+       "text": "Max safety",
+       "at": "strict"
+      }
+     ]
+    }
+   },
+   "cap": "Read Committed standard hai aur fast hai, par Serializable sabse strict hai. Ye queries ko line mein khada kar deta hai, accuracy max par speed lowkey slow.",
+   "say": "Read Committed standard hai aur fast hai, par Serializable sabse strict hai. Ye queries ko line mein khada kar deta hai, accuracy max par speed lowkey slow.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "kinetic",
+     "target": "TURTLE SPEED 🐢"
+    },
+    {
+     "word": "strict",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "Serializable",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Galat **Approach**",
+   "visual": {
+    "type": "chat",
+    "name": "Sanya",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Bro har jagah Serializable use karu?",
+      "at": "Serializable"
+     },
+     {
+      "side": "r",
+      "text": "Nahi! DB dead slow ho jayega 💀",
+      "at": "slow"
+     }
+    ]
+   },
+   "cap": "Hamesha Serializable mat use karo, ye transactions ko line mein khada karke DB slow karta hai, sach mein.",
+   "say": "Hamesha Serializable mat use karo, ye transactions ko line mein khada karke DB slow karta hai, sach mein.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "flash"
+    },
+    {
+     "word": "transactions",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karke",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Key **Takeaways**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Visibility = Isolation",
+      "at": "Visibility"
+     },
+     {
+      "text": "Read Committed is standard",
+      "at": "standard"
+     },
+     {
+      "text": "Balance Speed vs Safety",
+      "at": "Balance"
+     }
+    ]
+   },
+   "cap": "Isolation matlab visibility balance. Read Committed standard hai. Safety choose karo par speed dekh kar, full on chill scene.",
+   "say": "Isolation matlab visibility balance. Read Committed standard hai. Safety choose karo par speed dekh kar, full on chill scene.",
+   "cues": [
+    {
+     "word": "Safety",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Read",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karo",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Data clash? Isolation levels samjho bhai, no cap! 🛑\n\n✅ Isolation defines data visibility across transactions\n✅ Standard levels balance speed and data accuracy\n✅ Serializable is safest but can make DB slow\n✅ Read Committed is the go-to for most apps\n\n💬 Comment karo: Rahul ka commit hone se pehle Amit ko data dikha toh use kya kehte hain?\n\nSQL Series · Part 165\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.47
+  ],
+  [
+   3.47,
+   12.01
+  ],
+  [
+   12.01,
+   18.71
+  ],
+  [
+   18.71,
+   25.7
+  ],
+  [
+   25.7,
+   35.6
+  ],
+  [
+   35.6,
+   41.42
+  ],
+  [
+   41.42,
+   47.71
+  ]
+ ],
+ "voice": "gemini"
+}

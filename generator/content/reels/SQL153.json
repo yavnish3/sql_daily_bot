@@ -1,0 +1,387 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Interviewer asks PK vs FK. b1 defines PK on a table, b2 walks through the schema creation with line-by-line Hinglish explanation, b3 shows an active demo of FK linking orders, b4 compares rules side by side, galti displays the SQL error of multiple PKs, and recap summarizes core takeaways.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: PK vs FK mein real farq kya hai? Chill bro, samjhati hoon!",
+   "say": "Interviewer ne poocha: PK vs FK mein real farq kya hai? Chill bro, samjhati hoon!",
+   "cues": [
+    {
+     "word": "PK",
+     "do": "kinetic",
+     "target": "PRIMARY KEY"
+    },
+    {
+     "word": "FK",
+     "do": "kinetic",
+     "target": "FOREIGN KEY"
+    },
+    {
+     "word": "farq",
+     "do": "shake",
+     "target": 0
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Primary Key **Identity**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id (PK)",
+     "name"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul"
+     ],
+     [
+      "102",
+      "Priya"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Imagine karo Rahul hamara student hai. Uski ID Primary Key hai. PK matlab unique identity, jo kabhi NULL nahi hoti aur har table mein sirf ek milti hai, literally!",
+   "say": "Imagine karo Rahul hamara student hai. Uski ID Primary Key hai. PK matlab unique identity, jo kabhi NULL nahi hoti aur har table mein sirf ek milti hai, literally!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "identity",
+     "do": "emoji",
+     "target": "🆔"
+    },
+    {
+     "word": "literally",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "schema.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE orders (",
+      "at": "Pehle,",
+      "explain": "Nayi orders table setup karo"
+     },
+     {
+      "code": "  oid INT PRIMARY KEY,",
+      "at": "Phir,",
+      "explain": "Order ki apni unique identity"
+     },
+     {
+      "code": "  sid INT,",
+      "at": "Uske",
+      "explain": "Student link karne wala column"
+     },
+     {
+      "code": "  FOREIGN KEY (sid)",
+      "at": "Phir,",
+      "explain": "Sid ko as FK chuna"
+     },
+     {
+      "code": "  REFERENCES students(id)",
+      "at": "Uske",
+      "explain": "Student table ki PK se joda"
+     },
+     {
+      "code": ");",
+      "at": "Aakhir",
+      "explain": "Schema ekdum set ho gaya"
+     }
+    ],
+    "output": "Query OK, 0 rows affected",
+    "output_at": "Schema"
+   },
+   "cap": "Pehle, nayi orders table setup karo. Phir, order ki apni unique identity. Uske baad, student link karne wala column. Phir, sid ko as FK chuna. Uske baad, student table ki PK se joda. Aakhir mein, schema ekdum set ho gaya.",
+   "say": "Pehle, nayi orders table setup karo. Phir, order ki apni unique identity. Uske baad, student link karne wala column. Phir, sid ko as FK chuna. Uske baad, student table ki PK se joda. Aakhir mein, schema ekdum set ho gaya.",
+   "cues": [
+    {
+     "word": "unique",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "link",
+     "do": "flash"
+    },
+    {
+     "word": "ekdum",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Foreign Key **Rishta**",
+   "visual": {
+    "type": "demo",
+    "name": "students",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul"
+     ],
+     [
+      "102",
+      "Priya"
+     ]
+    ],
+    "link": "🔗 REFERENCES",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "oid",
+      "sid (FK)"
+     ],
+     "rows": []
+    },
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "1",
+       "101"
+      ],
+      "table": 2,
+      "sql": "INSERT INTO orders VALUES (1, 101);",
+      "note": "Rahul ka pehla pizza order",
+      "at": "pizza"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "2",
+       "101"
+      ],
+      "table": 2,
+      "sql": "INSERT INTO orders VALUES (2, 101);",
+      "note": "Rahul ka doosra burger order",
+      "at": "rishta"
+     },
+     {
+      "op": "highlight",
+      "table": 2,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀"
+     }
+    ]
+   },
+   "cap": "Ab Rahul ne do pizza mangvaye. Orders table mein sid 101 repeat ho raha hai kyunki wo Foreign Key hai. Tables ke beech full on rishta banta hai 🤝.",
+   "say": "Ab Rahul ne do pizza mangvaye. Orders table mein sid 101 repeat ho raha hai kyunki wo Foreign Key hai. Tables ke beech full on rishta banta hai 🤝.",
+   "cues": [
+    {
+     "word": "pizza",
+     "do": "emoji",
+     "target": "🍕"
+    },
+    {
+     "word": "repeat",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "rishta",
+     "do": "kinetic",
+     "target": "RELATION 🔗"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Major **Differences**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Primary Key",
+     "at": "unique",
+     "points": [
+      {
+       "text": "Always Unique",
+       "at": "unique"
+      },
+      {
+       "text": "No NULLs",
+       "at": "cap"
+      },
+      {
+       "text": "Only 1 per table",
+       "at": "sirf"
+      }
+     ]
+    },
+    "right": {
+     "label": "Foreign Key",
+     "at": "duplicates",
+     "points": [
+      {
+       "text": "Duplicates OK",
+       "at": "duplicates"
+      },
+      {
+       "text": "NULLs allowed",
+       "at": "NULL"
+      },
+      {
+       "text": "Multiple allowed",
+       "at": "lowkey"
+      }
+     ]
+    }
+   },
+   "cap": "Scene kya hai, FK mein duplicates aur NULL values lowkey allowed hain. Par Primary Key hamesha unique rahegi, no cap! Ek row, ek ID, har table mein sirf ek.",
+   "say": "Scene kya hai, FK mein duplicates aur NULL values lowkey allowed hain. Par Primary Key hamesha unique rahegi, no cap! Ek row, ek ID, har table mein sirf ek.",
+   "cues": [
+    {
+     "word": "duplicates",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "lowkey",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "code",
+    "file": "error.sql",
+    "lines": [
+     {
+      "code": "id INT PRIMARY KEY,",
+      "at": "table"
+     },
+     {
+      "code": "email VARCHAR(50) PRIMARY KEY",
+      "at": "mat"
+     }
+    ],
+    "output": "ERROR: multiple primary keys defined",
+    "output_at": "Hamesha"
+   },
+   "cap": "Ek table mein do Primary Keys mat banao. Hamesha ek PK rakho, multiple Foreign Keys chill chalengi!",
+   "say": "Ek table mein do Primary Keys mat banao. Hamesha ek PK rakho, multiple Foreign Keys chill chalengi!",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "banao",
+     "do": "kinetic",
+     "target": "MAX 1 PK ❌"
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Takeaway**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "PK: Unique Identity",
+      "at": "identity"
+     },
+     {
+      "text": "FK: Table Relationship",
+      "at": "rishta"
+     },
+     {
+      "text": "PK 1, FK Many per table",
+      "at": "multiple"
+     }
+    ]
+   },
+   "cap": "PK identity hai, FK rishta. PK unique aur single, FK repeat aur multiple. Interview sorted!",
+   "say": "PK identity hai, FK rishta. PK unique aur single, FK repeat aur multiple. Interview sorted!",
+   "cues": [
+    {
+     "word": "identity",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rishta",
+     "do": "flash"
+    },
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  }
+ ],
+ "caption": "PK vs FK? Interviewer ko aise samjhao 🔑\n\n✅ PK: Unique + NOT NULL + 1 per table\n✅ FK: Duplicate OK + NULL OK + Multiple OK\n✅ PK identity banata hai, FK rishta 🤝\n✅ FK hamesha doosri table ki PK ko point karta hai\n\nSQL Series · Part 153\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #primarykey #foreignkey #backend #codingtips #interviewtips #sqlqueries #programming #developer #techindia #hinglish #softwareengineering #dbms #mysql #postgresql #rdbms #schema #webdev #dataintegrity #relationaldatabase #codinglife #genztech #the30secdev #rahul #sqltutorial #learnsql #codinginterview #databasebasics #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.92
+  ],
+  [
+   3.92,
+   13.1
+  ],
+  [
+   13.1,
+   24.55
+  ],
+  [
+   24.55,
+   33.03
+  ],
+  [
+   33.03,
+   39.49
+  ],
+  [
+   39.49,
+   47.06
+  ],
+  [
+   47.06,
+   51.23
+  ]
+ ],
+ "voice": "gemini"
+}

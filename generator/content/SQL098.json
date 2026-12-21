@@ -1,0 +1,139 @@
+{
+ "id": "SQL098",
+ "part": 98,
+ "module": "Interview Prep",
+ "topic": "Above Dept Average",
+ "next": "NULL in Aggregates",
+ "hook": "Dept ka [[Star Performer]]? Query se dhundo",
+ "cover_sticker": "⭐",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Problem: [[Top Earners]]",
+   "sticker": "💼",
+   "points": [
+    "Har employee ka salary check karo",
+    "Apne department ke **Average** se zyada?",
+    "Woh employee hai **Star Performer** ⭐"
+   ],
+   "note": "Bole toh: Apne team mein sabse smart banda dhoondhna",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Employee [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "DEPT",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "IT",
+     "90"
+    ],
+    [
+     "Neha",
+     "IT",
+     "70"
+    ],
+    [
+     "Raj",
+     "HR",
+     "60"
+    ],
+    [
+     "Pooja",
+     "HR",
+     "80"
+    ]
+   ],
+   "note": "IT Avg: (90+70)/2 = 80. HR Avg: (60+80)/2 = 70",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Solve: [[Window Function]]",
+   "sticker": "💻",
+   "file": "star_perf.sql",
+   "code": "WITH cte AS (\n  SELECT name, dept, salary,\n  AVG(salary) OVER(PARTITION BY dept)\n  AS avg_sal FROM employees\n)\nSELECT name, dept, salary\nFROM cte\nWHERE salary > avg_sal;"
+  },
+  {
+   "type": "concept",
+   "title": "Step-by-Step [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**CTE**: Temp table mein avg nikala",
+    "**PARTITION BY**: Dept-wise average",
+    "**WHERE**: Filter salary > avg",
+    "Window func se **Grouping** easy"
+   ]
+  },
+  {
+   "type": "compare",
+   "title": "Window vs [[Group]]",
+   "left": {
+    "label": "Window Func",
+    "points": [
+     "Rows rehti hain",
+     "Sab row pe logic",
+     "No JOIN needed"
+    ]
+   },
+   "right": {
+    "label": "Subquery",
+    "points": [
+     "Rows compress",
+     "JOIN lagao",
+     "Slow ho sakta"
+    ]
+   },
+   "note": "Window function interview mein **Pro move** hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "NAME",
+    "DEPT",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "IT",
+     "90"
+    ],
+    [
+     "Pooja",
+     "HR",
+     "80"
+    ]
+   ],
+   "note": "Sirf woh log jinhe appreciation milni chahiye! 🚀",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE salary > AVG(salary) -- (Directly)",
+   "right": "WHERE salary > (SELECT AVG(s) FROM ...)",
+   "why": "WHERE clause aggregate func nahi jhel sakta! Pehle **GROUP BY** ya **Window** use karo 🚫"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**PARTITION BY** dept ka avg nikala",
+    "CTE mein results store kiye",
+    "WHERE se filter kiya",
+    "Window functions are **best**"
+   ]
+  }
+ ],
+ "caption": "Team ka Star Performer dhundna hai? Window functions use karo! ⭐\n\nIs post mein:\n✅ Interview question: Above Dept Average\n✅ CTE + Window function approach\n✅ Group By vs Window Comparison\n✅ Common mistake: Aggregate in WHERE\n\nSQL Series · Part 98/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #interviewprep #dataanalyst #sqlinhindi #windowfunctions #learnsql #sqlqueries #coding #datascience #database #sqlinterview #techhindi #sqlbasics #queryoptimization #dataanalytics #sqltricks #career #interviewquestions #programming #softwareengineering #learndata #sqlserver #postgresql #mysql #bigdata #techcareers #devlife #codingtips #sqltips #analytics",
+ "interview": true,
+ "revisit_of": null
+}

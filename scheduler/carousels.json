@@ -1,0 +1,2957 @@
+{
+ "SQL001": {
+  "caption": "Instagram tumhari saari photos kahan chhupata hai? 🤔\n\nJawab: DATABASE mein! 📦\nIs post mein:\n✅ Database kya hota hai\n✅ Har app ke peeche ek DB\n✅ Excel vs Database\n✅ DB se baat kaise hoti hai (SQL)\n\nSQL Series · Part 1/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #sqlinhindi #learnsql #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL002": {
+  "caption": "Database se baat karni hai? Hindi nahi, SQL bolo 🗣️\n\nIs post mein:\n✅ SQL ka full form aur matlab\n✅ Pehli query: SELECT name FROM employees\n✅ Python vs SQL: loop vs set\n✅ MySQL, PostgreSQL, SQL Server: sab SQL\n\nSQL Series · Part 2/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL003": {
+  "caption": "Excel ka bada bhai: Table, Row aur Column 📊\n\nIs post mein:\n✅ Table kya hota hai\n✅ Row vs Column, ekdum clear\n✅ Cell = ek value\n✅ Excel vs SQL table\n\nSQL Series · Part 3/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL004": {
+  "caption": "Paise ko FLOAT mein rakha? Bank waale ro denge 💸\n\nIs post mein:\n✅ INT, VARCHAR, DECIMAL, DATE, BOOLEAN\n✅ CREATE TABLE mein types kaise lagate hain\n✅ FLOAT vs DECIMAL: paisa kahan rakhein\n✅ BOOLEAN har DB mein alag kaise\n\nSQL Series · Part 4/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL005": {
+  "caption": "Har row ka Aadhaar card: Primary Key 🪪\n\nIs post mein:\n✅ Primary key kya hoti hai\n✅ Do same naam? id bachayegi\n✅ PK lagane ka code\n✅ Auto-increment id har DB mein\n\nSQL Series · Part 5/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL006": {
+  "caption": "10 second mein apni pehli table, chai thandi hone se pehle ☕\n\nIs post mein:\n✅ CREATE TABLE ka formula\n✅ employees table ka poora code\n✅ Naam rakhne ke rules\n✅ IF NOT EXISTS ka jugaad\n\nSQL Series · Part 6/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL007": {
+  "caption": "Khaali table udaas hai, chalo data khilaate hain 🍽️\n\nIs post mein:\n✅ INSERT INTO ka formula\n✅ Ek query mein multiple rows\n✅ Text vs number: quotes ka scene\n✅ D'Souza jaise naam kaise daalein\n\nSQL Series · Part 7/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL008": {
+  "caption": "SELECT * : SQL ka 'sab kuch dikha do bhai' button 🔘\n\nIs post mein:\n✅ SELECT, *, FROM aur ; ka matlab\n✅ Poori table ek query mein\n✅ Kab use karein, kab nahi\n✅ Keywords CAPS mein kyun\n\nSQL Series · Part 8/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL009": {
+  "caption": "Poori table nahi chahiye, bas naam aur salary 🎯\n\nIs post mein:\n✅ Specific columns kaise select karein\n✅ Column order apni marzi ka\n✅ SELECT * vs specific columns\n✅ Spelling galti ka error\n\nSQL Series · Part 9/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL010": {
+  "caption": "Column ka naam pasand nahi? AS laga ke naamkaran karo 🏷️\n\nIs post mein:\n✅ AS se column ka naya naam\n✅ salary * 12 AS yearly_salary\n✅ Space wale naam ka scene\n✅ WHERE mein alias kyun fail hota hai\n\nSQL Series · Part 10/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL011": {
+  "caption": "Delhi 3 baar dikh raha hai? DISTINCT bolega 'ek hi kaafi hai' ☝️\n\nIs post mein:\n✅ DISTINCT se duplicates hatao\n✅ Multiple columns pe DISTINCT ka twist\n✅ COUNT(DISTINCT) se unique ginti\n✅ Interview wala one-liner\n\nSQL Series · Part 11/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL012": {
+  "caption": "Poori duniya nahi, sirf Delhi waale chahiye 📍\n\nIs post mein:\n✅ WHERE clause kaise filter karta hai\n✅ city = 'Delhi' ka poora result\n✅ MySQL vs PostgreSQL: case ka scene\n✅ = vs == wali galti\n\nSQL Series · Part 12/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL013": {
+  "caption": "6 symbols jo tumhara data judge karte hain ⚖️\n\nIs post mein:\n✅ =, <>, !=, >, <, >=, <= ek jagah\n✅ salary > 60000 ka result\n✅ > vs >= ka boundary twist\n✅ Dates compare karna\n\nSQL Series · Part 13/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL014": {
+  "caption": "AND, OR, NOT: SQL ka relationship status 💞\n\nIs post mein:\n✅ AND vs OR, real result ke saath\n✅ NOT se ulta filter\n✅ AND pehle chalta hai, OR baad mein\n✅ Brackets bhoole toh kya hota hai\n\nSQL Series · Part 14/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL015": {
+  "caption": "Itne saare OR? Bhai IN laga le, ungli thak jaayegi 🫵\n\nIs post mein:\n✅ OR ki line vs IN\n✅ city IN ('Delhi','Mumbai') ka result\n✅ NOT IN aur subquery ke saath IN\n✅ NOT IN + NULL wala trap\n\nSQL Series · Part 15/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL016": {
+  "caption": "Salary 40k se 60k ke beech? BETWEEN hai na ↔️\n\nIs post mein:\n✅ BETWEEN ka formula\n✅ Boundary values andar ya bahar?\n✅ Dates pe BETWEEN aur DATETIME trap\n✅ Galat order = zero rows\n\nSQL Series · Part 16/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL017": {
+  "caption": "Naam ka sirf 'A' yaad hai? LIKE detective bulao 🕵️\n\nIs post mein:\n✅ LIKE aur wildcards % aur _\n✅ Pattern cheat sheet: 'A%', '%a', '_e%'\n✅ Case-sensitivity: MySQL vs PostgreSQL\n✅ Bina % ke LIKE wala trap\n\nSQL Series · Part 17/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL018": {
+  "caption": "NULL zero nahi hota, ye baat dil pe likh lo 👻\n\nIs post mein:\n✅ NULL ka asli matlab\n✅ NULL vs 0 vs khaali text\n✅ IS NULL se boss dhoondho\n✅ = NULL kyun chupchaap fail hota hai\n\nSQL Series · Part 18/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL019": {
+  "caption": "Salary ke hisaab se line mein lag jao sab 🧍\n\nIs post mein:\n✅ ORDER BY ASC vs DESC\n✅ Salary ranking ka result\n✅ Do columns pe sort\n✅ NULLs kahan aate hain, DB ke hisaab se\n\nSQL Series · Part 19/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL020": {
+  "caption": "Top 3 kaun? LIMIT bolega baaki ghar jao 🥉\n\nIs post mein:\n✅ LIMIT se top N nikalo\n✅ MySQL LIMIT vs SQL Server TOP\n✅ OFFSET se pagination\n✅ Bina ORDER BY ke LIMIT ka trap\n\nSQL Series · Part 20/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL021": {
+  "caption": "Kitne log Delhi mein? COUNT ginti mein topper hai 🔢\n\nIs post mein:\n✅ COUNT(*) se rows gino\n✅ COUNT(col) NULL kyun skip karta\n✅ COUNT(DISTINCT) se unique ginti\n✅ Teen COUNT, teen alag jawab\n\nSQL Series · Part 21/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL022": {
+  "caption": "Company kitni salary baant rahi hai? 💸\n\nSUM aur AVG se ek line mein pata karo!\nIs post mein:\n✅ SUM() vs AVG() simple bhasha mein\n✅ Worked example with result\n✅ NULL ka twist (÷4 ya ÷5?)\n✅ COALESCE se NULL ko 0 banao\n\nSQL Series · Part 22/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #aggregatefunctions #dataanalytics #dataanalyst #coding #techhindi #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL023": {
+  "caption": "Sabse ameer aur sabse gareeb kaun? 🕵️\n\nMAX aur MIN ne sab expose kar diya!\nIs post mein:\n✅ MAX() aur MIN() basics\n✅ Dates aur text pe bhi chalte hain\n✅ MAX vs ORDER BY + LIMIT\n✅ Topper ka naam sahi tareeke se\n\nSQL Series · Part 23/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #aggregatefunctions #dataanalytics #sqlinterview #coding #techhindi #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL024": {
+  "caption": "Department wise gossip chahiye? 🗣️\n\nGROUP BY se har dept ka hisaab ek query mein!\nIs post mein:\n✅ GROUP BY kya karta hai\n✅ 5 rows → 3 groups worked example\n✅ SELECT ka golden rule\n✅ Multiple columns pe grouping\n\nSQL Series · Part 24/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #groupby #sqlinhindi #learnsql #dataanalytics #dataanalyst #sqlinterview #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL025": {
+  "caption": "WHERE groups pe nahi chalta, HAVING ko bulao! 🚪\n\nIs post mein:\n✅ HAVING kya hai aur kab lagta hai\n✅ COUNT(*) > 1 worked example\n✅ WHERE vs HAVING quick compare\n✅ AVG wala filter bonus\n\nSQL Series · Part 25/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #having #groupby #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL026": {
+  "caption": "WHERE vs HAVING: interviewer ka favourite jaal 🪤\n\nIs post ke baad kabhi nahi phasoge!\n✅ Ek line mein farak\n✅ Dono ek query mein\n✅ Step-by-step execution order\n✅ Interview mein kya bolna hai\n\nSQL Series · Part 26/81\nSave karo 📌 interview se pehle kaam aayega · Follow karo daily SQL ke liye!\n\n#sql #wherevshaving #sqlinterview #sqlinhindi #learnsql #dataanalyst #interviewprep #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL027": {
+  "caption": "Ek WHERE bhoola aur sabki salary same ho gayi 😱\n\nUPDATE seekho, par dhyaan se!\nIs post mein:\n✅ UPDATE ... SET ... WHERE syntax\n✅ Ek row vs multiple columns update\n✅ WHERE ke saath vs bina WHERE\n✅ Safe UPDATE habits\n\nSQL Series · Part 27/81\nSave karo 📌 · Us dost ko bhejo jo WHERE bhoolta hai 🔁 · Follow karo daily SQL ke liye!\n\n#sql #update #sqlinhindi #learnsql #database #dataanalytics #coding #techhindi #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL028": {
+  "caption": "DELETE bina WHERE ke = naukri bhi delete 🗑️\n\nIs post mein:\n✅ DELETE ka sahi syntax\n✅ Before vs after example\n✅ SELECT-pehle wali safe habit\n✅ ROLLBACK kab bachata hai\n\nSQL Series · Part 28/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #delete #sqlinhindi #learnsql #database #dataengineering #coding #techhindi #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL029": {
+  "caption": "DELETE, TRUNCATE, DROP: teeno bhai, teeno khatarnaak 💣\n\nIs post mein:\n✅ Teeno kya hatate hain\n✅ Kya bachta hai: table ya kuch nahi\n✅ DML vs DDL aur rollback scene\n✅ Kab kaunsa use karna hai\n\nSQL Series · Part 29/81\nSave karo 📌 interview mein pakka poochte hain · Follow karo daily SQL ke liye!\n\n#sql #deletevstruncate #sqlinterview #sqlinhindi #learnsql #database #dataengineering #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL030": {
+  "caption": "Table ban gayi, ab email column bhool gaye? 🔧\n\nTension nahi, ALTER TABLE hai na!\nIs post mein:\n✅ Column ADD, DROP, RENAME\n✅ MySQL vs PostgreSQL vs SQL Server syntax\n✅ ALTER vs UPDATE\n✅ NOT NULL column ka jaal\n\nSQL Series · Part 30/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #altertable #sqlinhindi #learnsql #database #ddl #coding #techhindi #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL031": {
+  "caption": "Data ke bouncers: NOT NULL, UNIQUE, DEFAULT 🕶️\n\nGalat data ki entry band!\nIs post mein:\n✅ 4 constraints ek table mein\n✅ CREATE TABLE mein kaise lagate hain\n✅ INSERT pe bouncer kaise rokta hai\n✅ UNIQUE vs PRIMARY KEY\n\nSQL Series · Part 31/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #constraints #sqlinhindi #learnsql #database #sqlinterview #coding #techhindi #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL032": {
+  "caption": "Do tables ki dosti ka dhaaga: Foreign Key 🧵\n\nIs post mein:\n✅ Foreign Key kya hai\n✅ orders → customers example\n✅ FK kaise galat data block karta hai\n✅ ON DELETE CASCADE / SET NULL\n\nSQL Series · Part 32/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #foreignkey #constraints #sqlinhindi #learnsql #database #sqlinterview #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL033": {
+  "caption": "Data do jagah, answer ek jagah: JOIN ka jaadu 🪄\n\nJoins module shuru!\nIs post mein:\n✅ Data alag tables mein kyun hota hai\n✅ customers + orders example\n✅ JOIN ... ON kaise likhte hain\n✅ JOIN ke 4 types ka intro\n\nSQL Series · Part 33/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #joins #sqljoins #sqlinhindi #learnsql #dataanalytics #dataanalyst #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL034": {
+  "caption": "INNER JOIN: sirf jo dono taraf match ho 💞\n\nBaaki sab single reh jaate hain!\nIs post mein:\n✅ INNER JOIN kaise kaam karta hai\n✅ customers + orders worked example\n✅ Kaun result se gayab hua aur kyun\n✅ JOIN = INNER JOIN\n\nSQL Series · Part 34/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #innerjoin #sqljoins #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL035": {
+  "caption": "LEFT JOIN: koi customer peeche nahi chhootega 🫂\n\nIs post mein:\n✅ LEFT JOIN kaise kaam karta hai\n✅ NULL wali rows ka matlab\n✅ \"Kisne order nahi kiya?\" trick\n✅ WHERE vs ON wala jaal\n\nSQL Series · Part 35/81\nSave karo 📌 interview mein pakka aata hai · Follow karo daily SQL ke liye!\n\n#sql #leftjoin #sqljoins #sqlinhindi #learnsql #dataanalyst #sqlinterview #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL036": {
+  "caption": "RIGHT JOIN: LEFT ka ulta 🔄\n\nPar log fir bhi LEFT hi likhte hain, kyun? Is post mein:\n✅ RIGHT JOIN kaise kaam karta hai\n✅ Ghost order wala example\n✅ Tables swap = LEFT JOIN\n✅ Database support ka scene\n\nSQL Series · Part 36/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #rightjoin #sqljoins #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL037": {
+  "caption": "FULL OUTER JOIN: sabko bulao, koi naraz na ho 🎊\n\nIs post mein:\n✅ FULL OUTER JOIN kya karta hai\n✅ Worked example: koi nahi chhoota\n✅ LEFT vs FULL\n✅ MySQL ka LEFT UNION RIGHT jugaad\n\nSQL Series · Part 37/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #fullouterjoin #sqljoins #sqlinhindi #learnsql #mysql #postgresql #dataanalyst #coding #techhindi",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL038": {
+  "caption": "Table khud se hi join? Haan, boss dhundhne ke liye! 🪞\n\nIs post mein:\n✅ SELF JOIN kya hai\n✅ manager_id wala worked example\n✅ INNER vs LEFT, top boss ka scene\n✅ Interview ka classic sawaal\n\nSQL Series · Part 38/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #selfjoin #sqljoins #sqlinhindi #learnsql #sqlinterview #dataanalyst #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL039": {
+  "caption": "UNION vs UNION ALL: ek duplicate se nafrat karta hai 🥞\n\nIs post mein:\n✅ UNION kya karta hai (JOIN se alag kaise)\n✅ Duplicate gayab wala example\n✅ UNION vs UNION ALL: speed aur result\n✅ Columns ke rules\n\nSQL Series · Part 39/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #union #unionall #sqlinhindi #learnsql #sqlinterview #dataanalyst #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL040": {
+  "caption": "Query ke andar query: SQL ka Inception 🌀\n\nIs post mein:\n✅ Subquery kya hai aur kaise chalti hai\n✅ Average se upar salary wala example\n✅ WHERE, FROM, SELECT mein subquery\n✅ = vs IN ka jaal\n\nSQL Series · Part 40/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #subquery #sqlinhindi #learnsql #sqlinterview #dataanalyst #dataanalytics #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL041": {
+  "caption": "SQL mein if-else? CASE WHEN bolta hai 'main hoon na' 🦸\n\nIs post mein:\n✅ CASE WHEN ... THEN ... ELSE ... END\n✅ Salary band wala worked example\n✅ Conditions ka order kyun matter karta\n✅ GROUP BY ke saath CASE\n\nSQL Series · Part 41/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #casewhen #sqlinhindi #learnsql #sqlinterview #dataanalyst #dataanalytics #coding #techhindi #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL042": {
+  "caption": "Naam ko CAPITAL karo, naapo, jodo: text ka jaadu 🔤\n\nIs post mein:\n✅ UPPER, LOWER, LENGTH, CONCAT, TRIM\n✅ Ek query mein sab\n✅ MySQL vs SQL Server naam ka farq\n✅ TRIM se JOIN/search fix\n\nSQL Series · Part 42/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #stringfunctions #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL043": {
+  "caption": "Aaj ki date se bachpan tak: Date functions 📅\n\nIs post mein:\n✅ CURRENT_DATE vs GETDATE()\n✅ YEAR() aur EXTRACT\n✅ DATEDIFF har DB mein\n✅ Date format ka golden rule\n\nSQL Series · Part 43/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #datefunctions #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL044": {
+  "caption": "Tum SELECT pehle likhte ho, SQL usse pehle padhta hi nahi 🔄\n\nIs post mein:\n✅ SQL ka asli execution order (7 steps)\n✅ Ek query step-by-step\n✅ Alias kahan chalega, kahan nahi\n✅ Interview ka favourite sawaal\n\nSQL Series · Part 44/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL045": {
+  "caption": "Lambi query baar baar likhte ho? VIEW bana lo, aalsi bano 🪟\n\nIs post mein:\n✅ VIEW kya hai (saved query)\n✅ CREATE VIEW + use\n✅ Table vs View\n✅ View update aur drop kaise karein\n\nSQL Series · Part 45/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL046": {
+  "caption": "Query 100x fast karni hai? INDEX ka shortcut ⚡\n\nIs post mein:\n✅ INDEX kya hai (book wala example)\n✅ CREATE INDEX syntax\n✅ Kahan lagana, kahan nahi\n✅ Index ka hidden price\n\nSQL Series · Part 46/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlindex #learnsql #sqlinhindi #dataanalytics #performance #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL047": {
+  "caption": "Second highest salary: har interview ka pakka sawaal! 💼\n\n2 tareeke, dono pakke:\n1️⃣ MAX < MAX subquery\n2️⃣ DISTINCT + ORDER BY DESC + LIMIT 1 OFFSET 1\n\nBonus: Nth highest ke liye OFFSET N-1 🔥\n⚠️ DISTINCT bhoole to galat answer!\n\nSQL Series · Part 47/81\nSave karo 📌 interview se pehle kaam aayega · Follow karo daily SQL ke liye!\n\n#sql #sqlinterview #interviewprep #learnsql #sqlinhindi #dataanalyst #coding #datascience #placement #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL048": {
+  "caption": "Poori SQL basics ek post mein, ab koi bahana nahi 🚀\n\nIs post mein:\n✅ SELECT, WHERE, ORDER BY, LIMIT\n✅ Aggregates + GROUP BY + HAVING\n✅ INNER vs LEFT JOIN\n✅ INSERT, UPDATE, DELETE\n✅ Ek boss query mein sab\n\nSQL Series · Part 48/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlbasics #sqlinterview #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL049": {
+  "caption": "Ek group se mann nahi bhara? Do columns se group karo 🧩\n\nIs post mein:\n✅ GROUP BY dept, city kaise kaam karta\n✅ Worked example with result\n✅ Column order matter karta ya nahi\n✅ SELECT ka golden rule\n\nSQL Series · Part 49/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #groupby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL050": {
+  "caption": "Ek query, das counts: SQL ki multitasking 🎛️\n\nIs post mein:\n✅ SUM(CASE WHEN ...) trick\n✅ Ek query mein kai metrics\n✅ SUM vs COUNT style\n✅ ELSE 0 kyun zaroori\n\nSQL Series · Part 50/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #casewhen #learnsql #sqlinhindi #dataanalytics #dataanalyst #reporting #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL051": {
+  "caption": "Grand total ke liye calculator mat uthao 🧾\n\nIs post mein:\n✅ ROLLUP kya karta hai\n✅ PostgreSQL / SQL Server syntax\n✅ MySQL ka WITH ROLLUP\n✅ NULL row ko TOTAL label kaise dein\n\nSQL Series · Part 51/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #rollup #learnsql #sqlinhindi #dataanalytics #dataanalyst #reporting #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL052": {
+  "caption": "Rows ko 90 degree ghuma do, Excel bhi sharma jaaye 🔄\n\nIs post mein:\n✅ Pivot kya hota hai\n✅ SUM(CASE) se pivot\n✅ Before vs after table\n✅ CASE vs PIVOT keyword\n\nSQL Series · Part 52/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #pivot #learnsql #sqlinhindi #dataanalytics #dataanalyst #excel #datascience #sqlforbeginners #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL053": {
+  "caption": "GROUP BY rows kha jaata hai, window function nahi khaata 🪟\n\nIs post mein:\n✅ Window function kya hai\n✅ OVER() ka pehla example\n✅ GROUP BY vs Window\n✅ WHERE wali galti ka fix\n\nSQL Series · Part 53/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #learnsql #sqlinhindi #dataanalytics #dataanalyst #sqlinterview #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL054": {
+  "caption": "Naam bhi chahiye aur average bhi? Dono milega 🤝\n\nIs post mein:\n✅ AVG() OVER (PARTITION BY dept)\n✅ Har row ko apne dept ka avg\n✅ GROUP BY vs PARTITION BY\n✅ Salary vs avg compare trick\n\nSQL Series · Part 54/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #partitionby #learnsql #sqlinhindi #dataanalyst #sqlinterview #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL055": {
+  "caption": "Har row ko roll number do, class monitor style 🔢\n\nIs post mein:\n✅ ROW_NUMBER() kaise kaam karta\n✅ Tie pe kya hota hai\n✅ Duplicates hatane ki trick\n✅ ORDER BY kyun zaroori\n\nSQL Series · Part 55/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #rownumber #windowfunctions #learnsql #sqlinhindi #dataanalyst #sqlinterview #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL056": {
+  "caption": "Do toppers ke same marks, ab rank pe jhagda 🏅\n\nIs post mein:\n✅ ROW_NUMBER vs RANK vs DENSE_RANK\n✅ Tie pe kya hota hai\n✅ Olympics wala logic\n✅ Nth highest ke liye sahi choice\n\nSQL Series · Part 56/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #rank #denserank #windowfunctions #sqlinterview #learnsql #sqlinhindi #dataanalyst #datascience #coding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL057": {
+  "caption": "Har department ka apna topper, koi jealous nahi 🏆\n\nIs post mein:\n✅ PARTITION BY kya karta hai\n✅ Dept wise ranking\n✅ PARTITION vs ORDER BY ka role\n✅ Syntax order wali galti\n\nSQL Series · Part 57/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #partitionby #windowfunctions #learnsql #sqlinhindi #dataanalyst #sqlinterview #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL058": {
+  "caption": "Har department ka boss nikalo ek query mein 👑\n\nIs post mein:\n✅ Top N per group ka 3-step pattern\n✅ CTE + ROW_NUMBER full query\n✅ Top 1 vs Top N\n✅ Tie ke liye DENSE_RANK\n\nSQL Series · Part 58/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinterview #windowfunctions #cte #learnsql #sqlinhindi #dataanalyst #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL059": {
+  "caption": "Paisa jodte jao, SQL hisaab rakhega 💰\n\nIs post mein:\n✅ Running total kya hai\n✅ SUM() OVER (ORDER BY ...)\n✅ Saal wise reset with PARTITION BY\n✅ Month sorting wali galti\n\nSQL Series · Part 59/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #runningtotal #windowfunctions #learnsql #sqlinhindi #dataanalyst #finance #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL060": {
+  "caption": "Share market wala moving average, ab SQL mein 📉\n\nIs post mein:\n✅ Moving average kyun chahiye\n✅ ROWS BETWEEN ... PRECEDING\n✅ Frame vs no frame ka farq\n✅ 3-month, 7-day window kaise\n\nSQL Series · Part 60/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #movingaverage #windowfunctions #learnsql #sqlinhindi #dataanalyst #analytics #datascience #coding #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL061": {
+  "caption": "Pichle mahine se kitna badha? LAG peeche mud ke dekhta hai ⏪\n\nIs post mein:\n✅ LAG() kya karta hai\n✅ Month-on-month growth\n✅ LAG ke 3 options (offset, default)\n✅ Growth % nikalne ki trick\n\nSQL Series · Part 61/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #lag #windowfunctions #learnsql #sqlinhindi #dataanalyst #analytics #sqlinterview #datascience #coding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL062": {
+  "caption": "Future dekhna hai? LEAD agli row bata deta hai 🔮\n\nWindow functions ka time-traveller!\nIs post mein:\n✅ LEAD() kya karta hai\n✅ Agle month ki sale side-by-side\n✅ LAG vs LEAD direction\n✅ Offset + default ka pro trick\n\nSQL Series · Part 62/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #sqlinhindi #learnsql #dataanalytics #sqlinterview #dataanalyst #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL063": {
+  "caption": "Sabko barabar baaltiyon mein baanto, no favouritism 🪣\n\nNTILE() se segmentation 2 minute mein!\nIs post mein:\n✅ NTILE(n) kya karta hai\n✅ Uneven rows kahan jaati hain\n✅ Quartile / top 25% trick\n✅ NTILE vs value range\n\nSQL Series · Part 63/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #sqlinhindi #learnsql #dataanalytics #sqlinterview #dataanalyst #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL064": {
+  "caption": "LAST_VALUE ka trap jisme 90% log phaste hain 🪤\n\nFIRST_VALUE easy hai, LAST_VALUE tricky!\nIs post mein:\n✅ FIRST_VALUE se dept ka top earner\n✅ Default window frame ka trap\n✅ ROWS BETWEEN ... UNBOUNDED FOLLOWING fix\n✅ Ulta ORDER BY shortcut\n\nSQL Series · Part 64/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #sqlinhindi #learnsql #dataanalytics #sqlinterview #dataanalyst #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL065": {
+  "caption": "Kiska kitna hissa? Pizza ki tarah baanto 🍕\n\nPercent of total = har report ka favourite column!\nIs post mein:\n✅ SUM() OVER () se grand total\n✅ Percent query + result\n✅ Dept ke andar share\n✅ 100 vs 100.0 ka integer trap\n\nSQL Series · Part 65/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #sqlinhindi #learnsql #dataanalytics #sqlinterview #dataanalyst #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL066": {
+  "caption": "3rd highest salary ab 1 line ka kaam 🥉\n\nNth highest ka sabse pakka tareeka: DENSE_RANK!\nIs post mein:\n✅ Ties wala tricky data\n✅ CTE + DENSE_RANK query\n✅ ROW_NUMBER vs RANK vs DENSE_RANK\n✅ Dept-wise Nth highest bonus\n\nSQL Series · Part 66/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #windowfunctions #sqlinhindi #learnsql #dataanalytics #sqlinterview #dataanalyst #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL067": {
+  "caption": "Spaghetti query ko saaf thaali mein parosna 🍝\n\nCTE = WITH clause = clean SQL ka secret!\nIs post mein:\n✅ CTE kya hai, kyun use karein\n✅ Subquery vs CTE\n✅ Multiple CTEs comma se\n✅ CTE temporary hai, table nahi\n\nSQL Series · Part 67/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #cte #subquery #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL068": {
+  "caption": "SQL mein loop? Haan bhai, ho sakta hai 🔁\n\nRecursive CTE = SQL ka for-loop!\nIs post mein:\n✅ Anchor + recursive part\n✅ 1 se 5 tak ginti, round by round\n✅ Org chart wala real example\n✅ Stop condition bhoole to kya hoga\n\nSQL Series · Part 68/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #cte #subquery #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL069": {
+  "caption": "Apne hi department se zyada kaun kamata hai? 🕵️\n\nCorrelated subquery = har row ka apna sawaal!\nIs post mein:\n✅ Normal vs correlated subquery\n✅ Dept average se zyada salary\n✅ Kyun slow hoti hai\n✅ Window function wala fast version\n\nSQL Series · Part 69/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #cte #subquery #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL070": {
+  "caption": "NOT IN aur NULL ka khatarnaak combo ☠️\n\nYe bug error bhi nahi deta, chupchaap 0 rows!\nIs post mein:\n✅ EXISTS kaise kaam karta hai\n✅ IN vs EXISTS\n✅ NOT IN + NULL ka trap, step by step\n✅ NOT EXISTS: safe tareeka\n\nSQL Series · Part 70/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #cte #subquery #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL071": {
+  "caption": "NULL ka ilaaj: COALESCE ki goli 💊\n\nNULL ke do doctor: COALESCE aur NULLIF!\nIs post mein:\n✅ COALESCE se default value\n✅ Phone → email → N/A fallback\n✅ NULLIF se divide-by-zero se bachao\n✅ COALESCE vs ISNULL / IFNULL\n\nSQL Series · Part 71/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlfunctions #nullvalues #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL072": {
+  "caption": "'10' chhota hai '9' se? Text ki duniya alag hai 🔤\n\nCAST = SQL ka type converter!\nIs post mein:\n✅ CAST(x AS type) basics\n✅ Text sorting ka kaand: '10' < '9'\n✅ ORDER BY CAST se fix\n✅ MySQL / PostgreSQL / SQL Server differences\n\nSQL Series · Part 72/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlfunctions #cast #sqlinhindi #learnsql #dataanalytics #sqltips #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL073": {
+  "caption": "3 shirts x 2 colours = 6 outfits, SQL ne pehna diye 👕\n\nCROSS JOIN = saare combinations ek query mein!\nIs post mein:\n✅ CROSS JOIN kya hai\n✅ Size × colour outfit generator\n✅ INNER vs CROSS JOIN\n✅ Accidental cross join ka khatra\n\nSQL Series · Part 73/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqljoins #crossjoin #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL074": {
+  "caption": "Ek email, do baar? Doppelganger pakdo 👯\n\nDuplicates dhundo aur hatao, 3 steps mein!\nIs post mein:\n✅ GROUP BY + HAVING se duplicates dhundo\n✅ ROW_NUMBER se numbering\n✅ rn > 1 wale delete\n✅ Backup + UNIQUE constraint safety\n\nSQL Series · Part 74/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #dataquality #datacleaning #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL075": {
+  "caption": "Paise kat gaye par pahunche nahi? Ye kabhi nahi hoga 💸\n\nTransactions: bank ka sabse bada bodyguard!\nIs post mein:\n✅ All or nothing ka matlab\n✅ BEGIN / COMMIT / ROLLBACK\n✅ Money transfer example\n✅ COMMIT bhoolne ka nuksaan\n\nSQL Series · Part 75/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #transactions #database #sqlinhindi #learnsql #backend #sqlinterview #coding #techhindi #dbms",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL076": {
+  "caption": "Bank ka database kabhi galti kyun nahi karta? 🏦\n\nJawab: ACID properties! 🧪\nIs post mein:\n✅ Atomicity: all or nothing\n✅ Consistency: rules safe\n✅ Isolation: no clash (seat booking example)\n✅ Durability: crash ke baad bhi saved\n\nSQL Series · Part 76/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #acid #dbms #database #sqlinhindi #learnsql #sqlinterview #placement #techhindi #backend",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL077": {
+  "caption": "Ek table mein poora ghar bhar diya? Normalize karo 🧹\n\nNormalization = database ki safai!\nIs post mein:\n✅ Bikhre table ki problems\n✅ 1NF, 2NF, 3NF ek-ek karke\n✅ Normalize ke baad tables\n✅ Over-normalization ka nuksaan\n\nSQL Series · Part 77/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #normalization #dbms #databasedesign #sqlinhindi #learnsql #sqlinterview #placement #techhindi #backend",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL078": {
+  "caption": "Query ko function bana do, ek button mein kaam 🔘\n\nStored Procedure = reusable SQL recipe!\nIs post mein:\n✅ Stored procedure kya hai\n✅ IN parameter + CALL\n✅ MySQL ka DELIMITER scene\n✅ MySQL vs SQL Server syntax\n\nSQL Series · Part 78/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #storedprocedure #mysql #sqlinhindi #learnsql #backend #sqlinterview #coding #techhindi #database",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL079": {
+  "caption": "Kaun apne boss se zyada kama raha hai? 😏\n\nClassic interview question: Self JOIN se solve!\nIs post mein:\n✅ manager_id wala table samjho\n✅ Self JOIN + aliases\n✅ Query + result\n✅ INNER vs LEFT JOIN ka confusion\n\nSQL Series · Part 79/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #selfjoin #sqlinterview #interviewprep #sqlinhindi #learnsql #dataanalyst #placement #coding #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL080": {
+  "caption": "Boss ne monthly report maangi? 10 second ka kaam 📅\n\nMonth-wise report: interview + job dono mein kaam aayega!\nIs post mein:\n✅ Date ko month mein badlo\n✅ GROUP BY + SUM query\n✅ MySQL / PostgreSQL / SQL Server functions\n✅ Date pe seedha GROUP BY ki galti\n\nSQL Series · Part 80/81\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinterview #datereport #dataanalyst #sqlinhindi #learnsql #dataanalytics #mysql #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL081": {
+  "caption": "Advanced SQL ek post mein, ab interview tumhara 🏆\n\n81 parts ka safar complete! 🎉\nIs post mein:\n✅ ROW_NUMBER vs RANK vs DENSE_RANK\n✅ CTE + DENSE_RANK: dept ke top 2\n✅ LAG, LEAD, running total, NTILE\n✅ CTE vs Recursive CTE\n✅ NOT EXISTS, Transactions, ACID\n\nSQL Series · Part 81/81 · FINALE 🏁\nSave karo 📌 interview se pehle revise karna · Dost ko bhejo 🔁 · Follow karo aur bhi series ke liye!\n\n#sql #advancedsql #sqlinterview #windowfunctions #sqlinhindi #learnsql #dataanalyst #placement #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL082": {
+  "caption": "Query slow? EXPLAIN se banao turbo 🔎\n\nIs post mein:\n✅ EXPLAIN ANALYZE ka purpose\n✅ Simple query ka plan dekho\n✅ Result table ko samjho\n✅ Index se optimization ka demo\n\nSQL Series · Part 82\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #explainanalyze #sqlperformance #queryplan #sqloptimization #sqltips #learnsql #sqlinhindi #datascience #dataanalyst #coding #programming #mysql #postgresql #database #sqlinterview #techhindi #databases #sqlquery #sqltutorial #sqlforbeginners #sqlpractice #sqlengine #sqlserver #sqlexpert #sqldeveloper #sqlcommunity #sqllearning #sqlcode #sqlworld #sqllife #sqlfun #sqlguru",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL083": {
+  "caption": "Badi table queries slow kar rahi hai? Partitioning use karo bhai 📂\n\nIs post mein:\n✅ Partitioning kya hai (chote tukde)\n✅ RANGE aur LIST partition\n✅ Partition Pruning ka magic\n✅ Purana data drop karna super fast\n\nSQL Series · Part 83\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #partitioning #learnsql #sqlinhindi #dataanalytics #coding #datascience #databaseadmin #sqlperformance",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL084": {
+  "caption": "Ek database pe bojh badh gaya? Data baanto sharding se 🔀\n\nIs post mein:\n✅ Sharding kya hai aur kyun chahiye\n✅ Partitioning aur Sharding ka farq\n✅ Shard Key chunne ka tarika\n✅ Range aur Hash Sharding ke funde\n\nSQL Series · Part 84\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sharding #databasedesign #systemdesign #learnsql #sqlinhindi #dataengineering #backend #database #scalability #softwareengineering #techhindi #coding #dataanalyst #datascience #sqlqueries #mysql #postgresql #distributed #devops #tech #programming #computerscience #cleancode #webdev #interviewprep #sqltricks #analytics #bigdata",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL085": {
+  "caption": "DB load se phat raha hai? Replication karo 👯\n\nEk DB se kaam nahi chal raha? SQL Replication seekho aur system scale karo!\nIs post mein:\n✅ Replication kya hai (Live copies)\n✅ Master-Replica architecture\n✅ Read vs Write separation\n✅ Status check queries aur flow\n\nSQL Series · Part 85\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlreplication #databasereplication #learnsql #sqlinhindi #dataengineering #backend #dbms #systemdesign #sqlqueries #mysql #postgresql #dataanalyst #bigdata #codinghindi #the30secdev #techindia #database #sqlinterview #backenddeveloper #programming #softwareengineer #webdev #scalability #highavailability #loadbalancing #datainfrastructure #sqlserver #codinglife #sqlforbeginners",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL086": {
+  "caption": "Interview mein Duplicate email dhundo? 📧\n\nIs post mein:\n✅ Duplicate email find karne ki query\n✅ GROUP BY aur HAVING ka combo\n✅ WHERE vs HAVING ka difference\n✅ Query breakdown step-by-step\n\nSQL Series · Part 86\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlduplicates #learnsql #sqlinhindi #database #dataanalytics #backend #coding #programming #datascience #mysql #postgresql #sqlserver #dataanalyst #techhindi #codinglife #sqlcommands #interviewprep #dbms #sqlforbeginners #the30secdev #softwareengineer #dataskills #sqltricks #webdevelopment #python #bigdata #datavisualization",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL087": {
+  "caption": "Aapka DB hack ho sakta hai? SQL Injection se bacho! 🛡️\n\nIs post mein:\n✅ SQL Injection kya hai\n✅ 'OR 1=1' wala attack\n✅ Vulnerable vs Safe queries\n✅ Prepared Statements ka use\n\nSQL Series · Part 87\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinjection #sqlsecurity #sqlinhindi #learnsql #dataanalyst #cybersecurity #coding #backend #database #interviewprep #webdevelopment #programmer #sqlqueries #mysql #postgresql #sqlserver #datasecurity #programminglife #techhindi #30secdev #softwareengineer #codingbootcamp #infosec #websecurity #developer #dbms #sqlforbeginners #hacker #codingtips",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL088": {
+  "caption": "3 din lagatar login? [[Consecutive]] logic samjho 🔁\n\nIs post mein:\n✅ Interview ka toughest sawal\n✅ ROW_NUMBER() ka magic\n✅ Gap and Island logic\n✅ Final Query breakdown\n\nSQL Series · Part 88\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #consecutive #gapandislands #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #database #mysql #postgresql #windowfunctions #sqlprep #interviewtips #techhindi #programming #backend #analyst #datavisualization #sqlcourse #sqllearning #dbms #codinglife #softwareengineering #engineer #data #logic",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL089": {
+  "caption": "Database mein auto-pilot chahiye? Triggers use karo bhai ⚡\n\nIs post mein:\n✅ Database trigger kya hai\n✅ BEFORE vs AFTER triggers\n✅ OLD aur NEW keyword ka magic\n✅ Real-world audit log example\n\nSQL Series · Part 89\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #database #learnsql #sqlinhindi #dataanalyst #programming #coding #sqlqueries #backenddev #sqldeveloper #techhindi #sqltips #data #sqlserver #mysql #postgresql #sqltriggers #dbms #softwareengineering #codehindimien #devlife #computerscience #backend #datastructures #queryoptimization #sqlcode #databaseadmin #techreels #codingbootcamp #learning",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL090": {
+  "caption": "NoSQL ki zaroorat nahi, JSON ab seedha SQL mein rakho 📦\n\nIs post mein:\n✅ SQL mein JSON table banana\n✅ `->` aur `->>` operators\n✅ Nested JSON se data nikalna\n✅ Common mistakes se bachna\n\nSQL Series · Part 90\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #json #sqlinhindi #learnsql #database #dataanalyst #backend #coding #postgresql #mysql #datastructure #sqlqueries #techhindi #programming #webdev #databaselogic #sqltricks #query #developer #codinglife #sqldeveloper #data #techreels #softwareengineer #computerscience #learncoding #code #analytics #dbs #devcommunity",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL091": {
+  "caption": "Har department ka Hero kaun? SQL se nikalo bhai 🏆\n\nInterview ki sabse famous query - Dept Top Earner!\nIs post mein:\n✅ Sawaal kya hai aur sample table\n✅ DENSE_RANK() wali powerful query\n✅ Clause by clause breakdown\n✅ GROUP BY kyu fail hota hai (Mistake slide)\n\nSQL Series · Part 91\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #interviewquestions #learnsql #sqlinhindi #dataanalyst #datascience #sqlqueries #coding #techhindi #sqlinterview",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL092": {
+  "caption": "Kisne data delete ya update kiya? Pata lagao Audit Trail se 🕵️\n\nIs post mein:\n✅ Audit Trail kya hota hai (CCTV)\n✅ Emp audit table banana\n✅ Trigger se automatic logging\n✅ OLD keyword ka kamaal\n\nSQL Series · Part 92\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo daily SQL ke liye!\n\n#sql #sqlinhindi #database #learnsql #dataanalyst #programming #sqlqueries #techhindi #coding #databasemanagement #backend #sqlserver #mysql #postgresql #devcommunity #softwareengineering #dataengineer #analytics #coderlife #dbms #sqldeveloper #techreels #codingbootcamp #computerscience #data #code #webdev #techblog #learning #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL093": {
+  "caption": "Weekly sales trend nikalna hai? Rolling 7-day avg query seekho 📈\n\nIs post mein:\n✅ Rolling average ka simple funda\n✅ Sample sales table\n✅ Complete interview SQL query\n✅ ROWS BETWEEN ka breakdown\n\nSQL Series · Part 93\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #rollingavg #sqlquery #sqlinterview #learnsql #sqlinhindi #dataanalyst #datascience #coding #analytics #database #SQLqueries #sqlDeveloper #techhindi #sqlskills #queryoptimization #windowfunction #businessintelligence #dataengineering #sqlshortcuts #codinglife #learncoding #techreels #indiandevs #programming #devcommunity #datainsights #sqlmaster #backend #sqlbasics",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL094": {
+  "caption": "Query mein do filters? Index Merge kaam aayega! ⚡\n\nIs post mein:\n✅ Index Merge ka concept\n✅ Do indexes ka milan\n✅ Index Merge vs Composite Index\n✅ EXPLAIN se check karna\n\nSQL Series · Part 94\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #indexmerge #databaseoptimization #learnsql #sqlinhindi #dataengineering #sqlinterview #performance #coding #techhindi #dbms #sqltricks #queryoptimization #sqlserver #postgresql #mysql #dataanalytics #datascience #softwareengineering #codinglife #database #techeducation #programming #backend #devtips #sqlquery #indexing #systemdesign #sqlbasics #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL095": {
+  "caption": "Query slow? Covering Index use karke speed 10x badhao! 🚀\n\nIs post mein:\n✅ Covering Index ka concept\n✅ Table lookup kaise bachayein\n✅ Normal index vs Covering index\n✅ SELECT * ka khatra\n\nSQL Series · Part 95\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coveringindex #databaseperformance #sqltips #sqlinhindi #learnsql #sqlperformance #coding #dataanalyst #database #sqlinterview #queryoptimization #datascience #techhindi #sqloptimization #dbdesign #programming #querytuning #sqllearning #backend #devtips #dbindex #databasemanagement #computerscience #sqldesign #performance #efficientcode #codingtips #engineering #tech",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL096": {
+  "caption": "Jisne kabhi order nahi kiya, unhe dhoondne ki SQL query 🔍\n\nIs post mein:\n✅ Problem statement aur sample tables\n✅ LEFT JOIN + IS NULL wali hero query\n✅ Clause by clause breakdown\n✅ NOT IN vs NOT EXISTS ka interview trap\n\nSQL Series · Part 96\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #sqlinterview #dataanalyst #datascience #coding #sqlqueries #database #techhindi #sqljoins #programming #databasemanagement #softwareengineer #dataengineering #techreels #codehindimain #sqldeveloper #queryoptimization #webdev #analytics #techcommunity #computerscience #interviewprep #learning #code #devlife #SQL096 #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL097": {
+  "caption": "COUNT(*) vs COUNT(col) ka confusion aaj hi khatam karo 🔢\n\nIs post mein:\n✅ Dono ke beech ka fark\n✅ NULL values ka role\n✅ Practical example table ke saath\n✅ Interview tips\n\nSQL Series · Part 97\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #learnsql #sqlinhindi #dataanalyst #coding #sqlquery #datascience #sqlinterview #database #techhindi #sqltricks #programming #data #analytics #backend #codinglife #sqlbasics #query #interviewprep #softwareengineering #developer #tech #learning #sqlhelp #databaseadmin #computercode #dataengineer #code #studygram #sqltips",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL098": {
+  "caption": "Team ka Star Performer dhundna hai? Window functions use karo! ⭐\n\nIs post mein:\n✅ Interview question: Above Dept Average\n✅ CTE + Window function approach\n✅ Group By vs Window Comparison\n✅ Common mistake: Aggregate in WHERE\n\nSQL Series · Part 98\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #interviewprep #dataanalyst #sqlinhindi #windowfunctions #learnsql #sqlqueries #coding #datascience #database #sqlinterview #techhindi #sqlbasics #queryoptimization #dataanalytics #sqltricks #career #interviewquestions #programming #softwareengineering #learndata #sqlserver #postgresql #mysql #bigdata #techcareers #devlife #codingtips #sqltips #analytics",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL099": {
+  "caption": "NULL value hai toh AVG aur SUM ka jawab badal jayega! ⚠️\n\nIs post mein:\n✅ NULL ka aggregate functions par impact\n✅ COUNT(*) vs COUNT(col)\n✅ Kyun AVG(salary) 150 hai aur 100 nahi\n✅ COALESCE ka sahi istemaal\n\nSQL Series · Part 99\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nullvalues #sqlaggregates #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #dbms #sqltricks #sqltips #dataanalytics #database #query #tech #learning #codinglife #sqlbasics #null #avg #sum #count #interviewprep #sqllearning #codingtips #computerscience #softwareengineering #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL100": {
+  "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL101": {
+  "caption": "Depts with 0 employees? Interviewer phansayega! 📊\n\nSQL interview ka ek bahut common question: Har department ka employee count nikalo, unka bhi jinme koi nahi hai.\n\nIs post mein:\n✅ LEFT JOIN ka sahi use\n✅ COUNT(*) vs COUNT(col) ka difference\n✅ Sample data ke saath exact query\n✅ Common mistake se kaise bachein\n\nSQL Series · Part 101\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #sqljoins #count #sqlinhindi #learnsql #dataanalyst #coding #datascience #mysql #postgresql #database #sqlforbeginners #programming #techhindi #interviewtips #sqltricks #dbms #backend #developer #sqlcourse #30secdev #dataanalytics #sqlserver #plsql #codinglife #techindia #computerscience #dataskills",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL102": {
+  "caption": "Badi list? Pagination se handle karo bhai 📄\n\nIs post mein:\n✅ Pagination kya hota hai\n✅ LIMIT vs OFFSET ka fark\n✅ Page calculation formula\n✅ ORDER BY kyun zaroori hai\n\nSQL Series · Part 102\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlpagination #sqllimit #sqloffset #learnsql #sqlinhindi #dataanalytics #database #coding #mysql #postgresql #sqlqueries #backend #developer #datascientist #interviewtips #sqlforbeginners #webdevelopment #programminghindi #techindia #the30secdev #sqlmastery #dataengineering #bigdata #dbms #sqlserver #softwareengineering #fullstack #dataskills #queries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL103": {
+  "caption": "Har customer ka pehla order nikal ke dikhao! 🛍️\n\nIs post mein:\n✅ Customer 1st order query\n✅ ROW_NUMBER() logic\n✅ Partitioning ka jaadu\n✅ Interview tip: Window vs Group By\n\nSQL Series · Part 103\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalyst #database #mysql #postgresql #coding #programming #datascience #softwareengineer #the30secdev #backend #sqlforbeginners #interviewprep #techindia #dbms #sqlquestions #windowfunctions #analytics #datavisualization #sqlquery #btech #jobs2024 #codinglife #hiring #placementprep #careeradvice",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL104": {
+  "caption": "Data copy-paste karne ka pro tarika! Ek-ek karke insert mat karo 📋\n\nIs post mein:\n✅ INSERT INTO SELECT kya hai\n✅ Table migration ka simple funda\n✅ SELECT vs VALUES ka difference\n✅ Common column mismatch mistake\n\nSQL Series · Part 104\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #database #learnsql #sqlinhindi #dataanalyst #sqlinterview #backend #coding #programming #mysql #postgresql #sqlserver #datamigration #insertintoselect #the30secdev #databasemanagement #dbms #sqlforbeginners #datascience #softwareengineering #engineer #techhindi #codinglife #sqlcommands #datacleaning #etl #dataengineering #developer #sqllearning",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL105": {
+  "caption": "ID likhna chhod do! Auto hoga 🆔\n\nIs post mein:\n✅ AUTO_INCREMENT ka funda\n✅ ID auto-generate kaise karein\n✅ Custom start value (ALTER)\n✅ Deleted ID gaps explain\n✅ SQL variants (Serial/Identity)\n\nSQL Series · Part 105\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #autoincrement #sqltips #sqlinhindi #learnsql #dataanalyst #mysql #postgresql #sqlserver #coding #database #backend #datascience #sqlinterview #primarykey #dbms #itjobs #techindia #programming #softwareengineering #databasemanagement #the30secdev #sqlqueries #sqlforbeginners #webdev #dataskills #itcareer #sqlcommands #codinglife #sqltricks",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL106": {
+  "caption": "Sales kitni badhi? YoY Growth query seekho 📈\n\nIs post mein:\n✅ YoY Growth ka simple funda\n✅ LAG() function ka magic\n✅ CTE ke saath clean query\n✅ Integer division trap se kaise bachein\n\nSQL Series · Part 106\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlyoy #yoygrowth #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #windowfunctions #sqlquery #dbms #mysql #postgresql #sqlserver #businessintelligence #bi #data #analytics #codinglife #programmer #techhindi #interviewprep #sqltricks #sqlcourse #database #datavisualization #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL107": {
+  "caption": "Galat data se bacho, CHECK lagao! 🛡️\n\nIs post mein:\n✅ CHECK constraint kya hai\n✅ Rules kaise set karein\n✅ Table banate waqt vs Existing table\n✅ WHERE vs CHECK ka difference\n✅ Real-life examples (Age/Price)\n\nSQL Series · Part 107\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sqlcheckconstraint #sqlconstraints #database #sqlqueries #backend #codinglife #learncoding #datacleaning #sqlinterview #sqltips #sqltutorial #mysql #postgresql #sqlserver #dataanalytics #programming #hindi #techtips #the30secdev #dbms #fullstack #softwareengineer #datagovernance #dataintegrity #codingbootcamp #techhindi #sqlcourse #sqlforbeginners #dataskills #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL108": {
+  "caption": "Gap in IDs? [[Churao mat]], dhundho! 🕵️‍♂️\n\nIs post mein:\n✅ Missing ID problem statement\n✅ Recursive CTE ka use case\n✅ LEFT JOIN se gap filtering\n✅ Step-by-step logic breakdown\n✅ Interview ready approach\n\nSQL Series · Part 108\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqltips #sqltricks #learnsql #database #missingid #sqlproblems #dataanalyst #datascience #coding #programming #sqlinhindi #techhindi #the30secdev #backend #mysql #postgresql #sqlserver #dataanalytics #interviewprep #codinglife #dbms #sqlcourse #sqlforbeginners #logic #developer #techindia #sqlhelp",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL109": {
+  "caption": "Ek column se baat nahi bani? Composite Key try karo! 🤝\n\nIs post mein:\n✅ Composite Key kya hai (combo power)\n✅ Real-life stadium seat analogy\n✅ CREATE TABLE with Composite Key\n✅ Duplicate entries kaise block hoti hain\n✅ Simple PK vs Composite PK\n\nSQL Series · Part 109\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #compositekey #database #learnsql #sqlinhindi #dataanalyst #dbms #backend #coding #programming #sqlinterview #datadesign #webdev #datascience #softwareengineer #sqltips #techhindi #mysql #postgresql #sqlserver #databasebase #codinglife #fullstack #dataengineering #interviewprep #sqlqueries #primarykey #relationaldatabase #the30secdev #learncoding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL110": {
+  "caption": "Dono duplicate rokتے hain, toh Primary aur Unique mein farq kya hai? ⚔️\n\nIs post mein:\n✅ Primary Key kya hai (Aadhaar jaisi)\n✅ Unique Key kya hai (Email jaisi)\n✅ NULL values ka chakkar\n✅ Table example aur interview point\n\nSQL Series · Part 110\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #primarykey #database #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #techhindi #sqlconstraints #databaseadmin #sqlqueries #devcommunity #backend #sqlbasics #softwareengineer #databasete Design #techreels #codinglife #sqldeveloper #dataengineering #interviewprep #mysql #postgresql #sqlserver #query #codehelp #datastructures",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL111": {
+  "caption": "Median Salary nikalna hai? AVG se kaam nahi chalega 📊\n\nIs post mein:\n✅ Median vs Average ka asli farq\n✅ Row Number aur Count ka combo\n✅ Even vs Odd rows logic\n✅ Interview mein query likhne ka sahi tarika\n\nSQL Series · Part 111\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #mediansalary #learnsql #sqlinhindi #dataanalytics #database #mysql #postgresql #coding #softwareengineering #dataanalyst #sqlqueries #interviewprep #dsalgo #techhindi #programmer #backend #sqlbasics #sqladvanced #data #science #engineering #queries #tips #tricks #career #jobs #placement #30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL112": {
+  "caption": "Parent udaaya, child gayab? CASCADE magic! 🌊\n\nIs post mein:\n✅ ON DELETE CASCADE kya hai\n✅ Table setup syntax\n✅ Before vs After delete result\n✅ RESTRICT vs CASCADE ka farq\n\nSQL Series · Part 112\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #ondeletecascade #database #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlqueries #backend #mysql #postgresql #dbms #datadesign #sqlforbeginners #programming #techhindi #sqlinterview #dataengineering #sqltips #codinglife #softwaredevelopment #fullstack #datacleaning #foreignkey #dataintegrity #sqltricks #databasesystems #developer #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL113": {
+  "caption": "Odd ya even rows nikalna? Interview ka favorite sawaal 🔢\n\nIs post mein:\n✅ Row numbering with ROW_NUMBER()\n✅ Modulo operator (%) ka use\n✅ Odd rows ki SQL query\n✅ Common mistake se bacho\n\nSQL Series · Part 113\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #sqlinterview #dataanalyst #coding #datascience #sqlqueries #database #techhindi #programming #techreels #softwareengineer #sqldeveloper #query #interviewprep #mysql #postgresql #analytics #data #code #learning #dev #engineer #techlife #computerscience #backend #webdev #tech #learningeveryday",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL114": {
+  "caption": "Number points mein hai? Round karo! 🔢\n\nIs post mein:\n✅ ROUND vs CEIL vs FLOOR\n✅ Chatt vs Zameen analogy\n✅ Decimal places handle karna\n✅ Real example with code\n\nSQL Series · Part 114\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlround #sqlmath #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlserver #database #mathfunctions #backend #webdev #100daysofcode #techhindi #sqlqueries #dbms #datavisualization #analytics #softwareengineer #codinglife #dost #engineering #sqlinterview #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL115": {
+  "caption": "Alag-alag rows ka data ek line mein chahiye? STRING_AGG use karo 📜\n\nIs post mein:\n✅ STRING_AGG kya hai aur kyun chahiye\n✅ PostgreSQL aur SQL Server ka syntax\n✅ WITHIN GROUP se sorting kaise karein\n✅ MySQL ka GROUP_CONCAT alternative\n\nSQL Series · Part 115\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #stringagg #learnsql #sqlinhindi #dataanalyst #datascience #coding #sqlqueries #database #sqlinterview #postgres #mysql #sqldeveloper #techhindi #programming #query #sqltricks #databsedesign #analytics #techreels #learning #devcommunity #softwareengineer #code #sqlserver #data #tech #sqllearning #backend #webdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL116": {
+  "caption": "Gender badalna hai? [[Swap]] query seekho! 🔄\n\nIs post mein:\n✅ Swap Gender problem kya hai\n✅ CASE statement ka kamaal\n✅ Ek query mein update logic\n✅ Do updates wali galti se bacho\n\nSQL Series · Part 116\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #swapgender #learnsql #sqlinhindi #dataanalyst #database #coding #interviewprep #sqlskills #mysql #postgresql #sqlserver #datascience #dataanalytics #programming #techhindi #codewithfun #sqltips #backend #dbms #developer #sqlforbeginners #logic #codinglife #sqlcommands #datacleaning #sqllearning #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL117": {
+  "caption": "SQL ke 4 pillars! DDL, DML, DCL aur TCL interview mein pakka aate hain 🏛️\n\nIs post mein:\n✅ DDL (Structure commands)\n✅ DML (Data manipulation)\n✅ DCL & TCL (Security & Transactions)\n✅ DDL vs DML ka fark\n\nSQL Series · Part 117\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #ddldmldcltcl #learnsql #sqlinhindi #dataanalyst #database #coding #datascience #sqlqueries #interviewprep #sqlcommands #techreels #mysql #postgresql #sqlbasics #codinghindi #softwareengineer #databasemanagement #backend #analytics #query #techcommunity #code #programming #sqldeveloper #devlife #dataengineering #computerscience #techhacks #sqlinterview",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL118": {
+  "caption": "Ek bhi subject mein fail toh [[result]] fail! 📉\n\nInterview mein ye query aksar poochte hain 'Pass All Subjects' ka logic check karne ke liye.\n\nIs post mein:\n✅ Problem Statement\n✅ MIN() function logic\n✅ GROUP BY aur HAVING ka mel\n✅ Final result table\n\nSQL Series · Part 118\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalytics #database #coding #programming #dataanalyst #datascience #mysql #postgresql #sqlserver #techhindi #interviewprep #sqlquestions #backend #developer #codinglife #dbms #sqlforbeginners #the30secdev #logic #analytics #jobs #softwaredevelopment #codingtips #engineer #computer-science",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL119": {
+  "caption": "2 tables toh easy hai, par 3 table kaise jodein? ⛓️\n\nIs post mein:\n✅ 3 Tables Join ka simple logic\n✅ Swiggy analogy se samjho chain join\n✅ Full Query aur breakdown\n✅ 2 vs 3 Tables comparison\n\nSQL Series · Part 119\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #joins #database #sqlqueries #dataanalytics #learnsql #sqltips #sqlforbeginners #datascience #mysql #postgresql #coding #programming #techhindi #interviewprep #dataanalyst #dbms #sqlinterview #backend #engineering #softwaredevelopment #the30secdev #dataskills #3tablesjoin #sqlcommands #sqltraining #webdevelopment #codinglife #datavisualization",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL120": {
+  "caption": "Match nahi mila? Anti Join lagao! 🚫\n\nIs post mein:\n✅ Anti Join kya hai\n✅ NOT EXISTS vs LEFT JOIN\n✅ Sample tables aur logic\n✅ NULL trap se kaise bachein\n\nSQL Series · Part 120\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlantijoin #sqljoins #sqlinterview #sqlqueries #learnsql #sqltips #database #mysql #postgresql #coding #programming #dataanalytics #dataanalyst #datascience #techhindi #sqlinhindi #dbms #backend #softwareengineer #itjobs #datavisualization #bigdata #developers #codinglife #interviewprep #sqlskills #sqlforbeginners #the30secdev #learncoding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL121": {
+  "caption": "Kaun hai loyal user? SQL se pata karo 📊\n\nInterview mein aksar 'Active Users' ka logic pucha jaata hai. Iska secret COUNT(DISTINCT) mein chhupa hai!\n\nIs post mein:\n✅ Active user query ka logic\n✅ MONTH() aur YEAR() ka use\n✅ GROUP BY + HAVING ka combo\n✅ Distinct count kyun zaroori hai\n\nSQL Series · Part 121\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #activeusers #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #dataanalyst #datascience #mysql #postgresql #sqlserver #database #sqlforbeginners #interviewprep #codinglife #techindia #programming #dbms #sqltricks #datavisualization #backend #fullstack #engineer #analyticsskills #sqltips #loyalcustomers #businessintelligence #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL122": {
+  "caption": "Tables mein common ya missing rows dhoondni hai? Set operations try karo! 🎯\n\nIs post mein:\n✅ INTERSECT aur EXCEPT ka logic\n✅ Syntax aur example code\n✅ MySQL mein alternative\n✅ EXCEPT vs NOT IN\n\nSQL Series · Part 122\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #intersect #except #sqlseries #learnsql #dataanalyst #sqlqueries #sqlinhindi #dataengineering #tech #coding #database #programming #sqlinterview #data #analytics #techhindi #queries #codinglife #sqltricks #datamanagement #softwareengineering #webdev #mysql #postgresql #sqlserver #dataanalysis #career #interviewprep #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL123": {
+  "caption": "Item A liya par AirPods nahi? Ye query likho 🎯\n\nIs post mein:\n✅ Interview query: Product A but not B\n✅ LEFT JOIN logic ka kamaal\n✅ Clause-by-clause breakdown\n✅ Common mistakes to avoid\n\nSQL Series · Part 123\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #learnsql #sqlinhindi #dataanalyst #datascience #coding #programming #sqlforbeginners #database #mysql #postgresql #sqlserver #techhindi #interviewprep #codinglife #sqltricks #dataanalytics #backend #softwareengineer #itjobs #dbms #sqlquestions #query #datastructures #computerscience #techindia #the30secdev #sqllearning",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL124": {
+  "caption": "Doosri table ka data dekh kar pehli table update karni hai? UPDATE with JOIN seekho! 🔄\n\nIs post mein:\n✅ UPDATE with JOIN kya hai\n✅ MySQL vs Postgres syntax\n✅ Real-world order tracking example\n✅ Common mistakes to avoid\n\nSQL Series · Part 124\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlupdate #sqljoin #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #database #mysql #postgresql #sqlserver #backend #webdevelopment #programming #sqltips #sqlinterview #datacleaning #techindia #hindi #sqltricks #dbms #codinglife #softwareengineer #dataskills #analytics #developer #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL125": {
+  "caption": "Delete rows using [[JOIN]]? 🧹\n\nIs post mein:\n✅ Doosri table se link karke delete\n✅ MySQL vs Postgres syntax\n✅ LEFT JOIN + NULL filter\n✅ Full query breakdown\n\nSQL Series · Part 125\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqldelete #sqltips #learnsql #sqlinhindi #database #mysql #postgresql #dataanalytics #codinglife #backend #sqlqueries #interviewprep #dbms #sqlforbeginners #the30secdev #databasemanagement #programmer #softwareengineer #dataengineer #datascience #itjobs #sqlinterview #coding #webdevelopment #techhindi #sqlcommands #joins #datacleaning",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL126": {
+  "caption": "Deadline miss? Query likho! ⏰\n\nIs post mein:\n✅ Overdue projects dhoondne ka logic\n✅ Date aur Status filter ka combo\n✅ Query breakdown step-by-step\n✅ Result table explanation\n✅ Interview tip: Days delayed calculation\n\nSQL Series · Part 126\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalysis #datacleaning #sqlproject #learnsql #codinglife #database #backend #datascience #sqltips #techhindi #programming #mysql #postgresql #sqlserver #dataanalytics #interviewtips #softwareengineer #the30secdev #sqlforbeginners #queries #datavisualization #backenddeveloper #codingbootcamp #dbms #sqlhelp #structuredquerylanguage #analytics",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL127": {
+  "caption": "Nayi row ya update? UPSERT seekho 🔄\n\nIs post mein:\n✅ UPSERT kya hota hai\n✅ Swiggy cart wala logic\n✅ MySQL vs Postgres syntax\n✅ Result table ka breakdown\n\nSQL Series · Part 127\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlupsert #mysql #postgresql #sqlqueries #learnsql #sqltips #dataanalyst #dbms #backend #codinglife #sqlinterview #datascience #softwareengineering #databasemanagement #hindi #the30secdev #programming #queries #dataskills #techindia #upsert #sqlforbeginners #developer #sqlhelp #database #fullstack #engineer #analytics #career",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL128": {
+  "caption": "Dates overlap ho gayi? Tension mat lo! 📅\n\nIs post mein:\n✅ Overlap ka logic (Golden Rule)\n✅ Self JOIN ka kamaal\n✅ Duplicates kaise hatayein\n✅ Interview query breakdown\n\nSQL Series · Part 128\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #database #dataanalyst #programming #datascience #mysql #postgresql #techhindi #sqlskills #interviewprep #querying #backendeveloper #datacleaning #sqlforbeginners #sqlmastery #overlap #dates #dbms #sqlchallenge #the30secdev #csstudents #itjobs #sqlbasics #codinglife",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL129": {
+  "caption": "Query ke andar query? Scalar subquery seekho! 🎯\n\nIs post mein:\n✅ Scalar Subquery kya hai (1x1 result)\n✅ SELECT clause mein example query\n✅ Source vs Result table logic\n✅ Scalar vs Multi-row difference\n✅ Common error: Multiple rows trap\n\nSQL Series · Part 129\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #scalarsubquery #sqlqueries #learnsql #sqltips #sqlinhindi #database #mysql #postgresql #dataanalytics #sqlinterview #coding #programming #backend #datascience #the30secdev #queries #sqlcourse #dbms #sqlforbeginners #sqlcommands #dataviz #techhindi #codewithfun #sqlserver #dataskills #developer #analyst #bigdata #sqlhelp",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL130": {
+  "caption": "Lambi calculation? Temp table banao, chill karo 🗄️\n\nIs post mein:\n✅ Temporary Table kya hai\n✅ CREATE TEMPORARY TABLE syntax\n✅ Normal vs Temp table ka farq\n✅ Auto-cleanup ka logic\n\nSQL Series · Part 130\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltemptable #sqlqueries #learnsql #sqlinhindi #dataanalytics #database #coding #programming #mysql #postgresql #sqlserver #dataengineer #datascience #sqlinterview #backend #techindia #the30secdev #sqlforbeginners #dbms #webdevelopment #datavisualization #sqlquestions #coder #developer #query #dataskills #sqlmastery #sqltricks #sqlcourse",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL131": {
+  "caption": "2nd Lowest Price dhoondna hai? 💸\n\nInterview mein jab '2nd' ya 'Nth' pucha jaye, toh samajh jao Window Function ka time aa gaya hai!\n\nIs post mein:\n✅ 2nd Lowest Price query logic\n✅ DENSE_RANK() vs RANK() ka farq\n✅ Ties kaise handle karein\n✅ Common LIMIT/OFFSET wali galti\n\nSQL Series · Part 131\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalyst #dataanalytics #coding #datascience #programming #mysql #postgresql #windowfunctions #denserank #database #sqltricks #interviewprep #techhindi #sqlforbeginners #backenddeveloper #dbms #sqlhelp #sqllearning #codinglife #datavisualization #sqlquery #dataengineer #softwareengineering #the30secdev #businessintelligence",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL132": {
+  "caption": "Date se panga? Yeh do functions seekho 📅\n\nIs post mein:\n✅ DATEDIFF se gap nikalna\n✅ EXTRACT se Year/Month alag karna\n✅ DATEDIFF vs EXTRACT difference\n✅ Interview mein Age calculation logic\n\nSQL Series · Part 132\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datediff #sqlextract #learnsql #sqlinhindi #dataanalytics #sqlinterview #coding #techhindi #datascience #mysql #postgresql #sqlqueries #dbms #sqlforbeginners #dataanalyst #programming #engineer #hindi #backend #database #datavisualization #sqlfunction #dates #codinglife #softwareengineer #itjobs #interviewprep #analytics #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL133": {
+  "caption": "Ola/Uber Interview Query? Rate nikalo! 🚕\n\nIs post mein:\n✅ Cancelation Rate logic\n✅ Banned users ko hatana\n✅ SUM(CASE) ka magic\n✅ Group by date logic\n✅ Full Interview Query\n\nSQL Series · Part 133\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #uberinterview #sqlquery #learnsql #dataanalyst #businessanalyst #mysql #postgresql #codinginterview #queries #database #techhindi #sqlcourse #dataanalytics #datascience #problemsolving #programming #interviewprep #sqlforbeginners #uber #ola #cancellationrate #sqltips #backend #dbms #sqlchallenge #the30secdev #hindi #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL134": {
+  "caption": "Data ko line mein lagao, query fast! 📚\n\nIs post mein:\n✅ Clustered Index kya hai (Physical Sorting)\n✅ Primary Key ka connection\n✅ Dictionary vs Book Index analogy\n✅ Clustered vs Non-Clustered ka farq\n\nSQL Series · Part 134\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #clusteredindex #sqlindex #database #learnsql #sqlinhindi #dataanalyst #dbms #backend #coding #programming #sqlinterview #mysql #postgresql #sqlserver #dataengineer #datascience #indexing #performance #techhindi #developer #computer-science #dbadesign #optimization #queries #itjobs #sqlqueries #primarykey #databasemanagement #codingtips",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL135": {
+  "caption": "Multiple columns? Ek Composite index kaafi hai! 🗂️\n\nIs post mein:\n✅ Composite Index kya hai\n✅ CREATE INDEX syntax\n✅ Prefix Rule ka logic\n✅ Single vs Composite Index comparison\n\nSQL Series · Part 135\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #compositeindex #sqlindex #sqlperformance #database #dbms #backend #dataengineering #sqltips #codinglife #learnsql #sqlinhindi #dataanalyst #dbatasks #performanceoptimization #sqlserver #postgresql #mysql #programming #softwareengineer #techhindi #sqlqueries #interviewprep #sqlinterview #indexing #btech #codingbootcamp #developer #computerscience #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL136": {
+  "caption": "Dukaan ke busy din dhundo! 🛍️\n\nIs post mein:\n✅ Interview query breakdown\n✅ Window functions ka real use\n✅ PARTITION BY logic\n✅ CTE vs Subquery comparison\n\nSQL Series · Part 136\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalyst #windowfunctions #learnsql #coding #busy #store #sales #query #analyst #sqltips #sqltutorial #dbms #interviewprep #data #businessintelligence #the30secdev #hindi #hinglish #backend #programming #database #engineering #tech #career #growth #skills #learning #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL137": {
+  "caption": "Lambi analytics query bar bar run karke system slow ho raha hai? Materialized View bana lo ⚡\n\nIs post mein:\n✅ Materialized View kya hai\n✅ CREATE MATERIALIZED VIEW query\n✅ Disk storage aur performance boost\n✅ REFRESH command ka use\n\nSQL Series · Part 137\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #materializedview #postgres #learnsql #sqlinhindi #dataanalyst #datascience #database #sqlqueries #coding #techhindi #sqldeveloper #backend #performance #sqlinterview #query #analytics #bigdata #dataengineering #sqlserver #mysql #programming #devlife #computerscience #code #softwareengineer #datagrid #dbms #techreels #codekarlo",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL138": {
+  "caption": "Company ka budget khatam? SQL se dhoondo 💸\n\nIs post mein:\n✅ Interview query: Dept Budget vs Salary\n✅ JOIN + GROUP BY ka combo\n✅ SUM aggregate ka use\n✅ HAVING filter kyun zaroori hai\n\nSQL Series · Part 138\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalyst #dataanalytics #database #coding #programming #datascience #mysql #postgresql #interviewprep #techhindi #sqlquestions #budgeting #businessintelligence #backenddeveloper #dbms #sqlforbeginners #dataskills #developerlife #careeradvice #sqlserver #datajobs #logic #codinginterview #the30secdev #bigquery",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL139": {
+  "caption": "Function vs Procedure ka asli farq? 🧪 vs 🛠️\n\nInterview mein aksar pucha jata hai, confusion mat rakhna!\n\nIs post mein:\n✅ Function = calculator logic\n✅ Procedure = bulk actions\n✅ SELECT vs CALL ka difference\n✅ Kab kaunsa weapon chuno\n\nSQL Series · Part 139\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlfunction #sqlprocedure #sqltips #learnsql #dataanalyst #dbms #sqlqueries #backend #codinglife #sqlprogramming #storedprocedures #sqlfunctions #datascience #database #itjobs #sqlinterview #devtips #interviewprep #mysql #postgresql #sqlserver #techhindi #coding #programming #softwareengineer #dataanalytics #30secdev #sqlcourse #sqlbasic",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL140": {
+  "caption": "Database ki chaabi kisko deni hai? 🔑\n\nIs post mein:\n✅ GRANT kya hota hai\n✅ REVOKE se permission wapas lena\n✅ DCL commands ka logic\n✅ Syntax aur common mistakes\n\nSQL Series · Part 140\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlgrant #sqlrevoke #sqltutorial #learnsql #sqlinhindi #database #dbms #sqlsecurity #backend #dataengineer #dataanalyst #coding #programming #the30secdev #sqlqueries #interviewtips #mysql #postgresql #sqlserver #codinglife #techindia #developer #sqlforbeginners #datasecurity #infosec #computerscience #softwaredevelopment #itjobs #coder",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL141": {
+  "caption": "Bonus nahi mila? Tension mat lo, SQL se dhoondte hain! 💸\n\nIs post mein:\n✅ Interview query ka logic\n✅ LEFT JOIN + IS NULL trick\n✅ Step-by-step query breakdown\n✅ NULL handling ki pro tip\n\nSQL Series · Part 141\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #dataanalyst #coding #datascience #mysql #postgresql #sqlforbeginners #programming #dbms #interviewprep #sqlhelp #techindia #developer #sqljob #bigdata #datavisualization #backend #softwareengineering #codinglife #sqlbasics #sqltricks #sqlcourse #hiring #sqlcommands #sqltips",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL142": {
+  "caption": "Transaction mein checkpoint chahiye? SAVEPOINT use karo! 🚩\n\nIs post mein:\n✅ SAVEPOINT kya hota hai\n✅ ROLLBACK vs SAVEPOINT ka farq\n✅ Real-world banking analogy\n✅ RELEASE keyword kyun zaroori hai\n\nSQL Series · Part 142\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlsavepoint #databasemanagement #sqlqueries #learnsql #sqlinhindi #dataanalytics #softwareengineering #codinglife #dbms #transactions #sqlinterview #dataengineer #mysql #postgresql #sqlserver #backenddevelopment #programmingtips #techhindi #the30secdev #computerscience #database #sqlcourse #codingbootcamp #developercommunity #dataanalysis #queryoptimization #sqltricks #savepoint #rollback",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL143": {
+  "caption": "Top 3 products? DENSE_RANK use karo 🏆\n\nIs post mein:\n✅ Top N per group problem\n✅ DENSE_RANK logic\n✅ PARTITION BY ka kamaal\n✅ Query breakdown aur result\n\nSQL Series · Part 143\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #windowfunctions #denserank #learnsql #sqltips #sqltutorial #coding #programming #datascientist #dataanalyst #database #mysql #postgresql #interviewprep #the30secdev #backend #sqlinhindi #techhindi #sqlqueries #topn #analytics #businessintelligence #jobs #career #engineer #software #developer #data",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL144": {
+  "caption": "SQL ya NoSQL? Confuse mat ho bhai ⚔️\n\nIs post mein:\n✅ SQL vs NoSQL ka main difference\n✅ Schema aur Data format\n✅ Vertical vs Horizontal Scaling\n✅ ACID vs BASE properties\n✅ Kaunsa kab use karein\n\nSQL Series · Part 144\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #nosql #mongodb #mysql #database #postgresql #dbms #backend #coding #sqlinhindi #learnsql #dataanalyst #datascience #programming #softwareengineer #bigdata #techhindi #sqlqueries #fullstack #webdevelopment #datadesign #systemdesign #acidproperties #scalability #json #developer #databasemanagement #interviewprep #dataengineering #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL145": {
+  "caption": "Database ke do chehre: OLTP vs OLAP 🎭\n\nIs post mein:\n✅ OLTP (Daily transactions)\n✅ OLAP (Data analysis)\n✅ Dono ke beech ka farq\n✅ ETL kya hota hai\n✅ Interview tips for System Design\n\nSQL Series · Part 145\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #oltp #olap #database #databasemanagement #dataanalytics #bi #sqlinterview #learnsql #coding #programming #dataengineering #etl #backend #mysql #postgresql #bigquery #snowflake #datascience #dataanalyst #techhindi #sqltips #developer #dbms #systemdesign #softwareengineering #interviewprep #data #businessintelligence #tech",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL146": {
+  "caption": "Har customer ka latest order kaise nikalen? 🕒\n\nIs post mein:\n✅ Problem samajhna (Latest order)\n✅ Window Function ka use (ROW_NUMBER)\n✅ PARTITION BY aur ORDER BY ka logic\n✅ Subquery vs Window function\n\nSQL Series · Part 146/146\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #recentorder #interviewprep #sqlinterview #dataanalyst #sqlinhindi #learnsql #datascience #coding #programming #windowfunctions #sqlquery #tech #database #sqltricks #query #analytics #career #techhindi #sqlbasics #sqladvanced #interviewtips #sqlcode #dataguru #coder #techindia #careerguidance #growth #learncoding #dataskills",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL147": {
+  "caption": "SQL ka IF-ELSE? Simple hai bhai! 💡\n\nIs post mein:\n✅ CASE statement kya hai\n✅ WHEN-THEN-ELSE syntax\n✅ Simple vs Searched CASE\n✅ Null values handle karna\n✅ Grades wala real example\n\nSQL Series · Part 147\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #learnsql #casestatement #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #interviewprep #dbms #backend #softwareengineer #techhindi #codingmemes #sqlinterview #datajobs #fullstack #python #java #javascript #computerscience #webdev #100daysofcode",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL148": {
+  "caption": "Kisko mila sabse zyada appraisal hike? SQL query 📈\n\nIs post mein:\n✅ Salary hike interview sawaal\n✅ LAG() window function ka kamaal\n✅ Query ka step-by-step breakdown\n✅ Final percentage result calculation\n\nSQL Series · Part 148\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #sqltips #windowfunctions #sqllag #sqlinhindi #learnsql #dataanalyst #datascience #coding #programming #database #mysql #postgresql #sqlserver #techjobs #interviewprep #developer #backend #dataanalytics #faang #codinginterview #btech #softwareengineer #computerscience #programmer #sqlcommands #codeinindia #techcommunity",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL149": {
+  "caption": "CHAR vs VARCHAR: [[Length]] ka chakkar, babu bhaiya 📏\n\nIs post mein:\n✅ CHAR fixed length storage\n✅ VARCHAR flexible storage\n✅ Memory mein storage ka farq\n✅ Kab kaunsa use karna hai\n\nSQL Series · Part 149\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlchar #sqlvarchar #sqldatatypes #sqlinhindi #learnsql #dataanalyst #datascience #coding #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #techhindi #codewithhindi #dbms #sqlinterview #backend #developer #dataskills #storage #efficiency #interviewprep #softwareengineer #codinglife #sqlqueries #fullstack #dataengineer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL150": {
+  "caption": "Taareekh chahiye ya exact second bhi? DATE vs DATETIME ka simple funda 📅\n\nIs post mein:\n✅ DATE aur DATETIME me farq\n✅ Table creation aur insert\n✅ Storage aur size comparison\n✅ Current date & time nikalna\n\nSQL Series · Part 150\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datetype #learnsql #sqlinhindi #dataanalytics #database #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #techhindi #developer #databasedesign #interviewprep #sqltricks #sqllearning #query #techtips #computerscience #softwareengineer #backend #data #analytics #learning #code #sqldeveloper #webdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL151": {
+  "caption": "Monthly revenue report nikalna hai? 💰\n\nIs post mein:\n✅ Date se month extract karna\n✅ SUM() aggregate ka use\n✅ GROUP BY month logic\n✅ Real data dry run\n✅ Interview ready answer\n\nSQL Series · Part 151\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #monthlyrevenue #learnsql #sqltutorial #dataanalytics #sqlinterview #mysql #postgresql #coding #dataanalyst #datascience #businessintelligence #reportingsql #database #sqlforbeginners #sqltips #backend #programming #hindi #hinglish #dataengineering #interviewprep #sqlskills #query #groupbysql #datesql #sumsql #the30secdev #sqlcoding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL152": {
+  "caption": "Har dept ka [[2nd]] ameer banda dhoondo! 💸\n\nIs post mein:\n✅ 2nd highest salary per dept query\n✅ DENSE_RANK() ka real magic\n✅ Ties handle karne ka logic\n✅ Dry run with sample table\n✅ Interview tips for ranking queries\n\nSQL Series · Part 152\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #2ndhighestsalary #learnsql #sqlinhindi #dataanalytics #sqlqueries #mysql #postgresql #windowfunctions #denserank #interviewprep #coding #the30secdev #sqlforbeginners #dataengineer #sqlquery #sqltricks #dbms #backend #datascience #dataanalyst #programming #techindia #sqlserver #database #query #sqlquestions #sqlchallenge #sqlpro",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL153": {
+  "caption": "PK vs FK? Interviewer ko aise samjhao 🔑🤝\n\nIs post mein:\n✅ PK aur FK ka asan matlab\n✅ Table example se comparison\n✅ SQL Syntax for both\n✅ Interview mein kya bole\n\nSQL Series · Part 153\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #primarykey #foreignkey #learnsql #sqlinhindi #database #dbms #coding #dataanalyst #softwareengineering #backend #mysql #postgresql #sqlserver #dataanalytics #datascience #programming #sqlqueries #interviewprep #webdevelopment #techhindi #sqlcommands #datarelationships #sqlforbeginners #dataskills #computer science #developer #codinglife #sqltricks",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL154": {
+  "caption": "Never sold items kaise dhoondein? 📦\n\nIs post mein:\n✅ Unsold products problem logic\n✅ LEFT JOIN + IS NULL ka magic\n✅ In-between dry run step\n✅ NULL comparison ki common mistake\n\nSQL Series · Part 154\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #leftjoin #sqlinhindi #learnsql #dataanalyst #datascience #coding #sqlqueries #database #programming #techhindi #sqlskills #analytics #mysql #postgresql #interviewprep #coder #sqlquery #dataskills #developer #softwareengineer #techcommunity #computerscience #sqltips #sqltraining #btech #jobs #python #dataanalytics",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL155": {
+  "caption": "Deadlock bole toh query ka jaam! 🛑\n\nIs post mein:\n✅ Deadlock ki simple definition\n✅ Real example (Rahul vs Simran)\n✅ Step-by-step loop kaise banta hai\n✅ Avoid karne ke 3 solid tarike\n✅ Interview ka 2-line perfect answer\n\nSQL Series · Part 155\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqldeadlock #sqlinterview #learnsql #sqlinhindi #dataanalytics #database #coding #backend #datascience #softwareengineering #mysql #postgresql #sqlserver #dbms #interviewprep #sqlqueries #programmer #techhindi #databasemanagement #deadlock #transactions #acidproperties #sqlbasics #intermediateexplorer #dataengineer #sqlcommands #sqltips #codinglife #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL156": {
+  "caption": "5+ team members? Query likho boss 💼\n\nIs post mein:\n✅ Manager with 5+ reports logic\n✅ GROUP BY aur HAVING ka combo\n✅ Subquery se result nikalna\n✅ Dry run with real values\n\nSQL Series · Part 156\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #interviewprep #sqlinhindi #learnsql #dataanalyst #database #coding #programming #sqlqueries #management #datascience #mysql #postgresql #sqlserver #businessintelligence #dataanalytics #softwareengineering #webdevelopment #techhindi #codewithfun #dataskills #careeradvice #techinterview #dbms #sqltricks #querying #backend #the30secdev #leetcodesql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL157": {
+  "caption": "Shop ka har item kisne khareeda? 🛒\n\nIs post mein:\n✅ Relational Division ka concept\n✅ GROUP BY + HAVING ka magic\n✅ Subquery se catalog count nikalna\n✅ COUNT(DISTINCT) kyun zaroori hai\n\n💬 Comment karo: Example table mein Cust 1 ne kitne unique products khareede? (1 ya 2)\n\nSQL Series · Part 157\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #relationaldivision #sqlinterview #sqlinhindi #learnsql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL158": {
+  "caption": "JOIN vs Subquery: Kaunsa best hai? 🤔\n\nInterviewer ko confuse mat hone dena, ye funda yaad rakho!\n\nIs post mein:\n✅ JOIN vs Subquery difference\n✅ Dono ka code example step-by-step\n✅ Performance aur Readability tips\n✅ Kab kya use karein (Kab JOIN, kab Subquery)\n✅ Interview ready answer\n\nSQL Series · Part 158\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqlsubquery #sqlinterview #dbms #sqlqueries #learnsql #sqltips #dataanalyst #datascience #backend #programming #coding #sqlhindi #interviewprep #databasemanagement #mysql #postgresql #sqlserver #dataengineering #techhindi #sqltutorial #webdevelopment #softwareengineering #fullstack #coder #dataskills #sqltraining #the30secdev #sqlquestions",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL159": {
+  "caption": "Kal se garmi zyada? SQL se batao 🌡️\n\nIs post mein:\n✅ Rising Temperature interview question\n✅ Self JOIN ka mast use-case\n✅ DATEDIFF se dates compare karna\n✅ Dry run aur logic breakdown\n\nSQL Series · Part 159\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #risingtemperature #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #mysql #postgresql #interviewprep #dbms #backend #programming #techhindi #sqlforbeginners #dataskills #analytics #softwareengineering #codinglife #database #itjobs #sqlhelp #query #datavisualization #sqlquery #the30secdev #leetcodesql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL160": {
+  "caption": "Key ka chakkar khatam! 🔑\n\nIs post mein:\n✅ Super Key kya hoti hai\n✅ Candidate Key vs Super Key difference\n✅ Minimal uniqueness ka logic\n✅ Interview mein kya bolein\n\nSQL Series · Part 160\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlkeys #candidatekey #superkey #sqlinterview #learnsql #sqlinhindi #dataanalyst #database #dbms #coding #programming #databasemanagement #backend #softwareengineering #sqlforbeginners #sqlqueries #interviewprep #datavisualization #datascience #mysql #postgresql #sqlserver #techhindi #sqlcommands #sqlbasic #developers #computerscience #btech #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL161": {
+  "caption": "Kis department ki average salary highest hai? 🏆\n\nIs post mein:\n✅ GROUP BY + AVG logic\n✅ Sorting for Rank #1\n✅ LIMIT vs TOP usage\n✅ Nested aggregate mistake\n\nSQL Series · Part 161\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #highestsalary #sqlinterview #learnsql #dataanalytics #sqlinhindi #dataanalyst #coding #datascience #mysql #postgresql #sqlserver #techhindi #programming #database #backend #analyst #interviewprep #sqlforbeginners #dataskills #dbms #sqlshortcuts #topdept #averagesalary #sqlgrouping #sqlsorting #queries #sqltricks #codinglife",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL162": {
+  "caption": "Loyal customers dhoondo SQL mein! 🛍️\n\nIs post mein:\n✅ Repeat customer dhoondne ka logic\n✅ COUNT(DISTINCT) ka importance\n✅ GROUP BY + HAVING ka magic\n✅ Interview dry run aur mistake alert\n\nSQL Series · Part 162\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #repeatcustomers #sqlqueries #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlserver #database #sqltricks #interviewprep #dbms #sqlchallenge #techhindi #codinglife #datavisualization #backend #softwareengineering #sqlgrouping #sqlhaving #analytics #businessintelligence #the30secdev",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL163": {
+  "caption": "CTE ya Temp Table? Confused mat ho 📄 vs 🗄️\n\nIs post mein:\n✅ CTE aur Temp Table mein asli farq\n✅ Scope aur Lifespan ka desi funda\n✅ Kab kaunsa use karein\n✅ Interview ka perfect answer\n✅ Code example se live dry run\n\nSQL Series · Part 163\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #cte #temptable #learnsql #sqlinhindi #database #dataanalytics #datascience #coding #programming #mysql #postgresql #sqlserver #backend #webdevelopment #databasemanagement #dbms #sqlqueries #softwareengineering #techhindi #codinglife #datavisualization #bigdata #analytics #interviewprep #sqlquestions #the30secdev #cseducation #developer",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL164": {
+  "caption": "Salary same, par kaam alag? query likho 💰\n\nIs post mein:\n✅ Same salary employees dhoondna\n✅ Subquery ka logic\n✅ GROUP BY + HAVING ka combo\n✅ Intermediate table dry run\n\nSQL Series · Part 164\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #techhindi #interviewprep #samesalary #subqueries #groupby #sqltricks #backenddevelopment #dataskills #hindi #softwareengineering #codinglife #dbms #sqlquestions #careeradvice #dataanalysis",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL165": {
+  "caption": "Data clash? Isolation Levels samjho bhai ⚖️\n\nIs post mein:\n✅ Isolation Level kya hai\n✅ Dirty Read ka simple example\n✅ 4 main levels aur unka asar\n✅ Performance vs Safety trade-off\n✅ Interview mein kya bole\n\nSQL Series · Part 165\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #isolationlevels #sqlinterview #learnsql #sqlinhindi #dbms #acidproperties #database #dataanalyst #backend #softwareengineering #programming #coding #mysql #postgresql #sqlserver #dataintegrity #techhindi #dataengineering #computerengineering #interviewtips #the30secdev #dbdesign #databaseperformance #backenddeveloper #codingbasics #datascience #codingbootcamp #developerlife",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL166": {
+  "caption": "LinkedIn/Facebook wala Accept Rate query! 📈\n\nIs post mein:\n✅ Interview question: Request Accept Rate\n✅ COUNT(DISTINCT) ka sahi use\n✅ Subqueries se calculation kaise karein\n✅ Division by zero error se bachne ka tarika\n\n💬 Comment karo: Is query mein DISTINCT hatane se rate badhega ya kam hoga?\n\nSQL Series · Part 166\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalytics #sqltips #learnsql #sqlinhindi #coding #database #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL167": {
+  "caption": "Har mahine ka topper kaun? SQL se dhoondo 🏆\n\nIs post mein:\n✅ Top per group logic\n✅ Month-wise ranking\n✅ Window function with GROUP BY\n✅ Dry run aur breakdown\n\n💬 Comment karo: Agar Feb mein Food 500 hota, toh topper kaun hota?\n\nSQL Series · Part 167\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #dataanalysis #database #mysql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL168": {
+  "caption": "Clustered vs Non-Clustered Index? 🤔\n\nIs post mein:\n✅ Clustered index kya karta hai\n✅ Non-Clustered kaise alag hai\n✅ Dictionary vs Book index analogy\n✅ Interview mein bolne wali 2 lines\n\n💬 Comment karo: Ek table par maximum kitne Clustered index ho sakte hain?\n\nSQL Series · Part 168\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlindexing #sqlinhindi #sqlinterview",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL169": {
+  "caption": "Har student + Har subject = CROSS JOIN 🤝\n\nIs post mein:\n✅ Har student ke exams count karna\n✅ CROSS JOIN kyun zaroori hai\n✅ 0 count handle karne ka logic\n✅ Dry run with real values\n\n💬 Comment karo: Is query mein COUNT(*) use karte toh Alice-Phy ka result kya aata?\n\nSQL Series · Part 169\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #crossjoin #leftjoin #sqlinhindi #learnsql #dataanalyst #coding #dbms #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL170": {
+  "caption": "Row-by-row data process karna hai? Cursor kya hota hai jaan lo 🖱️\n\nIs post mein:\n✅ Cursor ki crisp definition\n✅ Declare, Open, Fetch steps\n✅ Fast-forward vs Scrollable types\n✅ Interview mein kya bolna hai\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 170\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #cursor #database #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL171": {
+  "caption": "Bus full hone se pehle kaun chadha? 🚌\n\nIs post mein:\n✅ Running total logic\n✅ Window function ka use\n✅ DESC + LIMIT 1 pattern\n✅ Interview dry run\n\n💬 Comment karo: Agar bus limit 600kg hoti, toh answer kya hota?\n\nSQL Series · Part 171\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #windowfunctions #learnsql #sqltips #sqlinhindi #dataanalytics #coding #datascience #sqlforbeginners",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL172": {
+  "caption": "Kisi bhi date ki price nikaalna seekho! 🏷️\n\nIs post mein:\n✅ Interview query breakdown\n✅ Window function with date filter\n✅ Dry run with real values\n✅ Result filtering logic\n\n💬 Comment karo: Agar humein saari history chahiye hoti bina filter ke, toh query mein kya change hota?\n\nSQL Series · Part 172\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalytics #coding #datascience #database",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL173": {
+  "caption": "ISNULL vs COALESCE? Dono NULL ke dushman hain! ⚖️\n\nIs post mein:\n✅ ISNULL (SQL Server) vs COALESCE (Global)\n✅ Multiple columns handle karna\n✅ MySQL ka special ISNULL trap\n✅ Interview follow-up questions\n\n💬 Comment karo: COALESCE(NULL, NULL, 5) ka output kya hoga?\n\nSQL Series · Part 173\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlserver #sqlinterview #sqlinhindi #learnsql #dataanalyst #database #coding #backend #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL174": {
+  "caption": "Interview ka tricky question solved! 🏆\n\nIs post mein:\n✅ Biggest Single Number ka logic\n✅ Subquery + HAVING ka combo\n✅ Dry run real values ke saath\n✅ Follow-up: NULL kab aayega\n\n💬 Comment karo: Agar table mein values [5, 5, 2, 2] ho toh output kya hoga?\n\nSQL Series · Part 174\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #learnsql #coding #sqlinhindi #dataanalyst #programming #dbms",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL175": {
+  "caption": "Dirty Read transaction ka sabse bada dushman hai ⚠️\n\nIs post mein:\n✅ Dirty read ka matlab (uncommitted data)\n✅ Real life example (Aman ka balance)\n✅ Kaise kaam karta hai (T1 vs T2)\n✅ Interview mein crisp jawab\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 175\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dirtyread #sqlinterview #dbms #transactions #learnsql #sqlinhindi #coding #dataengineering #techhindi",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL176": {
+  "caption": "Tree nodes pehchano: Root ya Leaf? 🌳\n\nIs post mein:\n✅ Root, Inner, aur Leaf ka logic\n✅ CASE WHEN ka sahi order\n✅ NOT IN aur NULL ka khatarnak trap\n✅ Step-by-step query breakdown\n\n💬 Comment karo: Is query mein CASE ka order badalne se answer badlega? (Haan/Nahi)\n\nSQL Series · Part 176\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalyst #coding #programming #database #datascience #trees",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL177": {
+  "caption": "Interviewer: \"Employee tree nikaalo\" 🌳\n\nIs post mein:\n✅ Employee Hierarchy logic\n✅ Recursive CTE ka use case\n✅ Path kaise build karte hain\n✅ Dry run step-by-step\n\n💬 Comment karo: Is example mein 'Raj' kis round mein select hua?\n\nSQL Series · Part 177\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #dataanalyst #sqlinterview #learnsql #coding #database #hierarchy #sqlinhindi #dataengineering",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL178": {
+  "caption": "Table vs View: Asli antar kya hai? 🪟\n\nInterviewer ka favourite sawaal! Dono dikhte table jaise hain, par kaam alag hai.\n\nIs post mein:\n✅ Table vs View definition\n✅ Disk space ka logic\n✅ Kab kise use karein\n✅ Updatability ka sach\n\n💬 Comment karo: Agar View delete karein, toh kya Table ka data delete hoga? (Haan/Nahi)\n\nSQL Series · Part 178\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalyst #dbms #database #backend #coding #programming #dataengineering",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL179": {
+  "caption": "Adjacent seats swap karne ka logic! 💺\n\nIs post mein:\n✅ Exchange Seats problem logic\n✅ LEAD aur LAG ka combination\n✅ Edge case: Last odd ID handling\n✅ Full query breakdown\n\n💬 Comment karo: Agar total 6 rows hoti, toh kya Vijay ka seat swap hota?\n\nSQL Series · Part 179\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #windowfunctions #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlqueries",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL180": {
+  "caption": "Data ki safety? SQL constraints se bolo! 🛡️\n\nIs post mein:\n✅ Constraint kya hai (rules)\n✅ CREATE TABLE example\n✅ Constraints ke types\n✅ Interview mein kya bolna hai\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 180\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #learnsql #sqlinhindi #dataanalyst #coding #database #constraints #sqlinterview #dataengineering",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL181": {
+  "caption": "Ek email, do log? Duplicates pakdo! ✉️\n\nIs post mein:\n✅ Grouping ka asli power\n✅ COUNT() function ka use\n✅ WHERE vs HAVING ka difference\n✅ Duplicate records nikalne ki query\n\n💬 Comment karo: Agar table mein koi duplicate na ho, toh query kya output degi?\n\nSQL Series · Part 181\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalyst #datacleaning #coding #backend #database",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL182": {
+  "caption": "Sabse zyada orders kisne diye? Ye query seekh lo! 🛍️\n\nIs post mein:\n✅ Problem logic breakdown\n✅ GROUP BY + COUNT ka combo\n✅ Sorting se winner nikalna\n✅ Dry run with real values\n✅ Interview followup logic\n\n💬 Comment karo: Agar LIMIT 1 na lagayein, toh kitni rows milengi?\n\nSQL Series · Part 182\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #datascience #mysql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL183": {
+  "caption": "DISTINCT vs GROUP BY: Interview mein confuse mat hona! ⚔️\n\nIs post mein:\n✅ DISTINCT ka use (Unique values)\n✅ GROUP BY ka use (Calculations)\n✅ Query examples + Table results\n✅ Interview follow-up questions\n\n💬 Comment karo: Agar table mein 10 rows hain aur sab 'IT' hain, toh DISTINCT kitni rows dega?\n\nSQL Series · Part 183\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #programming #dataanalyst #backend",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL184": {
+  "caption": "Customer Retention nikalna interview ka classic sawaal hai! 🎯\n\nIs post mein:\n✅ Retention ka matlab (repeat users)\n✅ INTERSECT operator ka use\n✅ Logic breakdown aur dry run\n✅ Common WHERE AND mistake se bachna\n\n💬 Comment karo: Is query ka output kitni rows dega?\n\nSQL Series · Part 184\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #retention #dataanalytics #sqlinterview #learnsql #sqlinhindi",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL185": {
+  "caption": "SQL ka automation weapon? Trigger! ⚡\n\nIs post mein:\n✅ Trigger kya hai (auto-run logic)\n✅ BEFORE vs AFTER ka farq\n✅ Real example: Auto stock update\n✅ Interview follow-up tips\n\n💬 Comment karo: Kya ek table pe multiple triggers ho sakte hain?\n\nSQL Series · Part 185\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltriggers #database #sqlinhindi #learnsql #dataanalytics #backend #coding #sqlinterview #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL186": {
+  "caption": "Window Frame logic ka funda samjho 🖼️\n\nInterviewer poochega ki running total kaise banta hai, toh ye frame clause yaad rakhna!\n\nIs post mein:\n✅ Running Total logic step-by-step\n✅ UNBOUNDED PRECEDING ka matlab\n✅ Dry run with real values\n✅ ROWS vs RANGE ka difference\n\nComment karo: Agar hum 'AND 1 PRECEDING' likhte, toh result kya hota? 🤔\n\nSQL Series · Part 186\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlwindowfunctions #windowfunctions #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #backend",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL187": {
+  "caption": "Streak tootne mat dena! 🔥\n\nIs post mein:\n✅ Longest Streak logic\n✅ Gaps and Islands problem\n✅ ROW_NUMBER ka magic trick\n✅ Step-by-step query breakdown\n✅ Interview follow-up tips\n\n💬 Comment karo: Agar user ne 1, 2, aur 4 date ko login kiya, toh longest streak kya hai?\n\nSQL Series · Part 187\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #learnsql #sqlinhindi #dataanalytics #sqlinterview #coding #database #mysql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL188": {
+  "caption": "CTE vs Subquery mein confusion? ⚔️\n\nIs post mein:\n✅ CTE vs Subquery: Kaun jeetega?\n✅ Readable code ka raaz\n✅ Recursion aur Reuse ka farq\n✅ Kab kya use karein (Interview Tip)\n\n💬 Comment karo: Kya Subquery recursive ho sakti hai?\n\nSQL Series · Part 188\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #cte #subquery #sqlinterview #learnsql #sqlinhindi #dataanalyst #database #coding #datascience",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL189": {
+  "caption": "Dirty data analysis ko kharab karta hai! 🧹\n\nIs post mein:\n✅ TRIM() se extra spaces hatayein\n✅ REPLACE() se unwanted characters remove\n✅ Real-world cleaning breakdown\n✅ WHERE clause mein space handling\n\n💬 Comment karo: Agar ' a b ' pe TRIM lagayein toh length kitni bachegi?\n\nSQL Series · Part 189\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datacleaning #sqlinterview #sqlinhindi #learnsql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL190": {
+  "caption": "Database ki Secret ID? Surrogate Key samjho 🎭\n\nIs post mein:\n✅ Surrogate Key kya hai\n✅ Real example table\n✅ Natural vs Surrogate ka farq\n✅ Interview follow-up tips\n\n💬 Comment karo: Kya UUID ek surrogate key hai? (Yes/No)\n\nSQL Series · Part 190\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #surrogatekey #databasemodeling #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlinterview",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL191": {
+  "caption": "Ek hi time pe do log? Overlap dhoondo! 🕒\n\nIs post mein:\n✅ Overlap dhoondne ka logic\n✅ Self JOIN ka sahi use\n✅ S1 < E2 pattern explained\n✅ Duplicate pairs kaise hatayein\n\n💬 Comment karo: Kya '09:00-10:00' aur '10:00-11:00' overlap maane jayenge?\n\nSQL Series · Part 191\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalytics #sqlinhindi #learnsql #dataanalyst #database #coding #programming #interviewprep",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL192": {
+  "caption": "Alice aur Bob ke mutual friends kaise dhoondein? 👥\n\nIs post mein:\n✅ Mutual friends logic (intersection)\n✅ INTERSECT operator ka use\n✅ Clause-by-clause breakdown\n✅ Dry run with real IDs\n\n💬 Comment karo: Agar INTERSECT ki jagah JOIN use karein, toh kaunsa JOIN lagega?\n\nSQL Series · Part 192\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #programming #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL193": {
+  "caption": "JOIN mein WHERE lagayein ya ON? ⚖️\n\nIs post mein:\n✅ ON filter vs WHERE filter\n✅ LEFT JOIN wala classic interview trap\n✅ Kab kaunsa use karein\n✅ Interview follow-up questions\n\n💬 Comment karo: Agar hum INNER JOIN use karein, toh kya dono ka result same hoga? (Yes/No)\n\nSQL Series · Part 193\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #sqlinterview #dataanalyst #database #sqlinhindi #learnsql #coding #datascience #programming",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL194": {
+  "caption": "Monthly [[New vs Old]] customers kitne? 🆕\n\nIs post mein:\n✅ New vs Old customer logic\n✅ Window Function use case\n✅ CASE WHEN aggregation\n✅ Monthly grouping report\n\n💬 Comment karo: Agar user 101 ne March mein order kiya, toh vo New hoga ya Old?\n\nSQL Series · Part 194\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #businessintelligence #windowfunctions #sqltips #learnsql #sqlinhindi #dataanalyst #coding",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL195": {
+  "caption": "Kachra data ko database mein jaane se kaise rokein? Data Integrity samjho! 🛡️\n\nIs post mein:\n✅ Data Integrity ki crisp definition\n✅ Real example aur types (Entity, Domain, Referential)\n✅ Constraints kaise kaam karte hain\n✅ Interview follow-up question\n\n💬 Comment karo: Kya ID column mein NULL allowed hona chahiye?\n\nSQL Series · Part 195\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataintegrity #database #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlinterview #interviewprep",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL196": {
+  "caption": "User Confirmation Rate nikalna seekho 📊\n\nIs post mein:\n✅ Rate calculation ka logic\n✅ AVG + CASE WHEN shortcut\n✅ Inactive users ko handle karna\n✅ Real dry run aur result\n\n💬 Comment karo: Agar user ne 4 requests ki aur 1 confirm hui, toh rate kya hoga?\n\nSQL Series · Part 196\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #confirmationrate #sqlinterview #sqlinhindi #dataanalyst #learnsql #coding #datascience #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ },
+ "SQL197": {
+  "caption": "Hard level interview query? घबराओ मत! 🚕\n\nTrips and Users wala problem LeetCode ka classic hai. Is post mein seekho:\n✅ Banned users ko kaise filter karein\n✅ SUM(CASE) se rate calculation shortcut\n✅ Har din ka cancellation percentage nikaalna\n✅ Double JOIN ka sahi use case\n\n💬 Comment karo: Agar kisi din 0 unbanned trips hain, toh query ka output kya hoga?\n\nSQL Series · Part 197\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #tripsandusers #leetcode #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #database #learnsql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
+ }
+}

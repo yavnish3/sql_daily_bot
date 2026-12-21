@@ -1,0 +1,355 @@
+{
+ "format": "BEFORE / AFTER",
+ "plan": "Comparing ISNULL and COALESCE using a 'Before/After' logic to show why COALESCE is the 'pro' upgrade for handling multiple null backups. Using a live demo for ISNULL and a query walkthrough for COALESCE to highlight the flexibility difference.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "ISNULL vs COALESCE ka confusion aaj khatam! 🛠️ No cap!",
+   "say": "ISNULL vs COALESCE ka confusion aaj khatam! 🛠️ No cap!",
+   "cues": [
+    {
+     "word": "COALESCE",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "confusion",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Rahul ki **Fees**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "basic",
+     "extra"
+    ],
+    "rows": [
+     [
+      "101",
+      "500",
+      "100"
+     ],
+     [
+      "102",
+      "NULL",
+      "50"
+     ],
+     [
+      "103",
+      "NULL",
+      "NULL"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Amit"
+    ]
+   },
+   "cap": "Rahul ki fees table dekho bro. COALESCE matlab list mein se pehla non-NULL value uthana, literally easy scene hai!",
+   "say": "Rahul ki fees table dekho bro. COALESCE matlab list mein se pehla non-NULL value uthana, literally easy scene hai!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "EASY ✅"
+    },
+    {
+     "word": "COALESCE",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "SQL Server **ISNULL**",
+   "visual": {
+    "type": "demo",
+    "name": "fees",
+    "columns": [
+     "id",
+     "basic"
+    ],
+    "rows": [
+     [
+      "101",
+      "500"
+     ],
+     [
+      "102",
+      "NULL"
+     ]
+    ],
+    "link": "⚡ ISNULL",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "val",
+      "values": [
+       500,
+       0
+      ],
+      "sql": "ISNULL(basic, 0)",
+      "at": "zero"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sambhalta"
+     }
+    ]
+   },
+   "cap": "SQL Server mein ISNULL(basic, 0) likho. Agar basic NULL hai toh zero milega. Ye sirf do values sambhalta hai.",
+   "say": "SQL Server mein ISNULL(basic, 0) likho. Agar basic NULL hai toh zero milega. Ye sirf do values sambhalta hai.",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "zero",
+     "do": "flash"
+    },
+    {
+     "word": "likho.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Flexible **COALESCE**",
+   "visual": {
+    "type": "query",
+    "file": "calc.sql",
+    "lines": [
+     {
+      "code": "SELECT id,",
+      "at": "Pehle,",
+      "explain": "Pehle student ID select karo"
+     },
+     {
+      "code": "COALESCE(basic, extra, 0)",
+      "at": "Phir,",
+      "explain": "Pehla non-null value dhoondho"
+     },
+     {
+      "code": "FROM fees;",
+      "at": "Aakhir",
+      "explain": "Fees table se data uthao"
+     }
+    ],
+    "output": "101: 500 | 102: 50 | 103: 0",
+    "output_at": "cap"
+   },
+   "cap": "Pehle, student ID select karo. Phir, pehla non-null value dhoondho. Aakhir mein, fees table se data uthao.",
+   "say": "Pehle, student ID select karo. Phir, pehla non-null value dhoondho. Aakhir mein, fees table se data uthao.",
+   "cues": [
+    {
+     "word": "Phir,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Aakhir",
+     "do": "emoji",
+     "target": "👀"
+    },
+    {
+     "word": "table",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Difference**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "ISNULL",
+     "at": "ISNULL",
+     "points": [
+      {
+       "text": "SQL Server only",
+       "at": "Server"
+      },
+      {
+       "text": "Max 2 args",
+       "at": "args"
+      }
+     ]
+    },
+    "right": {
+     "label": "COALESCE",
+     "at": "COALESCE",
+     "points": [
+      {
+       "text": "Global Standard",
+       "at": "Standard"
+      },
+      {
+       "text": "Many args",
+       "at": "Many"
+      }
+     ]
+    }
+   },
+   "cap": "ISNULL sirf SQL Server ka hai, COALESCE global standard hai. Multi-column backup ke liye COALESCE best hai, full on flex!",
+   "say": "ISNULL sirf SQL Server ka hai, COALESCE global standard hai. Multi-column backup ke liye COALESCE best hai, full on flex!",
+   "cues": [
+    {
+     "word": "standard",
+     "do": "emoji",
+     "target": "🌍"
+    },
+    {
+     "word": "flex",
+     "do": "kinetic",
+     "target": "FLEX 💪"
+    },
+    {
+     "word": "COALESCE",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**MySQL** Trap",
+   "visual": {
+    "type": "code",
+    "file": "mysql_fix.sql",
+    "lines": [
+     {
+      "code": "-- Galat",
+      "at": "Galat"
+     },
+     {
+      "code": "ISNULL(col, 0)",
+      "at": "likhna"
+     },
+     {
+      "code": "-- Sahi",
+      "at": "Sahi"
+     },
+     {
+      "code": "IFNULL(col, 0)",
+      "at": "use"
+     }
+    ]
+   },
+   "cap": "MySQL mein ISNULL(col, 0) galat hai, wahan IFNULL use karo. MySQL ka ISNULL sirf true-false batata hai.",
+   "say": "MySQL mein ISNULL(col, 0) galat hai, wahan IFNULL use karo. MySQL ka ISNULL sirf true-false batata hai.",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "true-false",
+     "do": "kinetic",
+     "target": "1 or 0"
+    },
+    {
+     "word": "MySQL",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Summary**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SQL Server? ISNULL",
+      "at": "Server"
+     },
+     {
+      "text": "Standard? COALESCE",
+      "at": "Standard"
+     },
+     {
+      "text": "Multi-column? COALESCE",
+      "at": "Multi"
+     }
+    ]
+   },
+   "cap": "SQL Server? ISNULL. Standard aur multi-column? COALESCE. Best choice COALESCE hi hai!",
+   "say": "SQL Server? ISNULL. Standard aur multi-column? COALESCE. Best choice COALESCE hi hai!",
+   "cues": [
+    {
+     "word": "Standard",
+     "do": "flash"
+    },
+    {
+     "word": "hai",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "COALESCE.",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "ISNULL vs COALESCE ka confusion aaj khatam! 🛠️\n\n✅ ISNULL sirf SQL Server mein chalta hai (2 args max)\n✅ COALESCE global standard hai aur list mein se pehla non-NULL uthata hai\n✅ MySQL mein replacement ke liye IFNULL use karein\n✅ Portable code ke liye hamesha COALESCE best hai\n\nSQL Series · Part 173\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #coding #backend #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.17
+  ],
+  [
+   3.17,
+   10.41
+  ],
+  [
+   10.41,
+   16.64
+  ],
+  [
+   16.64,
+   24.1
+  ],
+  [
+   24.1,
+   30.73
+  ],
+  [
+   30.73,
+   37.16
+  ],
+  [
+   37.16,
+   40.85
+  ]
+ ],
+ "voice": "gemini"
+}

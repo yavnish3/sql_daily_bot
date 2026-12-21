@@ -1,0 +1,154 @@
+{
+ "id": "SQL159",
+ "part": 159,
+ "module": "Interview Prep",
+ "topic": "Rising Temperature",
+ "next": "Candidate & Super Key",
+ "hook": "Kal se [[garmi]] zyada? SQL se batao",
+ "cover_sticker": "🌡️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]] kya hai?",
+   "sticker": "❓",
+   "points": [
+    "Humein wo IDs chahiye jahan temp...",
+    "**Kal** ke muqable **aaj** zyada ho 📈",
+    "**Socho:** Pehle aaj aur kal ko jodo",
+    "Phir check: Kya Aaj_Temp > Kal_Temp?"
+   ],
+   "note": "Bole toh: Swiggy pe aaj ke orders kal se zyada hain ya nahi?",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Weather [[Table]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "recordDate",
+    "temp"
+   ],
+   "rows": [
+    [
+     "1",
+     "2024-01-01",
+     "10"
+    ],
+    [
+     "2",
+     "2024-01-02",
+     "25"
+    ],
+    [
+     "3",
+     "2024-01-03",
+     "20"
+    ],
+    [
+     "4",
+     "2024-01-04",
+     "30"
+    ]
+   ],
+   "note": "Yahan 2nd Jan aur 4th Jan ka temp apne pichle din se zyada hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Query]]",
+   "sticker": "💻",
+   "file": "rising_temp.sql",
+   "code": "SELECT w1.id\nFROM weather w1\nJOIN weather w2\n  ON DATEDIFF(w1.recordDate, \n              w2.recordDate) = 1\nWHERE w1.temp > w2.temp;",
+   "note": "DATEDIFF(w1, w2) = 1 matlab w1 aur w2 mein 1 din ka gap hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "[[Breakdown]] samjho",
+   "sticker": "🔍",
+   "points": [
+    "**JOIN**: Table ko khud se joda 🤝",
+    "**ON**: Aaj aur Kal ki date match ki",
+    "**WHERE**: 2nd Jan (25) > 1st Jan (10)",
+    "**WHERE**: 4th Jan (30) > 3rd Jan (20)"
+   ],
+   "note": "1st Jan (ID 1) ke liye koi 'pichla din' nahi tha, isliye wo skip ho gaya.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "[[Dry Run]] logic",
+   "sticker": "⚙️",
+   "columns": [
+    "ID",
+    "Today_T",
+    "Prev_T",
+    "Gap"
+   ],
+   "rows": [
+    [
+     "2",
+     "25",
+     "10",
+     "1"
+    ],
+    [
+     "3",
+     "20",
+     "25",
+     "1"
+    ],
+    [
+     "4",
+     "30",
+     "20",
+     "1"
+    ]
+   ],
+   "note": "ID 2: 25 > 10 (Pass) | ID 3: 20 > 25 (Fail) | ID 4: 30 > 20 (Pass)",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "id"
+   ],
+   "rows": [
+    [
+     "2"
+    ],
+    [
+     "4"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "Sirf wahi IDs aayi jinka temperature kal ke muqable 'Rising' tha. 🔥",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "ON w1.id = w2.id + 1 -- Bina date check kiye",
+   "right": "ON DATEDIFF(w1.recordDate, w2.recordDate) = 1",
+   "why": "Zaroori nahi ki ID hamesha line se hon. Hamesha Date check karo! 📅"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Self JOIN se aaj/kal ko compare karo",
+    "DATEDIFF se 1 din ka gap fix karo",
+    "Condition: w1.temp > w2.temp",
+    "IDs skip ho sakti hain, Date is King 👑"
+   ]
+  }
+ ],
+ "caption": "Kal se garmi zyada? SQL se batao 🌡️\n\nIs post mein:\n✅ Rising Temperature interview question\n✅ Self JOIN ka mast use-case\n✅ DATEDIFF se dates compare karna\n✅ Dry run aur logic breakdown\n\nSQL Series · Part 159\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #risingtemperature #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #mysql #postgresql #interviewprep #dbms #backend #programming #techhindi #sqlforbeginners #dataskills #analytics #softwareengineering #codinglife #database #itjobs #sqlhelp #query #datavisualization #sqlquery #the30secdev #leetcodesql",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

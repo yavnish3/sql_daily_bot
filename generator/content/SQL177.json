@@ -1,0 +1,167 @@
+{
+ "id": "SQL177",
+ "part": 177,
+ "module": "Interview Prep",
+ "topic": "Employee Hierarchy",
+ "revisit_of": null,
+ "next": "View vs Table",
+ "hook": "Interviewer: \"[[Employee Tree]]\" banao",
+ "cover_sticker": "🌳",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Hierarchy]] Tree",
+   "sticker": "❓",
+   "points": [
+    "Har employee ka boss-path nikalo",
+    "Result: Amit > Neha > Raj",
+    "Socho: 1. CEO pakdo (mgr NULL)",
+    "2. Uske niche wale jodo. 3. Repeat."
+   ],
+   "note": "Bole toh: WhatsApp group ke forward jaisa, original source tak jaana",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[employees]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "MGR_ID"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit",
+     "null"
+    ],
+    [
+     "2",
+     "Neha",
+     "1"
+    ],
+    [
+     "3",
+     "Raj",
+     "2"
+    ],
+    [
+     "4",
+     "Sita",
+     "1"
+    ]
+   ],
+   "note": "Amit (1) boss hai, Neha (2) aur Sita (4) uske niche kaam karte hain",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Recursive]] Query",
+   "sticker": "💻",
+   "file": "tree.sql",
+   "code": "WITH RECURSIVE tree AS (\n  SELECT id, name, \n  CAST(name AS CHAR(200)) as path\n  FROM employees WHERE mgr_id IS NULL\n  UNION ALL\n  SELECT e.id, e.name, \n  CONCAT(t.path, ' > ', e.name)\n  FROM employees e \n  JOIN tree t ON e.mgr_id = t.id\n) SELECT name, path FROM tree;",
+   "note": "CAST zaroori hai taaki 'path' ki length result se match kare",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**Anchor**: Amit (mgr_id NULL) ko uthaya",
+    "**JOIN**: Employee table ko tree se joda",
+    "**ON**: e.mgr_id = t.id (Child to Parent)",
+    "**CONCAT**: Pichle path mein naya naam joda"
+   ],
+   "note": "Round 1 mein Amit aya, Round 2 mein uske niche Neha aur Sita",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Backend [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "ROUND",
+    "NAME",
+    "PATH"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit",
+     "Amit"
+    ],
+    [
+     "2",
+     "Neha",
+     "Amit > Neha"
+    ],
+    [
+     "2",
+     "Sita",
+     "Amit > Sita"
+    ],
+    [
+     "3",
+     "Raj",
+     "Amit > Neha > Raj"
+    ]
+   ],
+   "note": "3rd round mein Raj aya kyunki uski manager Neha 2nd round mein mili thi",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "NAME",
+    "PATH"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "Amit"
+    ],
+    [
+     "Neha",
+     "Amit > Neha"
+    ],
+    [
+     "Sita",
+     "Amit > Sita"
+    ],
+    [
+     "Raj",
+     "Amit > Neha > Raj"
+    ]
+   ],
+   "highlight": [
+    3
+   ],
+   "followup": {
+    "q": "Agar data mein infinite loop ho toh?",
+    "a": "**MAXRECURSION** (SQL Server) ya **cte_max_recursion_depth** (MySQL) limit se loop roko."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "JOIN tree t ON e.id = t.mgr_id -- Ulti hierarchy",
+   "right": "JOIN tree t ON e.mgr_id = t.id -- Sahi logic",
+   "why": "Current employee ka manager (e.mgr_id) tree ke existing ID (t.id) se milna chahiye 🌳"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**Recursive CTE** hierarchy ke liye best hai",
+    "**Anchor part** se CEO/Root start hota hai",
+    "**JOIN** se levels connect hote hain",
+    "**CONCAT** se pura path build hota hai"
+   ]
+  }
+ ],
+ "caption": "Interviewer: \"Employee tree nikaalo\" 🌳\n\nIs post mein:\n✅ Employee Hierarchy logic\n✅ Recursive CTE ka use case\n✅ Path kaise build karte hain\n✅ Dry run step-by-step\n\n💬 Comment karo: Is example mein 'Raj' kis round mein select hua?\n\nSQL Series · Part 177\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #dataanalyst #sqlinterview #learnsql #coding #database #hierarchy #sqlinhindi #dataengineering",
+ "interview": true,
+ "qtype": "query"
+}

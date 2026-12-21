@@ -1,0 +1,354 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use a Swiggy-style scenario to find customers with zero orders. I'll use a 'query' walkthrough for NOT EXISTS and a 'demo' to show the step-by-step exclusion of matching IDs, concluding with a Venn diagram and NULL-safety warnings.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy ke un customers ko kaise dhoondhein jinhone aaj order nahi kiya? Anti Join lagao!",
+   "say": "Swiggy ke un customers ko kaise dhoondhein jinhone aaj order nahi kiya? Anti Join lagao!",
+   "cues": [
+    {
+     "word": "dhoondhein",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "nahi",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Unmatched **Data**",
+   "visual": {
+    "type": "define",
+    "term": "Anti Join",
+    "meaning": "Pehli table ki woh rows jinka doosri table mein koi match nahi mila",
+    "at": "rows",
+    "meaning_at": "match"
+   },
+   "cap": "Priya, Amit aur Rahul users hain. Priya aur Amit ne order kiya, par Rahul missing hai. Anti Join matlab pehli table ki woh rows jinka doosri table mein koi match nahi mila. Literally unmatched data!",
+   "say": "Priya, Amit aur Rahul users hain. Priya aur Amit ne order kiya, par Rahul missing hai. Anti Join matlab pehli table ki woh rows jinka doosri table mein koi match nahi mila. Literally unmatched data!",
+   "cues": [
+    {
+     "word": "missing",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Literally",
+     "do": "flash"
+    },
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Write the **Query**",
+   "visual": {
+    "type": "query",
+    "file": "anti_join.sql",
+    "lines": [
+     {
+      "code": "SELECT name FROM Users u",
+      "at": "SELECT",
+      "explain": "Pehle users table pakdo"
+     },
+     {
+      "code": "WHERE NOT EXISTS (",
+      "at": "EXISTS",
+      "explain": "Unmatched rows filter karo"
+     },
+     {
+      "code": "  SELECT 1 FROM Orders o",
+      "at": "Orders",
+      "explain": "Orders table check karo"
+     },
+     {
+      "code": "  WHERE o.user_id = u.id",
+      "at": "match",
+      "explain": "IDs match karke dekho"
+     },
+     {
+      "code": ");",
+      "at": "return",
+      "explain": "Match nahi mila toh select"
+     }
+    ],
+    "output": "name: Rahul",
+    "output_at": "return"
+   },
+   "cap": "Query mein SELECT Users karo, phir WHERE NOT EXISTS lagao. Subquery mein Orders ki user_id match karo. Match nahi mila toh row select hogi. Ye method sabse safe aur fast hai, no cap!",
+   "say": "Query mein SELECT Users karo, phir WHERE NOT EXISTS lagao. Subquery mein Orders ki user_id match karo. Match nahi mila toh row select hogi. Ye method sabse safe aur fast hai, no cap!",
+   "cues": [
+    {
+     "word": "EXISTS",
+     "do": "flash"
+    },
+    {
+     "word": "safe",
+     "do": "kinetic",
+     "target": "TOP TIER 🏆"
+    },
+    {
+     "word": "karo.",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Filtering**",
+   "visual": {
+    "type": "demo",
+    "name": "Users",
+    "columns": [
+     "ID",
+     "Name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit"
+     ],
+     [
+      "2",
+      "Priya"
+     ],
+     [
+      "3",
+      "Rahul"
+     ]
+    ],
+    "link": "🔗 Orders",
+    "table2": {
+     "name": "Orders",
+     "columns": [
+      "user_id"
+     ],
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "WHERE EXISTS id=1",
+      "note": "Amit mil gaya, reject",
+      "at": "Amit"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "WHERE EXISTS id=2",
+      "note": "Priya mil gayi, reject",
+      "at": "Priya"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       2
+      ],
+      "sql": "NOT EXISTS id=3",
+      "note": "Rahul missing, keep Rahul",
+      "at": "Rahul"
+     }
+    ]
+   },
+   "cap": "Amit ki ID 1 mil gayi toh reject. Priya ki ID 2 bhi mil gayi toh reject. Par Rahul ki ID 3 Orders mein missing hai, toh output mein Rahul aayega. Step by step logic ekdum chill hai!",
+   "say": "Amit ki ID 1 mil gayi toh reject. Priya ki ID 2 bhi mil gayi toh reject. Par Rahul ki ID 3 Orders mein missing hai, toh output mein Rahul aayega. Step by step logic ekdum chill hai!",
+   "cues": [
+    {
+     "word": "reject",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "missing",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Venn** View",
+   "visual": {
+    "type": "venn",
+    "left": "Users",
+    "right": "Orders",
+    "highlight": "left_only",
+    "label": "Anti Join (Left Only)",
+    "left_at": "Venn",
+    "right_at": "pro",
+    "at": "highlight"
+   },
+   "cap": "Venn diagram mein sirf left-only part highlight hota hai. Alternative LEFT JOIN plus IS NULL hai, par NOT EXISTS interviewers ka favourite hai. Full on pro move!",
+   "say": "Venn diagram mein sirf left-only part highlight hota hai. Alternative LEFT JOIN plus IS NULL hai, par NOT EXISTS interviewers ka favourite hai. Full on pro move!",
+   "cues": [
+    {
+     "word": "highlight",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "favourite",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "part",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "NULL **Danger**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "NOT IN",
+     "at": "NULL",
+     "points": [
+      {
+       "text": "Breaks on NULLs",
+       "at": "empty"
+      },
+      {
+       "text": "Empty Result",
+       "at": "empty"
+      }
+     ]
+    },
+    "right": {
+     "label": "NOT EXISTS",
+     "at": "safe",
+     "points": [
+      {
+       "text": "NULL Safe",
+       "at": "safe"
+      },
+      {
+       "text": "Reliable Result",
+       "at": "safe"
+      }
+     ]
+    }
+   },
+   "cap": "NOT IN mat use karna. Agar subquery mein ek bhi NULL hua, toh result empty ho jayega. NOT EXISTS hamesha NULL-safe hai, sach mein!",
+   "say": "NOT IN mat use karna. Agar subquery mein ek bhi NULL hua, toh result empty ho jayega. NOT EXISTS hamesha NULL-safe hai, sach mein!",
+   "cues": [
+    {
+     "word": "empty",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "NULL-safe",
+     "do": "flash"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Master **Anti Join**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Anti Join = Unmatched Rows",
+      "at": "matlab"
+     },
+     {
+      "text": "NOT EXISTS is best",
+      "at": "best"
+     },
+     {
+      "text": "Avoid NOT IN with NULLs",
+      "at": "bacho"
+     }
+    ]
+   },
+   "cap": "Anti Join matlab unmatched rows. NOT EXISTS best hai. NULLs se bacho aur SQL mein chill karo!",
+   "say": "Anti Join matlab unmatched rows. NOT EXISTS best hai. NULLs se bacho aur SQL mein chill karo!",
+   "cues": [
+    {
+     "word": "best",
+     "do": "kinetic",
+     "target": "PRO TIPS ⚡"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "unmatched",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Swiggy ke un customers ko kaise dhoondhein jinhone aaj order nahi kiya? Anti Join lagao! 🚫\n\n✅ Anti Join returns rows from the first table that have no match in the second.\n✅ NOT EXISTS is the most reliable, NULL-safe method for this.\n✅ LEFT JOIN + IS NULL is an alternative, but NOT EXISTS is usually cleaner.\n✅ Pro Tip: NOT IN fails completely if the subquery contains even one NULL!\n\nSQL Series · Part 120\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #antijoin #backend #coding #programming #sqltips #dataengineering #interviewprep #mysql #postgresql #hinglish #softwareengineer #techindia #codewithme #datavisualization #backenddeveloper #queries #sqlqueries #dbms #webdev #fullstack #genztech #priya #amit #rahul #codinglife #techreels #interviewquestions #learnsql",
+ "beat_times": [
+  [
+   0.0,
+   4.06
+  ],
+  [
+   4.06,
+   14.73
+  ],
+  [
+   14.73,
+   24.3
+  ],
+  [
+   24.3,
+   36.66
+  ],
+  [
+   36.66,
+   44.49
+  ],
+  [
+   44.49,
+   51.6
+  ],
+  [
+   51.6,
+   56.48
+  ]
+ ],
+ "voice": "gemini"
+}

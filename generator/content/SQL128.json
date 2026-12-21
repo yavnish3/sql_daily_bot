@@ -1,0 +1,124 @@
+{
+ "id": "SQL128",
+ "part": 128,
+ "module": "Interview Prep",
+ "topic": "Project Overlap",
+ "next": "Scalar Subquery",
+ "revisit_of": null,
+ "hook": "Dates [[overlap]] ho gayi? Tension mat lo!",
+ "cover_sticker": "📅",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Overlap [[samjho]] pehle",
+   "sticker": "📅",
+   "points": [
+    "Jab 2 projects ki **dates** takrayein 💥",
+    "Ek shuru hone se pehle doosra khatam nahi hua",
+    "Interviews ka **super hot** sawal hai 🏆"
+   ],
+   "note": "Socho ek meeting room hai, par 2 log ek hi time book kar rahe hain.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "proj",
+    "start_dt",
+    "end_dt"
+   ],
+   "rows": [
+    [
+     "1",
+     "P1",
+     "2023-01-01",
+     "2023-01-10"
+    ],
+    [
+     "2",
+     "P2",
+     "2023-01-05",
+     "2023-01-15"
+    ],
+    [
+     "3",
+     "P3",
+     "2023-01-20",
+     "2023-01-25"
+    ]
+   ],
+   "note": "P1 aur P2 overlap kar rahe hain kyunki dates takra rahi hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Overlap ka [[funda]]",
+   "sticker": "💡",
+   "points": [
+    "Logic: Start_A <= End_B **AND** Start_B <= End_A",
+    "**Self JOIN** use karke rows compare karo",
+    "**id < id** taaki same pair repeat na ho"
+   ],
+   "note": "Ye 'Golden Rule' har overlap problem mein kaam aata hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "code",
+   "title": "SQL [[Query]]",
+   "sticker": "💻",
+   "file": "overlap.sql",
+   "code": "SELECT a.proj, b.proj\nFROM projects a\nJOIN projects b\n  ON a.id < b.id\nWHERE a.start_dt <= b.end_dt\n  AND b.start_dt <= a.end_dt;",
+   "note": "a.id < b.id se (P1,P2) aayega par (P2,P1) skip ho jayega.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[kaise]] chali?",
+   "sticker": "🔍",
+   "points": [
+    "**JOIN**: Table ko khud se joda 🔗",
+    "**ON**: Sirf alag-alag projects ko match kiya",
+    "**WHERE**: Dono conditions overlap check karti hain"
+   ],
+   "note": "Agar dono conditions TRUE hain, tabhi overlap hoga.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "proj",
+    "proj"
+   ],
+   "rows": [
+    [
+     "P1",
+     "P2"
+    ]
+   ],
+   "note": "Sirf P1 aur P2 ki dates overlap hui, P3 ekdum safe side hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE a.start_dt = b.start_dt -- Sirf same start date check",
+   "right": "WHERE a.start <= b.end AND b.start <= a.end",
+   "why": "Overlap ka matlab dates ka takrana hai, sirf same start hona nahi! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Overlap check: **Self JOIN** is king 👑",
+    "Logic: **Start_A <= End_B** AND vice-versa",
+    "Avoid duplicates with **a.id < b.id** 🚫",
+    "Interview mein **dry run** karke samjhao"
+   ]
+  }
+ ],
+ "caption": "Dates overlap ho gayi? Tension mat lo! 📅\n\nIs post mein:\n✅ Overlap ka logic (Golden Rule)\n✅ Self JOIN ka kamaal\n✅ Duplicates kaise hatayein\n✅ Interview query breakdown\n\nSQL Series · Part 128\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #database #dataanalyst #programming #datascience #mysql #postgresql #techhindi #sqlskills #interviewprep #querying #backendeveloper #datacleaning #sqlforbeginners #sqlmastery #overlap #dates #dbms #sqlchallenge #the30secdev #csstudents #itjobs #sqlbasics #codinglife",
+ "interview": true
+}

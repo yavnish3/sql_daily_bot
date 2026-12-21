@@ -1,0 +1,125 @@
+{
+ "id": "SQL173",
+ "part": 173,
+ "module": "Interview Prep",
+ "topic": "ISNULL vs COALESCE",
+ "next": "Biggest Single Number",
+ "hook": "[[ISNULL]] vs [[COALESCE]]?",
+ "cover_sticker": "⚖️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Dono mein kya [[farq]] hai?",
+   "sticker": "🤔",
+   "points": [
+    "**ISNULL**: SQL Server ka tool",
+    "**COALESCE**: Global standard tool",
+    "Dono **NULL** ko replace karte"
+   ],
+   "note": "Simple funda: Ek sirf do logo ko sambhalta hai, ek puri paltan ko",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[fees]] table",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "basic",
+    "extra"
+   ],
+   "rows": [
+    [
+     "101",
+     "500",
+     "100"
+    ],
+    [
+     "102",
+     "NULL",
+     "50"
+    ],
+    [
+     "103",
+     "NULL",
+     "NULL"
+    ]
+   ],
+   "note": "Yahan row 102 aur 103 mein values missing (NULL) hain",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Using [[ISNULL]]",
+   "sticker": "💻",
+   "file": "isnull_test.sql",
+   "code": "SELECT id, \nISNULL(basic, 0) AS val\nFROM fees;",
+   "note": "Row 102: basic NULL hai, isliye replacement **0** return hua",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Using [[COALESCE]]",
+   "sticker": "🚀",
+   "file": "coalesce_test.sql",
+   "code": "SELECT id, \nCOALESCE(basic, extra, 0)\nFROM fees;",
+   "note": "Row 102: basic NULL tha par extra **50** hai, wahi result mila",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Key [[Differences]]",
+   "left": {
+    "label": "ISNULL 🛠️",
+    "points": [
+     "Sirf SQL Server tool",
+     "Strictly 2 arguments",
+     "Fast performance"
+    ]
+   },
+   "right": {
+    "label": "COALESCE 🌍",
+    "points": [
+     "Standard SQL (ANSI)",
+     "Multiple arguments",
+     "More flexible"
+    ]
+   },
+   "note": "COALESCE list mein pehli non-NULL value dhoond kar ruk jata hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[kya]] use karein?",
+   "sticker": "🎯",
+   "points": [
+    "**Cross-DB**: COALESCE use karo",
+    "**Multi-col**: COALESCE hi option",
+    "**Simple 2 arg**: ISNULL chalta"
+   ],
+   "followup": {
+    "q": "Agar saare arguments NULL hon toh?",
+    "a": "**NULL** hi output aayega, kyunki query ko koi bhi non-NULL value mili hi nahi."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "MySQL mein ISNULL(col, 0) likhna",
+   "right": "MySQL mein IFNULL(col, 0) use karo",
+   "why": "MySQL ka ISNULL sirf check karta hai (1/0), value change nahi karta! ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "ISNULL: SQL Server only, 2 args",
+    "COALESCE: SQL Standard, many args",
+    "COALESCE pehla non-NULL uthata hai",
+    "Portable code ke liye **COALESCE** best"
+   ]
+  }
+ ],
+ "caption": "ISNULL vs COALESCE? Dono NULL ke dushman hain! ⚖️\n\nIs post mein:\n✅ ISNULL (SQL Server) vs COALESCE (Global)\n✅ Multiple columns handle karna\n✅ MySQL ka special ISNULL trap\n✅ Interview follow-up questions\n\n💬 Comment karo: COALESCE(NULL, NULL, 5) ka output kya hoga?\n\nSQL Series · Part 173\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlserver #sqlinterview #sqlinhindi #learnsql #dataanalyst #database #coding #backend #mysql #postgresql",
+ "interview": true,
+ "qtype": "difference"
+}

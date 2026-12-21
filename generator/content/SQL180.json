@@ -1,0 +1,109 @@
+{
+ "id": "SQL180",
+ "part": 180,
+ "module": "Interview Prep",
+ "topic": "Types of Constraints",
+ "next": "Find Duplicate Emails",
+ "hook": "Data ki [[safety]]? SQL constraints se bolo!",
+ "cover_sticker": "🛡️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Constraint kya [[hai]]?",
+   "sticker": "🔒",
+   "points": [
+    "Database column par **Rules** lagana",
+    "Galat data table mein **ghusne mat dena**",
+    "Data ki quality aur **accuracy** badhana"
+   ],
+   "note": "Bole toh: KYC mein Aadhaar number mandatory jaisa rule 💡",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Table mein [[rules]]",
+   "sticker": "📜",
+   "file": "constraints_demo.sql",
+   "code": "CREATE TABLE users (\n id INT PRIMARY KEY,\n email VARCHAR(50) UNIQUE,\n age INT CHECK (age >= 18),\n status VARCHAR(10) DEFAULT 'Active'\n);"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] karte hain?",
+   "sticker": "⚙️",
+   "points": [
+    "**PRIMARY KEY**: ID unique + NOT NULL",
+    "**UNIQUE**: email repeat nahi hona chahiye",
+    "**CHECK**: age 18 se kam accept nahi",
+    "**DEFAULT**: status na do toh 'Active'"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Rule [[todne]] par kya?",
+   "sticker": "❌",
+   "columns": [
+    "Action",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Duplicate email",
+     "Error ⛔"
+    ],
+    [
+     "Age 15",
+     "Error ⛔"
+    ],
+    [
+     "Empty status",
+     "Set 'Active'"
+    ]
+   ],
+   "note": "Constraint violate hua toh database **INSERT/UPDATE rok dega** 🛑",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Constraints ke [[types]]",
+   "sticker": "🗂️",
+   "points": [
+    "**Not Null**: Khaali nahi chhodna",
+    "**Check**: Value range verify karna",
+    "**Unique**: Duplicate block karna",
+    "**Foreign Key**: Table link karna"
+   ]
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Answer]]",
+   "sticker": "🎤",
+   "points": [
+    "Constraints table columns par **limitations** hain jo data ki integrity maintain karte hain.",
+    "Ye ensure karte hain ki sirf valid data hi table mein **insert** ho sake."
+   ],
+   "followup": {
+    "q": "Primary aur Unique mein farq?",
+    "a": "Primary key **NOT NULL** hoti hai aur sirf ek allowed hai, Unique multiple ho sakti hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Constraint sirf table banate waqt lagte hain",
+   "right": "ALTER TABLE se baad mein bhi add ho sakte hain",
+   "why": "Business needs badalne par constraints ko **ALTER** kar sakte hain 🛠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Constraints = Data ke **security rules**",
+    "PK, Unique, Check, Not Null, Default",
+    "Data integrity maintain karte hain",
+    "Interview ka **favourite** topic"
+   ]
+  }
+ ],
+ "caption": "Data ki safety? SQL constraints se bolo! 🛡️\n\nIs post mein:\n✅ Constraint kya hai (rules)\n✅ CREATE TABLE example\n✅ Constraints ke types\n✅ Interview mein kya bolna hai\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 180\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #learnsql #sqlinhindi #dataanalyst #coding #database #constraints #sqlinterview #dataengineering",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "definition"
+}

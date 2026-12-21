@@ -1,0 +1,137 @@
+{
+ "id": "SQL126",
+ "part": 126,
+ "module": "Interview Prep",
+ "topic": "Project Deadlines",
+ "next": "UPSERT",
+ "revisit_of": null,
+ "hook": "[[Deadline]] miss? Query likho!",
+ "cover_sticker": "⏰",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Overdue [[Projects]]",
+   "sticker": "💼",
+   "points": [
+    "Manager ko **list** chahiye",
+    "Kaunse projects **late** hain?",
+    "Deadline gayi par **kaam baaki**",
+    "SQL se 30 sec mein nikalo"
+   ],
+   "note": "Bole toh: Swiggy order late hai aur 'Delivered' bhi nahi dikha raha",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Asli [[Table]] dekhte hain",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "name",
+    "deadline",
+    "status"
+   ],
+   "rows": [
+    [
+     "1",
+     "App",
+     "2023-10-01",
+     "Completed"
+    ],
+    [
+     "2",
+     "Web",
+     "2023-10-15",
+     "In Progress"
+    ],
+    [
+     "3",
+     "Logo",
+     "2023-12-01",
+     "Pending"
+    ],
+    [
+     "4",
+     "API",
+     "2023-10-20",
+     "Pending"
+    ]
+   ],
+   "note": "Maano aaj ki date **2023-11-01** hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Overdue ki [[Query]]",
+   "sticker": "💻",
+   "file": "late_projects.sql",
+   "code": "SELECT name, deadline\nFROM projects\nWHERE deadline < '2023-11-01'\nAND status != 'Completed';",
+   "note": "Donon conditions **true** honi chahiye (Late + Adhura)",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**SELECT**: Project ka naam aur date",
+    "**FROM**: Projects table se",
+    "**WHERE**: Date aaj se pehle ki ho",
+    "**AND**: Status 'Completed' na ho"
+   ],
+   "note": "!= 'Completed' matlab baaki saare status (Pending, In Progress)",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "NAME",
+    "DEADLINE"
+   ],
+   "rows": [
+    [
+     "Web",
+     "2023-10-15"
+    ],
+    [
+     "API",
+     "2023-10-20"
+    ]
+   ],
+   "note": "App nahi aaya kyunki woh **Completed** tha ✅",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Kitne din [[late]]?",
+   "sticker": "⏳",
+   "points": [
+    "Sirf naam nahi, **count** bhi chahiye?",
+    "MySQL: **DATEDIFF**(now, deadline)",
+    "Postgres: date1 **-** date2",
+    "Interview mein extra marks milenge"
+   ],
+   "note": "Days delayed nikalne se query aur strong ho jaati hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM projects WHERE deadline < '2023-11-01';",
+   "right": "SELECT * FROM projects WHERE deadline < '2023-11-01' AND status != 'Completed';",
+   "why": "Status filter bina 'Completed' projects bhi late dikhenge, jo galat hai! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Deadline filter: **col < 'date'**",
+    "Logic: Late + Not Finished",
+    "**AND** use karo dono conditions ke liye",
+    "Status check karna **mat bhoolna**"
+   ]
+  }
+ ],
+ "caption": "Deadline miss? Query likho! ⏰\n\nIs post mein:\n✅ Overdue projects dhoondne ka logic\n✅ Date aur Status filter ka combo\n✅ Query breakdown step-by-step\n✅ Result table explanation\n✅ Interview tip: Days delayed calculation\n\nSQL Series · Part 126\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalysis #datacleaning #sqlproject #learnsql #codinglife #database #backend #datascience #sqltips #techhindi #programming #mysql #postgresql #sqlserver #dataanalytics #interviewtips #softwareengineer #the30secdev #sqlforbeginners #queries #datavisualization #backenddeveloper #codingbootcamp #dbms #sqlhelp #structuredquerylanguage #analytics",
+ "interview": true
+}

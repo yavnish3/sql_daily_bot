@@ -1,0 +1,125 @@
+{
+ "id": "SQL122",
+ "part": 122,
+ "module": "Joins & Set Ops",
+ "topic": "INTERSECT & EXCEPT",
+ "next": "Customer Purchase",
+ "hook": "Tables ka [[common]] ya naya? Set ops",
+ "cover_sticker": "🎯",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Set [[Operations]]",
+   "sticker": "⚙️",
+   "points": [
+    "Tables ko **vertically** compare",
+    "INTERSECT: Sirf **common** rows",
+    "EXCEPT: **A mein, B mein nahi**"
+   ],
+   "note": "Bole toh: Do lists se match ya difference nikalna",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Do [[Tables]]",
+   "sticker": "🏢",
+   "columns": [
+    "A",
+    "B"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "Rahul"
+    ],
+    [
+     "Sita",
+     "Priya"
+    ],
+    [
+     "Amit",
+     "Amit"
+    ]
+   ],
+   "note": "Rahul, Amit dono mein. Sita sirf A mein",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "INTERSECT & [[EXCEPT]]",
+   "sticker": "💻",
+   "file": "set_ops.sql",
+   "code": "SELECT name FROM A\nINTERSECT\nSELECT name FROM B;\n\nSELECT name FROM A\nEXCEPT\nSELECT name FROM B;"
+  },
+  {
+   "type": "table",
+   "title": "Query [[Result]]",
+   "sticker": "📋",
+   "columns": [
+    "INTERSECT",
+    "EXCEPT"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "Sita"
+    ],
+    [
+     "Amit",
+     "-"
+    ]
+   ],
+   "note": "Duplicates **auto remove** hote hain",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "MySQL mein [[Catch]]",
+   "sticker": "⚠️",
+   "points": [
+    "MySQL mein ye **support** nahi",
+    "INTERSECT → **INNER JOIN**",
+    "EXCEPT → **LEFT JOIN** + NULL"
+   ]
+  },
+  {
+   "type": "compare",
+   "title": "EXCEPT vs [[NOT IN]]",
+   "left": {
+    "label": "EXCEPT ⚡",
+    "points": [
+     "SQL standard",
+     "Clean syntax",
+     "Safe NULL"
+    ]
+   },
+   "right": {
+    "label": "NOT IN ❌",
+    "points": [
+     "All DBs support",
+     "NULL trap",
+     "Subquery needed"
+    ]
+   },
+   "note": "NULLs se bachne ke liye **EXCEPT** best hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "MySQL mein direct INTERSECT likhna",
+   "right": "INNER JOIN ya WHERE IN use karo",
+   "why": "MySQL syntax support nahi karta, error dega 💀"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "INTERSECT = Sirf **Common**",
+    "EXCEPT = **A - B**",
+    "MySQL mein **JOINs** use",
+    "Duplicates **auto remove**"
+   ]
+  }
+ ],
+ "caption": "Tables mein common ya missing rows dhoondni hai? Set operations try karo! 🎯\n\nIs post mein:\n✅ INTERSECT aur EXCEPT ka logic\n✅ Syntax aur example code\n✅ MySQL mein alternative\n✅ EXCEPT vs NOT IN\n\nSQL Series · Part 122\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #intersect #except #sqlseries #learnsql #dataanalyst #sqlqueries #sqlinhindi #dataengineering #tech #coding #database #programming #sqlinterview #data #analytics #techhindi #queries #codinglife #sqltricks #datamanagement #softwareengineering #webdev #mysql #postgresql #sqlserver #dataanalysis #career #interviewprep #the30secdev",
+ "revisit_of": null
+}

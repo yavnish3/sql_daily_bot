@@ -1,0 +1,144 @@
+{
+ "id": "SQL136",
+ "part": 136,
+ "module": "Interview Prep",
+ "topic": "Busy Store Days",
+ "next": "Materialized View",
+ "hook": "Dukaan ke [[busy]] din dhundo",
+ "cover_sticker": "🛍️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Interview ka [[sawal]]",
+   "sticker": "❓",
+   "points": [
+    "Find days with **above avg** sales",
+    "Har store ka apna **average** hoga",
+    "Result mein date aur amount dikhao",
+    "Window function ka best use-case"
+   ],
+   "note": "Simple funda: Store A ki sale uske apne average se compare karo",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Input Table: [[sales]]",
+   "sticker": "📊",
+   "columns": [
+    "sid",
+    "dt",
+    "amt"
+   ],
+   "rows": [
+    [
+     "1",
+     "2024-01-01",
+     "100"
+    ],
+    [
+     "1",
+     "2024-01-02",
+     "300"
+    ],
+    [
+     "2",
+     "2024-01-01",
+     "500"
+    ],
+    [
+     "2",
+     "2024-01-02",
+     "100"
+    ]
+   ],
+   "note": "S1 Avg: 200, S2 Avg: 300. Ab comparison easy hai",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Query ka [[logic]]",
+   "sticker": "💻",
+   "file": "busy_days.sql",
+   "code": "WITH cte AS (\n  SELECT sid, dt, amt,\n  AVG(amt) OVER(\n    PARTITION BY sid\n  ) as avg_amt\n  FROM sales\n)\nSELECT sid, dt, amt\nFROM cte\nWHERE amt > avg_amt;",
+   "note": "CTE use karne se query readable banti hai aur logic saaf dikhta hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**AVG() OVER**: Har row ke liye avg",
+    "**PARTITION BY**: Store-wise group",
+    "**CTE**: Temp result store kiya",
+    "**WHERE**: Final filter lagaya"
+   ],
+   "note": "Window function se rows merge nahi hoti, isliye filter karna easy hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Kyun [[Window]] function?",
+   "left": {
+    "label": "Window Func ⚡",
+    "points": [
+     "Readable code",
+     "One pass logic",
+     "Easy to maintain"
+    ]
+   },
+   "right": {
+    "label": "Subquery 🐢",
+    "points": [
+     "Complex JOINs",
+     "Slow performance",
+     "Ganda dikhta hai"
+    ]
+   },
+   "note": "Interviewer hamesha Window function wala approach hi check karta hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]] table",
+   "sticker": "✅",
+   "columns": [
+    "sid",
+    "dt",
+    "amt"
+   ],
+   "rows": [
+    [
+     "1",
+     "2024-01-02",
+     "300"
+    ],
+    [
+     "2",
+     "2024-01-01",
+     "500"
+    ]
+   ],
+   "note": "S1: 300 > 200 aur S2: 500 > 300. Perfect logic!",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM sales WHERE amt > AVG(amt) GROUP BY sid",
+   "right": "AVG() OVER(PARTITION BY sid) in a CTE then filter",
+   "why": "WHERE clause aggregate functions (AVG) ko directly use nahi kar sakta ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Busy day = **Sale > Store Avg**",
+    "**AVG() OVER** is the hero here",
+    "**PARTITION BY** se store filter",
+    "CTE use karo clean code ke liye"
+   ]
+  }
+ ],
+ "caption": "Dukaan ke busy din dhundo! 🛍️\n\nIs post mein:\n✅ Interview query breakdown\n✅ Window functions ka real use\n✅ PARTITION BY logic\n✅ CTE vs Subquery comparison\n\nSQL Series · Part 136\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalyst #windowfunctions #learnsql #coding #busy #store #sales #query #analyst #sqltips #sqltutorial #dbms #interviewprep #data #businessintelligence #the30secdev #hindi #hinglish #backend #programming #database #engineering #tech #career #growth #skills #learning #sqlqueries",
+ "interview": true
+}

@@ -1,0 +1,316 @@
+{
+ "format": "BEFORE AFTER",
+ "plan": "Explain Materialized View by comparing a slow normal view that runs every time with a Materialized View that stores data on disk for instant reads, showing how to create and refresh it.",
+ "theme": "fire",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query pehle poori table padhti thi, ab seedha disk se - kaise? No cap!",
+   "say": "Meri query pehle poori table padhti thi, ab seedha disk se - kaise? No cap!",
+   "cues": [
+    {
+     "word": "pehle",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "padhti",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Materialized** View",
+   "visual": {
+    "type": "define",
+    "term": "Materialized View",
+    "meaning": "Query ka result aur data dono disk par save kar lena, no cap!",
+    "at": "Materialized",
+    "meaning_at": "disk"
+   },
+   "cap": "Materialized View matlab query ka result aur data dono disk par save kar lena, no cap!",
+   "say": "Materialized View matlab query ka result aur data dono disk par save kar lena, no cap!",
+   "cues": [
+    {
+     "word": "Materialized",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "disk",
+     "do": "emoji",
+     "target": "💾"
+    },
+    {
+     "word": "query",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Postgres mein **banao**",
+   "visual": {
+    "type": "code",
+    "file": "mat_view.sql",
+    "lines": [
+     {
+      "code": "CREATE MATERIALIZED VIEW",
+      "at": "CREATE"
+     },
+     {
+      "code": "  big_sales AS",
+      "at": "sales"
+     },
+     {
+      "code": "SELECT store_id, SUM(amount)",
+      "at": "SUM"
+     },
+     {
+      "code": "FROM sales",
+      "at": "FROM"
+     },
+     {
+      "code": "GROUP BY store_id;",
+      "at": "GROUP"
+     }
+    ],
+    "output": "store_id: 101 | sum: 45000\nstore_id: 102 | sum: 72500",
+    "output_at": "result"
+   },
+   "cap": "CREATE MATERIALIZED VIEW likho, sales table se SUM nikalo; data store ho jata hai direct result ke liye.",
+   "say": "CREATE MATERIALIZED VIEW likho, sales table se SUM nikalo; data store ho jata hai direct result ke liye.",
+   "cues": [
+    {
+     "word": "CREATE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "direct",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "likho,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Direct table jaisa **result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "STORE_ID",
+     "SUM(AMOUNT)"
+    ],
+    "rows": [
+     [
+      "101",
+      "45,000"
+     ],
+     [
+      "102",
+      "72,500"
+     ],
+     [
+      "103",
+      "31,200"
+     ]
+    ],
+    "row_at": [
+     "101",
+     "102",
+     "103"
+    ],
+    "highlight": [
+     0,
+     1,
+     2
+    ]
+   },
+   "cap": "Ab jab SELECT * karoge, query run nahi hogi, seedha disk se result milega ekdam fast. Ekdum simple, bro!",
+   "say": "Ab jab SELECT * karoge, query run nahi hogi, seedha disk se result milega ekdam fast. Ekdum simple, bro!",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "fast",
+     "do": "kinetic",
+     "target": "0.1 ms ⚡"
+    },
+    {
+     "word": "nahi",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Fresh data ke liye **Refresh**",
+   "visual": {
+    "type": "code",
+    "file": "refresh.sql",
+    "lines": [
+     {
+      "code": "REFRESH MATERIALIZED VIEW",
+      "at": "REFRESH"
+     },
+     {
+      "code": "  CONCURRENTLY big_sales;",
+      "at": "CONCURRENTLY"
+     }
+    ],
+    "output": "Query refreshed successfully without locks",
+    "output_at": "locks"
+   },
+   "cap": "Asli table badle toh purana data milega; fresh data ke liye REFRESH CONCURRENTLY chalana padta hai bro.",
+   "say": "Asli table badle toh purana data milega; fresh data ke liye REFRESH CONCURRENTLY chalana padta hai bro.",
+   "cues": [
+    {
+     "word": "REFRESH",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🔄"
+    },
+    {
+     "word": "purana",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Socha ❌",
+     "at": "Socha",
+     "points": [
+      "Auto update hoga",
+      "Table insert pe data badlega"
+     ]
+    },
+    "right": {
+     "label": "Sach ye hai ✅",
+     "at": "hai",
+     "points": [
+      "Manual REFRESH zaroori",
+      "Disk pe data save hota hai"
+     ]
+    }
+   },
+   "cap": "Socha ki table insert hote hi materialized view auto update hoga? Galat, manual REFRESH zaroori hai.",
+   "say": "Socha ki table insert hote hi materialized view auto update hoga? Galat, manual REFRESH zaroori hai.",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "REFRESH",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "hote",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Mat. View = query + data store",
+      "at": "store"
+     },
+     {
+      "text": "Read-heavy dashboards ke liye fast ⚡",
+      "at": "fast"
+     },
+     {
+      "text": "Auto-update nahi, REFRESH zaroori",
+      "at": "REFRESH"
+     },
+     {
+      "text": "Postgres aur Oracle mein available",
+      "at": "Postgres"
+     }
+    ]
+   },
+   "cap": "Mat. View mein query plus data store hota hai, read heavy dashboards ke liye full on fast.",
+   "say": "Mat. View mein query plus data store hota hai, read heavy dashboards ke liye full on fast.",
+   "cues": [
+    {
+     "word": "plus",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "read",
+     "do": "emoji",
+     "target": "⚡"
+    },
+    {
+     "word": "full",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Lambi query hui slow? Materialized View lo 🚀\n\n✅ Mat. View = query + data store\n✅ Read-heavy dashboards ke liye fast ⚡\n✅ Auto-update nahi, REFRESH zaroori\n✅ Postgres aur Oracle mein available\n\nSQL Series · Part 137\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #postgres #coding #programming #tech #developer #database #interview #learning #webdev #query #analytics #software #data #engineer #computerscience #backend #techreels #code #devlife #SQLqueries #learnsql #codinglife #fullstack #systemdesign #optimization #performance #dbms #hinenglish #codehindustani",
+ "beat_times": [
+  [
+   0.0,
+   4.73
+  ],
+  [
+   4.73,
+   10.01
+  ],
+  [
+   10.01,
+   16.59
+  ],
+  [
+   16.59,
+   22.98
+  ],
+  [
+   22.98,
+   28.41
+  ],
+  [
+   28.41,
+   33.02
+  ],
+  [
+   33.02,
+   39.07
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,147 @@
+{
+ "id": "SQL148",
+ "part": 148,
+ "module": "Interview Prep",
+ "topic": "Salary Hikes",
+ "next": "CHAR vs VARCHAR",
+ "hook": "Kisko mila [[sabse zyada]] hike?",
+ "cover_sticker": "📈",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Salary Hike %]]",
+   "sticker": "💼",
+   "points": [
+    "Har saal employee ki **salary badhi**",
+    "Pichle saal se **percentage hike** nikalo",
+    "Formula: **(Current - Prev) * 100 / Prev**",
+    "Ek employee ka **pehla saal skip** hoga"
+   ],
+   "note": "Appraisal season ka real problem, interview mein super hit 🎯",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Sample: [[salary_history]]",
+   "sticker": "📋",
+   "columns": [
+    "EMP_ID",
+    "YEAR",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "101",
+     "2023",
+     "50000"
+    ],
+    [
+     "101",
+     "2024",
+     "60000"
+    ],
+    [
+     "102",
+     "2023",
+     "80000"
+    ],
+    [
+     "102",
+     "2024",
+     "88000"
+    ]
+   ],
+   "note": "Har employee ka year aur salary record diya hai 📊",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Query: [[LAG() se hike]]",
+   "sticker": "💻",
+   "file": "salary_hike.sql",
+   "code": "SELECT emp_id, year,\n  ROUND((salary-p)*100.0/p, 1)\nFROM (\n  SELECT emp_id, year, salary,\n    LAG(salary) OVER (\n      PARTITION BY emp_id\n      ORDER BY year) AS p\n  FROM salary_history\n) t WHERE p IS NOT NULL;",
+   "note": "LAG() function pichle saal ki salary saamne le aata hai ⚡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**LAG()**: Pichle row ki salary nikaali",
+    "**PARTITION BY**: Har emp ka alag track",
+    "**ORDER BY year**: Saalon ka sahi sequence",
+    "**WHERE p IS NOT NULL**: Base year hataya"
+   ],
+   "note": "100.0 se multiply kiya taaki decimal round off sahi aaye 💡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[output result]]",
+   "sticker": "🎯",
+   "columns": [
+    "EMP_ID",
+    "YEAR",
+    "HIKE_PCT"
+   ],
+   "rows": [
+    [
+     "101",
+     "2024",
+     "20.0"
+    ],
+    [
+     "102",
+     "2024",
+     "10.0"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "101 ko 20% aur 102 ko 10% hike mila 🚀",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "compare",
+   "title": "LAG() vs [[Self JOIN]]",
+   "left": {
+    "label": "LAG() ⚡",
+    "points": [
+     "1 line mein pichla",
+     "Fast performance",
+     "Clean syntax"
+    ]
+   },
+   "right": {
+    "label": "Self JOIN 🐢",
+    "points": [
+     "a.year = b.year + 1",
+     "Extra JOIN cost",
+     "Year gap pe break"
+    ]
+   },
+   "note": "Sequential comparison ke liye hamesha LAG() best choice hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE (salary - LAG(salary) OVER(...)) > 0",
+   "right": "Subquery / CTE use karke bahar WHERE lagao",
+   "why": "Window function SELECT mein chalta hai, WHERE ke pehle nahi 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**LAG()** se pichli row ki value milti hai",
+    "**PARTITION BY** se har employee alag hua",
+    "Hike formula: **(curr - prev) * 100.0 / prev**",
+    "**IS NOT NULL** se pehla base year hatao"
+   ]
+  }
+ ],
+ "caption": "Kisko mila sabse zyada appraisal hike? SQL query 📈\n\nIs post mein:\n✅ Salary hike interview sawaal\n✅ LAG() window function ka kamaal\n✅ Query ka step-by-step breakdown\n✅ Final percentage result calculation\n\nSQL Series · Part 148\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #sqltips #windowfunctions #sqllag #sqlinhindi #learnsql #dataanalyst #datascience #coding #programming #database #mysql #postgresql #sqlserver #techjobs #interviewprep #developer #backend #dataanalytics #faang #codinginterview #btech #softwareengineer #computerscience #programmer #sqlcommands #codeinindia #techcommunity",
+ "revisit_of": null,
+ "interview": true
+}

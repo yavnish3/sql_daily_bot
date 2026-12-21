@@ -1,0 +1,381 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a realistic interviewer-candidate scenario to explain why a subquery is necessary to find duplicate salary rows without losing employee details, using a 'query' walkthrough to build the logic step-by-step.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Un employees ko dhoondo jinki salary match hoti hai? Scene kya hai?",
+   "say": "Interviewer ne poocha: Un employees ko dhoondo jinki salary match hoti hai? Scene kya hai?",
+   "cues": [
+    {
+     "word": "employees",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "salary",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Employee **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rohit",
+      "50000"
+     ],
+     [
+      "2",
+      "Amit",
+      "60000"
+     ],
+     [
+      "3",
+      "Karan",
+      "50000"
+     ],
+     [
+      "4",
+      "Sara",
+      "70000"
+     ],
+     [
+      "5",
+      "Pooja",
+      "60000"
+     ]
+    ],
+    "row_at": [
+     "Rohit",
+     "Amit",
+     "Karan",
+     "Sara",
+     "Pooja"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Bro, yahan Rohit aur Karan 50k pe hain, Amit aur Pooja 60k pe, par Sara unique hai 70k ke saath. Humein sirf match hone wali rows nikalni hain, unique wali lowkey bahar karni hain.",
+   "say": "Bro, yahan Rohit aur Karan 50k pe hain, Amit aur Pooja 60k pe, par Sara unique hai 70k ke saath. Humein sirf match hone wali rows nikalni hain, unique wali lowkey bahar karni hain.",
+   "cues": [
+    {
+     "word": "Rohit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unique",
+     "do": "kinetic",
+     "target": "SARA 👤"
+    },
+    {
+     "word": "lowkey",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **FULL** Query",
+   "visual": {
+    "type": "query",
+    "file": "duplicates.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM emps",
+      "at": "Pehle,",
+      "explain": "Main table se saare columns uthao"
+     },
+     {
+      "code": "WHERE salary IN (",
+      "at": "Phir,",
+      "explain": "Salary match karne ke liye subquery lagao"
+     },
+     {
+      "code": "  SELECT salary FROM emps",
+      "at": "Uske",
+      "explain": "List banane ke liye salary column chuno"
+     },
+     {
+      "code": "  GROUP BY salary",
+      "at": "Phir,",
+      "explain": "Same salaries ko ek saath bundle karo"
+     },
+     {
+      "code": "  HAVING COUNT(*) > 1);",
+      "at": "Aakhir",
+      "explain": "Sirf wahi rakho jo multiple baar hain"
+     }
+    ],
+    "output": "Rohit, Karan, Amit, Pooja",
+    "output_at": "Poori"
+   },
+   "cap": "Pehle, main table se saare columns uthao. Phir, salary match karne ke liye subquery lagao. Uske baad, list banane ke liye salary column chuno. Phir, same salaries ko ek saath bundle karo. Aakhir mein, sirf wahi rakho jo multiple baar hain.",
+   "say": "Pehle, main table se saare columns uthao. Phir, salary match karne ke liye subquery lagao. Uske baad, list banane ke liye salary column chuno. Phir, same salaries ko ek saath bundle karo. Aakhir mein, sirf wahi rakho jo multiple baar hain.",
+   "cues": [
+    {
+     "word": "bundle",
+     "do": "kinetic",
+     "target": "GROUPING"
+    },
+    {
+     "word": "liye",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Subquery **Logic**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "GROUP Salaries",
+      "at": "salaries"
+     },
+     {
+      "text": "COUNT > 1",
+      "at": "count"
+     },
+     {
+      "text": "Return 50k, 60k",
+      "at": "list"
+     }
+    ]
+   },
+   "cap": "Inner query pehle run hogi. Ye 50k aur 60k wali salaries dhoondh legi kyunki inka count 1 se zyada hai. Sara ka 70k count 1 hai, toh woh list se bahar ho jayegi, ekdum chill scene hai.",
+   "say": "Inner query pehle run hogi. Ye 50k aur 60k wali salaries dhoondh legi kyunki inka count 1 se zyada hai. Sara ka 70k count 1 hai, toh woh list se bahar ho jayegi, ekdum chill scene hai.",
+   "cues": [
+    {
+     "word": "count",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "bahar",
+     "do": "kinetic",
+     "target": "EXCLUDED ❌"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "emps",
+    "columns": [
+     "NAME",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "Rohit",
+      "50000"
+     ],
+     [
+      "Amit",
+      "60000"
+     ],
+     [
+      "Karan",
+      "50000"
+     ],
+     [
+      "Sara",
+      "70000"
+     ],
+     [
+      "Pooja",
+      "60000"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1,
+       2,
+       4
+      ],
+      "sql": "WHERE salary IN (50000, 60000)",
+      "note": "Sara excluded (unique salary)",
+      "at": "match"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "dikhenge,"
+     }
+    ]
+   },
+   "cap": "Ab main query in salaries ko match karegi pure table se. Result mein Rohit, Karan, Amit aur Pooja dikhenge, par Sara gayab ho jayegi. Aise humne common salaries wale employees ko group kar liya, full on precision!",
+   "say": "Ab main query in salaries ko match karegi pure table se. Result mein Rohit, Karan, Amit aur Pooja dikhenge, par Sara gayab ho jayegi. Aise humne common salaries wale employees ko group kar liya, full on precision!",
+   "cues": [
+    {
+     "word": "gayab",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "precision",
+     "do": "kinetic",
+     "target": "CLEAN ✅"
+    },
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Mistake **Alert**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong",
+     "at": "merge",
+     "points": [
+      {
+       "text": "Direct GROUP BY",
+       "at": "merge"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right",
+     "at": "subquery",
+     "points": [
+      {
+       "text": "WHERE + Subquery",
+       "at": "subquery"
+      }
+     ]
+    }
+   },
+   "cap": "Galti se GROUP BY main query pe mat lagana, usse saari rows merge ho jayengi aur details kho jayengi. Hamesha subquery use karo.",
+   "say": "Galti se GROUP BY main query pe mat lagana, usse saari rows merge ho jayengi aur details kho jayengi. Hamesha subquery use karo.",
+   "cues": [
+    {
+     "word": "merge",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "subquery",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "lagana,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Master **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GROUP BY + HAVING COUNT > 1",
+      "at": "bundle"
+     },
+     {
+      "text": "WHERE IN for matching",
+      "at": "filter"
+     },
+     {
+      "text": "All details preserved",
+      "at": "cap"
+     }
+    ]
+   },
+   "cap": "GROUP BY bundle banata hai, HAVING count check karta hai, aur WHERE IN filter karta hai. Interview crack, no cap!",
+   "say": "GROUP BY bundle banata hai, HAVING count check karta hai, aur WHERE IN filter karta hai. Interview crack, no cap!",
+   "cues": [
+    {
+     "word": "bundle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "flash"
+    },
+    {
+     "word": "HAVING",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Salary same, par kaam alag? query likho 📊\n\nKaise dhoondein un employees ko jinki salary matching hai? GROUP BY akela kaafi nahi hai!\n\n✅ Pehle repeating salaries dhoondo\n✅ GROUP BY + HAVING COUNT > 1 use karo\n✅ Subquery se main table filter karo\n✅ Unique values apne aap bahar ho jayengi\n\nSQL Series · Part 164\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #interviewtips #coding #backend #dataanalytics #mysql #postgresql #the30secdev #hinglish #techhindi #programming #developer #softwareengineering #dataviz #subquery #groupby #sqlquery #dbms #webdev #interviewprep #desitech #codinglife #learnsql #sqlqueries #datajobs #datascience #engineering #salary #techcontent",
+ "beat_times": [
+  [
+   0.0,
+   3.54
+  ],
+  [
+   3.54,
+   13.85
+  ],
+  [
+   13.85,
+   26.1
+  ],
+  [
+   26.1,
+   36.45
+  ],
+  [
+   36.45,
+   47.23
+  ],
+  [
+   47.23,
+   53.83
+  ],
+  [
+   53.83,
+   59.38
+  ]
+ ],
+ "voice": "gemini"
+}

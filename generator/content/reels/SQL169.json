@@ -1,0 +1,366 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'Master Query' pattern for reporting. Using a 'query' walkthrough for the complex join logic and a 'demo' to show how NULLs turn into 0s makes this advanced topic intuitive.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Har student plus har subject ka combo matlab CROSS JOIN, no cap!",
+   "say": "Har student plus har subject ka combo matlab CROSS JOIN, no cap!",
+   "cues": [
+    {
+     "word": "subject",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "matlab",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Scene **samjho**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "sub"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "Math"
+     ],
+     [
+      "2",
+      "Priya",
+      "Phy"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya"
+    ]
+   },
+   "cap": "Rahul aur Priya do students hain. Humein report chahiye kisne kaunsa exam diya, zero count ke saath, literally scene samjho!",
+   "say": "Rahul aur Priya do students hain. Humein report chahiye kisne kaunsa exam diya, zero count ke saath, literally scene samjho!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "SCENE 📋"
+    },
+    {
+     "word": "report",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Master **Query**",
+   "visual": {
+    "type": "query",
+    "file": "report.sql",
+    "lines": [
+     {
+      "code": "SELECT s.name, sb.name, COUNT(e.sid)",
+      "at": "Pehle,",
+      "explain": "Student aur subject select karke count lo"
+     },
+     {
+      "code": "FROM Students s CROSS JOIN Subjects sb",
+      "at": "Phir,",
+      "explain": "Har student ko har subject se jodo"
+     },
+     {
+      "code": "LEFT JOIN Exams e ON s.id = e.sid",
+      "at": "Uske",
+      "explain": "Exams table se match dhoondho"
+     },
+     {
+      "code": "AND sb.name = e.sub GROUP BY 1, 2;",
+      "at": "Aakhir",
+      "explain": "Har combo ka total nikalne ke liye"
+     }
+    ],
+    "output": "Rahul | Math | 1"
+   },
+   "cap": "Pehle, student aur subject select karke count lo. Phir, har student ko har subject se jodo. Uske baad, exams table se match dhoondho. Aakhir mein, har combo ka total nikalne ke liye.",
+   "say": "Pehle, student aur subject select karke count lo. Phir, har student ko har subject se jodo. Uske baad, exams table se match dhoondho. Aakhir mein, har combo ka total nikalne ke liye.",
+   "cues": [
+    {
+     "word": "Phir,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "combo",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "combos",
+    "columns": [
+     "name",
+     "sub",
+     "e_sid"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "Math",
+      "1"
+     ],
+     [
+      "Rahul",
+      "Phy",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "NULL",
+      "note": "Exam nahi diya toh NULL"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "0",
+      "sql": "COUNT(e_sid)",
+      "at": "0"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "cap."
+     }
+    ]
+   },
+   "cap": "Dry run dekho bro, Rahul-Physics ka match nahi mila toh NULL aaya, jo COUNT(sid) ki wajah se 0 ban jayega, no cap.",
+   "say": "Dry run dekho bro, Rahul-Physics ka match nahi mila toh NULL aaya, jo COUNT(sid) ki wajah se 0 ban jayega, no cap.",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "⭕"
+    },
+    {
+     "word": "nahi",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME",
+     "SUB",
+     "COUNT"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "Math",
+      "1"
+     ],
+     [
+      "Rahul",
+      "Phy",
+      "0"
+     ],
+     [
+      "Priya",
+      "Math",
+      "0"
+     ],
+     [
+      "Priya",
+      "Phy",
+      "1"
+     ]
+    ],
+    "highlight": [
+     1,
+     2
+    ]
+   },
+   "cap": "Final result mein har student ke saare subjects dikh rahe hain. Reporting queries mein ye pattern hamesha super hit rehta hai, sach mein!",
+   "say": "Final result mein har student ke saare subjects dikh rahe hain. Reporting queries mein ye pattern hamesha super hit rehta hai, sach mein!",
+   "cues": [
+    {
+     "word": "result",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hit",
+     "do": "flash"
+    },
+    {
+     "word": "subjects",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "INNER JOIN",
+     "at": "Normal",
+     "points": [
+      {
+       "text": "Skips missing",
+       "at": "gayab"
+      }
+     ]
+    },
+    "right": {
+     "label": "CROSS + LEFT",
+     "at": "CROSS",
+     "points": [
+      {
+       "text": "Shows all 0s",
+       "at": "zeros"
+      }
+     ]
+    }
+   },
+   "cap": "Normal JOIN mat lagana, warna missing subjects report se gayab ho jayenge. Hamesha CROSS JOIN use karo.",
+   "say": "Normal JOIN mat lagana, warna missing subjects report se gayab ho jayenge. Hamesha CROSS JOIN use karo.",
+   "cues": [
+    {
+     "word": "gayab",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "warna",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "JOIN",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Cheat **Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Combo = CROSS JOIN",
+      "at": "Combo"
+     },
+     {
+      "text": "Missing = LEFT JOIN",
+      "at": "missing"
+     },
+     {
+      "text": "COUNT(col) for 0s",
+      "at": "zero"
+     }
+    ]
+   },
+   "cap": "Combo ke liye CROSS JOIN aur missing counts ke liye LEFT JOIN best hai. Report ekdum set hai!",
+   "say": "Combo ke liye CROSS JOIN aur missing counts ke liye LEFT JOIN best hai. Report ekdum set hai!",
+   "cues": [
+    {
+     "word": "best",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "set",
+     "do": "kinetic",
+     "target": "SORTED ✨"
+    },
+    {
+     "word": "JOIN",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Har student + Har subject = CROSS JOIN 🎯\n\n✅ Har combo ke liye CROSS JOIN use karo\n✅ Missing data ke liye LEFT JOIN best hai\n✅ COUNT(column) NULL ko skip karke 0 deta hai\n✅ Reporting queries ka Master Pattern!\n\n💬 Comment karo: CROSS JOIN mein kitne rows aayenge agar 5 students aur 3 subjects hon?\n\nSQL Series · Part 169\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.3
+  ],
+  [
+   3.3,
+   10.58
+  ],
+  [
+   10.58,
+   17.77
+  ],
+  [
+   17.77,
+   25.75
+  ],
+  [
+   25.75,
+   32.27
+  ],
+  [
+   32.27,
+   36.43
+  ],
+  [
+   36.43,
+   42.24
+  ]
+ ],
+ "voice": "gemini"
+}

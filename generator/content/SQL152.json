@@ -1,0 +1,165 @@
+{
+ "id": "SQL152",
+ "part": 152,
+ "module": "Interview Prep",
+ "topic": "2nd Highest per Dept",
+ "revisit_of": null,
+ "next": "Primary vs Foreign Key",
+ "hook": "Har dept ka [[2nd]] ameer banda dhoondo!",
+ "cover_sticker": "🥈",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]] kya hai?",
+   "sticker": "🤔",
+   "points": [
+    "Har department se 2nd highest salary chahiye",
+    "Simple funda: Team wise ranking karo 📊",
+    "Ties handle karna zaroori hai bhai 🤝"
+   ],
+   "note": "Bole toh: Har class se 2nd topper dhoondna",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Employees]]",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "DEPT",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "IT",
+     "90000"
+    ],
+    [
+     "Sana",
+     "IT",
+     "85000"
+    ],
+    [
+     "Aman",
+     "IT",
+     "85000"
+    ],
+    [
+     "Amit",
+     "HR",
+     "60000"
+    ]
+   ],
+   "note": "IT mein tie hai (85k), HR mein sirf ek banda hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Yeh raha [[Query]]",
+   "sticker": "💻",
+   "file": "runner_up.sql",
+   "code": "WITH Ranked AS (\n  SELECT name, dept, salary,\n  DENSE_RANK() OVER(\n    PARTITION BY dept\n    ORDER BY salary DESC\n  ) as rnk\n  FROM employees\n)\nSELECT name, dept, salary\nFROM Ranked\nWHERE rnk = 2;",
+   "note": "Subquery ya CTE use karke hi rnk filter hoga",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "PARTITION: IT aur HR ke alag bundles banaye 📦",
+    "ORDER BY DESC: Bade se chhota rank diya",
+    "DENSE_RANK: IT ke 85k ties ko same rank 2",
+    "WHERE rnk=2: Humein runner-up mil gaye 🥈"
+   ],
+   "note": "IT ke 90k ko rank 1 mila, 85k ko rank 2",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Query ka [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "NAME",
+    "DEPT",
+    "SALARY",
+    "RNK"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "IT",
+     "90000",
+     "1"
+    ],
+    [
+     "Sana",
+     "IT",
+     "85000",
+     "2"
+    ],
+    [
+     "Aman",
+     "IT",
+     "85000",
+     "2"
+    ],
+    [
+     "Amit",
+     "HR",
+     "60000",
+     "1"
+    ]
+   ],
+   "note": "IT ke 85k wale dono ko rank 2 mila 🥈",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "NAME",
+    "DEPT",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "Sana",
+     "IT",
+     "85000"
+    ],
+    [
+     "Aman",
+     "IT",
+     "85000"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "IT se 2 log select hue kyunki dono 2nd rank pe hain",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "ROW_NUMBER() use karna ties ke waqt",
+   "right": "DENSE_RANK() use karna",
+   "why": "HR mein agar top pe 2 log ho, ROW_NUMBER agle ko rank 3 dega ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "DENSE_RANK() ties ke liye best hai",
+    "PARTITION BY se groups split karo",
+    "ORDER BY DESC se highest salary 1st",
+    "WHERE rnk = 2 se runner-up nikalenge"
+   ]
+  }
+ ],
+ "caption": "Har dept ka [[2nd]] ameer banda dhoondo! 💸\n\nIs post mein:\n✅ 2nd highest salary per dept query\n✅ DENSE_RANK() ka real magic\n✅ Ties handle karne ka logic\n✅ Dry run with sample table\n✅ Interview tips for ranking queries\n\nSQL Series · Part 152\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #2ndhighestsalary #learnsql #sqlinhindi #dataanalytics #sqlqueries #mysql #postgresql #windowfunctions #denserank #interviewprep #coding #the30secdev #sqlforbeginners #dataengineer #sqlquery #sqltricks #dbms #backend #datascience #dataanalyst #programming #techindia #sqlserver #database #query #sqlquestions #sqlchallenge #sqlpro",
+ "interview": true,
+ "qtype": "query"
+}

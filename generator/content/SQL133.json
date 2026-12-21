@@ -1,0 +1,142 @@
+{
+ "id": "SQL133",
+ "part": 133,
+ "module": "Interview Prep",
+ "topic": "Cancelation Rate",
+ "next": "Clustered Index",
+ "hook": "Ola/Uber Interview [[Query]]? Rate nikalo!",
+ "cover_sticker": "🚕",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Problem [[Statement]]",
+   "sticker": "🤔",
+   "points": [
+    "Har din ki **Cancelation Rate** nikalni hai",
+    "Sirf **unbanned users** ki trips count karo",
+    "Rate = (Cancelled trips / Total trips) 📊",
+    "Client aur Driver dono **unbanned** hone chahiye"
+   ],
+   "note": "Bhai, ye Uber/LeetCode Hard ka classic question hai! 🏆",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "c_id",
+    "d_id",
+    "status",
+    "day"
+   ],
+   "rows": [
+    [
+     "1",
+     "10",
+     "1",
+     "cancelled",
+     "Oct-01"
+    ],
+    [
+     "2",
+     "10",
+     "1",
+     "completed",
+     "Oct-01"
+    ],
+    [
+     "3",
+     "11",
+     "1",
+     "completed",
+     "Oct-01"
+    ],
+    [
+     "4",
+     "12",
+     "1",
+     "completed",
+     "Oct-02"
+    ]
+   ],
+   "note": "Assume: User 11 banned hai, baaki sab 'No'. 🚫",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]]",
+   "sticker": "💻",
+   "file": "cancel_rate.sql",
+   "code": "SELECT day, ROUND(SUM(CASE\nWHEN status != 'completed'\nTHEN 1 ELSE 0 END)/COUNT(*), 2)\nAS rate FROM Trips t\nJOIN Users c ON t.c_id = c.u_id\nJOIN Users d ON t.d_id = d.u_id\nWHERE c.banned = 'No'\nAND d.banned = 'No'\nGROUP BY day;",
+   "note": "SUM(CASE...) se humne counter banaya hai. 🛠️",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "[[SUM]] aur CASE logic",
+   "sticker": "🧮",
+   "points": [
+    "**status != 'completed'** matlab cancel hui trip",
+    "CASE use karke cancel ko **1** aur comp ko **0** diya",
+    "**SUM** karne se total cancelled mil gaye 📈",
+    "**COUNT(*)** ne saari valid trips bata di"
+   ],
+   "note": "Math: Cancelled / Total = Rate. Simple funda! ✨",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[JOIN]] aur Filter",
+   "sticker": "🔗",
+   "points": [
+    "**Trips** ko **Users** se do baar joda (c_id, d_id)",
+    "**WHERE** mein dono ka banned status check kiya 🛡️",
+    "Agar client ya driver banned hai, row gayab!",
+    "**GROUP BY** day se har din ka rate alag niklega"
+   ],
+   "note": "Banned users ka data business metrics bigad sakta hai. 📉",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "DAY",
+    "RATE"
+   ],
+   "rows": [
+    [
+     "Oct-01",
+     "0.50"
+    ],
+    [
+     "Oct-02",
+     "0.00"
+    ]
+   ],
+   "note": "Oct-01: 2 trips (1 cancelled). Oct-02: 1 trip (0 cancelled).",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "mistake",
+   "wrong": "COUNT(status != 'completed') / COUNT(*)",
+   "right": "SUM(CASE WHEN status != 'completed' THEN 1 ELSE 0 END)",
+   "why": "COUNT() non-null values ginta hai, condition check ke liye SUM(CASE) ya status based filtering chahiye! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Rate = **Cancelled / Total** trips",
+    "**Banned users** ko JOIN + WHERE se hatao",
+    "**SUM(CASE)** count karne ka mast shortcut hai",
+    "**ROUND(..., 2)** decimal fix karne ke liye"
+   ]
+  }
+ ],
+ "caption": "Ola/Uber Interview Query? Rate nikalo! 🚕\n\nIs post mein:\n✅ Cancelation Rate logic\n✅ Banned users ko hatana\n✅ SUM(CASE) ka magic\n✅ Group by date logic\n✅ Full Interview Query\n\nSQL Series · Part 133\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #uberinterview #sqlquery #learnsql #dataanalyst #businessanalyst #mysql #postgresql #codinginterview #queries #database #techhindi #sqlcourse #dataanalytics #datascience #problemsolving #programming #interviewprep #sqlforbeginners #uber #ola #cancellationrate #sqltips #backend #dbms #sqlchallenge #the30secdev #hindi #developer",
+ "revisit_of": null,
+ "interview": true
+}

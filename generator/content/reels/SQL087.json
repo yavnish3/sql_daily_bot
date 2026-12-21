@@ -1,0 +1,324 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use STORYTIME to show how Rahul accidentally leaves a security hole and how a hacker exploits it. We will use a 'query' walkthrough to show the vulnerable code and a 'demo' to show the data breach step-by-step.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query galat rows de rahi thi, phir SQL Injection ka scene seekha.",
+   "say": "Meri query galat rows de rahi thi, phir SQL Injection ka scene seekha.",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "phir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "SQL **Injection**",
+   "visual": {
+    "type": "define",
+    "term": "SQL Injection",
+    "meaning": "Input mein malicious SQL ghusa ke DB ko bewakoof banana aur data churana",
+    "at": "SQL",
+    "meaning_at": "bewakoof"
+   },
+   "cap": "Rahul login page bana raha tha, par query mein hole chod diya. SQL Injection matlab input mein malicious code daal kar DB ko bewakoof banana. Literally lock todne ke bajaye liquid se keyhole kholna, no cap!",
+   "say": "Rahul login page bana raha tha, par query mein hole chod diya. SQL Injection matlab input mein malicious code daal kar DB ko bewakoof banana. Literally lock todne ke bajaye liquid se keyhole kholna, no cap!",
+   "cues": [
+    {
+     "word": "hole",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bewakoof",
+     "do": "emoji",
+     "target": "🤡"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Vulnerable **Query**",
+   "visual": {
+    "type": "query",
+    "file": "unsafe.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM users",
+      "at": "SELECT",
+      "explain": "Users table se pura data uthao"
+     },
+     {
+      "code": "WHERE user = '\" + input_user + \"'",
+      "at": "input_user",
+      "explain": "User input ko query mein jodo"
+     },
+     {
+      "code": "AND pass = '\" + input_pass + \"';",
+      "at": "input_pass",
+      "explain": "Password bhi string concat se lagao"
+     }
+    ],
+    "output": "ID: 1, 2 | user: admin, amit",
+    "output_at": "concat"
+   },
+   "cap": "Ye vulnerable query dekho. Variables ko direct string mein concatenate karna galti hai, kyunki query input ko normal data nahi, executable code samajh leti hai. Full on risk, bro!",
+   "say": "Ye vulnerable query dekho. Variables ko direct string mein concatenate karna galti hai, kyunki query input ko normal data nahi, executable code samajh leti hai. Full on risk, bro!",
+   "cues": [
+    {
+     "word": "galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "risk",
+     "do": "kinetic",
+     "target": "DANGER 🧨"
+    },
+    {
+     "word": "concatenate",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "The **Hack** Logic",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "ID",
+     "USER",
+     "PASS"
+    ],
+    "rows": [
+     [
+      "1",
+      "admin",
+      "admin@123"
+     ],
+     [
+      "2",
+      "amit",
+      "amit#pass"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "WHERE user='' OR '1'='1'",
+      "note": "Login bypass! '1'='1' is TRUE",
+      "at": "TRUE"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "return"
+     }
+    ]
+   },
+   "cap": "Hacker ne dala: ' OR '1'='1. Query ban gayi WHERE user is empty OR '1'='1'. Ye logic hamesha TRUE hota hai, toh DB ne bina password ke saara data return kar diya. Full on bypass!",
+   "say": "Hacker ne dala: ' OR '1'='1. Query ban gayi WHERE user is empty OR '1'='1'. Ye logic hamesha TRUE hota hai, toh DB ne bina password ke saara data return kar diya. Full on bypass!",
+   "cues": [
+    {
+     "word": "TRUE",
+     "do": "flash"
+    },
+    {
+     "word": "return",
+     "do": "emoji",
+     "target": "🔓"
+    },
+    {
+     "word": "bypass",
+     "do": "kinetic",
+     "target": "HACKED 💀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Safe **Prepared**",
+   "visual": {
+    "type": "code",
+    "file": "safe.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM users",
+      "at": "SELECT"
+     },
+     {
+      "code": "WHERE user = ?",
+      "at": "user"
+     },
+     {
+      "code": "AND pass = ?;",
+      "at": "pass"
+     }
+    ],
+    "output": "? placeholders are data",
+    "output_at": "placeholders"
+   },
+   "cap": "Solution hai Prepared Statements. Variables ki jagah placeholders use karo. DB input ko sirf data maanta hai, code nahi. Hacker kuch bhi daale, logic change nahi hoga, ekdum chill scene 🛡️.",
+   "say": "Solution hai Prepared Statements. Variables ki jagah placeholders use karo. DB input ko sirf data maanta hai, code nahi. Hacker kuch bhi daale, logic change nahi hoga, ekdum chill scene 🛡️.",
+   "cues": [
+    {
+     "word": "placeholders",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "data",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't **Concat**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galti ❌",
+     "at": "concatenate",
+     "points": [
+      {
+       "text": "String Concat",
+       "at": "concatenate"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "placeholders",
+     "points": [
+      {
+       "text": "Prepared Stmt",
+       "at": "placeholders"
+      }
+     ]
+    }
+   },
+   "cap": "Query string concatenate mat karo, hacker logic badal dega. Hamesha Prepared Statements aur placeholders use karo, sach mein yahi safe hai.",
+   "say": "Query string concatenate mat karo, hacker logic badal dega. Hamesha Prepared Statements aur placeholders use karo, sach mein yahi safe hai.",
+   "cues": [
+    {
+     "word": "badal",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "safe",
+     "do": "emoji",
+     "target": "🛡️"
+    },
+    {
+     "word": "logic",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Safe **Coding**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SQL Injection = Hacking",
+      "at": "hacking"
+     },
+     {
+      "text": "No String Concat",
+      "at": "avoid"
+     },
+     {
+      "text": "Use Prepared Statements",
+      "at": "Statements"
+     }
+    ]
+   },
+   "cap": "SQL Injection hacking hai, concatenation avoid karo, aur Prepared Statements use karo. DB safe, developer life chill!",
+   "say": "SQL Injection hacking hai, concatenation avoid karo, aur Prepared Statements use karo. DB safe, developer life chill!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "SORTED ✌️"
+    },
+    {
+     "word": "avoid",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karo.",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Meri query galat rows de rahi thi, phir SQL Injection ka scene seekha. 🔓\n\nSQL Injection se bachna hai toh ye baatein yaad rakho:\n✅ SQL Injection = Hacking via input fields\n✅ ' OR '1'='1' logic ko bypass karta hai\n✅ Never use string concatenation for queries\n✅ Always use Prepared Statements 🛡️\n\nSQL Series · Part 87\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #hacking #cybersecurity #backend #programming #coding #sqlqueries #sqlinjection #websecurity #developer #techindia #hindi #hinglish #softwareengineer #datasecurity #infosecurity #codinglife #fullstack #mysql #postgresql #interviewtips #learntocode #backenddeveloper #dbms #dataprivacy #securitytips #devcommunity #the30secdev #cs",
+ "beat_times": [
+  [
+   0.0,
+   4.36
+  ],
+  [
+   4.36,
+   16.79
+  ],
+  [
+   16.79,
+   27.64
+  ],
+  [
+   27.64,
+   39.32
+  ],
+  [
+   39.32,
+   51.33
+  ],
+  [
+   51.33,
+   56.9
+  ],
+  [
+   56.9,
+   63.63
+  ]
+ ],
+ "voice": "gemini"
+}

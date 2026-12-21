@@ -1,0 +1,128 @@
+{
+ "id": "SQL112",
+ "part": 112,
+ "module": "Database Design",
+ "topic": "ON DELETE CASCADE",
+ "next": "Odd / Even Rows",
+ "hook": "Parent udaaya, child [[gayab]]? CASCADE!",
+ "cover_sticker": "🌊",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[CASCADE]] kya hai?",
+   "sticker": "🔗",
+   "points": [
+    "Parent row delete toh **child auto-delete**",
+    "FK constraint ka ek **special rule**",
+    "Data cleanup ka **automatic** tarika"
+   ],
+   "note": "Jaise Instagram account delete kiya toh posts khud gayab 💨",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Table mein [[kaise]] likhein?",
+   "sticker": "🛠️",
+   "file": "cascade_setup.sql",
+   "code": "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  uid INT,\n  FOREIGN KEY (uid)\n  REFERENCES users(id)\n  ON DELETE CASCADE\n);",
+   "note": "REFERENCES ke baad rule likhna zaroori hai ✍️",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Delete se [[pehle]] data",
+   "sticker": "📋",
+   "columns": [
+    "OID",
+    "UID (FK)",
+    "ITEM"
+   ],
+   "rows": [
+    [
+     "101",
+     "1",
+     "Chai"
+    ],
+    [
+     "102",
+     "1",
+     "Samosa"
+    ],
+    [
+     "103",
+     "2",
+     "Coffee"
+    ]
+   ],
+   "note": "Yahan UID 1 (Raj) ke do orders hain ☕",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Chalo [[delete]] karein",
+   "sticker": "🗑️",
+   "file": "delete_user.sql",
+   "code": "-- Sirf Parent se delete kiya\nDELETE FROM users \nWHERE id = 1;",
+   "note": "Humne orders table ko touch bhi nahi kiya! 😲",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Delete ke [[baad]] magic",
+   "sticker": "✨",
+   "columns": [
+    "OID",
+    "UID (FK)",
+    "ITEM"
+   ],
+   "rows": [
+    [
+     "103",
+     "2",
+     "Coffee"
+    ]
+   ],
+   "note": "UID 1 ke saare orders apne aap saaf ho gaye! 🧹",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "[[RESTRICT]] vs CASCADE",
+   "left": {
+    "label": "RESTRICT 🚫",
+    "points": [
+     "Delete block karta",
+     "Error throw karega",
+     "Manual cleaning"
+    ]
+   },
+   "right": {
+    "label": "CASCADE 🌊",
+    "points": [
+     "Delete hone deta",
+     "Auto-clean child",
+     "Tension free"
+    ]
+   },
+   "note": "Default rule aksar NO ACTION ya RESTRICT hota hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Application code mein loop chala kar child rows delete karna",
+   "right": "ON DELETE CASCADE use karke DB ko automatic handle karne dena",
+   "why": "CASCADE fast hai aur data consistency ki guarantee deta hai 🛡️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "CASCADE = **Auto cleanup** rule",
+    "Parent gone → **Child gone**",
+    "FK definition mein likha jata hai",
+    "Data **orphans** hone se bachata hai"
+   ]
+  }
+ ],
+ "caption": "Parent udaaya, child gayab? CASCADE magic! 🌊\n\nIs post mein:\n✅ ON DELETE CASCADE kya hai\n✅ Table setup syntax\n✅ Before vs After delete result\n✅ RESTRICT vs CASCADE ka farq\n\nSQL Series · Part 112\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #ondeletecascade #database #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlqueries #backend #mysql #postgresql #dbms #datadesign #sqlforbeginners #programming #techhindi #sqlinterview #dataengineering #sqltips #codinglife #softwaredevelopment #fullstack #datacleaning #foreignkey #dataintegrity #sqltricks #databasesystems #developer #the30secdev"
+}

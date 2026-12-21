@@ -1,0 +1,152 @@
+{
+ "id": "SQL100",
+ "part": 100,
+ "module": "Sorting & Limit",
+ "topic": "ORDER BY 2 Columns",
+ "next": "Dept Count with 0",
+ "revisit_of": null,
+ "hook": "[[Multiple]] columns sorting seekho",
+ "cover_sticker": "🔢",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Double]] Sorting Kyun?",
+   "sticker": "🤔",
+   "points": [
+    "Jab ek column mein **tie** ho jaye",
+    "Doosra column tie-breaker banta hai",
+    "Reports ko **clean** aur precise rakhta hai"
+   ],
+   "note": "Bole toh: Cricket table mein Points same toh NRR dekhte hain 🏏",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Sales]] Data",
+   "sticker": "📋",
+   "columns": [
+    "item",
+    "city",
+    "qty"
+   ],
+   "rows": [
+    [
+     "Chai",
+     "Delhi",
+     "50"
+    ],
+    [
+     "Chai",
+     "Mumbai",
+     "80"
+    ],
+    [
+     "Coffee",
+     "Delhi",
+     "30"
+    ],
+    [
+     "Coffee",
+     "Mumbai",
+     "40"
+    ]
+   ],
+   "note": "Abhi data kisi **fixed order** mein nahi hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Double [[ORDER BY]] Query",
+   "sticker": "💻",
+   "file": "multi_sort.sql",
+   "code": "SELECT * FROM sales\nORDER BY \n  item ASC,\n  qty DESC;",
+   "note": "Item A-Z hoga, phir Qty high to low 📉",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Sorted [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "item",
+    "city",
+    "qty"
+   ],
+   "rows": [
+    [
+     "Chai",
+     "Mumbai",
+     "80"
+    ],
+    [
+     "Chai",
+     "Delhi",
+     "50"
+    ],
+    [
+     "Coffee",
+     "Mumbai",
+     "40"
+    ],
+    [
+     "Coffee",
+     "Delhi",
+     "30"
+    ]
+   ],
+   "note": "Chai ke groups mein **80** pehle aaya (DESC) 🧐",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**ORDER BY item**: Pehle isse sort karo",
+    "**qty DESC**: Tie pe ye logic lagao",
+    "**Comma**: Multiple columns ko jodo"
+   ],
+   "note": "SQL hamesha **left to right** priority deta hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "Single vs [[Multi]] Sort",
+   "left": {
+    "label": "Single ☝️",
+    "points": [
+     "Sirf ek logic",
+     "Ties random rehte",
+     "Simple reports"
+    ]
+   },
+   "right": {
+    "label": "Multi ✌️",
+    "points": [
+     "Tiered sorting",
+     "Predictable output",
+     "Professional report"
+    ]
+   },
+   "note": "Business analytics mein multi-sort hamesha use hota hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "ORDER BY item, qty DESC -- Sochna dono DESC honge",
+   "right": "ORDER BY item DESC, qty DESC",
+   "why": "Har column ka **direction** alag se likhna padta hai, nahi toh default ASC hoga ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Col 1 tie hone pe Col 2 chalta hai",
+    "Columns ko **comma** se alag karein",
+    "Mix **ASC/DESC** allowed hai",
+    "Result hamesha consistent rehta hai"
+   ]
+  }
+ ],
+ "caption": "Multiple columns sorting seekho! 🔢\n\nEk column se sorting toh sab karte hain, par tie-breaking ke liye multiple columns zaroori hain.\n\nIs post mein:\n✅ Multiple ORDER BY kyun chahiye\n✅ Tie-breaking logic explained\n✅ Item ASC aur Qty DESC ka combo\n✅ Query breakdown step-by-step\n✅ Common sorting mistake\n\nSQL Series · Part 100/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlorderby #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlqueries #database #dbms #backend #webdevelopment #techhindi #codingmemes #datavisualization #sqlinterview #interviewtips #softwareengineer #dataskills #bigdata #analytics #developer #codinglife #30secdev #sqlcourse",
+ "reel_tries": 1
+}

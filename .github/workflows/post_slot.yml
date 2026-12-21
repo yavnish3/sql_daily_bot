@@ -1,0 +1,54 @@
+name: Post slot
+
+# One short run per posting slot (IST 08:00 quick, 13:00 full + carousel, 18:00 quick, 21:30 full + carousel).
+# Started by cron-job.org at the slot time; the schedule below is only a late backup. No sleeping, no self-restart:
+# test_in_up was blocked by GitHub (ToS) on 2026-12-21 for its self-restarting loops.
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "auto = the current slot; quick / reel = post that kind now"
+        required: false
+        default: "auto"
+  schedule:
+    - cron: "45 2,7,12 * * *"   # IST 08:15, 13:15, 18:15 (backup; a done slot is skipped)
+    - cron: "15 16 * * *"       # IST 21:45
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r scheduler/requirements.txt
+      - name: Post this slot (reel or quick reel, then its carousel)
+        working-directory: scheduler
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: |
+          kind="${{ inputs.kind || 'auto' }}"; [ "$kind" = auto ] && kind=""
+          python -u post_slot.py $kind
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scheduler/posted.csv scheduler/posted_posts.csv scheduler/posted_quick.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Posted"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

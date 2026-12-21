@@ -1,0 +1,407 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the INTERVIEWER ASKS format because this query is a classic logic trap. The visual 'demo' will show the table morphing into groups to make the HAVING clause logic crystal clear.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Sirf un students ke naam do jo saare subjects mein pass hain 📉",
+   "say": "Interviewer ne poocha: Sirf un students ke naam do jo saare subjects mein pass hain 📉",
+   "cues": [
+    {
+     "word": "students",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "subjects",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Statement**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME",
+     "SUB",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "Maths",
+      "80"
+     ],
+     [
+      "Rahul",
+      "Sci",
+      "75"
+     ],
+     [
+      "Priya",
+      "Maths",
+      "90"
+     ],
+     [
+      "Priya",
+      "Sci",
+      "35"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "marks",
+     "Priya",
+     "fail"
+    ]
+   },
+   "cap": "Dekho bro, marks table mein Rahul aur Priya hain. Priya Maths topper hai par Science mein fail, toh use overall fail maanna hai. Rahul dono subjects mein solid pass hai. Humein Rahul ka naam nikaalna hai, literal tension scene hai!",
+   "say": "Dekho bro, marks table mein Rahul aur Priya hain. Priya Maths topper hai par Science mein fail, toh use overall fail maanna hai. Rahul dono subjects mein solid pass hai. Humein Rahul ka naam nikaalna hai, literal tension scene hai!",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Priya",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "literal",
+     "do": "kinetic",
+     "target": "HARD LOGIC"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "pass_all.sql",
+    "lines": [
+     {
+      "code": "SELECT name",
+      "at": "Pehle",
+      "explain": "Student ka naam final output ke liye"
+     },
+     {
+      "code": "FROM student_marks",
+      "at": "table",
+      "explain": "Source data jahan sabke marks hain"
+     },
+     {
+      "code": "GROUP BY name",
+      "at": "bundle",
+      "explain": "Har student ke marks ek saath laao"
+     },
+     {
+      "code": "HAVING MIN(marks) >= 40;",
+      "at": "magic",
+      "explain": "Minimum score 40 hai toh sab pass"
+     }
+    ],
+    "output": "name: Rahul",
+    "output_at": "results"
+   },
+   "cap": "Pehle name select karo marks table se, phir GROUP BY name lagao taaki har student ka group ban jaye. Ab magic clause: HAVING MIN marks greater than forty. Ye check karega ki group ka sabse chota score pass hai ya nahi, results dekho!",
+   "say": "Pehle name select karo marks table se, phir GROUP BY name lagao taaki har student ka group ban jaye. Ab magic clause: HAVING MIN marks greater than forty. Ye check karega ki group ka sabse chota score pass hai ya nahi, results dekho!",
+   "cues": [
+    {
+     "word": "magic",
+     "do": "flash"
+    },
+    {
+     "word": "forty",
+     "do": "kinetic",
+     "target": "MIN >= 40"
+    },
+    {
+     "word": "lagao",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "marks",
+    "columns": [
+     "NAME",
+     "SUB",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "Maths",
+      "80"
+     ],
+     [
+      "Rahul",
+      "Sci",
+      "75"
+     ],
+     [
+      "Priya",
+      "Maths",
+      "90"
+     ],
+     [
+      "Priya",
+      "Sci",
+      "35"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "GROUP BY name",
+      "note": "Rahul ka bundle",
+      "at": "bundle"
+     },
+     {
+      "op": "add_col",
+      "name": "min_m",
+      "values": [
+       75,
+       75,
+       35,
+       35
+      ],
+      "sql": "MIN(marks)",
+      "note": "Lowest score per group",
+      "at": "score"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "se"
+     }
+    ]
+   },
+   "cap": "Background mein scene kya hai? GROUP BY Rahul ke records bundle karta hai. Phir MIN function se uska lowest score uthati hoon jo seventy-five hai. Since seventy-five forty se bada hai, Rahul list mein rahega, no cap!",
+   "say": "Background mein scene kya hai? GROUP BY Rahul ke records bundle karta hai. Phir MIN function se uska lowest score uthati hoon jo seventy-five hai. Since seventy-five forty se bada hai, Rahul list mein rahega, no cap!",
+   "cues": [
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "karta",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Logic **Check**",
+   "visual": {
+    "type": "demo",
+    "name": "marks",
+    "columns": [
+     "NAME",
+     "MIN_M"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "75"
+     ],
+     [
+      "Priya",
+      "35"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "HAVING MIN(marks) >= 40",
+      "note": "Priya (35) drops out",
+      "at": "nikaal"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "logic!"
+     }
+    ]
+   },
+   "cap": "Ab Priya ka group dekho. Uska Maths mein ninety hai, but Science mein thirty-five. SQL uska MIN check karega jo thirty-five hai. Kyunki thirty-five forty se kam hai, HAVING clause Priya ko output se nikaal dega. Full on filtration logic!",
+   "say": "Ab Priya ka group dekho. Uska Maths mein ninety hai, but Science mein thirty-five. SQL uska MIN check karega jo thirty-five hai. Kyunki thirty-five forty se kam hai, HAVING clause Priya ko output se nikaal dega. Full on filtration logic!",
+   "cues": [
+    {
+     "word": "nikaal",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Full",
+     "do": "kinetic",
+     "target": "FILTERED"
+    },
+    {
+     "word": "Science",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't do **This**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "WHERE ❌",
+     "at": "WHERE",
+     "points": [
+      {
+       "text": "Filters rows",
+       "at": "individual"
+      },
+      {
+       "text": "Priya (90) passes",
+       "at": "Priya"
+      }
+     ]
+    },
+    "right": {
+     "label": "HAVING ✅",
+     "at": "HAVING",
+     "points": [
+      {
+       "text": "Filters groups",
+       "at": "aggregation"
+      },
+      {
+       "text": "Whole student out",
+       "at": "evaluate"
+      }
+     ]
+    }
+   },
+   "cap": "WHERE marks >= 40 mat bol dena, varna Priya ki Maths wali row select ho jayegi! WHERE individual rows dekhta hai, par humein poora student evaluate karna hai. HAVING aggregation ke baad filter karta hai, sach mein ye dhyan dena.",
+   "say": "WHERE marks >= 40 mat bol dena, varna Priya ki Maths wali row select ho jayegi! WHERE individual rows dekhta hai, par humein poora student evaluate karna hai. HAVING aggregation ke baad filter karta hai, sach mein ye dhyan dena.",
+   "cues": [
+    {
+     "word": "WHERE",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "emoji",
+     "target": "⚠️"
+    },
+    {
+     "word": "jayegi!",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Cheat **Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GROUP BY for bundling",
+      "at": "bundle"
+     },
+     {
+      "text": "MIN >= 40 means All Pass",
+      "at": "lowest"
+     },
+     {
+      "text": "HAVING filters aggregates",
+      "at": "effective"
+     }
+    ]
+   },
+   "cap": "Students ko bundle karo aur HAVING MIN se check karo ki unka lowest score pass hai. Query ekdum chill aur effective hai!",
+   "say": "Students ko bundle karo aur HAVING MIN se check karo ki unka lowest score pass hai. Query ekdum chill aur effective hai!",
+   "cues": [
+    {
+     "word": "effective",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "YOU GOT THIS"
+    },
+    {
+     "word": "check",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Ek bhi subject mein fail toh result fail! 📉\n\nInterviewer ko impress karne ke liye ye logic samjhao:\n✅ GROUP BY se student-wise group banao\n✅ MIN(marks) se lowest score dhoondo\n✅ HAVING MIN >= 40 se fail log bahar\n✅ Logic: Lowest pass = Everyone pass!\n\nSQL Series · Part 118\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #interviewtips #coding #programming #backend #engineering #datastructures #sqlquery #passallsubjects #dbms #mysql #postgresql #techshorts #hinglish #sqlforbeginners #developer #womenintech #datanalysis #logic #techtips #sqltricks #placementpreparation #interviewquestions #careeradvice #computerscience #codingbootcamp #learntocode #sqlserver #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.98
+  ],
+  [
+   3.98,
+   15.03
+  ],
+  [
+   15.03,
+   27.46
+  ],
+  [
+   27.46,
+   37.72
+  ],
+  [
+   37.72,
+   49.12
+  ],
+  [
+   49.12,
+   60.77
+  ],
+  [
+   60.77,
+   66.51
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,141 @@
+{
+ "id": "SQL113",
+ "part": 113,
+ "module": "Interview Prep",
+ "topic": "Odd / Even Rows",
+ "next": "ROUND, CEIL, FLOOR",
+ "hook": "Odd ya even rows? [[Interview]] ka favorite sawaal",
+ "cover_sticker": "🔢",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Odd-Even Rows nikalna [[hai]]?",
+   "sticker": "🎯",
+   "points": [
+    "Row number ko **2 se divide** karo",
+    "Remainder **0** hai toh Even",
+    "Remainder **1** hai toh Odd"
+   ],
+   "note": "Bole toh: Cinema hall mein **odd/even seat** chhaanna 🎟️",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample table: [[users]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aarav"
+    ],
+    [
+     "2",
+     "Priya"
+    ],
+    [
+     "3",
+     "Kabir"
+    ],
+    [
+     "4",
+     "Neha"
+    ]
+   ],
+   "note": "Humein sirf **odd rows** (1, 3) ya **even rows** (2, 4) chahiye.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli SQL [[Query]]",
+   "sticker": "💻",
+   "file": "odd_rows.sql",
+   "code": "WITH cte AS (\n  SELECT *, \n    ROW_NUMBER() OVER \n    (ORDER BY id) AS rn\n  FROM users\n)\nSELECT id, name\nFROM cte\nWHERE rn % 2 = 1;",
+   "note": "Even rows ke liye **rn % 2 = 0** likho bhai! ✨",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Clause-by-Clause [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**ROW_NUMBER**: har row ko ginte jao",
+    "**CTE**: temporary table mein rakho",
+    "**WHERE rn % 2 = 1**: sirf odd rows chuno"
+   ],
+   "note": "Modulo operator **(%)** remainder deta hai math ki tarah 🧮",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Query ka [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aarav"
+    ],
+    [
+     "3",
+     "Kabir"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "Sirf **odd position** wali rows bachi hain! 🎉",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "MOD vs [[Modulo (%)]]",
+   "left": {
+    "label": "Modulo (%) ⚡",
+    "points": [
+     "MySQL, Postgres",
+     "Chhota syntax",
+     "Fast & clean"
+    ]
+   },
+   "right": {
+    "label": "MOD() 🛠️",
+    "points": [
+     "SQL Server, Oracle",
+     "Function call",
+     "Standard SQL"
+    ]
+   },
+   "note": "Database ke hisaab se **%** ya **MOD(rn, 2)** use karo.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Bina ORDER BY ke ROW_NUMBER lagana",
+   "right": "Hamesha **ORDER BY** do",
+   "why": "ORDER BY nahi doge toh rows **random order** mein number hongi 🛑",
+   "wrong_is_code": false,
+   "right_is_code": false
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**ROW_NUMBER()** se numbering karo",
+    "**CTE** ya subquery mein daalo",
+    "**rn % 2 = 1** se odd nikalo",
+    "**rn % 2 = 0** se even nikalo"
+   ]
+  }
+ ],
+ "caption": "Odd ya even rows nikalna? Interview ka favorite sawaal 🔢\n\nIs post mein:\n✅ Row numbering with ROW_NUMBER()\n✅ Modulo operator (%) ka use\n✅ Odd rows ki SQL query\n✅ Common mistake se bacho\n\nSQL Series · Part 113\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinhindi #learnsql #sqlinterview #dataanalyst #coding #datascience #sqlqueries #database #techhindi #programming #techreels #softwareengineer #sqldeveloper #query #interviewprep #mysql #postgresql #analytics #data #code #learning #dev #engineer #techlife #computerscience #backend #webdev #tech #learningeveryday",
+ "interview": true,
+ "revisit_of": null,
+ "reel_tries": 2
+}

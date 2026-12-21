@@ -1,0 +1,387 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a cafe sales story with Rahul and Priya to explain double sorting. A 'demo' visual will show rows shifting to illustrate the tie-breaker logic between two columns, which is the most visual way to understand multiple ORDER BY clauses.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Ek table ko do alag columns se sort kaise karoge? 🤯",
+   "say": "Interviewer ne poocha: Ek table ko do alag columns se sort kaise karoge? 🤯",
+   "cues": [
+    {
+     "word": "table",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "columns",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Sales** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "item",
+     "city",
+     "qty"
+    ],
+    "rows": [
+     [
+      "Chai",
+      "Delhi",
+      "50"
+     ],
+     [
+      "Coffee",
+      "Mumbai",
+      "40"
+     ],
+     [
+      "Chai",
+      "Mumbai",
+      "80"
+     ],
+     [
+      "Coffee",
+      "Delhi",
+      "30"
+     ]
+    ],
+    "row_at": [
+     "bro",
+     "confused",
+     "alphabetical",
+     "table"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Priya ke cafe ka data dekho bro. Rahul confused hai kyunki Chai multiple times hai. Agar humein items alphabetical chahiye, aur same item ke liye high quantity top pe, toh scene kya hai? Chill, table dekho.",
+   "say": "Priya ke cafe ka data dekho bro. Rahul confused hai kyunki Chai multiple times hai. Agar humein items alphabetical chahiye, aur same item ke liye high quantity top pe, toh scene kya hai? Chill, table dekho.",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "confused",
+     "do": "emoji",
+     "target": "🤔"
+    },
+    {
+     "word": "alphabetical",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Double **Sorting** Query",
+   "visual": {
+    "type": "query",
+    "file": "multi_sort.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM sales",
+      "at": "SELECT",
+      "explain": "Pehle sales table ka data uthao"
+     },
+     {
+      "code": "ORDER BY ",
+      "at": "ORDER",
+      "explain": "Sorting logic start karne ke liye"
+     },
+     {
+      "code": "  item ASC,",
+      "at": "item",
+      "explain": "Pehle items ko A-Z arrange karo"
+     },
+     {
+      "code": "  qty DESC;",
+      "at": "qty",
+      "explain": "Tie hone pe quantity high-to-low"
+     }
+    ],
+    "output": "Chai | Mumbai | 80 ...",
+    "output_at": "logic"
+   },
+   "cap": "Query likho bro! SELECT star sales table se. ORDER BY item ASC item ko alphabetically arrange karega. Comma ke baad qty DESC lagao, ye tie-breaker logic hai. Lowkey priority hamesha left waale column ki hoti hai.",
+   "say": "Query likho bro! SELECT star sales table se. ORDER BY item ASC item ko alphabetically arrange karega. Comma ke baad qty DESC lagao, ye tie-breaker logic hai. Lowkey priority hamesha left waale column ki hoti hai.",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "flash"
+    },
+    {
+     "word": "Lowkey",
+     "do": "kinetic",
+     "target": "PRIORITY 🎯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo** Run",
+   "visual": {
+    "type": "demo",
+    "name": "sales",
+    "columns": [
+     "item",
+     "city",
+     "qty"
+    ],
+    "rows": [
+     [
+      "Chai",
+      "Delhi",
+      "50"
+     ],
+     [
+      "Coffee",
+      "Mumbai",
+      "40"
+     ],
+     [
+      "Chai",
+      "Mumbai",
+      "80"
+     ],
+     [
+      "Coffee",
+      "Delhi",
+      "30"
+     ]
+    ],
+    "link": "⚡ RUNNING",
+    "steps": [
+     {
+      "op": "sort",
+      "order": [
+       0,
+       2,
+       1,
+       3
+      ],
+      "sql": "ORDER BY item ASC",
+      "note": "Items grouped A-Z",
+      "at": "groups"
+     },
+     {
+      "op": "sort",
+      "order": [
+       2,
+       0,
+       1,
+       3
+      ],
+      "sql": "ORDER BY item ASC, qty DESC",
+      "note": "80 comes before 50",
+      "at": "Eighty"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "Demo time! Pehle SQL ne saari Chai aur Coffee groups banaye. Ab Chai ke tie mein quantity dekhi. Eighty upar gaya aur Fifty neeche. Literally sorting sorted hai. Result ekdum consistent rehta hai, no cap!",
+   "say": "Demo time! Pehle SQL ne saari Chai aur Coffee groups banaye. Ab Chai ke tie mein quantity dekhi. Eighty upar gaya aur Fifty neeche. Literally sorting sorted hai. Result ekdum consistent rehta hai, no cap!",
+   "cues": [
+    {
+     "word": "groups",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Literally",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "consistent",
+     "do": "kinetic",
+     "target": "STABLE ✅"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Sorting **Logic**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Sort Col 1",
+      "at": "trigger"
+     },
+     {
+      "text": "Find Ties",
+      "at": "ties"
+     },
+     {
+      "text": "Sort Col 2",
+      "at": "allowed"
+     },
+     {
+      "text": "Final Result",
+      "at": "logic"
+     }
+    ]
+   },
+   "cap": "Yaad rakhna, doosra column sirf tab trigger hota hai jab pehle column mein ties honge. Mix ASC/DESC allowed hai, toh tum reports ko bohot clean bana sakte ho. Interview mein ye logic full on kaam aata hai.",
+   "say": "Yaad rakhna, doosra column sirf tab trigger hota hai jab pehle column mein ties honge. Mix ASC/DESC allowed hai, toh tum reports ko bohot clean bana sakte ho. Interview mein ye logic full on kaam aata hai.",
+   "cues": [
+    {
+     "word": "trigger",
+     "do": "flash"
+    },
+    {
+     "word": "clean",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "logic",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Default **ASC** Trap",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "mistake",
+     "points": [
+      {
+       "text": "item, qty DESC",
+       "at": "sochna"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "Likho",
+     "points": [
+      {
+       "text": "item DESC, qty DESC",
+       "at": "Sach"
+      }
+     ]
+    }
+   },
+   "cap": "Common mistake: sochna ORDER BY item, qty DESC se dono DESC honge. Sach mein, item default ASC hi rahega. Alag se Likho!",
+   "say": "Common mistake: sochna ORDER BY item, qty DESC se dono DESC honge. Sach mein, item default ASC hi rahega. Alag se Likho!",
+   "cues": [
+    {
+     "word": "mistake",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Sach",
+     "do": "flash"
+    },
+    {
+     "word": "item,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Quick** Recap",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Col 2 handles ties",
+      "at": "Tie-breaker"
+     },
+     {
+      "text": "Use Comma separator",
+      "at": "comma"
+     },
+     {
+      "text": "Mix ASC/DESC okay",
+      "at": "sorting"
+     }
+    ]
+   },
+   "cap": "Tie-breaker logic samjho, comma use karo, aur mixed sorting master karo. SQL sorting scene sorted hai!",
+   "say": "Tie-breaker logic samjho, comma use karo, aur mixed sorting master karo. SQL sorting scene sorted hai!",
+   "cues": [
+    {
+     "word": "master",
+     "do": "emoji",
+     "target": "👑"
+    },
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE 🚀"
+    },
+    {
+     "word": "comma",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Multiple columns sorting seekho ⚡\n\n✅ Col 1 tie hone pe Col 2 chalta hai\n✅ Columns ko comma se alag karein\n✅ Mix ASC/DESC allowed hai\n✅ Result hamesha consistent rehta hai\n\nSQL Series · Part 100\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #analytics #backend #coding #interviewtips #sqlqueries #programming #techindia #hinglish #sqlforbeginners #datavisualization #mysql #postgresql #dbms #webdevelopment #sorting #rahul #priya #30secdev #techtips #softwareengineer #dataengineer #developerlife #codingbootcamp #queries #bigdata #sqlserver #sortinglogic",
+ "beat_times": [
+  [
+   0.0,
+   4.34
+  ],
+  [
+   4.34,
+   15.31
+  ],
+  [
+   15.31,
+   25.49
+  ],
+  [
+   25.49,
+   37.94
+  ],
+  [
+   37.94,
+   48.51
+  ],
+  [
+   48.51,
+   55.71
+  ],
+  [
+   55.71,
+   60.65
+  ]
+ ],
+ "voice": "gemini"
+}

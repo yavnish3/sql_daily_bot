@@ -1,0 +1,11 @@
+{
+ "SQL087": {
+  "id": "SQL087",
+  "module": "Database Security",
+  "topic": "SQL Injection",
+  "description": "",
+  "title": "Part 87 | SQL Injection",
+  "caption": "Aapka DB hack ho sakta hai? 🔓 SQL Injection interview trap se bacho!\n\n✅ Input fields ko sanitize karo\n✅ String concatenation avoid karo\n✅ Prepared statements use karo\n\nSQL Series · Part 87\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinjection #cybersecurity #coding #interview #developer #programming #tech #webdev #database #learntocode #softwareengineer #computerscience #infosec #hacker #backend #mysql #postgresql #code #coder #devlife #engineers #techreels #hindi #hinglish #programminglife #webapp #security #devs #computers",
+  "hashtags": ""
+ }
+}

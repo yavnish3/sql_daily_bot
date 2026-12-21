@@ -1,0 +1,365 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use Rahul's tax calculation (Calculator) and Amit's order cancellation (Robot) to teach the difference. I use a query walkthrough for the Function and a code reveal for the Procedure to show how they are invoked differently while respecting visual variety rules.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query galat rows de rahi thi, phir ye seekha... Function vs Procedure ka scene!",
+   "say": "Meri query galat rows de rahi thi, phir ye seekha... Function vs Procedure ka scene!",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "scene!",
+     "do": "kinetic",
+     "target": "SQL LOGIC 🧠"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Scene** kya hai?",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "price",
+     "status"
+    ],
+    "rows": [
+     [
+      "101",
+      "500",
+      "PENDING"
+     ],
+     [
+      "102",
+      "1200",
+      "PENDING"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Amit"
+    ]
+   },
+   "cap": "Rahul ko tax calculate karna hai, Amit ko order cancel. Function ek calculator hai jo value return karta hai, no cap! Procedure robot hai jo database mein action leta hai.",
+   "say": "Rahul ko tax calculate karna hai, Amit ko order cancel. Function ek calculator hai jo value return karta hai, no cap! Procedure robot hai jo database mein action leta hai.",
+   "cues": [
+    {
+     "word": "calculator",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "robot",
+     "do": "flash"
+    },
+    {
+     "word": "cap!",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**Function** Logic",
+   "visual": {
+    "type": "query",
+    "file": "calc_tax.sql",
+    "lines": [
+     {
+      "code": "SELECT",
+      "at": "Pehle",
+      "explain": "Fetch karne ki shuruat karo"
+     },
+     {
+      "code": "id,",
+      "at": "columns",
+      "explain": "Unique ID pick karo bro"
+     },
+     {
+      "code": "get_tax(price)",
+      "at": "get_tax",
+      "explain": "Tax logic apply kar do"
+     },
+     {
+      "code": "AS tax",
+      "at": "alias",
+      "explain": "Naya alias name assign karo"
+     },
+     {
+      "code": "FROM orders;",
+      "at": "Source",
+      "explain": "Source table ka naam likho"
+     }
+    ],
+    "output": "id: 101 | tax: 90",
+    "output_at": "literally"
+   },
+   "cap": "Pehle SELECT statement se columns pick karo. Phir get_tax function se logic apply karke tax calculate karo, aur as tax se alias de do. Source table define karo, literally chill scene!",
+   "say": "Pehle SELECT statement se columns pick karo. Phir get_tax function se logic apply karke tax calculate karo, aur as tax se alias de do. Source table define karo, literally chill scene!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "❄️"
+    },
+    {
+     "word": "alias",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Procedure** Power",
+   "visual": {
+    "type": "code",
+    "file": "cancel.sql",
+    "lines": [
+     {
+      "code": "CALL",
+      "at": "CALL"
+     },
+     {
+      "code": "cancel_order(",
+      "at": "robot"
+     },
+     {
+      "code": "102",
+      "at": "target"
+     },
+     {
+      "code": ");",
+      "at": "execute"
+     }
+    ]
+   },
+   "cap": "Procedure CALL keyword se chalta hai. Pehle robot ko command do, phir target ID specify karke query execute karo. Ye data change handle karta hai, full on power hai isme!",
+   "say": "Procedure CALL keyword se chalta hai. Pehle robot ko command do, phir target ID specify karke query execute karo. Ye data change handle karta hai, full on power hai isme!",
+   "cues": [
+    {
+     "word": "CALL",
+     "do": "kinetic",
+     "target": "CALL 📞"
+    },
+    {
+     "word": "power",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "execute",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Live** Demo",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "id",
+     "price",
+     "status"
+    ],
+    "rows": [
+     [
+      "101",
+      "500",
+      "PENDING"
+     ],
+     [
+      "102",
+      "1200",
+      "PENDING"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "tax",
+      "values": [
+       "90",
+       "216"
+      ],
+      "sql": "SELECT get_tax(price)",
+      "note": "Calculator ne value di",
+      "at": "calculate"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "CANCELLED",
+      "sql": "CALL cancel_order(102)",
+      "note": "Robot ne status badla",
+      "at": "Cancelled"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sach"
+     }
+    ]
+   },
+   "cap": "Live demo dikhati hoon! Function ne tax calculate kiya par data same raha. Phir Procedure ne Amit ka status badal kar Cancelled kar diya. Ek value, ek action, sach mein!",
+   "say": "Live demo dikhati hoon! Function ne tax calculate kiya par data same raha. Phir Procedure ne Amit ka status badal kar Cancelled kar diya. Ek value, ek action, sach mein!",
+   "cues": [
+    {
+     "word": "calculate",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Cancelled",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "action,",
+     "do": "kinetic",
+     "target": "DML ✅"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Ye **Galti** mat karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "SELECT",
+     "points": [
+      {
+       "text": "SELECT proc()",
+       "at": "SELECT"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "CALL",
+     "points": [
+      {
+       "text": "CALL proc()",
+       "at": "CALL"
+      }
+     ]
+    }
+   },
+   "cap": "Procedure ko SELECT mein mat phasana, lowkey error aayega. SELECT update_status error dega, hamesha CALL use karo, bro!",
+   "say": "Procedure ko SELECT mein mat phasana, lowkey error aayega. SELECT update_status error dega, hamesha CALL use karo, bro!",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro!",
+     "do": "emoji",
+     "target": "🚫"
+    },
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Function = Calculator",
+      "at": "Calculator"
+     },
+     {
+      "text": "Procedure = Robot",
+      "at": "Robot"
+     },
+     {
+      "text": "Function in SELECT",
+      "at": "SELECT"
+     },
+     {
+      "text": "Procedure needs CALL",
+      "at": "CALL"
+     }
+    ]
+   },
+   "cap": "Function matlab value return, Procedure matlab action perform. Calculator vs Robot logic yaad rakhna, scene sorted hai!",
+   "say": "Function matlab value return, Procedure matlab action perform. Calculator vs Robot logic yaad rakhna, scene sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE! 🎯"
+    },
+    {
+     "word": "Robot",
+     "do": "flash"
+    },
+    {
+     "word": "Procedure",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Function vs Procedure ka asli farq? 🧪🛠️\n\nMeri query galat rows de rahi thi, phir seekha ye calculator vs robot logic! 💀\n\n✅ Function = Calculator (Returns 1 Value)\n✅ Procedure = Robot (Performs DML/Actions)\n✅ Function fits in SELECT query\n✅ Procedure runs with CALL keyword\n\nSQL Series · Part 139\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #storedprocedures #sqlfunctions #backend #softwareengineering #codingtips #interviewtips #sqlqueries #dbms #mysql #postgresql #techhindi #hinglish #the30secdev #rahul #amit #gst #programming #developerlife #genztech #nocap #sqlcourse #learnsql #codingbootcamp #techlife #databaseadmin #sqlserver #backenddeveloper #codingdays",
+ "beat_times": [
+  [
+   0.0,
+   5.66
+  ],
+  [
+   5.66,
+   15.66
+  ],
+  [
+   15.66,
+   25.67
+  ],
+  [
+   25.67,
+   34.73
+  ],
+  [
+   34.73,
+   45.08
+  ],
+  [
+   45.08,
+   50.85
+  ],
+  [
+   50.85,
+   56.76
+  ]
+ ],
+ "voice": "gemini"
+}

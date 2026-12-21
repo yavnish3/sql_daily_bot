@@ -1,0 +1,122 @@
+{
+ "id": "SQL165",
+ "part": 165,
+ "module": "Interview Prep",
+ "topic": "Isolation Levels",
+ "next": "Request Accept Rate",
+ "hook": "Data clash? [[Isolation]] samjho bhai",
+ "cover_sticker": "⚖️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Isolation]] Levels kya hai?",
+   "sticker": "🤔",
+   "points": [
+    "Ek transaction doosre ka **data** kab dekhe?",
+    "DB ki **performance vs safety** ka balance ⚖️",
+    "Multiple log ek saath data use karein toh clash rokta"
+   ],
+   "note": "Bole toh: Jab tak ATM se paise kat rahe, kya app ko balance dikhe?",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Transaction ka [[example]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "BALANCE"
+   ],
+   "rows": [
+    [
+     "101",
+     "Rahul",
+     "500"
+    ]
+   ],
+   "note": "Rahul **500 se 1000** update kar raha hai, par abhi COMMIT nahi hua.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] karta hai?",
+   "sticker": "⚙️",
+   "points": [
+    "Levels decide karte hain **visibility** rules 🔍",
+    "Strict levels unfinished data **block** karte hain",
+    "Loose levels speed badhate hain par risk rehta hai"
+   ],
+   "note": "Higher level matlab query ko wait karna padega 🛑",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Level ka [[asar]] dekho",
+   "sticker": "👀",
+   "columns": [
+    "LEVEL",
+    "BAL_SHOWN",
+    "RISK"
+   ],
+   "rows": [
+    [
+     "Uncommitted",
+     "1000",
+     "Dirty Read"
+    ],
+    [
+     "Committed",
+     "500",
+     "None"
+    ]
+   ],
+   "note": "Committed level mein 1000 tabhi dikhega jab Rahul save (COMMIT) kare.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "4 Main [[Levels]]",
+   "sticker": "🧩",
+   "points": [
+    "**Read Uncommitted**: Sab dikhao (speed max) 🔓",
+    "**Read Committed**: Sirf saved data dikhao (standard)",
+    "**Repeatable Read**: Row ko lock kar do 🔒",
+    "**Serializable**: Ek-ek karke line mein (strict) 🛑"
+   ],
+   "note": "MySQL ka default **Repeatable Read** hai 🛠️",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "[[Interview]] Answer",
+   "sticker": "🏆",
+   "points": [
+    "\"It defines data visibility across transactions.\"",
+    "\"It balances consistency and concurrency.\"",
+    "\"Used to prevent Dirty, Non-repeatable & Phantom reads.\""
+   ],
+   "note": "Bolo: Accuracy chahiye toh high level, speed chahiye toh low level.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Hamesha **Serializable** use karo accuracy ke liye",
+   "right": "Zaroorat padne par hi use karein, ye **DB slow** karta hai",
+   "why": "Serializable transactions ko line mein khada kar deta hai, speed khatam 🐢"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Isolation = Transaction visibility rules",
+    "4 types: Loose (fast) to Strict (safe)",
+    "Read Committed sabse zyada use hota hai",
+    "Strictness badhne se speed kam ho sakti hai"
+   ]
+  }
+ ],
+ "caption": "Data clash? Isolation Levels samjho bhai ⚖️\n\nIs post mein:\n✅ Isolation Level kya hai\n✅ Dirty Read ka simple example\n✅ 4 main levels aur unka asar\n✅ Performance vs Safety trade-off\n✅ Interview mein kya bole\n\nSQL Series · Part 165\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #isolationlevels #sqlinterview #learnsql #sqlinhindi #dbms #acidproperties #database #dataanalyst #backend #softwareengineering #programming #coding #mysql #postgresql #sqlserver #dataintegrity #techhindi #dataengineering #computerengineering #interviewtips #the30secdev #dbdesign #databaseperformance #backenddeveloper #codingbasics #datascience #codingbootcamp #developerlife",
+ "interview": true,
+ "qtype": "definition"
+}

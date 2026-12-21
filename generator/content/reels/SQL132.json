@@ -1,0 +1,382 @@
+{
+ "format": "BUILD UP",
+ "plan": "I will use a gym membership story to build a date calculation query step-by-step. Starting with a basic table, we'll use DATEDIFF for membership length and EXTRACT for reporting, showing live row transformations in the demo.",
+ "theme": "candy",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek clause at a time... date math ka darr khatam!",
+   "say": "SELECT * se shuru, ek clause at a time... date math ka darr khatam!",
+   "cues": [
+    {
+     "word": "clause",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "date",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Gym ka **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "join_dt",
+     "expr_dt"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "2024-01-01",
+      "2024-01-31"
+     ],
+     [
+      "2",
+      "Amit",
+      "2024-02-10",
+      "2024-04-10"
+     ],
+     [
+      "3",
+      "Priya",
+      "2024-03-15",
+      "2024-03-20"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Amit",
+     "Priya"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Rahul ke gym ka membership data dekho. Join aur expiry dates toh hain, par humein exact days ka gap nikalna hai. Scene kya hai, main dikhati hoon; ye table literally basic hai, no cap!",
+   "say": "Rahul ke gym ka membership data dekho. Join aur expiry dates toh hain, par humein exact days ka gap nikalna hai. Scene kya hai, main dikhati hoon; ye table literally basic hai, no cap!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "GYM DATA 🏋️"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**DATEDIFF** Query",
+   "visual": {
+    "type": "query",
+    "file": "gap.sql",
+    "lines": [
+     {
+      "code": "SELECT name,",
+      "at": "Pehle",
+      "explain": "Member ka naam uthao"
+     },
+     {
+      "code": "DATEDIFF(expr_dt, join_dt)",
+      "at": "DATEDIFF",
+      "explain": "End minus Start ka gap"
+     },
+     {
+      "code": "AS membership_days",
+      "at": "label",
+      "explain": "Naye column ko naam do"
+     },
+     {
+      "code": "FROM members;",
+      "at": "table",
+      "explain": "Source table define karo"
+     }
+    ],
+    "output": "Rahul: 30 | Amit: 60 | Priya: 5",
+    "output_at": "dedega"
+   },
+   "cap": "Pehle DATEDIFF use karte hain. SELECT mein end date aur start date daalo. MySQL mein DATEDIFF in dono ka difference nikaal ke total days dedega. Kaam ekdum set ho jayega, full on clarity ke saath, bro!",
+   "say": "Pehle DATEDIFF use karte hain. SELECT mein end date aur start date daalo. MySQL mein DATEDIFF in dono ka difference nikaal ke total days dedega. Kaam ekdum set ho jayega, full on clarity ke saath, bro!",
+   "cues": [
+    {
+     "word": "difference",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "💡"
+    },
+    {
+     "word": "full",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "members",
+    "columns": [
+     "name",
+     "join_dt",
+     "expr_dt"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "2024-01-01",
+      "2024-01-31"
+     ],
+     [
+      "Amit",
+      "2024-02-10",
+      "2024-04-10"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "gap",
+      "values": [
+       30,
+       60
+      ],
+      "sql": "DATEDIFF(expr, join)",
+      "note": "Days nikal gaye!",
+      "at": "result"
+     },
+     {
+      "op": "add_col",
+      "name": "mo",
+      "values": [
+       1,
+       2
+      ],
+      "sql": "EXTRACT(MONTH FROM join)",
+      "note": "Month alag kiya",
+      "at": "surgical"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "scene!"
+     }
+    ]
+   },
+   "cap": "Demo dekho! DATEDIFF ne 30 days ka result nikaal diya. Ab agar humein join month chahiye? Toh EXTRACT(MONTH FROM join_dt) use karo. Ye date ke tukde kar deta hai, literally surgical precision se, chill scene!",
+   "say": "Demo dekho! DATEDIFF ne 30 days ka result nikaal diya. Ab agar humein join month chahiye? Toh EXTRACT(MONTH FROM join_dt) use karo. Ye date ke tukde kar deta hai, literally surgical precision se, chill scene!",
+   "cues": [
+    {
+     "word": "surgical",
+     "do": "kinetic",
+     "target": "CUT ✂️"
+    },
+    {
+     "word": "tukde",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Interview **Age**",
+   "visual": {
+    "type": "code",
+    "file": "age.sql",
+    "lines": [
+     {
+      "code": "SELECT name,",
+      "at": "Priya"
+     },
+     {
+      "code": "EXTRACT(YEAR FROM CURRENT_DATE)",
+      "at": "current"
+     },
+     {
+      "code": "- EXTRACT(YEAR FROM dob)",
+      "at": "minus"
+     },
+     {
+      "code": "AS age_approx FROM users;",
+      "at": "age"
+     }
+    ],
+    "output": "Priya: 24 | Rahul: 28",
+    "output_at": "result"
+   },
+   "cap": "Interviewer ne poocha age kaise nikaloge? Current year ke EXTRACT result se birth year minus kar do. Ye approximate age nikalne ka sach mein pro tareeka hai. Year, month, ya day—kuch bhi alag kar lo, chill scene!",
+   "say": "Interviewer ne poocha age kaise nikaloge? Current year ke EXTRACT result se birth year minus kar do. Ye approximate age nikalne ka sach mein pro tareeka hai. Year, month, ya day—kuch bhi alag kar lo, chill scene!",
+   "cues": [
+    {
+     "word": "Age",
+     "do": "kinetic",
+     "target": "PRO MOVE 🎂"
+    },
+    {
+     "word": "minus",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Negative **Trap**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Correct ✅",
+     "at": "Order",
+     "points": [
+      {
+       "text": "DATEDIFF('31', '01')",
+       "at": "positive"
+      },
+      {
+       "text": "Result: 30",
+       "at": "30"
+      }
+     ]
+    },
+    "right": {
+     "label": "Galat ❌",
+     "at": "chhoti",
+     "points": [
+      {
+       "text": "DATEDIFF('01', '31')",
+       "at": "minus"
+      },
+      {
+       "text": "Result: -30",
+       "at": "aayega"
+      }
+     ]
+    }
+   },
+   "cap": "Ek galti mat karna! DATEDIFF hamesha positive nahi hota. Agar pehli date chhoti hai, toh result minus mein aayega. Order check karo, lowkey trap hai ye!",
+   "say": "Ek galti mat karna! DATEDIFF hamesha positive nahi hota. Agar pehli date chhoti hai, toh result minus mein aayega. Order check karo, lowkey trap hai ye!",
+   "cues": [
+    {
+     "word": "Galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "trap",
+     "do": "kinetic",
+     "target": "TRAP! 🪤"
+    },
+    {
+     "word": "hota.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Date** Cheat Sheet",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DATEDIFF: Days ka gap",
+      "at": "gap"
+     },
+     {
+      "text": "EXTRACT: Date ke tukde",
+      "at": "tukde"
+     },
+     {
+      "text": "Syntax: DB pe depend",
+      "at": "depend"
+     }
+    ]
+   },
+   "cap": "DATEDIFF gap ke liye aur EXTRACT parts ke liye. Reporting mein ye functions life save karte hain. SQL mastery unlocked!",
+   "say": "DATEDIFF gap ke liye aur EXTRACT parts ke liye. Reporting mein ye functions life save karte hain. SQL mastery unlocked!",
+   "cues": [
+    {
+     "word": "unlocked",
+     "do": "flash"
+    },
+    {
+     "word": "save",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "liye.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SELECT * se shuru, date math ka darr khatam! ⏳\n\n✅ DATEDIFF: Do dates ka gap days mein nikalta hai\n✅ EXTRACT: Date se Year, Month ya Day alag karta hai\n✅ MySQL mein DATEDIFF(end, start) ka order dhyan rakho\n✅ Reporting aur age calculation mein super useful!\n\nSQL Series · Part 132\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datediff #extract #datemath #mysql #postgresql #sqlserver #backend #webdev #codingtips #interviewtips #techhindi #hinglish #softwareengineering #dataanalytics #Rahul #Amit #Priya #GenZTech #the30secdev #queries #codinglife #learnsql #dbms #developer #data #codingbootcamp",
+ "beat_times": [
+  [
+   0.0,
+   3.88
+  ],
+  [
+   3.88,
+   13.38
+  ],
+  [
+   13.38,
+   22.77
+  ],
+  [
+   22.77,
+   32.84
+  ],
+  [
+   32.84,
+   44.43
+  ],
+  [
+   44.43,
+   52.01
+  ],
+  [
+   52.01,
+   56.83
+  ]
+ ],
+ "voice": "gemini"
+}

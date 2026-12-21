@@ -1,0 +1,162 @@
+{
+ "id": "SQL176",
+ "part": 176,
+ "module": "Interview Prep",
+ "topic": "Tree Node Type",
+ "next": "Employee Hierarchy",
+ "revisit_of": null,
+ "hook": "Tree nodes [[pehchano]]: Root ya Leaf?",
+ "cover_sticker": "🌳",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]] aur Logic",
+   "sticker": "🤔",
+   "points": [
+    "Har Node ka type batana hai",
+    "Socho: `p_id` NULL? Toh **Root** 🌳",
+    "Wo kisi ka parent hai? **Inner** 🌿",
+    "Agar koi bacha nahi? **Leaf** 🍃"
+   ],
+   "note": "Bole toh: Tree ke har hisse ko uska sahi naam dena hai.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Tree]] Table",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "p_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "null"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "3",
+     "1"
+    ],
+    [
+     "4",
+     "2"
+    ]
+   ],
+   "note": "ID 1 ka koi parent nahi. ID 2 parent hai ID 4 ka.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]]",
+   "sticker": "💻",
+   "file": "tree_nodes.sql",
+   "code": "SELECT id,\nCASE\n  WHEN p_id IS NULL THEN 'Root'\n  WHEN id IN (SELECT p_id FROM tree)\n    THEN 'Inner'\n  ELSE 'Leaf'\nEND AS type\nFROM tree;",
+   "note": "CASE statement order mein chalta hai, ye yaad rakhna bhai!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**p_id IS NULL**: ID 1 Root ban gaya",
+    "**IN subquery**: ID 2 p_id list mein hai",
+    "Isliye ID 2 **Inner** node hai",
+    "**ELSE**: 3 aur 4 Leaf ban gaye"
+   ],
+   "note": "Subquery humein saare parents ki list {1, 2} deti hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Dry [[Run]] check",
+   "sticker": "⚙️",
+   "columns": [
+    "id",
+    "is_parent",
+    "type"
+   ],
+   "rows": [
+    [
+     "1",
+     "Yes",
+     "Root"
+    ],
+    [
+     "2",
+     "Yes",
+     "Inner"
+    ],
+    [
+     "3",
+     "No",
+     "Leaf"
+    ],
+    [
+     "4",
+     "No",
+     "Leaf"
+    ]
+   ],
+   "note": "ID 3 aur 4 kisi ke parent nahi hain, isliye Leaf hain.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "id",
+    "type"
+   ],
+   "rows": [
+    [
+     "1",
+     "Root"
+    ],
+    [
+     "2",
+     "Inner"
+    ],
+    [
+     "3",
+     "Leaf"
+    ],
+    [
+     "4",
+     "Leaf"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar table mein sirf 1 hi node ho toh?",
+    "a": "Wo **Root** hi hoga, kyunki uska `p_id` NULL hoga aur pehla condition match ho jayega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHEN id NOT IN (SELECT p_id FROM tree) THEN 'Leaf'",
+   "right": "NULL handle karo ya ELSE ka use karo.",
+   "why": "Agar subquery mein ek bhi **NULL** hua, toh NOT IN hamesha empty result dega! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "`p_id` NULL matlab **Root** node 🌳",
+    "`id` in `p_id` list matlab **Inner** 🌿",
+    "Baaki saare **Leaf** nodes hote hain 🍃",
+    "**NOT IN** + NULL values = big trap! ⚠️"
+   ]
+  }
+ ],
+ "caption": "Tree nodes pehchano: Root ya Leaf? 🌳\n\nIs post mein:\n✅ Root, Inner, aur Leaf ka logic\n✅ CASE WHEN ka sahi order\n✅ NOT IN aur NULL ka khatarnak trap\n✅ Step-by-step query breakdown\n\n💬 Comment karo: Is query mein CASE ka order badalne se answer badlega? (Haan/Nahi)\n\nSQL Series · Part 176\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalyst #coding #programming #database #datascience #trees",
+ "interview": true,
+ "qtype": "query"
+}

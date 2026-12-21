@@ -1,0 +1,348 @@
+{
+ "format": "BUILD-UP",
+ "plan": "I'll use a BUILD-UP format to show the 'magic' of triggers. b2 uses a 'query' walkthrough to explain the logic, and b3 uses a two-table 'demo' to show the real-time stock update, making the event-driven nature clear.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SQL ka automation weapon? Trigger, literally no cap! ⚡",
+   "say": "SQL ka automation weapon? Trigger, literally no cap! ⚡",
+   "cues": [
+    {
+     "word": "weapon?",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "Trigger,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Trigger matlab **auto-run**",
+   "visual": {
+    "type": "define",
+    "term": "Trigger",
+    "meaning": "DML events (INSERT, UPDATE, DELETE) pe auto-run hone wala code logic",
+    "at": "Trigger",
+    "meaning_at": "auto-run"
+   },
+   "cap": "Trigger matlab auto-run hone wala code jo DML events pe bina bulaye fire hota hai, ekdum sensor light jaisa!",
+   "say": "Trigger matlab auto-run hone wala code jo DML events pe bina bulaye fire hota hai, ekdum sensor light jaisa!",
+   "cues": [
+    {
+     "word": "sensor",
+     "do": "kinetic",
+     "target": "AUTO-FIRE 💡"
+    },
+    {
+     "word": "fire",
+     "do": "flash"
+    },
+    {
+     "word": "wala",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Inventory **Logic**",
+   "visual": {
+    "type": "query",
+    "file": "trg.sql",
+    "lines": [
+     {
+      "code": "CREATE TRIGGER trg_stock",
+      "at": "Pehle,",
+      "explain": "Naya trigger create karo"
+     },
+     {
+      "code": "AFTER INSERT ON orders",
+      "at": "Phir,",
+      "explain": "Order aane ke baad chalega"
+     },
+     {
+      "code": "FOR EACH ROW",
+      "at": "Uske",
+      "explain": "Har ek order row ke liye"
+     },
+     {
+      "code": "UPDATE products SET qty = qty - 1",
+      "at": "Phir,",
+      "explain": "Stock kam karo auto"
+     },
+     {
+      "code": "WHERE id = NEW.pid;",
+      "at": "Aakhir",
+      "explain": "NEW se naya data access kiya"
+     }
+    ]
+   },
+   "cap": "Pehle, naya trigger create karo. Phir, order aane ke baad chalega. Uske baad, har ek order row ke liye. Phir, stock kam karo auto. Aakhir mein, NEW se naya data access kiya.",
+   "say": "Pehle, naya trigger create karo. Phir, order aane ke baad chalega. Uske baad, har ek order row ke liye. Phir, stock kam karo auto. Aakhir mein, NEW se naya data access kiya.",
+   "cues": [
+    {
+     "word": "NEW",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "aane",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Stock ka **khel**",
+   "visual": {
+    "type": "demo",
+    "name": "products",
+    "columns": [
+     "id",
+     "item",
+     "qty"
+    ],
+    "rows": [
+     [
+      "1",
+      "AirPods",
+      "10"
+     ]
+    ],
+    "link": "⚡ TRIGGER",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "id",
+      "pid",
+      "user"
+     ],
+     "rows": []
+    },
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "101",
+       "1",
+       "Rahul"
+      ],
+      "table": 2,
+      "sql": "INSERT INTO orders VALUES (101, 1, 'Rahul');",
+      "note": "Rahul ne order dala",
+      "at": "Rahul"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "9",
+      "sql": "UPDATE products SET qty = 9...",
+      "note": "Stock auto-update hua!",
+      "at": "9"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "bro!"
+     }
+    ]
+   },
+   "cap": "Ab Rahul ne order dala, DB ne event detect kiya aur products table ka stock turant 10 se 9 ho gaya, bro!",
+   "say": "Ab Rahul ne order dala, DB ne event detect kiya aur products table ka stock turant 10 se 9 ho gaya, bro!",
+   "cues": [
+    {
+     "word": "detect",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "9",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "event",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**BEFORE** vs AFTER",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "BEFORE 🕒",
+     "at": "pehle",
+     "points": [
+      {
+       "text": "Data check",
+       "at": "validate"
+      },
+      {
+       "text": "Change input",
+       "at": "badal"
+      }
+     ]
+    },
+    "right": {
+     "label": "AFTER 🏁",
+     "at": "baad",
+     "points": [
+      {
+       "text": "Audit logs",
+       "at": "logs"
+      },
+      {
+       "text": "Stock update",
+       "at": "update"
+      }
+     ]
+    }
+   },
+   "cap": "BEFORE trigger se data validate karo aur AFTER trigger se logs ya stock updates handle karo, scene ekdum set!",
+   "say": "BEFORE trigger se data validate karo aur AFTER trigger se logs ya stock updates handle karo, scene ekdum set!",
+   "cues": [
+    {
+     "word": "validate",
+     "do": "kinetic",
+     "target": "CHECK ✅"
+    },
+    {
+     "word": "set",
+     "do": "flash"
+    },
+    {
+     "word": "karo",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Ye galti **mat** karna",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "CALL my_trigger(); -- ❌ ERROR",
+      "at": "CALL"
+     }
+    ],
+    "output": "Triggers cannot be called manually",
+    "output_at": "manually"
+   },
+   "cap": "Trigger ko CALL se manual run mat karna, ye sirf events pe auto-fire hota hai, full on chill scene!",
+   "say": "Trigger ko CALL se manual run mat karna, ye sirf events pe auto-fire hota hai, full on chill scene!",
+   "cues": [
+    {
+     "word": "CALL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "events",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karna,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Trigger **Summary**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Event-driven automation",
+      "at": "automation"
+     },
+     {
+      "text": "Auto-fires on I/U/D",
+      "at": "fire"
+     },
+     {
+      "text": "Data integrity weapon",
+      "at": "weapon"
+     }
+    ]
+   },
+   "cap": "Trigger matlab event-driven automation. I, U, D ka super weapon. Kaam ekdum chill!",
+   "say": "Trigger matlab event-driven automation. I, U, D ka super weapon. Kaam ekdum chill!",
+   "cues": [
+    {
+     "word": "weapon",
+     "do": "kinetic",
+     "target": "SUPER 🛡️"
+    },
+    {
+     "word": "event-driven",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "ekdum",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL ka automation weapon? Trigger! ⚡\n\n✅ Trigger = Event-driven automation\n✅ INSERT, UPDATE, DELETE pe auto-fire\n✅ BEFORE for validation, AFTER for logging\n✅ No manual CALL possible\n\n💬 Comment karo: Kya trigger se INFINITE loop ho sakta hai?\n\nSQL Series · Part 185\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #triggers",
+ "beat_times": [
+  [
+   0.0,
+   3.64
+  ],
+  [
+   3.64,
+   9.24
+  ],
+  [
+   9.24,
+   18.01
+  ],
+  [
+   18.01,
+   23.64
+  ],
+  [
+   23.64,
+   29.07
+  ],
+  [
+   29.07,
+   33.88
+  ],
+  [
+   33.88,
+   37.99
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,357 @@
+{
+ "format": "STORYTIME",
+ "plan": "Using INTERSECT as the hero to demonstrate the logical flow of retention, keeping the explanation simple and highlighting the common SQL trap.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Customer retention? Query se nikalo, scene simple hai bro.",
+   "say": "Customer retention? Query se nikalo, scene simple hai bro.",
+   "cues": [
+    {
+     "word": "retention?",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "nikalo,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Jan vs Feb **Retention**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_id",
+     "month"
+    ],
+    "rows": [
+     [
+      "101",
+      "Jan"
+     ],
+     [
+      "102",
+      "Jan"
+     ],
+     [
+      "101",
+      "Feb"
+     ],
+     [
+      "103",
+      "Feb"
+     ]
+    ],
+    "row_at": [
+     "101",
+     "102",
+     "101",
+     "103"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Retention matlab Jan aur Feb dono mein active users. Dekho, 101 dono mein hai, wahi retained hai. Literally!",
+   "say": "Retention matlab Jan aur Feb dono mein active users. Dekho, 101 dono mein hai, wahi retained hai. Literally!",
+   "cues": [
+    {
+     "word": "Retention",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "101",
+     "do": "emoji",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "retention.sql",
+    "lines": [
+     {
+      "code": "SELECT user_id",
+      "at": "Pehle,",
+      "explain": "Result mein bas user_id column chahiye"
+     },
+     {
+      "code": "FROM orders WHERE month = 'Jan'",
+      "at": "Phir,",
+      "explain": "Pehle Jan ke users ko filter karo"
+     },
+     {
+      "code": "INTERSECT",
+      "at": "Uske",
+      "explain": "Dono sets ka common part dhoondo"
+     },
+     {
+      "code": "SELECT user_id",
+      "at": "Phir,",
+      "explain": "Wapis user_id column ko select karo"
+     },
+     {
+      "code": "FROM orders WHERE month = 'Feb';",
+      "at": "Aakhir",
+      "explain": "Phir Feb ke users se match karo"
+     }
+    ],
+    "output": "101",
+    "output_at": "result"
+   },
+   "cap": "Pehle, result mein bas user_id column chahiye. Phir, jan ke users ko filter karo. Uske baad, dono sets ka common part dhoondo. Phir, wapis user_id column ko select karo. Aakhir mein, feb ke users se match karo.",
+   "say": "Pehle, result mein bas user_id column chahiye. Phir, jan ke users ko filter karo. Uske baad, dono sets ka common part dhoondo. Phir, wapis user_id column ko select karo. Aakhir mein, feb ke users se match karo.",
+   "cues": [
+    {
+     "word": "common",
+     "do": "zoom",
+     "target": 3
+    },
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "dhoondo.",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "user_id",
+     "month"
+    ],
+    "rows": [
+     [
+      "101",
+      "Jan"
+     ],
+     [
+      "102",
+      "Jan"
+     ],
+     [
+      "101",
+      "Feb"
+     ],
+     [
+      "103",
+      "Feb"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1
+      ],
+      "sql": "WHERE month='Jan'",
+      "at": "Jan"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       2,
+       3
+      ],
+      "sql": "WHERE month='Feb'",
+      "at": "Feb"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "at": "match"
+     }
+    ]
+   },
+   "cap": "Jan mein 101 aur 102 mile, Feb mein 101 aur 103. Bas 101 hi match hua, full on clear!",
+   "say": "Jan mein 101 aur 102 mile, Feb mein 101 aur 103. Bas 101 hi match hua, full on clear!",
+   "cues": [
+    {
+     "word": "101",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "mile,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "match",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "USER_ID"
+    ],
+    "rows": [
+     [
+      "101"
+     ]
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Result mein sirf 101 mila. Agar MySQL use kar rahe ho toh INNER JOIN bhi same kaam karega.",
+   "say": "Result mein sirf 101 mila. Agar MySQL use kar rahe ho toh INNER JOIN bhi same kaam karega.",
+   "cues": [
+    {
+     "word": "101",
+     "do": "emoji",
+     "target": 1
+    },
+    {
+     "word": "mila.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "INNER",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "code",
+    "file": "mistake.sql",
+    "lines": [
+     {
+      "code": "WHERE month = 'Jan' AND month = 'Feb'",
+      "at": "galat"
+     }
+    ]
+   },
+   "cap": "Ye galat hai kyunki ek row mein dono month nahi ho sakte. GROUP BY aur HAVING use karo!",
+   "say": "Ye galat hai kyunki ek row mein dono month nahi ho sakte. GROUP BY aur HAVING use karo!",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "dono",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sakte.",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Retention = Common users",
+      "at": "Retention"
+     },
+     {
+      "text": "INTERSECT sabse clean hai",
+      "at": "clean"
+     },
+     {
+      "text": "MySQL mein INNER JOIN best",
+      "at": "MySQL"
+     }
+    ]
+   },
+   "cap": "Retention matlab common users. INTERSECT clean hai, aur MySQL mein INNER JOIN use karo, scene sorted hai.",
+   "say": "Retention matlab common users. INTERSECT clean hai, aur MySQL mein INNER JOIN use karo, scene sorted hai.",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "SORTED 🚀"
+    },
+    {
+     "word": "users.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Customer retention? Query se nikalo, scene simple hai bro. 📦\n\n✅ Retention = Common users across months\n✅ INTERSECT sabse clean logic hai\n✅ MySQL mein INNER JOIN alternative\n\n💬 Comment karo: Retention nikalne ka aur kya trick hai?\n\nSQL Series · Part 184\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataanalytics #interviewtips #database #coding",
+ "beat_times": [
+  [
+   0.0,
+   2.97
+  ],
+  [
+   2.97,
+   8.09
+  ],
+  [
+   8.09,
+   18.17
+  ],
+  [
+   18.17,
+   23.26
+  ],
+  [
+   23.26,
+   28.59
+  ],
+  [
+   28.59,
+   33.02
+  ],
+  [
+   33.02,
+   37.9
+  ]
+ ],
+ "voice": "gemini"
+}

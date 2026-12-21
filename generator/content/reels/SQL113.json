@@ -1,0 +1,389 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the Interviewer format to tackle this classic SQL challenge, incorporating the exact carousel points like CTE usage and modulo filtering. The visuals progress from sample data to a query walkthrough, a live demo, and a comparison.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Table se sirf Odd ya Even rows kaise nikaloge? Batati hoon!",
+   "say": "Interviewer ne poocha: Table se sirf Odd ya Even rows kaise nikaloge? Batati hoon!",
+   "cues": [
+    {
+     "word": "kaise",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Batati",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Rahul ka **Problem**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul"
+     ],
+     [
+      "102",
+      "Amit"
+     ],
+     [
+      "103",
+      "Priya"
+     ],
+     [
+      "104",
+      "Kabir"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Amit",
+     "Priya",
+     "Kabir"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Maan lo Rahul ko students ko teams mein split karna hai. Humein sirf odd position waale Rahul aur Priya chahiye. Literally cinema hall mein odd seats chhaanne jaisa logic hai bro, no cap, ekdum simple scene hai!",
+   "say": "Maan lo Rahul ko students ko teams mein split karna hai. Humein sirf odd position waale Rahul aur Priya chahiye. Literally cinema hall mein odd seats chhaanne jaisa logic hai bro, no cap, ekdum simple scene hai!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "ODD TEAM"
+    },
+    {
+     "word": "simple",
+     "do": "emoji",
+     "target": "✅"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Query**",
+   "visual": {
+    "type": "query",
+    "file": "odd_rows.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (",
+      "at": "Pehle,",
+      "explain": "CTE ya subquery mein daalo taaki temporary table bane"
+     },
+     {
+      "code": "  SELECT *, ROW_NUMBER() OVER",
+      "at": "Phir,",
+      "explain": "ROW_NUMBER() se numbering karo har row ko"
+     },
+     {
+      "code": "  (ORDER BY id) AS rn",
+      "at": "Uske",
+      "explain": "Stable numbering ke liye ORDER BY do"
+     },
+     {
+      "code": "  FROM users)",
+      "at": "Phir,",
+      "explain": "Original users table se data fetch karo"
+     },
+     {
+      "code": "SELECT id, name FROM cte WHERE rn % 2 = 1;",
+      "at": "Aakhir",
+      "explain": "rn % 2 = 1 se odd nikalo, ya 0 se even"
+     }
+    ],
+    "output": "101: Rahul | 103: Priya",
+    "output_at": "odd"
+   },
+   "cap": "Pehle, CTE ya subquery mein daalo taaki temporary table bane. Phir, ROW_NUMBER() se numbering karo har row ko. Uske baad, stable numbering ke liye ORDER BY do. Phir, original users table se data fetch karo. Aakhir mein, rn % 2 = 1 se odd nikalo, ya 0 se even.",
+   "say": "Pehle, CTE ya subquery mein daalo taaki temporary table bane. Phir, ROW_NUMBER() se numbering karo har row ko. Uske baad, stable numbering ke liye ORDER BY do. Phir, original users table se data fetch karo. Aakhir mein, rn % 2 = 1 se odd nikalo, ya 0 se even.",
+   "cues": [
+    {
+     "word": "ROW_NUMBER()",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "nikalo,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "ID",
+     "NAME"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul"
+     ],
+     [
+      "102",
+      "Amit"
+     ],
+     [
+      "103",
+      "Priya"
+     ],
+     [
+      "104",
+      "Kabir"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rn",
+      "values": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sql": "ROW_NUMBER() OVER(ORDER BY id)",
+      "note": "Numbering de di",
+      "at": "magic"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "WHERE rn % 2 = 1",
+      "note": "Sirf remainder 1 bache",
+      "at": "remainder"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "rows"
+     }
+    ]
+   },
+   "cap": "Ab aslee magic dekho! Query pehle har row ko numbering deti hai. Jab hum modulo check karte hain aur remainder one aata hai, toh sirf odd positions waali rows bachti hain. Logic ekdum clear hai, sach mein!",
+   "say": "Ab aslee magic dekho! Query pehle har row ko numbering deti hai. Jab hum modulo check karte hain aur remainder one aata hai, toh sirf odd positions waali rows bachti hain. Logic ekdum clear hai, sach mein!",
+   "cues": [
+    {
+     "word": "magic",
+     "do": "flash"
+    },
+    {
+     "word": "remainder",
+     "do": "kinetic",
+     "target": "MODULO ⚡"
+    },
+    {
+     "word": "mein!",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Even **Logic**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Odd Rows",
+     "at": "Odd",
+     "points": [
+      {
+       "text": "rn % 2 = 1",
+       "at": "equals"
+      },
+      {
+       "text": "Rahul, Priya",
+       "at": "Priya"
+      }
+     ]
+    },
+    "right": {
+     "label": "Even Rows",
+     "at": "Even",
+     "points": [
+      {
+       "text": "rn % 2 = 0",
+       "at": "zero"
+      },
+      {
+       "text": "Amit, Kabir",
+       "at": "Kabir"
+      }
+     ]
+    }
+   },
+   "cap": "Agar Even rows chahiye toh bas rn percentage two equals zero kar do, tab Amit aur Kabir milenge. MySQL mein percentage chalta hai, par Oracle mein MOD function use hota hai. Result hamesha accurate aayega, lowkey pro tip!",
+   "say": "Agar Even rows chahiye toh bas rn percentage two equals zero kar do, tab Amit aur Kabir milenge. MySQL mein percentage chalta hai, par Oracle mein MOD function use hota hai. Result hamesha accurate aayega, lowkey pro tip!",
+   "cues": [
+    {
+     "word": "zero",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "accurate",
+     "do": "kinetic",
+     "target": "ACCURATE ✅"
+    },
+    {
+     "word": "pro",
+     "do": "emoji",
+     "target": "💡"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "No ORDER BY",
+      "at": "bhool"
+     },
+     {
+      "text": "Random Rows",
+      "at": "varna"
+     },
+     {
+      "text": "Fix: Add ORDER BY",
+      "at": "Hamesha"
+     }
+    ]
+   },
+   "cap": "Log aksar ORDER BY bhool jaate hain, varna SQL random numbering de dega aur result literally har baar badal jayega, bro! Hamesha ORDER BY lagao numbering ke liye.",
+   "say": "Log aksar ORDER BY bhool jaate hain, varna SQL random numbering de dega aur result literally har baar badal jayega, bro! Hamesha ORDER BY lagao numbering ke liye.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "RANDOM 🛑"
+    },
+    {
+     "word": "lagao",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "varna",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "ROW_NUMBER() se numbering karo",
+      "at": "numbering"
+     },
+     {
+      "text": "CTE ya subquery mein daalo",
+      "at": "CTE"
+     },
+     {
+      "text": "rn % 2 = 1 se odd nikalo",
+      "at": "odd"
+     },
+     {
+      "text": "rn % 2 = 0 se even nikalo",
+      "at": "even"
+     }
+    ]
+   },
+   "cap": "ROW_NUMBER() se numbering karo, CTE ya subquery mein daalo. Phir rn % 2 = 1 se odd nikalo, aur rn % 2 = 0 se even nikalo. Interview sorted, ekdum chill scene!",
+   "say": "ROW_NUMBER() se numbering karo, CTE ya subquery mein daalo. Phir rn % 2 = 1 se odd nikalo, aur rn % 2 = 0 se even nikalo. Interview sorted, ekdum chill scene!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "CRACKED ✅"
+    },
+    {
+     "word": "karo,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Odd ya even rows? Interview ka favorite sawaal 🎯\n\nEkdum simple logic se samjho:\n✅ ROW_NUMBER() se numbering karo\n✅ CTE ya subquery mein daalo\n✅ rn % 2 = 1 se odd nikalo\n✅ rn % 2 = 0 se even nikalo\n\nSQL Series · Part 113\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #dataanalytics #interviewtips #sqlqueries #codinglife #techindia #hinglish #softwareengineering #mysql #postgresql #dbms #developer #programmer #learnsql #codingtips #evenodd #data #datavisualization #backend #backenddeveloper #fullstack #techhacks #interviewquestions #placementprep #collegecoding #codingbootcamp #queries #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.69
+  ],
+  [
+   3.69,
+   15.22
+  ],
+  [
+   15.22,
+   30.34
+  ],
+  [
+   30.34,
+   41.12
+  ],
+  [
+   41.12,
+   52.59
+  ],
+  [
+   52.59,
+   61.33
+  ],
+  [
+   61.33,
+   71.73
+  ]
+ ],
+ "voice": "gemini"
+}

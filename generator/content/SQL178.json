@@ -1,0 +1,125 @@
+{
+ "id": "SQL178",
+ "part": 178,
+ "module": "Interview Prep",
+ "topic": "View vs Table",
+ "next": "Exchange Seats",
+ "hook": "Table vs View: Kya [[antar]] hai?",
+ "cover_sticker": "🪟",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Asli [[Antar]] Kya Hai?",
+   "sticker": "🤔",
+   "points": [
+    "Table: Asli **permanent ghar** jahan data rehta hai 🏠",
+    "View: Sirf ek **khidki** (window) query dekhne ke liye 🪟",
+    "Interview ka **hot topic** hai, dhyan se suno!"
+   ],
+   "note": "Table physical hai, View virtual. Simple funda! 💡",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Table]]: emp",
+   "sticker": "📊",
+   "columns": [
+    "id",
+    "name",
+    "salary"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj",
+     "50000"
+    ],
+    [
+     "2",
+     "Simran",
+     "60000"
+    ],
+    [
+     "3",
+     "Rahul",
+     "45000"
+    ]
+   ],
+   "note": "Humne ek high_pay View banaya hai (salary > 55000) 📋",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Table: [[Asli Storage]]",
+   "sticker": "💾",
+   "file": "table_select.sql",
+   "code": "SELECT * FROM emp;",
+   "note": "Returns: Saari 3 rows. Data **disk storage** se aa raha hai. 💾",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "View: [[Virtual Result]]",
+   "sticker": "🔍",
+   "file": "view_select.sql",
+   "code": "SELECT * FROM high_pay;",
+   "note": "Returns: Sirf 'Simran'. Isne data nahi, sirf **query** save ki hai. ⚡",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "Table vs [[View]]",
+   "left": {
+    "label": "Table 🏠",
+    "points": [
+     "Data store karta hai",
+     "Disk par space leta",
+     "Independent entity"
+    ]
+   },
+   "right": {
+    "label": "View 🪟",
+    "points": [
+     "Sirf logic save hai",
+     "Zero extra space",
+     "Table pe dependent"
+    ]
+   },
+   "note": "Table delete ki toh **View khatam**, par View delete se Table safe! ✅",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[kya]] use karein?",
+   "sticker": "🎯",
+   "points": [
+    "**Table**: Jab data physically store karna ho.",
+    "**View**: Complex Joins ko easy banane ke liye.",
+    "**Security**: Salary chhupa kar sirf Naam dikhana ho."
+   ],
+   "followup": {
+    "q": "Agar table delete kar di toh View ka kya hoga?",
+    "a": "View **broken** ho jayega kyunki uska base data (table) gayab ho chuka hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "View update karne se Table ko kuch nahi hota.",
+   "right": "View update se **asli table** ka data badal sakta hai.",
+   "why": "View sirf ek window hai; window se pathar feka toh ghar (table) hi tootega! 🧱"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Table = **Storage**, View = **Virtual Window**.",
+    "View disk space **nahi leta** (except Materialized).",
+    "Security aur simplicity ke liye **View** best hai.",
+    "Base table delete = View **dead**."
+   ]
+  }
+ ],
+ "caption": "Table vs View: Asli antar kya hai? 🪟\n\nInterviewer ka favourite sawaal! Dono dikhte table jaise hain, par kaam alag hai.\n\nIs post mein:\n✅ Table vs View definition\n✅ Disk space ka logic\n✅ Kab kise use karein\n✅ Updatability ka sach\n\n💬 Comment karo: Agar View delete karein, toh kya Table ka data delete hoga? (Haan/Nahi)\n\nSQL Series · Part 178\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalyst #dbms #database #backend #coding #programming #dataengineering",
+ "interview": true,
+ "qtype": "difference"
+}

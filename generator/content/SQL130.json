@@ -1,0 +1,117 @@
+{
+ "id": "SQL130",
+ "part": 130,
+ "module": "Advanced Basics",
+ "topic": "Temporary Table",
+ "next": "2nd Lowest Price",
+ "hook": "Lambi calculation? [[Temp table]] banao, chill karo",
+ "cover_sticker": "🗄️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Temporary Table]] kya hai?",
+   "sticker": "⏳",
+   "points": [
+    "**Session-based** table hoti hai",
+    "Kaam khatam → Table **gayab**",
+    "Database ganda nahi hota 🧹"
+   ],
+   "note": "Jaise Instagram Story - 24 ghante baad apne aap khatam!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[Kyun]] use karein?",
+   "sticker": "🤔",
+   "points": [
+    "**Intermediate results** save karo",
+    "Complex queries **tod kar** likho",
+    "Dusre users ko **nahi dikhti** 🔒"
+   ],
+   "note": "Calculation itni lambi ki samajh na aaye? Temp table use karo.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "[[Create]] kaise karein?",
+   "sticker": "🛠️",
+   "file": "create_temp.sql",
+   "code": "CREATE TEMPORARY TABLE top_sales AS\nSELECT name, SUM(amt) AS total\nFROM orders\nGROUP BY name;\n\nSELECT * FROM top_sales;",
+   "note": "MySQL aur Postgres mein TEMPORARY keyword chalta hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "[[top_sales]] ka result",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "TOTAL"
+   ],
+   "rows": [
+    [
+     "iPhone",
+     "1,50,000"
+    ],
+    [
+     "Samsung",
+     "1,20,000"
+    ],
+    [
+     "Pixel",
+     "80,000"
+    ]
+   ],
+   "note": "Ye data sirf aapke session mein hai, real table safe hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "[[Normal]] vs [[Temp]]",
+   "left": {
+    "label": "Normal 🏠",
+    "points": [
+     "Hamesha save rehti hai",
+     "Disk space leti hai",
+     "Sabko dikhti hai"
+    ]
+   },
+   "right": {
+    "label": "Temp ⛺",
+    "points": [
+     "Session end = Delete",
+     "RAM/Temp space",
+     "Sirf aapko dikhti"
+    ]
+   },
+   "note": "Interview Tip: Temp table memory efficient hoti hai complex queries mein.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "code",
+   "title": "[[Hatao]] ya Re-use?",
+   "sticker": "🧹",
+   "file": "cleanup.sql",
+   "code": "DROP TEMPORARY TABLE top_sales;\n-- Ya session end karo\n-- Auto-delete ho jayegi!",
+   "note": "SQL Server mein #TableName use hota hai temp table ke liye.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Temp table mein data **hamesha** ke liye save rehta hai",
+   "right": "Session close hote hi table aur data **delete** ho jata hai",
+   "why": "Ye temporary storage hai, permanent storage nahi 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**Temporary Table** session tak chalti hai",
+    "Complex logic ko **easy** banati hai",
+    "Auto-cleanup: Manual delete ki tension nahi",
+    "Sirf **current user** ko access hota hai"
+   ]
+  }
+ ],
+ "caption": "Lambi calculation? Temp table banao, chill karo 🗄️\n\nIs post mein:\n✅ Temporary Table kya hai\n✅ CREATE TEMPORARY TABLE syntax\n✅ Normal vs Temp table ka farq\n✅ Auto-cleanup ka logic\n\nSQL Series · Part 130\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltemptable #sqlqueries #learnsql #sqlinhindi #dataanalytics #database #coding #programming #mysql #postgresql #sqlserver #dataengineer #datascience #sqlinterview #backend #techindia #the30secdev #sqlforbeginners #dbms #webdevelopment #datavisualization #sqlquestions #coder #developer #query #dataskills #sqlmastery #sqltricks #sqlcourse",
+ "revisit_of": null
+}

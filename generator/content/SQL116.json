@@ -1,0 +1,134 @@
+{
+ "id": "SQL116",
+ "part": 116,
+ "module": "Interview Prep",
+ "topic": "Swap Gender",
+ "next": "DDL DML DCL TCL",
+ "hook": "Gender badalna hai? [[Swap]] query seekho!",
+ "cover_sticker": "🔄",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "The [[Swap]] Challenge",
+   "sticker": "🧠",
+   "points": [
+    "Interviewer bolega gender badal do",
+    "Ek hi **UPDATE** query mein karna hai",
+    "Bina kisi **temporary table** ke",
+    "Sirf 'f' ko 'm' aur 'm' ko 'f' karo"
+   ],
+   "note": "Bole toh: Jaise Swiggy pe Veg/Non-veg switch switch karte ho! 🟢🔴",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Ye hai [[Salary]] table",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "SEX"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aman",
+     "m"
+    ],
+    [
+     "2",
+     "Sia",
+     "f"
+    ],
+    [
+     "3",
+     "Raj",
+     "m"
+    ]
+   ],
+   "note": "Yahan 'm' (male) aur 'f' (female) ko ulta karna hai 🔄",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Ek baar mein [[Swap]]",
+   "sticker": "💻",
+   "file": "swap_gender.sql",
+   "code": "UPDATE Salary\nSET sex = CASE\n  WHEN sex = 'm' THEN 'f'\n  ELSE 'm'\nEND;",
+   "note": "CASE statement hi yahan ka real hero hai! 🦸‍♂️",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**UPDATE**: Salary table ko select kiya",
+    "**SET**: 'sex' column ki value badli",
+    "**CASE**: Har row ka gender check kiya",
+    "**ELSE**: Agar 'm' nahi hai toh 'f' banao"
+   ],
+   "note": "END; lagana mat bhoolna query khatam karne ke liye 🛑",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Swapping ke baad [[result]]",
+   "sticker": "✅",
+   "columns": [
+    "ID",
+    "NAME",
+    "SEX"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aman",
+     "f"
+    ],
+    [
+     "2",
+     "Sia",
+     "m"
+    ],
+    [
+     "3",
+     "Raj",
+     "f"
+    ]
+   ],
+   "note": "Dekha? 'm' ban gaya 'f' aur 'f' ban gaya 'm' ⚡",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "concept",
+   "title": "Ye logic [[best]] kyun hai?",
+   "sticker": "🏆",
+   "points": [
+    "**Performance**: Ek hi pass mein kaam done",
+    "**Logic**: Koi data loss ka dar nahi",
+    "**Readable**: Saaf-saaf samajh aata hai"
+   ],
+   "note": "Interview mein interviewer yahi 'single step' approach dekhte hain 👁️",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "UPDATE set sex='f' WHERE sex='m';\nUPDATE set sex='m' WHERE sex='f';",
+   "right": "UPDATE Salary SET sex = CASE WHEN sex='m' THEN 'f' ELSE 'm' END;",
+   "why": "Do queries se sabka gender SAME ho jayega (pehle sab f, phir wahi m ban jayenge) 🤦‍♂️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Single **UPDATE** statement use karo",
+    "**CASE** logic se value flip karo",
+    "Bina temp table ke swap ho gaya",
+    "Interview ka classic logic sawal hai"
+   ]
+  }
+ ],
+ "caption": "Gender badalna hai? [[Swap]] query seekho! 🔄\n\nIs post mein:\n✅ Swap Gender problem kya hai\n✅ CASE statement ka kamaal\n✅ Ek query mein update logic\n✅ Do updates wali galti se bacho\n\nSQL Series · Part 116\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #swapgender #learnsql #sqlinhindi #dataanalyst #database #coding #interviewprep #sqlskills #mysql #postgresql #sqlserver #datascience #dataanalytics #programming #techhindi #codewithfun #sqltips #backend #dbms #developer #sqlforbeginners #logic #codinglife #sqlcommands #datacleaning #sqllearning #the30secdev",
+ "revisit_of": null,
+ "interview": true
+}

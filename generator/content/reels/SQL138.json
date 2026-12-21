@@ -1,0 +1,362 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "This format directly addresses a high-frequency interview challenge. I use a 'demo' to establish the data relationship, a 'query' walkthrough to build the logic line-by-line with mandatory explanations, and 'bars' to visually confirm the budget overflow.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Wo departments dhoondo jinka total salary kharcha budget se zyada hai! 💀",
+   "say": "Interviewer ne poocha: Wo departments dhoondo jinka total salary kharcha budget se zyada hai! 💀",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "flash"
+    },
+    {
+     "word": "kharcha",
+     "do": "emoji",
+     "target": "💸"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Problem** Scene",
+   "visual": {
+    "type": "demo",
+    "name": "depts",
+    "columns": [
+     "id",
+     "name",
+     "budget"
+    ],
+    "rows": [
+     [
+      "1",
+      "IT",
+      "200000"
+     ],
+     [
+      "2",
+      "HR",
+      "100000"
+     ]
+    ],
+    "link": "🔗 JOIN",
+    "table2": {
+     "name": "emps",
+     "columns": [
+      "name",
+      "d_id",
+      "sal"
+     ],
+     "rows": [
+      [
+       "Amit",
+       "1",
+       "120000"
+      ],
+      [
+       "Sumit",
+       "1",
+       "90000"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Priya"
+     }
+    ]
+   },
+   "cap": "Main samjhati hoon scene kya hai. Priya ko check karna hai ki IT mein Amit aur Sumit ki total salary budget se bahar toh nahi? Literally pocket money vs kharcha hai bro!",
+   "say": "Main samjhati hoon scene kya hai. Priya ko check karna hai ki IT mein Amit aur Sumit ki total salary budget se bahar toh nahi? Literally pocket money vs kharcha hai bro!",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "BUDGET 📉"
+    },
+    {
+     "word": "check",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Query**",
+   "visual": {
+    "type": "query",
+    "file": "budget.sql",
+    "lines": [
+     {
+      "code": "SELECT d.name, SUM(e.sal)",
+      "at": "Pehle,",
+      "explain": "Display ke liye sahi columns rakho"
+     },
+     {
+      "code": "FROM depts d",
+      "at": "Phir,",
+      "explain": "Base data isi table se uthao"
+     },
+     {
+      "code": "JOIN emps e ON d.id = e.d_id",
+      "at": "Uske",
+      "explain": "Dono tables ko common ID jodo"
+     },
+     {
+      "code": "GROUP BY d.id, d.name, d.budget",
+      "at": "Phir,",
+      "explain": "Department-wise buckets mein data baanto"
+     },
+     {
+      "code": "HAVING SUM(e.sal) > d.budget;",
+      "at": "Aakhir",
+      "explain": "Aggregate calculation par filter apply karo"
+     }
+    ],
+    "output": "IT | 210000 | 200000",
+    "output_at": "cap"
+   },
+   "cap": "Pehle, display ke liye sahi columns rakho. Phir, base data isi table se uthao. Uske baad, dono tables ko common ID jodo. Phir, department-wise buckets mein data baanto. Aakhir mein, aggregate calculation par filter apply karo.",
+   "say": "Pehle, display ke liye sahi columns rakho. Phir, base data isi table se uthao. Uske baad, dono tables ko common ID jodo. Phir, department-wise buckets mein data baanto. Aakhir mein, aggregate calculation par filter apply karo.",
+   "cues": [
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "department-wise",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "aggregate",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Why **HAVING**?",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "WHERE",
+      "note": "Filters raw rows first",
+      "at": "WHERE"
+     },
+     {
+      "text": "GROUP BY",
+      "note": "Creates buckets",
+      "at": "aggregation"
+     },
+     {
+      "text": "HAVING",
+      "note": "Filters aggregates",
+      "at": "hero"
+     }
+    ]
+   },
+   "cap": "Samjhati hoon HAVING kyun. WHERE aggregation se pehle chalta hai, isliye aggregates ke liye HAVING hero hai. Ye interview mein full on logic poochte hain, sach mein!",
+   "say": "Samjhati hoon HAVING kyun. WHERE aggregation se pehle chalta hai, isliye aggregates ke liye HAVING hero hai. Ye interview mein full on logic poochte hain, sach mein!",
+   "cues": [
+    {
+     "word": "hero",
+     "do": "emoji",
+     "target": "🦸‍♀️"
+    },
+    {
+     "word": "logic",
+     "do": "kinetic",
+     "target": "ORDER ⚡"
+    },
+    {
+     "word": "pehle",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "bars",
+    "unit": "k",
+    "bars": [
+     {
+      "label": "IT_Spent",
+      "value": 210,
+      "at": "IT"
+     },
+     {
+      "label": "IT_Budg",
+      "value": 200,
+      "at": "2.1"
+     },
+     {
+      "label": "HR_Spent",
+      "value": 80,
+      "at": "HR"
+     },
+     {
+      "label": "HR_Budg",
+      "value": 100,
+      "at": "budget"
+     }
+    ]
+   },
+   "cap": "IT ka budget 2 Lakh hai, par total 2.1 Lakh ho gaya. Result mein sirf IT aayega kyunki HR ka kharcha budget ke andar chill hai. Ekdum simple!",
+   "say": "IT ka budget 2 Lakh hai, par total 2.1 Lakh ho gaya. Result mein sirf IT aayega kyunki HR ka kharcha budget ke andar chill hai. Ekdum simple!",
+   "cues": [
+    {
+     "word": "2.1",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "gaya.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Mistake **Alert**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "WHERE",
+     "points": [
+      {
+       "text": "WHERE SUM(sal) > b",
+       "at": "WHERE"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "Hamesha",
+     "points": [
+      {
+       "text": "HAVING SUM(sal) > b",
+       "at": "Hamesha"
+      }
+     ]
+    }
+   },
+   "cap": "WHERE ke andar SUM use karoge toh error aayega. Aggregates hamesha HAVING mein filter hote hain, dhyan rakhna, no cap!",
+   "say": "WHERE ke andar SUM use karoge toh error aayega. Aggregates hamesha HAVING mein filter hote hain, dhyan rakhna, no cap!",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "aayega.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "JOIN se data connect karo",
+      "at": "JOIN"
+     },
+     {
+      "text": "GROUP BY se buckets banao",
+      "at": "GROUP"
+     },
+     {
+      "text": "HAVING se total check karo",
+      "at": "HAVING"
+     }
+    ]
+   },
+   "cap": "JOIN, GROUP BY, aur HAVING ka combo yaad rakho. Ab budget leak pakadna ekdum easy hai!",
+   "say": "JOIN, GROUP BY, aur HAVING ka combo yaad rakho. Ab budget leak pakadna ekdum easy hai!",
+   "cues": [
+    {
+     "word": "easy",
+     "do": "kinetic",
+     "target": "CRACKED 🚀"
+    },
+    {
+     "word": "leak",
+     "do": "emoji",
+     "target": "🔍"
+    },
+    {
+     "word": "combo",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Company ka budget khatam? SQL se dhoondo 💼\n\nInterviewer ka favourite question: find departments exceeding budget! \n\n✅ JOIN se data connect karo\n✅ GROUP BY se aggregates banao\n✅ HAVING se results filter karo\n\nSQL Series · Part 138\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #analytics #sqlqueries #interviewprep #coding #tech #hinglish #backend #programming #dbms #mysql #postgresql #dataanalyst #softwareengineer #the30secdev #budget #salary #grouping #havingclause #joins #codinglife #genztech #learncoding #webdev #datavisualization #sqlmistakes #hiring #sqltricks",
+ "beat_times": [
+  [
+   0.0,
+   3.9
+  ],
+  [
+   3.9,
+   13.74
+  ],
+  [
+   13.74,
+   22.77
+  ],
+  [
+   22.77,
+   30.62
+  ],
+  [
+   30.62,
+   38.16
+  ],
+  [
+   38.16,
+   43.78
+  ],
+  [
+   43.78,
+   48.02
+  ]
+ ],
+ "voice": "gemini"
+}

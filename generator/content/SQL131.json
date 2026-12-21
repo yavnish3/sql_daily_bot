@@ -1,0 +1,141 @@
+{
+ "id": "SQL131",
+ "part": 131,
+ "module": "Interview Prep",
+ "topic": "2nd Lowest Price",
+ "revisit_of": null,
+ "next": "DATEDIFF & EXTRACT",
+ "hook": "2nd [[Lowest Price]] dhoondna hai? 💸",
+ "cover_sticker": "📉",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Interview ka [[gugli]] sawal",
+   "sticker": "🤔",
+   "points": [
+    "Sabse sasta nahi, **doosra sasta** chahiye",
+    "**Ties** handle karna sabse bada task hai",
+    "Simple ORDER BY LIMIT yahan **fail** ho sakta",
+    "**DENSE_RANK()** hai iska best solution 🏆"
+   ],
+   "note": "Bole toh: Swiggy pe 'Low to High' karke 2nd dish dhoondna",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[menu]] table",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "ITEM",
+    "PRICE"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chai",
+     "10"
+    ],
+    [
+     "2",
+     "Samosa",
+     "15"
+    ],
+    [
+     "3",
+     "Bun Maska",
+     "15"
+    ],
+    [
+     "4",
+     "Poha",
+     "20"
+    ]
+   ],
+   "note": "Note: Samosa aur Bun Maska dono **15** ke hain (Tie!)",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Master]] Query",
+   "sticker": "💻",
+   "file": "second_lowest.sql",
+   "code": "WITH rnk_table AS (\n  SELECT item, price,\n  DENSE_RANK() OVER(\n    ORDER BY price ASC\n  ) as r\n  FROM menu\n)\nSELECT item, price\nFROM rnk_table\nWHERE r = 2;",
+   "note": "CTE use kiya taaki query ekdum **clean** dikhe ✨",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Clause by [[clause]]",
+   "sticker": "🔍",
+   "points": [
+    "**DENSE_RANK**: Sabko rank do bina gap ke",
+    "**ORDER BY price**: Chhote se bada (ASC)",
+    "**rnk_table**: Is temporary table mein rank hai",
+    "**WHERE r = 2**: Sirf 2nd level wale uthao"
+   ],
+   "note": "Agar 2 log 2nd rank pe hain, dono result mein aayenge 🤝",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "ITEM",
+    "PRICE"
+   ],
+   "rows": [
+    [
+     "Samosa",
+     "15"
+    ],
+    [
+     "Bun Maska",
+     "15"
+    ]
+   ],
+   "note": "DENSE_RANK ne dono ko rank 2 di kyunki price **same** tha",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "RANK vs [[DENSE_RANK]]",
+   "left": {
+    "label": "RANK() 📈",
+    "points": [
+     "Tie pe gaps chhodta",
+     "Example: 1, 2, 2, 4",
+     "3rd rank gayab!"
+    ]
+   },
+   "right": {
+    "label": "DENSE_RANK() 📉",
+    "points": [
+     "Gaps nahi chhodta",
+     "Example: 1, 2, 2, 3",
+     "Continuous chalta"
+    ]
+   },
+   "note": "Interview mein hamesha **DENSE_RANK** hi prefer karo queries ke liye",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "ORDER BY price LIMIT 1 OFFSET 1",
+   "right": "DENSE_RANK() use karke WHERE r = 2",
+   "why": "Agar 2 products ka price 10 (lowest) hai, to OFFSET 1 phir se 10 hi dega, 2nd unique price nahi ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "2nd lowest ke liye **DENSE_RANK** best hai",
+    "**ORDER BY price ASC** zaroori hai",
+    "Ties handle karne ke liye gap mat chhodo",
+    "CTE ya Subquery se filter lagao"
+   ]
+  }
+ ],
+ "caption": "2nd Lowest Price dhoondna hai? 💸\n\nInterview mein jab '2nd' ya 'Nth' pucha jaye, toh samajh jao Window Function ka time aa gaya hai!\n\nIs post mein:\n✅ 2nd Lowest Price query logic\n✅ DENSE_RANK() vs RANK() ka farq\n✅ Ties kaise handle karein\n✅ Common LIMIT/OFFSET wali galti\n\nSQL Series · Part 131\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalyst #dataanalytics #coding #datascience #programming #mysql #postgresql #windowfunctions #denserank #database #sqltricks #interviewprep #techhindi #sqlforbeginners #backenddeveloper #dbms #sqlhelp #sqllearning #codinglife #datavisualization #sqlquery #dataengineer #softwareengineering #the30secdev #businessintelligence",
+ "interview": true
+}

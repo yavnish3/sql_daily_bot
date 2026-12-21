@@ -1,0 +1,120 @@
+{
+ "id": "SQL119",
+ "part": 119,
+ "module": "Joins",
+ "topic": "3 Tables JOIN",
+ "next": "Anti Join",
+ "hook": "2 tables toh easy hai, [[3 tables]] kaise?",
+ "cover_sticker": "🔗",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Chain [[Reaction]] logic",
+   "sticker": "⛓️",
+   "points": [
+    "Jitni tables, utne **JOIN** keywords",
+    "Har table ko ek **common link** chahiye",
+    "Just like **Swiggy**: User → Order → Dish"
+   ],
+   "note": "Bole toh: A se B jodo, phir B se C jodo. Simple!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Teen [[Tables]] ka setup",
+   "sticker": "📂",
+   "points": [
+    "**Users**: id, name (Pehla link)",
+    "**Orders**: id, u_id (Dono se connected)",
+    "**Items**: id, o_id, dish (Aakhri link)"
+   ],
+   "note": "Orders table beech ka **bridge** hai 🌉",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]] ka jadoo",
+   "sticker": "💻",
+   "file": "triple_join.sql",
+   "code": "SELECT u.name, i.dish\nFROM users u\nJOIN orders o\n  ON u.id = o.u_id\nJOIN items i\n  ON o.id = i.o_id;",
+   "note": "Aliasing (u, o, i) se query chhoti ho jaati hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[chala]]?",
+   "sticker": "⚙️",
+   "points": [
+    "**SELECT**: Jo final columns chahiye",
+    "**FROM/JOIN 1**: User aur Order jude",
+    "**JOIN 2**: Ab result Items se juda",
+    "**ON**: Bataya ki kaunsa ID kisse milega"
+   ],
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]] set",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "DISH"
+   ],
+   "rows": [
+    [
+     "Raj",
+     "Pizza"
+    ],
+    [
+     "Simran",
+     "Burger"
+    ],
+    [
+     "Raj",
+     "Coke"
+    ]
+   ],
+   "note": "Raj ke 2 rows hain kyunki usne 2 items mangwaye 🍕",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "compare",
+   "title": "2 Tables vs [[3 Tables]]",
+   "left": {
+    "label": "2 Tables",
+    "points": [
+     "1 JOIN keyword",
+     "1 ON condition",
+     "Direct link"
+    ]
+   },
+   "right": {
+    "label": "3 Tables",
+    "points": [
+     "2 JOIN keywords",
+     "2 ON conditions",
+     "Chain link"
+    ]
+   },
+   "note": "Formula: N tables ke liye **N-1** joins chahiye",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM users JOIN orders JOIN items (ON conditions miss karna)",
+   "right": "SELECT * FROM users u JOIN orders o ON u.id=o.u_id JOIN items i ON o.id=i.o_id",
+   "why": "Bina ON condition ke **Cross Join** ban jayega aur junk data aayega! 😱"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "3 tables = **chain connection** ⛓️",
+    "Har table ke liye ek **JOIN** aur **ON**",
+    "**Bridge table** dhoondna zaroori hai",
+    "Sequence matter nahi karta, logic sahi ho"
+   ]
+  }
+ ],
+ "caption": "2 tables toh easy hai, par 3 table kaise jodein? ⛓️\n\nIs post mein:\n✅ 3 Tables Join ka simple logic\n✅ Swiggy analogy se samjho chain join\n✅ Full Query aur breakdown\n✅ 2 vs 3 Tables comparison\n\nSQL Series · Part 119\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqljoin #joins #database #sqlqueries #dataanalytics #learnsql #sqltips #sqlforbeginners #datascience #mysql #postgresql #coding #programming #techhindi #interviewprep #dataanalyst #dbms #sqlinterview #backend #engineering #softwaredevelopment #the30secdev #dataskills #3tablesjoin #sqlcommands #sqltraining #webdevelopment #codinglife #datavisualization"
+}

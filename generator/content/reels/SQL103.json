@@ -1,0 +1,434 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the Interviewer Asks format to simulate a common SQL round problem. The visuals will transition from a raw data table to a live ranking demo and finally a filtered result, showing exactly how ROW_NUMBER() groups and sorts data.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "visual": null,
+   "cap": "Interviewer ne poocha: Har customer ka pehla order nikaalo, bina extra JOIN lagaye? 🛍️",
+   "say": "Interviewer ne poocha: Har customer ka pehla order nikaalo, bina extra JOIN lagaye? 🛍️",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "flash"
+    },
+    {
+     "word": "pehla",
+     "do": "kinetic",
+     "target": "FIRST ORDER"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem: **First Buy**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "oid",
+     "cid",
+     "o_date",
+     "amt"
+    ],
+    "rows": [
+     [
+      "1",
+      "101",
+      "2023-01-05",
+      "500"
+     ],
+     [
+      "2",
+      "102",
+      "2023-01-07",
+      "300"
+     ],
+     [
+      "3",
+      "101",
+      "2023-01-10",
+      "800"
+     ],
+     [
+      "4",
+      "102",
+      "2023-01-02",
+      "150"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Rahul",
+     "Amit",
+     "Rahul"
+    ],
+    "highlight": [
+     0,
+     3
+    ]
+   },
+   "cap": "Priya ko Amit aur Rahul ka pehla order dhoondhna hai. Scene ye hai ki multiple orders hain. Humein wahi row chahiye jab shopping literally pehli baar hui thi. Ye table dekho, dates kaafi random hain.",
+   "say": "Priya ko Amit aur Rahul ka pehla order dhoondhna hai. Scene ye hai ki multiple orders hain. Humein wahi row chahiye jab shopping literally pehli baar hui thi. Ye table dekho, dates kaafi random hain.",
+   "cues": [
+    {
+     "word": "Scene",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "shopping",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Interview** Query",
+   "visual": {
+    "type": "query",
+    "file": "first_order.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (",
+      "at": "Pehle,",
+      "explain": "Pehle query ko temp table mein daalo"
+     },
+     {
+      "code": "  SELECT *, ROW_NUMBER() OVER(",
+      "at": "Phir,",
+      "explain": "Har row ko unique number do"
+     },
+     {
+      "code": "    PARTITION BY cid",
+      "at": "Uske",
+      "explain": "Customer wise groups banane ke liye"
+     },
+     {
+      "code": "    ORDER BY o_date",
+      "at": "Phir,",
+      "explain": "Purani date ko 1 number dene ke liye"
+     },
+     {
+      "code": "  ) as rn FROM orders",
+      "at": "Uske",
+      "explain": "Alias rn mein ranking save karo"
+     },
+     {
+      "code": ") SELECT * FROM cte WHERE rn = 1;",
+      "at": "Aakhir",
+      "explain": "Sirf pehla order bacha lo"
+     }
+    ],
+    "output": "oid: 1, 4 | cid: 101, 102 | rn: 1, 1"
+   },
+   "cap": "Pehle, query ko temp table mein daalo. Phir, har row ko unique number do. Uske baad, customer wise groups banane ke liye. Phir, purani date ko 1 number dene ke liye. Uske baad, alias rn mein ranking save karo. Aakhir mein, sirf pehla order bacha lo.",
+   "say": "Pehle, query ko temp table mein daalo. Phir, har row ko unique number do. Uske baad, customer wise groups banane ke liye. Phir, purani date ko 1 number dene ke liye. Uske baad, alias rn mein ranking save karo. Aakhir mein, sirf pehla order bacha lo.",
+   "cues": [
+    {
+     "word": "baad,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "liye.",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "Aakhir",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Ranking** Demo",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "oid",
+     "cid",
+     "o_date"
+    ],
+    "rows": [
+     [
+      "1",
+      "101",
+      "2023-01-05"
+     ],
+     [
+      "3",
+      "101",
+      "2023-01-10"
+     ],
+     [
+      "4",
+      "102",
+      "2023-01-02"
+     ],
+     [
+      "2",
+      "102",
+      "2023-01-07"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rn",
+      "values": [
+       1,
+       2,
+       1,
+       2
+      ],
+      "sql": "ROW_NUMBER() OVER...",
+      "note": "Customer wise counting",
+      "at": "Live"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "at": "full"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "chill!"
+     }
+    ]
+   },
+   "cap": "Live dekho! Amit ke do orders mein purani date ko rank 1 mila. Rahul ka order id 4 pehle tha, toh wahan 1 aaya. ROW_NUMBER bina data merge kiye counting kar raha hai, full on chill!",
+   "say": "Live dekho! Amit ke do orders mein purani date ko rank 1 mila. Rahul ka order id 4 pehle tha, toh wahan 1 aaya. ROW_NUMBER bina data merge kiye counting kar raha hai, full on chill!",
+   "cues": [
+    {
+     "word": "Live",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "NO JOIN ⚡"
+    },
+    {
+     "word": "date",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Winner** Row",
+   "visual": {
+    "type": "demo",
+    "name": "final",
+    "columns": [
+     "oid",
+     "cid",
+     "o_date",
+     "rn"
+    ],
+    "rows": [
+     [
+      "1",
+      "101",
+      "2023-01-05",
+      "1"
+     ],
+     [
+      "3",
+      "101",
+      "2023-01-10",
+      "2"
+     ],
+     [
+      "4",
+      "102",
+      "2023-01-02",
+      "1"
+     ],
+     [
+      "2",
+      "102",
+      "2023-01-07",
+      "2"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "WHERE rn = 1",
+      "note": "Keep only first orders",
+      "at": "winner"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "no"
+     }
+    ]
+   },
+   "cap": "Ab bas CTE ke bahar SELECT maaro aur WHERE rn = 1 filter laga do. Isse har customer ki sirf winner row bachegi. Row ranking unique hai, toh duplicate results ka no scene, sach mein!",
+   "say": "Ab bas CTE ke bahar SELECT maaro aur WHERE rn = 1 filter laga do. Isse har customer ki sirf winner row bachegi. Row ranking unique hai, toh duplicate results ka no scene, sach mein!",
+   "cues": [
+    {
+     "word": "winner",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "laga",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GROUP BY",
+     "at": "GROUP",
+     "points": [
+      {
+       "text": "Wrong amt values",
+       "at": "galat"
+      }
+     ]
+    },
+    "right": {
+     "label": "ROW_NUMBER",
+     "at": "sahi",
+     "points": [
+      {
+       "text": "Correct whole row",
+       "at": "exact"
+      }
+     ]
+    }
+   },
+   "cap": "Log GROUP BY aur MIN(date) use karte hain, par usse baaki columns like amount galat aate hain. ROW_NUMBER se exact row milti hai.",
+   "say": "Log GROUP BY aur MIN(date) use karte hain, par usse baaki columns like amount galat aate hain. ROW_NUMBER se exact row milti hai.",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "milti",
+     "do": "flash"
+    },
+    {
+     "word": "usse",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Window for First/Last",
+      "at": "First"
+     },
+     {
+      "text": "Partition for Groups",
+      "at": "Groups"
+     },
+     {
+      "text": "WHERE rn=1 for result",
+      "at": "result"
+     }
+    ]
+   },
+   "cap": "Window function First-Last ke liye best hai. Partition se groups aur Order se sequence banao. Ekdum solid scene!",
+   "say": "Window function First-Last ke liye best hai. Partition se groups aur Order se sequence banao. Ekdum solid scene!",
+   "cues": [
+    {
+     "word": "solid",
+     "do": "kinetic",
+     "target": "CRACKED IT! 🚀"
+    },
+    {
+     "word": "liye",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Order",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Har customer ka pehla order? 🛍️\n\nInterviews mein ye query aksar poochte hain! ROW_NUMBER() use karke aap bina complex JOINs ke har group ki winner row nikaal sakte ho. \n\n✅ Window function is best for First/Last\n✅ PARTITION BY se groups banaye\n✅ ORDER BY se sequence set kiya\n✅ WHERE rn = 1 se result filter kiya\n\nSQL Series · Part 103\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #interviewtips #coding #programming #hindi #hinglish #windowfunctions #analytics #backend #softwareengineer #techindia #mysql #postgresql #dataanalyst #dbms #learncoding #row_number #sqlqueries #interviewquestions #pune #bangalore #techlife #engineering #devcommunity #queries #datavisualization #firstorder #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.23
+  ],
+  [
+   4.23,
+   13.49
+  ],
+  [
+   13.49,
+   25.96
+  ],
+  [
+   25.96,
+   37.21
+  ],
+  [
+   37.21,
+   45.02
+  ],
+  [
+   45.02,
+   52.01
+  ],
+  [
+   52.01,
+   57.39
+  ]
+ ],
+ "voice": "gemini"
+}

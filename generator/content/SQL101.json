@@ -1,0 +1,144 @@
+{
+ "id": "SQL101",
+ "part": 101,
+ "module": "Interview Prep",
+ "topic": "Dept Count with 0",
+ "next": "OFFSET Pagination",
+ "revisit_of": null,
+ "hook": "Depts with [[0 employees]]? Phansoge!",
+ "cover_sticker": "📊",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Aaj ka [[Sawaal]]",
+   "sticker": "❓",
+   "points": [
+    "Har **Dept** ka count chahiye",
+    "Jo Dept khaali hai wahan **0** ho",
+    "Interviewer ka **trap** 🪤"
+   ],
+   "note": "Bole toh: Saari dukaan dikhao, chahe koi customer (emp) na ho.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Hamara [[Sample Data]]",
+   "sticker": "📁",
+   "columns": [
+    "id",
+    "dept",
+    "e_id",
+    "d_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "HR",
+     "101",
+     "1"
+    ],
+    [
+     "2",
+     "IT",
+     "102",
+     "2"
+    ],
+    [
+     "3",
+     "Sales",
+     "NULL",
+     "NULL"
+    ]
+   ],
+   "note": "Sales mein koi **employee nahi** hai (id 3 missing in emps table).",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Hero]] Query",
+   "sticker": "💻",
+   "file": "dept_count.sql",
+   "code": "SELECT d.name,\nCOUNT(e.e_id) AS total\nFROM depts d\nLEFT JOIN emps e\n  ON d.id = e.d_id\nGROUP BY d.name;",
+   "note": "**LEFT JOIN** + **COUNT(col)** hi secret sauce hai 🎯",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**LEFT JOIN**: Saare depts lega",
+    "**ON**: Dono ko jodne ka logic",
+    "**GROUP BY**: Dept wise grouping",
+    "**COUNT(e_id)**: NULL ignore karega"
+   ],
+   "note": "Sales ke liye emp_id NULL hai, toh count 0 aayega.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "NAME",
+    "TOTAL"
+   ],
+   "rows": [
+    [
+     "HR",
+     "1"
+    ],
+    [
+     "IT",
+     "1"
+    ],
+    [
+     "Sales",
+     "0"
+    ]
+   ],
+   "note": "Sales gayab nahi hua, aur count bhi **sahi** 0 aaya 🚀",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "Kyun [[LEFT JOIN]]?",
+   "left": {
+    "label": "INNER JOIN ❌",
+    "points": [
+     "Sirf match lega",
+     "Sales gayab",
+     "Galat result"
+    ]
+   },
+   "right": {
+    "label": "LEFT JOIN ✅",
+    "points": [
+     "Saare depts lega",
+     "Sales 0 dikhega",
+     "Perfect result"
+    ]
+   },
+   "note": "Interviewer bas yahi choice check karta hai.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT name, COUNT(*) FROM depts d LEFT JOIN emps e ON ...",
+   "right": "SELECT name, COUNT(e.e_id) FROM depts d LEFT JOIN emps e ON ...",
+   "why": "COUNT(*) NULL row ko 1 gin lega, Sales 1 dikhega jo galat hai! 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**LEFT JOIN** se saare groups aate hain",
+    "**COUNT(column)** NULL ko skip karta hai",
+    "**COUNT(*)** 0 ki jagah 1 de sakta hai",
+    "Parent table se **GROUP BY** karo"
+   ]
+  }
+ ],
+ "caption": "Depts with 0 employees? Interviewer phansayega! 📊\n\nSQL interview ka ek bahut common question: Har department ka employee count nikalo, unka bhi jinme koi nahi hai.\n\nIs post mein:\n✅ LEFT JOIN ka sahi use\n✅ COUNT(*) vs COUNT(col) ka difference\n✅ Sample data ke saath exact query\n✅ Common mistake se kaise bachein\n\nSQL Series · Part 101\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #sqljoins #count #sqlinhindi #learnsql #dataanalyst #coding #datascience #mysql #postgresql #database #sqlforbeginners #programming #techhindi #interviewtips #sqltricks #dbms #backend #developer #sqlcourse #30secdev #dataanalytics #sqlserver #plsql #codinglife #techindia #computerscience #dataskills",
+ "interview": true,
+ "reel_tries": 1
+}

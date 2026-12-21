@@ -1,0 +1,128 @@
+{
+ "id": "SQL185",
+ "part": 185,
+ "module": "Interview Prep",
+ "topic": "What is a Trigger",
+ "next": "Window Frame Logic",
+ "hook": "SQL ka [[automation]] weapon? Trigger!",
+ "cover_sticker": "🔫",
+ "revisit_of": "SQL089",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Trigger matlab [[auto-run]]",
+   "sticker": "⚡",
+   "points": [
+    "SQL ka **CCTV camera** 📷",
+    "Specific event pe **auto-run**",
+    "Manually call nahi karna padta",
+    "DML (I/U/D) ke time fire hota hai"
+   ],
+   "note": "Bole toh: Sensor light jaisa. Movement (Event) → Light on (Action).",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Inventory [[Automation]]",
+   "sticker": "📦",
+   "file": "stock_trigger.sql",
+   "code": "CREATE TRIGGER update_stock\nAFTER INSERT ON sales\nFOR EACH ROW\nUPDATE products\nSET stock = stock - 1\nWHERE id = NEW.product_id;",
+   "note": "NEW keyword use karke **nayee sales row** ka data access kiya.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] karta hai?",
+   "sticker": "⚙️",
+   "points": [
+    "User ne `sales` mein row daali",
+    "DB ne **INSERT** event detect kiya",
+    "Trigger ne turant logic chalaya",
+    "`products` table auto-update hui"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Stock ka [[khel]]",
+   "sticker": "📊",
+   "columns": [
+    "ITEM",
+    "OLD_STOCK",
+    "NEW_STOCK"
+   ],
+   "rows": [
+    [
+     "iPhone 15",
+     "10",
+     "9"
+    ],
+    [
+     "Airpods",
+     "5",
+     "4"
+    ],
+    [
+     "Charger",
+     "20",
+     "19"
+    ]
+   ],
+   "note": "Sale hote hi stock 10 se 9: trigger ne bina query likhe kar diya!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "BEFORE vs [[AFTER]]",
+   "left": {
+    "label": "BEFORE 🕒",
+    "points": [
+     "Event se pehle",
+     "Data validate karo",
+     "Value badal sakte ho"
+    ]
+   },
+   "right": {
+    "label": "AFTER 🏁",
+    "points": [
+     "Event ke baad",
+     "Audit logs ke liye",
+     "Final action ke liye"
+    ]
+   },
+   "note": "Postgres mein **INSTEAD OF** trigger bhi hota hai views ke liye.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Answer]]",
+   "sticker": "🏆",
+   "points": [
+    "Trigger auto-executing code hai",
+    "Data integrity maintain karta hai",
+    "Auditing aur logs mein king hai"
+   ],
+   "followup": {
+    "q": "Trigger aur Procedure mein kya farq hai?",
+    "a": "**Trigger** event pe auto chalta hai, **Procedure** ko manually CALL karna padta hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Trigger ko manual query ya `CALL` se execute karna.",
+   "right": "Trigger sirf **DML events** par auto-fire hota hai.",
+   "why": "Trigger ka koi manual 'Run' button nahi hota, ye DB events ka wait karta hai. 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Trigger = **Event-driven** automation",
+    "INSERT, UPDATE, DELETE pe active",
+    "**BEFORE** (check) vs **AFTER** (log)",
+    "Integrity ke liye **super weapon**"
+   ]
+  }
+ ],
+ "caption": "SQL ka automation weapon? Trigger! ⚡\n\nIs post mein:\n✅ Trigger kya hai (auto-run logic)\n✅ BEFORE vs AFTER ka farq\n✅ Real example: Auto stock update\n✅ Interview follow-up tips\n\n💬 Comment karo: Kya ek table pe multiple triggers ho sakte hain?\n\nSQL Series · Part 185\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltriggers #database #sqlinhindi #learnsql #dataanalytics #backend #coding #sqlinterview #programming",
+ "interview": true,
+ "qtype": "definition"
+}

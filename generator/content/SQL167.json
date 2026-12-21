@@ -1,0 +1,173 @@
+{
+ "id": "SQL167",
+ "part": 167,
+ "module": "Interview Prep",
+ "topic": "Top Category per Month",
+ "revisit_of": null,
+ "next": "Clustered vs Non-Clust.",
+ "hook": "Har mahine ka [[Topper]] kaun? SQL se dhoondo",
+ "cover_sticker": "🏆",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Top Category]]",
+   "sticker": "🤔",
+   "points": [
+    "Har mahine kaunsi category top pe rahi?",
+    "Socho: 1. Month-wise sales nikalo",
+    "2. Har month mein rank assign karo",
+    "3. Rank 1 wali category pick karo"
+   ],
+   "note": "Bole toh: Har mahine ki Sales ka topper dhoondna hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[sales]] Table",
+   "sticker": "📊",
+   "columns": [
+    "id",
+    "cat",
+    "amt",
+    "dt"
+   ],
+   "rows": [
+    [
+     "1",
+     "Tech",
+     "500",
+     "2024-01-10"
+    ],
+    [
+     "2",
+     "Food",
+     "800",
+     "2024-01-15"
+    ],
+    [
+     "3",
+     "Tech",
+     "400",
+     "2024-02-05"
+    ],
+    [
+     "4",
+     "Food",
+     "300",
+     "2024-02-12"
+    ]
+   ],
+   "note": "Jan (m=1) mein do categories hain: Tech aur Food.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Query]]",
+   "sticker": "💻",
+   "file": "top_cat.sql",
+   "code": "SELECT m, cat, tot FROM (\n  SELECT MONTH(dt) as m, cat,\n  SUM(amt) as tot,\n  RANK() OVER(PARTITION BY\n    MONTH(dt) ORDER BY\n    SUM(amt) DESC) as r\n  FROM sales GROUP BY 1, 2\n) t WHERE r = 1;",
+   "note": "Subquery use ki taaki Rank 1 ko filter kar sakein.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**MONTH(dt)**: Jan aur Feb alag kiye",
+    "**SUM(amt)**: Total kamai nikali",
+    "**PARTITION BY**: Har mahine ki nayi race",
+    "**RANK()**: Highest sales ko 1 diya"
+   ],
+   "note": "Jan (m=1) mein Food 800 > Tech 500, isliye Food rank 1 bana.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "[[Dry Run]] Table",
+   "sticker": "🔄",
+   "columns": [
+    "M",
+    "CAT",
+    "TOT",
+    "R"
+   ],
+   "rows": [
+    [
+     "1",
+     "Food",
+     "800",
+     "1"
+    ],
+    [
+     "1",
+     "Tech",
+     "500",
+     "2"
+    ],
+    [
+     "2",
+     "Tech",
+     "400",
+     "1"
+    ],
+    [
+     "2",
+     "Food",
+     "300",
+     "2"
+    ]
+   ],
+   "note": "M=1 ke liye rank 1 aur 2 diye, phir M=2 ke liye restart kiya.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏁",
+   "columns": [
+    "M",
+    "CAT",
+    "TOT"
+   ],
+   "rows": [
+    [
+     "1",
+     "Food",
+     "800"
+    ],
+    [
+     "2",
+     "Tech",
+     "400"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Agar 2 category ki sales same ho?",
+    "a": "**RANK()** dono ko rank 1 dega, **ROW_NUMBER()** random kisi ek ko 1 dega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT cat, MAX(amt) FROM sales GROUP BY MONTH(dt)",
+   "right": "Window function inside a Subquery or CTE",
+   "why": "MAX() sirf number dhoondta hai, uske 'saath' wali category ka naam hamesha sahi nahi hota."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Month extraction zaroori hai",
+    "PARTITION BY month rank lagao",
+    "WHERE rank = 1 se top chuno",
+    "Window functions grouping mein king hain"
+   ]
+  }
+ ],
+ "caption": "Har mahine ka topper kaun? SQL se dhoondo 🏆\n\nIs post mein:\n✅ Top per group logic\n✅ Month-wise ranking\n✅ Window function with GROUP BY\n✅ Dry run aur breakdown\n\n💬 Comment karo: Agar Feb mein Food 500 hota, toh topper kaun hota?\n\nSQL Series · Part 167\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #dataanalysis #database #mysql",
+ "interview": true,
+ "qtype": "query"
+}

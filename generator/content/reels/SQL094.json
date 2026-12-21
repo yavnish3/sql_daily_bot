@@ -1,0 +1,303 @@
+{
+ "plan": "Story format: REAL WORLD. We use an e-commerce 'orders' table to demonstrate Index Merge, comparing it to a single composite index. Visuals prioritize the live walkthrough of the query and explain why the intersection happens.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Query mein jab do alag indexes ka scene ho, toh Index Merge kya hai?",
+   "say": "Query mein jab do alag indexes ka scene ho, toh Index Merge kya hai?",
+   "cues": [
+    {
+     "word": "scene",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Merge",
+     "do": "emoji",
+     "target": "🤝"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Index Merge **kya hai?**",
+   "cap": "Index Merge yaani jab SQL do alag indexes ko combine karke result laata hai. Bro, ye tab hota hai jab query mein do conditions hon aur dono columns par alag indexes pade hon.",
+   "say": "Index Merge yaani jab SQL do alag indexes ko combine karke result laata hai. Bro, ye tab hota hai jab query mein do conditions hon aur dono columns par alag indexes pade hon.",
+   "visual": {
+    "type": "define",
+    "term": "Index Merge",
+    "meaning": "Do alag indexes ko use karke AND ya OR conditions ko solve karna.",
+    "at": "yaani",
+    "meaning_at": "SQL"
+   },
+   "cues": [
+    {
+     "word": "combine",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Bro,",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "query",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query ka **example**",
+   "cap": "Dekho, SELECT pura data leta hai, WHERE status 'Paid' wala index uthata hai, aur AND category 'Shoes' wala index uthata hai. SQL dono indexes se IDs fetch karke intersection nikalta hai, full on smart scene hai.",
+   "say": "Dekho, SELECT pura data leta hai, WHERE status 'Paid' wala index uthata hai, aur AND category 'Shoes' wala index uthata hai. SQL dono indexes se IDs fetch karke intersection nikalta hai, full on smart scene hai.",
+   "visual": {
+    "type": "query",
+    "file": "index_merge.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM orders",
+      "at": "SELECT",
+      "explain": "Orders table se pura data fetch karo"
+     },
+     {
+      "code": "WHERE status = 'Paid'",
+      "at": "status",
+      "explain": "Status_idx use karke Paid rows chhanto"
+     },
+     {
+      "code": "AND category = 'Shoes';",
+      "at": "category",
+      "explain": "Cat_idx se Shoes ka result nikalo"
+     }
+    ],
+    "output": "1 row: id 101 | Paid | Shoes",
+    "output_at": "intersection"
+   },
+   "cues": [
+    {
+     "word": "Paid",
+     "do": "flash",
+     "target": 2
+    },
+    {
+     "word": "Shoes",
+     "do": "flash",
+     "target": 3
+    },
+    {
+     "word": "smart",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Kaise **chalta hai**",
+   "cap": "Database pehle status_idx scan karta hai, phir cat_idx scan karta hai, aur dono ke common rows ko merge karta hai. Sach mein, ye full table scan se bachne ka ek solid tareeka hai.",
+   "say": "Database pehle status_idx scan karta hai, phir cat_idx scan karta hai, aur dono ke common rows ko merge karta hai. Sach mein, ye full table scan se bachne ka ek solid tareeka hai.",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Fetch status_idx",
+      "at": "status_idx"
+     },
+     {
+      "text": "Fetch cat_idx",
+      "at": "cat_idx"
+     },
+     {
+      "text": "Merge Intersection",
+      "at": "merge"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "common",
+     "do": "shake",
+     "target": 3
+    },
+    {
+     "word": "Sach",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "cat_idx",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "EXPLAIN **karo**",
+   "cap": "Check karne ke liye EXPLAIN plan chalao, agar wahan Extra column mein Using intersect dikhe, toh samajho Index Merge ho raha hai. No cap, ye performance check karne ka sabse sahi way hai.",
+   "say": "Check karne ke liye EXPLAIN plan chalao, agar wahan Extra column mein Using intersect dikhe, toh samajho Index Merge ho raha hai. No cap, ye performance check karne ka sabse sahi way hai.",
+   "visual": {
+    "type": "code",
+    "file": "explain.sql",
+    "lines": [
+     {
+      "code": "EXPLAIN SELECT * FROM orders",
+      "at": "EXPLAIN"
+     },
+     {
+      "code": "WHERE status = 'Paid'",
+      "at": "status"
+     },
+     {
+      "code": "AND category = 'Shoes';",
+      "at": "category"
+     }
+    ],
+    "output": "Extra: Using intersect(status_idx, cat_idx)",
+    "output_at": "intersect"
+   },
+   "cues": [
+    {
+     "word": "intersect",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "No",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "agar",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **galti**",
+   "cap": "Har jagah Index Merge par depend mat raho, composite index create karna literally behtar hai. Merge mein overhead hota hai, composite index ek baar mein result deta hai.",
+   "say": "Har jagah Index Merge par depend mat raho, composite index create karna literally behtar hai. Merge mein overhead hota hai, composite index ek baar mein result deta hai.",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Index Merge",
+     "at": "Merge",
+     "points": [
+      {
+       "text": "Slow, overhead hai",
+       "at": "slow"
+      }
+     ]
+    },
+    "right": {
+     "label": "Composite",
+     "at": "Composite",
+     "points": [
+      {
+       "text": "Fast, 1 index only",
+       "at": "Fast"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "word": "Composite",
+     "do": "kinetic",
+     "target": "FASTER ⚡"
+    },
+    {
+     "word": "depend",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "index",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **recap**",
+   "cap": "Index Merge = 2 indexes combo, AND conditions mein useful, check karo EXPLAIN, composite index hamesha behtar hai. Scene clear hai, optimized DB queries likho.",
+   "say": "Index Merge = 2 indexes combo, AND conditions mein useful, check karo EXPLAIN, composite index hamesha behtar hai. Scene clear hai, optimized DB queries likho.",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Index Merge = 2 indexes combo",
+      "at": "combo"
+     },
+     {
+      "text": "Useful for AND/OR conditions",
+      "at": "useful"
+     },
+     {
+      "text": "Always check EXPLAIN plan",
+      "at": "EXPLAIN"
+     },
+     {
+      "text": "Composite index is best",
+      "at": "behtar"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "combo",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "behtar",
+     "do": "flash",
+     "target": 4
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Index Merge: Jab query mein do indexes ka milan ho! 🤝\n\n✅ Index Merge = 2 indexes ka combo\n✅ AND/OR conditions ke liye useful\n✅ EXPLAIN plan se check karo\n✅ Composite index hamesha behtar hai\n\nSQL Series · Part 94\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#SQL #Database #CodingTips #IndexMerge #Backend #SQLTutorial #Programming #Developers #Tech #LearnSQL #InterviewPrep #Databases #Optimization #Hinglish",
+ "beat_times": [
+  [
+   0.0,
+   4.39
+  ],
+  [
+   4.39,
+   14.44
+  ],
+  [
+   14.44,
+   27.12
+  ],
+  [
+   27.12,
+   37.56
+  ],
+  [
+   37.56,
+   49.28
+  ],
+  [
+   49.28,
+   57.2
+  ],
+  [
+   57.2,
+   64.76
+  ]
+ ]
+}

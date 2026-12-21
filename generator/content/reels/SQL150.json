@@ -1,0 +1,346 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use Rahul's Swiggy order story to differentiate DATE and DATETIME. I'll use a 'query' walkthrough to teach the syntax of current time functions and a live 'demo' to show how the row data actually differs in granularity, ensuring no visual repeats consecutively.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy tumhara order kab nikala, ye data SQL mein kaise store hota hai? 👀",
+   "say": "Swiggy tumhara order kab nikala, ye data SQL mein kaise store hota hai? 👀",
+   "cues": [
+    {
+     "word": "Swiggy",
+     "do": "emoji",
+     "target": "🍔"
+    },
+    {
+     "word": "kaise",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**DATE** vs **DATETIME**",
+   "visual": {
+    "type": "define",
+    "term": "DATE vs DATETIME",
+    "meaning": "DATE matlab sirf din (YYYY-MM-DD), DATETIME matlab din plus exact time",
+    "at": "Birthday",
+    "meaning_at": "delivery"
+   },
+   "cap": "Bhai, scene simple hai. Rahul ki birthday ke liye DATE use karo, par delivery tracking ke liye DATETIME. DATE matlab sirf din, aur DATETIME matlab din plus exact seconds, literally full on precision!",
+   "say": "Bhai, scene simple hai. Rahul ki birthday ke liye DATE use karo, par delivery tracking ke liye DATETIME. DATE matlab sirf din, aur DATETIME matlab din plus exact seconds, literally full on precision!",
+   "cues": [
+    {
+     "word": "precision!",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "DATE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "matlab",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**Query** Walkthrough",
+   "visual": {
+    "type": "query",
+    "file": "now.sql",
+    "lines": [
+     {
+      "code": "SELECT",
+      "at": "SELECT",
+      "explain": "Data fetch karna shuru karo"
+     },
+     {
+      "code": "  name,",
+      "at": "name",
+      "explain": "Rahul ka naam uthane ke liye"
+     },
+     {
+      "code": "  CURRENT_DATE,",
+      "at": "CURRENT_DATE",
+      "explain": "System ki aaj ki date dega"
+     },
+     {
+      "code": "  NOW()",
+      "at": "NOW()",
+      "explain": "Exact seconds tak ka time"
+     },
+     {
+      "code": "FROM orders;",
+      "at": "orders",
+      "explain": "Orders table se data uthao"
+     }
+    ],
+    "output": "name: Rahul | current_date: 2024-05-20 | now: 2024-05-20 18:30:05",
+    "output_at": "cap"
+   },
+   "cap": "Query dekho! SELECT se data mangwao, phir name column. CURRENT_DATE se aaj ka din aur NOW function se exact seconds wala current time milta hai. Rahul ke orders track karna ab ekdum chill scene hai, no cap!",
+   "say": "Query dekho! SELECT se data mangwao, phir name column. CURRENT_DATE se aaj ka din aur NOW function se exact seconds wala current time milta hai. Rahul ke orders track karna ab ekdum chill scene hai, no cap!",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap!",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "name",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "id",
+     "name",
+     "dob",
+     "order_at"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "NULL",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "2000-01-01",
+      "sql": "UPDATE orders SET dob = '2000-01-01';",
+      "note": "Sirf din save hua",
+      "at": "din"
+     },
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 3,
+      "value": "2023-10-15 14:30:05",
+      "sql": "UPDATE orders SET order_at = '2023-10-15 14:30:05';",
+      "note": "Seconds tak ka time",
+      "at": "seconds"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "YYYY-MM-DD"
+     }
+    ]
+   },
+   "cap": "Table dekho! Birthday column mein sirf din save hua. Par order time mein exact seconds bhi aa gaye. SQL format hamesha YYYY-MM-DD hai, ye sach mein standard scene hai bro!",
+   "say": "Table dekho! Birthday column mein sirf din save hua. Par order time mein exact seconds bhi aa gaye. SQL format hamesha YYYY-MM-DD hai, ye sach mein standard scene hai bro!",
+   "cues": [
+    {
+     "word": "bro!",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "save",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "gaye.",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Storage** Scene",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "DATE 📆",
+     "at": "light",
+     "points": [
+      {
+       "text": "3 Bytes only",
+       "at": "bytes"
+      },
+      {
+       "text": "Fast sort",
+       "at": "light"
+      }
+     ]
+    },
+    "right": {
+     "label": "DATETIME ⏰",
+     "at": "details",
+     "points": [
+      {
+       "text": "8 Bytes",
+       "at": "bytes"
+      },
+      {
+       "text": "Heavy precision",
+       "at": "details"
+      }
+     ]
+    }
+   },
+   "cap": "Storage ka scene samjho. DATE sirf 3 bytes leti hai, ekdum light! Par DATETIME 8 bytes leti hai details ke liye. Faltu space waste mat karo, lowkey memory bachaana seekho.",
+   "say": "Storage ka scene samjho. DATE sirf 3 bytes leti hai, ekdum light! Par DATETIME 8 bytes leti hai details ke liye. Faltu space waste mat karo, lowkey memory bachaana seekho.",
+   "cues": [
+    {
+     "word": "light!",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "lowkey",
+     "do": "emoji",
+     "target": "💾"
+    },
+    {
+     "word": "leti",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Big** Mistake",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Avoid TIMESTAMP",
+      "at": "waste"
+     },
+     {
+      "text": "Check storage",
+      "at": "heavy"
+     },
+     {
+      "text": "Pick DATE/DT",
+      "at": "chuno"
+     }
+    ]
+   },
+   "cap": "Bina wajah har jagah heavy TIMESTAMP use karke storage waste mat karo. Zaroorat ke hisaab se DATE ya DATETIME chuno.",
+   "say": "Bina wajah har jagah heavy TIMESTAMP use karke storage waste mat karo. Zaroorat ke hisaab se DATE ya DATETIME chuno.",
+   "cues": [
+    {
+     "word": "waste",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chuno",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "TIMESTAMP",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Sorted",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DATE = Sirf din",
+      "at": "din"
+     },
+     {
+      "text": "DATETIME = Din + Time",
+      "at": "precision"
+     },
+     {
+      "text": "Storage bachaao",
+      "at": "Storage"
+     }
+    ]
+   },
+   "cap": "DATE sirf din, DATETIME precision ke liye. Storage bachaao aur sahi data type use karo. SQL sorted hai!",
+   "say": "DATE sirf din, DATETIME precision ke liye. Storage bachaao aur sahi data type use karo. SQL sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "bachaao",
+     "do": "emoji",
+     "target": "⚡"
+    },
+    {
+     "word": "precision",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Swiggy tumhara order kab nikala, ye data SQL mein kaise store hota hai? 👀\n\n✅ DATE = Sirf din (3 bytes only)\n✅ DATETIME = Din + Time (Detailed)\n✅ Optimization: Use based on need\n✅ CURRENT_DATE vs NOW()\n\nSQL Series · Part 150\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#SQL #Database #MySQL #PostgreSQL #DataScience #DataAnalytics #Backend #WebDev #Coding #LearnSQL #IndiaTech #GenZCode #NoCap #SqlTips #DateTime #SQLQuery",
+ "beat_times": [
+  [
+   0.0,
+   5.03
+  ],
+  [
+   5.03,
+   16.6
+  ],
+  [
+   16.6,
+   29.12
+  ],
+  [
+   29.12,
+   39.79
+  ],
+  [
+   39.79,
+   47.88
+  ],
+  [
+   47.88,
+   55.9
+  ],
+  [
+   55.9,
+   60.66
+  ]
+ ],
+ "voice": "gemini"
+}

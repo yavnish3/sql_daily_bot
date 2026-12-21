@@ -1,0 +1,371 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'INTERVIEWER ASKS' format to solve an overdue project tracking problem. A 'query' walkthrough in b2 and a 'demo' in b3 explain the Late + Not Finished logic and AND operator step by step.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Kaunse projects overdue hain? Query likh ke dikhao bro!",
+   "say": "Interviewer ne poocha: Kaunse projects overdue hain? Query likh ke dikhao bro!",
+   "cues": [
+    {
+     "word": "overdue",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Overdue ka **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "name",
+     "deadline",
+     "status"
+    ],
+    "rows": [
+     [
+      "App",
+      "2023-10-01",
+      "Completed"
+     ],
+     [
+      "Web",
+      "2023-10-15",
+      "In Progress"
+     ],
+     [
+      "Logo",
+      "2023-12-01",
+      "Pending"
+     ],
+     [
+      "API",
+      "2023-10-20",
+      "Pending"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "November",
+     "baaki",
+     "cap"
+    ]
+   },
+   "cap": "Manager Rahul ko overdue projects chahiye. Main samjhati hoon scene kya hai: aaj first November hai, aur logic simple hai: Late aur Not Finished, matlab deadline gayi par kaam baaki hai, no cap!",
+   "say": "Manager Rahul ko overdue projects chahiye. Main samjhati hoon scene kya hai: aaj first November hai, aur logic simple hai: Late aur Not Finished, matlab deadline gayi par kaam baaki hai, no cap!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "emoji",
+     "target": "💼"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "overdue.sql",
+    "lines": [
+     {
+      "code": "SELECT name, deadline",
+      "at": "SELECT",
+      "explain": "Columns dikhane ke liye"
+     },
+     {
+      "code": "FROM projects",
+      "at": "FROM",
+      "explain": "Source table batane ke liye"
+     },
+     {
+      "code": "WHERE deadline < '2023-11-01'",
+      "at": "WHERE",
+      "explain": "Past dates filter karne ke liye"
+     },
+     {
+      "code": "AND status != 'Completed';",
+      "at": "AND",
+      "explain": "Completed projects hatane ke liye"
+     }
+    ],
+    "output": "Web | 2023-10-15\nAPI | 2023-10-20",
+    "output_at": "clean"
+   },
+   "cap": "Query dekho: pehle SELECT name, deadline columns lene ke liye. Phir FROM projects table specify karne ke liye. WHERE deadline past date check karega, aur AND use karo dono conditions ke liye taaki status not completed filter ho, full on clean!",
+   "say": "Query dekho: pehle SELECT name, deadline columns lene ke liye. Phir FROM projects table specify karne ke liye. WHERE deadline past date check karega, aur AND use karo dono conditions ke liye taaki status not completed filter ho, full on clean!",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "flash"
+    },
+    {
+     "word": "WHERE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clean",
+     "do": "kinetic",
+     "target": "CLEAN ⚡"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "projects",
+    "columns": [
+     "name",
+     "deadline",
+     "status"
+    ],
+    "rows": [
+     [
+      "App",
+      "2023-10-01",
+      "Completed"
+     ],
+     [
+      "Web",
+      "2023-10-15",
+      "In Progress"
+     ],
+     [
+      "Logo",
+      "2023-12-01",
+      "Pending"
+     ],
+     [
+      "API",
+      "2023-10-20",
+      "Pending"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       1,
+       3
+      ],
+      "sql": "WHERE deadline < '2023-11-01' AND status != 'Completed'",
+      "note": "Web aur API bache",
+      "at": "demo"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "at": "gaye"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gaye!"
+     }
+    ]
+   },
+   "cap": "Live demo dekho! App ki deadline gayi par status Completed hai, toh bahar. Web aur API dono late hain aur status In Progress aur Pending hai, lowkey dono select ho gaye!",
+   "say": "Live demo dekho! App ki deadline gayi par status Completed hai, toh bahar. Web aur API dono late hain aur status In Progress aur Pending hai, lowkey dono select ho gaye!",
+   "cues": [
+    {
+     "word": "demo",
+     "do": "flash"
+    },
+    {
+     "word": "Web",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "lowkey",
+     "do": "emoji",
+     "target": "🎯"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Kitne din **Late**?",
+   "visual": {
+    "type": "code",
+    "file": "late.sql",
+    "lines": [
+     {
+      "code": "SELECT name,",
+      "at": "late"
+     },
+     {
+      "code": "  DATEDIFF('2023-11-01', deadline)",
+      "at": "DATEDIFF"
+     }
+    ],
+    "output": "Web: 17 days | API: 12 days",
+    "output_at": "solid"
+   },
+   "cap": "Kitne din late hai bro? MySQL mein DATEDIFF se calculate karo, jaise API barah din late hai. Interviewer ko yeh extra calculation batao, sach mein full marks milenge, ekdum solid!",
+   "say": "Kitne din late hai bro? MySQL mein DATEDIFF se calculate karo, jaise API barah din late hai. Interviewer ko yeh extra calculation batao, sach mein full marks milenge, ekdum solid!",
+   "cues": [
+    {
+     "word": "DATEDIFF",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "barah",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "solid",
+     "do": "kinetic",
+     "target": "SOLID 💯"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong ❌",
+     "at": "deadline",
+     "points": [
+      {
+       "text": "Only Date Filter",
+       "at": "lagao"
+      }
+     ]
+    },
+    "right": {
+     "label": "Correct ✅",
+     "at": "Status",
+     "points": [
+      {
+       "text": "Date + Status",
+       "at": "blunder"
+      }
+     ]
+    }
+   },
+   "cap": "Sirf deadline filter mat lagao. Status check karna mat bhoolna, varna completed projects bhi late dikhenge, literally blunder!",
+   "say": "Sirf deadline filter mat lagao. Status check karna mat bhoolna, varna completed projects bhi late dikhenge, literally blunder!",
+   "cues": [
+    {
+     "word": "bhoolna",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "blunder",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Status",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Deadline < 'Date'",
+      "at": "Deadline"
+     },
+     {
+      "text": "Status != 'Completed'",
+      "at": "status"
+     },
+     {
+      "text": "AND use karo dono ke liye",
+      "at": "AND"
+     }
+    ]
+   },
+   "cap": "Deadline filter, status check, aur AND logic yaad rakho. Kaam khatam, chill scene hai!",
+   "say": "Deadline filter, status check, aur AND logic yaad rakho. Kaam khatam, chill scene hai!",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "check,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Deadline miss? Query likho! 💼\n\n✅ Deadline filter: col < 'date'\n✅ Logic: Late + Not Finished\n✅ AND use karo dono conditions ke liye\n✅ Status check karna mat bhoolna\n\nSQL Series · Part 126\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #coding #interviewprep #projectmanagement #mysql #postgresql #datediff #techindia #hinglish #softwareengineering #dataviz #queries #jobs #codinglife #sqlqueries #learning #developer #webdev #overdue #projectdeadline #productivity #techshortcuts #tipsandtricks #dbms #sqlforbeginners #the30secdev #genztech",
+ "beat_times": [
+  [
+   0.0,
+   4.11
+  ],
+  [
+   4.11,
+   13.44
+  ],
+  [
+   13.44,
+   25.38
+  ],
+  [
+   25.38,
+   34.41
+  ],
+  [
+   34.41,
+   43.1
+  ],
+  [
+   43.1,
+   47.97
+  ],
+  [
+   47.97,
+   52.82
+  ]
+ ],
+ "voice": "gemini"
+}

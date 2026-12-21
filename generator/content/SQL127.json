@@ -1,0 +1,118 @@
+{
+ "id": "SQL127",
+ "part": 127,
+ "module": "Modify Data",
+ "topic": "UPSERT",
+ "next": "Project Overlap",
+ "hook": "Nayi row ya update? [[UPSERT]] seekho",
+ "cover_sticker": "🔄",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "UPSERT = [[2-in-1]]",
+   "sticker": "🤝",
+   "points": [
+    "Data hai to **Update** kardo",
+    "Data nahi hai to **Insert**",
+    "Duplicate ID error se **bacho**",
+    "Ek hi query mein dono kaam ✅"
+   ],
+   "note": "Bole toh: Do alag query likhne ki mehnat khatam!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[Swiggy]] wala funda",
+   "sticker": "🍕",
+   "points": [
+    "Cart mein **nayi item** add ki",
+    "Item hai to **quantity** badhao",
+    "Duplicate entry nahi banti",
+    "Sirf **existing** row badalti hai"
+   ],
+   "note": "Aadhaar update bhi aise hi kaam karta hai bhai 🆔",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "code",
+   "title": "MySQL: [[DUPLICATE]] key",
+   "sticker": "🐬",
+   "file": "upsert_mysql.sql",
+   "code": "INSERT INTO users (id, score)\nVALUES (1, 100)\nON DUPLICATE KEY UPDATE\nscore = 100;",
+   "note": "Unique ya Primary Key hona zaroori hai 🔑",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "[[Result]] dekho yaar",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "SCORE",
+    "STATUS"
+   ],
+   "rows": [
+    [
+     "1",
+     "100",
+     "Updated"
+    ],
+    [
+     "2",
+     "50",
+     "Inserted"
+    ]
+   ],
+   "note": "ID 1 pehle se tha to score badla, 2 nahi tha to naya aaya",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Postgres: [[CONFLICT]]",
+   "sticker": "🐘",
+   "file": "upsert_pg.sql",
+   "code": "INSERT INTO users (id, score)\nVALUES (1, 100)\nON CONFLICT (id)\nDO UPDATE SET score = 100;",
+   "note": "Postgres mein **EXCLUDED** keyword bhi use kar sakte ho",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Insert vs [[Upsert]]",
+   "left": {
+    "label": "Simple INSERT",
+    "points": [
+     "Duplicate pe error ❌",
+     "Sirf naya data",
+     "Logic manual handle"
+    ]
+   },
+   "right": {
+    "label": "UPSERT",
+    "points": [
+     "Safe and smooth ✅",
+     "Update + Insert",
+     "Database handle kare"
+    ]
+   },
+   "note": "Interview mein **ON CONFLICT** zaroor batana",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Har column pe UPSERT kaam karega bina kisi constraint ke",
+   "right": "UPSERT ke liye Table mein **Unique/Primary Key** hona chahiye",
+   "why": "Bina unique key ke DB ko pata kaise chalega ki row duplicate hai? 🧐"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "UPSERT = **Insert or Update**",
+    "MySQL: **ON DUPLICATE KEY**",
+    "Postgres: **ON CONFLICT**",
+    "Requires **Unique/Primary Key**"
+   ]
+  }
+ ],
+ "caption": "Nayi row ya update? UPSERT seekho 🔄\n\nIs post mein:\n✅ UPSERT kya hota hai\n✅ Swiggy cart wala logic\n✅ MySQL vs Postgres syntax\n✅ Result table ka breakdown\n\nSQL Series · Part 127\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlupsert #mysql #postgresql #sqlqueries #learnsql #sqltips #dataanalyst #dbms #backend #codinglife #sqlinterview #datascience #softwareengineering #databasemanagement #hindi #the30secdev #programming #queries #dataskills #techindia #upsert #sqlforbeginners #developer #sqlhelp #database #fullstack #engineer #analytics #career"
+}

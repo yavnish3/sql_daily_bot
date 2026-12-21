@@ -1,0 +1,388 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'Interviewer Asks' format to present this classic LeetCode problem. Since Self-JOIN is a visual concept, I will use a 'demo' beat to show rows aligning by date and a 'compare' beat to debunk the common ID+1 mistake.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Wo saari IDs nikalo jahan aaj garmi kal se zyada hai?",
+   "say": "Interviewer ne poocha: Wo saari IDs nikalo jahan aaj garmi kal se zyada hai?",
+   "cues": [
+    {
+     "word": "saari",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "jahan",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Delhi ki **Garmi**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "date",
+     "temp"
+    ],
+    "rows": [
+     [
+      "1",
+      "Jan-01",
+      "10"
+     ],
+     [
+      "2",
+      "Jan-02",
+      "25"
+     ],
+     [
+      "3",
+      "Jan-03",
+      "20"
+     ],
+     [
+      "4",
+      "Jan-04",
+      "30"
+     ]
+    ],
+    "row_at": [
+     "garmi",
+     "IDs",
+     "Table",
+     "jump"
+    ]
+   },
+   "cap": "Priya Delhi ki heat track kar rahi hai. Scene ye hai ki IDs skip ho sakti hain, so sirf ID pe bharosa mat karo. Table dekho, 2nd aur 4th Jan ko temperature pichle din se jump hua hai.",
+   "say": "Priya Delhi ki heat track kar rahi hai. Scene ye hai ki IDs skip ho sakti hain, so sirf ID pe bharosa mat karo. Table dekho, 2nd aur 4th Jan ko temperature pichle din se jump hua hai.",
+   "cues": [
+    {
+     "word": "heat",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "skip",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "jump",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Query**",
+   "visual": {
+    "type": "query",
+    "file": "rising_temp.sql",
+    "lines": [
+     {
+      "code": "SELECT w1.id",
+      "at": "Pehle,",
+      "explain": "Aaj ki ID select karo"
+     },
+     {
+      "code": "FROM weather w1",
+      "at": "Phir,",
+      "explain": "W1 ko 'Aaj' maan lo"
+     },
+     {
+      "code": "JOIN weather w2",
+      "at": "Uske",
+      "explain": "W2 ko 'Kal' maan lo"
+     },
+     {
+      "code": "ON DATEDIFF(w1.date, w2.date) = 1",
+      "at": "Phir,",
+      "explain": "Strictly 1 din ka gap check"
+     },
+     {
+      "code": "WHERE w1.temp > w2.temp;",
+      "at": "Aakhir",
+      "explain": "Aaj > Kal temperature check"
+     }
+    ]
+   },
+   "cap": "Pehle, aaj ki ID select karo. Phir, W1 ko 'Aaj' maan lo. Uske baad, W2 ko 'Kal' maan lo. Phir, strictly 1 din ka gap check. Aakhir mein, aaj > Kal temperature check.",
+   "say": "Pehle, aaj ki ID select karo. Phir, W1 ko 'Aaj' maan lo. Uske baad, W2 ko 'Kal' maan lo. Phir, strictly 1 din ka gap check. Aakhir mein, aaj > Kal temperature check.",
+   "cues": [
+    {
+     "word": "maan",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "strictly",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "w1",
+    "columns": [
+     "id",
+     "date",
+     "temp"
+    ],
+    "rows": [
+     [
+      "2",
+      "Jan-02",
+      "25"
+     ],
+     [
+      "3",
+      "Jan-03",
+      "20"
+     ]
+    ],
+    "link": "🔗 JOIN",
+    "table2": {
+     "name": "w2",
+     "columns": [
+      "id",
+      "date",
+      "temp"
+     ],
+     "rows": [
+      [
+       "1",
+       "Jan-01",
+       "10"
+      ],
+      [
+       "2",
+       "Jan-02",
+       "25"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "row",
+      "sql": "DATEDIFF('Jan-02', 'Jan-01') = 1",
+      "note": "Matching consecutive days"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "at": "pass",
+      "sql": "WHERE 25 > 10",
+      "note": "25 > 10 is TRUE"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "logic!"
+     }
+    ]
+   },
+   "cap": "Dry run samjho bro. SQL har row ke liye pichle din ka data dhoondta hai. ID 2 ka 25 degree, ID 1 ke 10 degree se bada hai, toh ye condition pass ho gayi. Full on logic!",
+   "say": "Dry run samjho bro. SQL har row ke liye pichle din ka data dhoondta hai. ID 2 ka 25 degree, ID 1 ke 10 degree se bada hai, toh ye condition pass ho gayi. Full on logic!",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "pass",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id"
+    ],
+    "rows": [
+     [
+      "2"
+     ],
+     [
+      "4"
+     ]
+    ],
+    "row_at": [
+     "gira",
+     "select"
+    ]
+   },
+   "cap": "ID 3 pe temp gira, toh discard. But ID 4 ka 30 degree 3rd Jan ke 20 degree se zyada hai, toh wo bhi select hogi. Result mein humein IDs 2 aur 4 milengi. Literally chill scene!",
+   "say": "ID 3 pe temp gira, toh discard. But ID 4 ka 30 degree 3rd Jan ke 20 degree se zyada hai, toh wo bhi select hogi. Result mein humein IDs 2 aur 4 milengi. Literally chill scene!",
+   "cues": [
+    {
+     "word": "discard",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "degree",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "WRONG ❌",
+     "at": "galti",
+     "points": [
+      {
+       "text": "ON w1.id = w2.id + 1",
+       "at": "likhna"
+      }
+     ]
+    },
+    "right": {
+     "label": "RIGHT ✅",
+     "at": "Hamesha",
+     "points": [
+      {
+       "text": "ON DATEDIFF(...) = 1",
+       "at": "karo"
+      }
+     ]
+    }
+   },
+   "cap": "Sabse badi galti? ON w1.id = w2.id + 1 likhna. Agar beech mein koi date missing hui, toh logic fail ho jayega. Hamesha DATEDIFF use karo.",
+   "say": "Sabse badi galti? ON w1.id = w2.id + 1 likhna. Agar beech mein koi date missing hui, toh logic fail ho jayega. Hamesha DATEDIFF use karo.",
+   "cues": [
+    {
+     "word": "galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "fail",
+     "do": "kinetic",
+     "target": "DATA LOSS 💀"
+    },
+    {
+     "word": "likhna.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Summary**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Self JOIN for comparison",
+      "at": "JOIN"
+     },
+     {
+      "text": "DATEDIFF for sequence",
+      "at": "DATEDIFF"
+     },
+     {
+      "text": "Date is King 👑",
+      "at": "King"
+     }
+    ]
+   },
+   "cap": "Self JOIN use karo, DATEDIFF se dates align karo, aur temp compare karo. Date is King, logic is clean.",
+   "say": "Self JOIN use karo, DATEDIFF se dates align karo, aur temp compare karo. Date is King, logic is clean.",
+   "cues": [
+    {
+     "word": "King",
+     "do": "flash"
+    },
+    {
+     "word": "dates",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "compare",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Kal se garmi zyada? SQL se batao 🌡️\n\nIs interview question mein aksar log ID + 1 ki galti karte hain, par real world mein dates hamesha sequence mein nahi hoti. \n\n✅ Self JOIN se data compare karo\n✅ DATEDIFF use karo for accuracy\n✅ IDs skip ho toh bhi code nahi phatega\n\nSQL Series · Part 159\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #leetcode #sqlqueries #interviewprep #coding #weather #techhindi #programming #mysql #postgresql #datediff #selfjoin #backend #risingtemperature",
+ "beat_times": [
+  [
+   0.0,
+   3.6
+  ],
+  [
+   3.6,
+   15.78
+  ],
+  [
+   15.78,
+   24.08
+  ],
+  [
+   24.08,
+   35.36
+  ],
+  [
+   35.36,
+   45.71
+  ],
+  [
+   45.71,
+   53.62
+  ],
+  [
+   53.62,
+   59.52
+  ]
+ ],
+ "voice": "gemini"
+}

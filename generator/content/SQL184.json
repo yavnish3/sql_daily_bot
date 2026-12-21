@@ -1,0 +1,138 @@
+{
+ "id": "SQL184",
+ "part": 184,
+ "module": "Interview Prep",
+ "topic": "Customer Retention",
+ "next": "What is a Trigger",
+ "hook": "Customer [[Retention]]? Query se nikalo",
+ "cover_sticker": "🎯",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Retention]]",
+   "sticker": "🤔",
+   "points": [
+    "Jan aur Feb **dono** mein order dene wale?",
+    "Socho:",
+    "1. Jan ke users nikalo",
+    "2. Feb ke users nikalo",
+    "3. Dono ka **common** user dhoondo"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Table: [[orders]]",
+   "sticker": "📦",
+   "columns": [
+    "user_id",
+    "month"
+   ],
+   "rows": [
+    [
+     "101",
+     "Jan"
+    ],
+    [
+     "102",
+     "Jan"
+    ],
+    [
+     "101",
+     "Feb"
+    ],
+    [
+     "103",
+     "Feb"
+    ]
+   ],
+   "note": "101 dono mein hai, wahi **retained** hai ✅",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Query: [[Retained]]",
+   "sticker": "💻",
+   "file": "retention.sql",
+   "code": "SELECT user_id\nFROM orders\nWHERE month = 'Jan'\nINTERSECT\nSELECT user_id\nFROM orders\nWHERE month = 'Feb';"
+  },
+  {
+   "type": "concept",
+   "title": "Breakdown: [[Logic]]",
+   "sticker": "🧩",
+   "points": [
+    "**INTERSECT**: Sirf common rows rakhta hai",
+    "Jan row: 101, 102",
+    "Feb row: 101, 103",
+    "Match: Sirf **101**"
+   ],
+   "note": "MySQL mein INTERSECT nahi, toh **INNER JOIN** use karo",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Dry [[run]]",
+   "sticker": "⚙️",
+   "columns": [
+    "Jan_users",
+    "Feb_users",
+    "Common"
+   ],
+   "rows": [
+    [
+     "101",
+     "101",
+     "101 ✅"
+    ],
+    [
+     "102",
+     "103",
+     "❌"
+    ]
+   ],
+   "note": "Sirf 101 user_id **dono** lists mein mila",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "USER_ID"
+   ],
+   "rows": [
+    [
+     "101"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "3 mahine ka retention kaise nikale?",
+    "a": "Har mahine ke beech **INTERSECT** chain karte jao."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE month = 'Jan' AND month = 'Feb'",
+   "right": "GROUP BY user_id HAVING COUNT(DISTINCT month) = 2",
+   "why": "Ek row mein Jan **aur** Feb dono ek saath nahi ho sakte 💀",
+   "wrong_is_code": true,
+   "right_is_code": true
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Retention = **Common users** across months",
+    "**INTERSECT** sabse clean logic hai",
+    "MySQL mein **INNER JOIN** alternative",
+    "Business reports ka **must-know** sawal"
+   ]
+  }
+ ],
+ "caption": "Customer Retention nikalna interview ka classic sawaal hai! 🎯\n\nIs post mein:\n✅ Retention ka matlab (repeat users)\n✅ INTERSECT operator ka use\n✅ Logic breakdown aur dry run\n✅ Common WHERE AND mistake se bachna\n\n💬 Comment karo: Is query ka output kitni rows dega?\n\nSQL Series · Part 184\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #retention #dataanalytics #sqlinterview #learnsql #sqlinhindi",
+ "interview": true,
+ "qtype": "query",
+ "revisit_of": null
+}

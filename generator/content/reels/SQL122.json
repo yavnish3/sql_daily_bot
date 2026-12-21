@@ -1,0 +1,334 @@
+{
+ "format": "BEFORE AFTER",
+ "plan": "Using a Venn diagram and a side-by-side demo shows why INTERSECT and EXCEPT are efficient. Comparing them against JOINs in MySQL clarifies the syntax trap for students.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query pehle poori table scan karti thi, ab set operations se seconds mein!",
+   "say": "Meri query pehle poori table scan karti thi, ab set operations se seconds mein!",
+   "cues": [
+    {
+     "word": "poori",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "karti",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Set **Logic**",
+   "visual": {
+    "type": "venn",
+    "left": "Table A",
+    "right": "Table B",
+    "highlight": "both",
+    "label": "Set Operations",
+    "left_at": "common",
+    "right_at": "naya",
+    "at": "samjho"
+   },
+   "cap": "Set operations tables ko vertically compare karte hain. INTERSECT matlab sirf common rows, aur EXCEPT matlab A mein jo hai par B mein nahi. Literally, ye data filter karne ka full on pro tareeka hai.",
+   "say": "Set operations tables ko vertically compare karte hain. INTERSECT matlab sirf common rows, aur EXCEPT matlab A mein jo hai par B mein nahi. Literally, ye data filter karne ka full on pro tareeka hai.",
+   "cues": [
+    {
+     "word": "compare",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "common",
+     "do": "emoji",
+     "target": "🤝"
+    },
+    {
+     "word": "INTERSECT",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "set_ops.sql",
+    "lines": [
+     {
+      "code": "SELECT name FROM A",
+      "at": "SELECT",
+      "explain": "Pehle table A ka data select karo"
+     },
+     {
+      "code": "INTERSECT",
+      "at": "INTERSECT",
+      "explain": "Sirf wahi rows rakho jo B mein bhi hain"
+     },
+     {
+      "code": "SELECT name FROM B;",
+      "at": "B",
+      "explain": "Ab table B se compare karo"
+     }
+    ],
+    "output": "Rahul | Amit",
+    "output_at": "Rahul"
+   },
+   "cap": "SELECT name FROM A, phir INTERSECT likh kar SELECT name FROM B. Ye query sirf wahi naam degi jo dono mein hain, Rahul aur Amit. Note, duplicates auto remove ho jaate hain.",
+   "say": "SELECT name FROM A, phir INTERSECT likh kar SELECT name FROM B. Ye query sirf wahi naam degi jo dono mein hain, Rahul aur Amit. Note, duplicates auto remove ho jaate hain.",
+   "cues": [
+    {
+     "word": "INTERSECT",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "name",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "EXCEPT **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "Except",
+    "columns": [
+     "Name"
+    ],
+    "rows": [
+     [
+      "Rahul"
+     ],
+     [
+      "Sita"
+     ],
+     [
+      "Amit"
+     ]
+    ],
+    "link": "EXCEPT B",
+    "table2": {
+     "name": "Table B",
+     "columns": [
+      "Name"
+     ],
+     "rows": [
+      [
+       "Rahul"
+      ],
+      [
+       "Amit"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       1
+      ],
+      "sql": "EXCEPT",
+      "note": "Sita sirf A mein bachi",
+      "at": "Sita"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ka."
+     }
+    ]
+   },
+   "cap": "EXCEPT ke liye, A mein se B ko minus karo. Dekho, Rahul aur Amit dono mein hain toh nikal gaye, sirf Sita bachi. Ye lowkey best tareeka hai missing entries dhoondne ka.",
+   "say": "EXCEPT ke liye, A mein se B ko minus karo. Dekho, Rahul aur Amit dono mein hain toh nikal gaye, sirf Sita bachi. Ye lowkey best tareeka hai missing entries dhoondne ka.",
+   "cues": [
+    {
+     "word": "minus",
+     "do": "kinetic",
+     "target": "A - B"
+    },
+    {
+     "word": "Sita",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "MySQL **Catch**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "INTERSECT",
+     "at": "support",
+     "points": [
+      {
+       "text": "Use INNER JOIN",
+       "at": "JOIN"
+      }
+     ]
+    },
+    "right": {
+     "label": "EXCEPT",
+     "at": "support",
+     "points": [
+      {
+       "text": "Use LEFT JOIN",
+       "at": "LEFT"
+      }
+     ]
+    }
+   },
+   "cap": "MySQL mein INTERSECT aur EXCEPT ka scene hi alag hai, ye support hi nahi hote. Toh wahan INNER JOIN ya LEFT JOIN use karna padega, no cap.",
+   "say": "MySQL mein INTERSECT aur EXCEPT ka scene hi alag hai, ye support hi nahi hote. Toh wahan INNER JOIN ya LEFT JOIN use karna padega, no cap.",
+   "cues": [
+    {
+     "word": "MySQL",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "JOIN",
+     "do": "emoji",
+     "target": "⚙️"
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "code",
+    "file": "error.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM A INTERSECT SELECT * FROM B",
+      "at": "likhna"
+     }
+    ]
+   },
+   "cap": "MySQL mein direct INTERSECT likhna galti hai, error aayega. Sahi tareeka INNER JOIN ya WHERE IN use karna hai.",
+   "say": "MySQL mein direct INTERSECT likhna galti hai, error aayega. Sahi tareeka INNER JOIN ya WHERE IN use karna hai.",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "likhna",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Sahi",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Summary**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "INTERSECT = Sirf Common",
+      "at": "Common"
+     },
+     {
+      "text": "EXCEPT = A minus B",
+      "at": "minus"
+     },
+     {
+      "text": "MySQL mein JOINs use",
+      "at": "JOINs"
+     },
+     {
+      "text": "Duplicates auto remove",
+      "at": "remove"
+     }
+    ]
+   },
+   "cap": "INTERSECT matlab sirf Common, EXCEPT matlab A minus B. MySQL mein JOINs use karo aur yaad rakho duplicates auto remove hote hain. Set operations ka game simple hai.",
+   "say": "INTERSECT matlab sirf Common, EXCEPT matlab A minus B. MySQL mein JOINs use karo aur yaad rakho duplicates auto remove hote hain. Set operations ka game simple hai.",
+   "cues": [
+    {
+     "word": "Common",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simple",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "minus",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Meri query pehle poori table scan karti thi, ab set operations se seconds mein! ⚙️\n\n✅ INTERSECT = Sirf Common\n✅ EXCEPT = A - B\n✅ MySQL mein JOINs use\n✅ Duplicates auto remove\n\nSQL Series · Part 122\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #coding #programming #learndata #tech #codinglife #sqlqueries #datascience #mysql #postgresql #devcommunity #codingtips #programminghumor #datastructures #backend #techcareer #computerscience #softwareengineering #learntocode #itjobs #dataanalytics #databaseadministration #codingjourney #codelearning #devlife #sqltricks #queryoptimization #setoperations #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   4.3
+  ],
+  [
+   4.3,
+   14.9
+  ],
+  [
+   14.9,
+   24.43
+  ],
+  [
+   24.43,
+   33.81
+  ],
+  [
+   33.81,
+   41.25
+  ],
+  [
+   41.25,
+   47.45
+  ],
+  [
+   47.45,
+   56.14
+  ]
+ ],
+ "voice": "gemini"
+}

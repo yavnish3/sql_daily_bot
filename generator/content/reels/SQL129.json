@@ -1,0 +1,342 @@
+{
+ "format": "BUILD UP",
+ "plan": "I will use the BUILD-UP format to show how a simple SELECT evolves into a Scalar Subquery. The visuals will transition from a definition to a query walkthrough, followed by a live demo adding a column to illustrate the 1x1 result concept.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek clause at a time, scalar subquery seekho, no cap!",
+   "say": "SELECT * se shuru, ek clause at a time, scalar subquery seekho, no cap!",
+   "cues": [
+    {
+     "word": "clause",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "scalar",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Scalar ka **Scene**",
+   "visual": {
+    "type": "define",
+    "term": "Scalar Subquery",
+    "meaning": "Query ke andar aisi query jo hamesha 1 Row aur 1 Column yaani sirf 1 Cell deti hai",
+    "at": "Scalar",
+    "meaning_at": "query"
+   },
+   "cap": "Priya ke shop ka scene kya hai? Use har item ko average price se compare karna hai. Scalar matlab 1x1 cell result jo query ke pet mein query hoti hai, literally.",
+   "say": "Priya ke shop ka scene kya hai? Use har item ko average price se compare karna hai. Scalar matlab 1x1 cell result jo query ke pet mein query hoti hai, literally.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "SHOP 🛒"
+    },
+    {
+     "word": "literally",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "sales_avg.sql",
+    "lines": [
+     {
+      "code": "SELECT item, price,",
+      "at": "item",
+      "explain": "Pehle normal columns select karo"
+     },
+     {
+      "code": "(SELECT AVG(price) FROM sales)",
+      "at": "AVG",
+      "explain": "Ye subquery 50 return karegi"
+     },
+     {
+      "code": "AS avg_p",
+      "at": "avg_p",
+      "explain": "Isse naya column name dedo"
+     },
+     {
+      "code": "FROM sales;",
+      "at": "sales",
+      "explain": "Data sales table se uthao"
+     }
+    ],
+    "output": "item: Chai | price: 20 | avg_p: 50",
+    "output_at": "sales"
+   },
+   "cap": "Pehle SELECT item aur price likho. Phir bracket mein ek subquery dalo jo AVG nikalegi. Ye pure table ke liye ek single constant value nikalta hai, full on.",
+   "say": "Pehle SELECT item aur price likho. Phir bracket mein ek subquery dalo jo AVG nikalegi. Ye pure table ke liye ek single constant value nikalta hai, full on.",
+   "cues": [
+    {
+     "word": "bracket",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "full",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Phir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "sales",
+    "columns": [
+     "item",
+     "price"
+    ],
+    "rows": [
+     [
+      "Chai",
+      "20"
+     ],
+     [
+      "Samosa",
+      "30"
+     ],
+     [
+      "Coffee",
+      "100"
+     ]
+    ],
+    "link": "⚡ AVG()",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "avg_p",
+      "values": [
+       50,
+       50,
+       50
+      ],
+      "sql": "(SELECT AVG(price) FROM sales)",
+      "note": "Subquery ne 50 return kiya",
+      "at": "AVG"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "at": "chipak"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "simple."
+     }
+    ]
+   },
+   "cap": "Dry run dekho! Inner query ne AVG nikala 50. Ab ye 50 value har row ke aage ek naye column ki tarah chipak jayegi, no cap. Ekdum simple.",
+   "say": "Dry run dekho! Inner query ne AVG nikala 50. Ab ye 50 value har row ke aage ek naye column ki tarah chipak jayegi, no cap. Ekdum simple.",
+   "cues": [
+    {
+     "word": "50",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chipak",
+     "do": "kinetic",
+     "target": "CONSTANT 50"
+    },
+    {
+     "word": "nikala",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "WHERE mein **Power**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Subquery runs",
+      "at": "WHERE"
+     },
+     {
+      "text": "Returns 50",
+      "at": "ghusa"
+     },
+     {
+      "text": "Price > 50?",
+      "at": "filtering"
+     },
+     {
+      "text": "Coffee stays",
+      "at": "chill"
+     }
+    ]
+   },
+   "cap": "Isse WHERE clause mein bhi ghusa sakte hain. Jab humein check karna ho ki price is 1x1 result se bada hai. Isse complex filtering chill ho jati hai.",
+   "say": "Isse WHERE clause mein bhi ghusa sakte hain. Jab humein check karna ho ki price is 1x1 result se bada hai. Isse complex filtering chill ho jati hai.",
+   "cues": [
+    {
+     "word": "WHERE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filtering",
+     "do": "kinetic",
+     "target": "PRICE > 50"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "❄️"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Galti **Mat** Karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat ❌",
+     "at": "error",
+     "points": [
+      {
+       "text": "SELECT id FROM sales",
+       "at": "error"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "MAX",
+     "points": [
+      {
+       "text": "SELECT MAX(id) FROM sales",
+       "at": "MAX"
+      }
+     ]
+    }
+   },
+   "cap": "Agar subquery multiple rows de de, toh query fail ho jayegi bro. Hamesha MAX ya AVG use karo taaki result ek hi cell rahe.",
+   "say": "Agar subquery multiple rows de de, toh query fail ho jayegi bro. Hamesha MAX ya AVG use karo taaki result ek hi cell rahe.",
+   "cues": [
+    {
+     "word": "MAX",
+     "do": "flash"
+    },
+    {
+     "word": "rows",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Hamesha",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Scalar = 1x1 cell result",
+      "at": "Scalar"
+     },
+     {
+      "text": "Use in SELECT or WHERE",
+      "at": "SELECT"
+     },
+     {
+      "text": "Aggregation is best",
+      "at": "set"
+     }
+    ]
+   },
+   "cap": "Scalar matlab single value. SELECT aur WHERE dono mein fit hai. Aggregation lagao aur scene set hai!",
+   "say": "Scalar matlab single value. SELECT aur WHERE dono mein fit hai. Aggregation lagao aur scene set hai!",
+   "cues": [
+    {
+     "word": "Scalar",
+     "do": "kinetic",
+     "target": "SINGLE CELL"
+    },
+    {
+     "word": "set",
+     "do": "flash"
+    },
+    {
+     "word": "value.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SELECT * se shuru, ek clause at a time, scalar subquery seekho! 🧪\n\n✅ Scalar = Single cell (1x1) result\n✅ SELECT aur WHERE mein useful hai\n✅ Multiple rows return hui toh Query fail hogi\n✅ Aggregation use karke result scalar rakhein\n\nSQL Series · Part 129\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #programming #datascience #coding #interview #backend #webdev #mysql #postgresql #scalar #subquery #queries #tech #hinglish #sqlqueries #learnsql #developer #engineering #dataanalytics #softwareengineering #genztech #priyastore #dbms #sqltricks #codinglife #techindia #100daysofcode #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.77
+  ],
+  [
+   4.77,
+   14.85
+  ],
+  [
+   14.85,
+   24.0
+  ],
+  [
+   24.0,
+   32.85
+  ],
+  [
+   32.85,
+   41.84
+  ],
+  [
+   41.84,
+   49.2
+  ],
+  [
+   49.2,
+   54.83
+  ]
+ ],
+ "voice": "gemini"
+}

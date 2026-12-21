@@ -1,0 +1,51 @@
+{
+ "title": "Find [[Duplicate]] Emails",
+ "sub": "See the table change live",
+ "ask": "How do you find all duplicate emails in a table?",
+ "question": "Write a SQL query to find all duplicate emails in a table named person with columns id and email. Return the duplicate emails in any order.",
+ "tables": [
+  {
+   "name": "person",
+   "columns": [
+    "id",
+    "email"
+   ],
+   "rows": [
+    [
+     1,
+     "a@b.com"
+    ],
+    [
+     2,
+     "c@d.com"
+    ],
+    [
+     3,
+     "a@b.com"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT email",
+  "FROM person",
+  "GROUP BY email",
+  "HAVING COUNT(*) > 1"
+ ],
+ "caption": "Spot duplicates instantly with SQL! 🔍\nFind all duplicate emails in a table.\n💬 Comment: What is the most common SQL interview question?\nQuick SQL #2 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #database #interview #coding #data",
+ "qid": "QUK002",
+ "n": 2,
+ "topic": "Duplicate Emails",
+ "_group_keys": [
+  [
+   "a@b.com"
+  ],
+  [
+   "c@d.com"
+  ]
+ ],
+ "cover_at": 2.98,
+ "has_cover": true,
+ "dur": 17.4,
+ "uploaded": true
+}

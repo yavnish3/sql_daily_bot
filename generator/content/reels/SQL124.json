@@ -1,0 +1,404 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I used the REAL WORLD format with a delivery scenario to explain cross-table updates. The visuals flow from table setup (b1) to a full query walkthrough (b2) and a live sync demo (b3), making the 'link and update' logic intuitive.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy par order 'Delivered' kaise hota hai? Database mein sync ka scene samjhati hoon, bro!",
+   "say": "Swiggy par order 'Delivered' kaise hota hai? Database mein sync ka scene samjhati hoon, bro!",
+   "cues": [
+    {
+     "word": "kaise",
+     "do": "emoji",
+     "target": "🛵"
+    },
+    {
+     "word": "sync",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Sync** Goal",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "id",
+     "status"
+    ],
+    "rows": [
+     [
+      "101",
+      "Pending"
+     ],
+     [
+      "102",
+      "Pending"
+     ],
+     [
+      "103",
+      "Pending"
+     ]
+    ],
+    "link": "🔗 JOIN",
+    "table2": {
+     "name": "track",
+     "columns": [
+      "oid",
+      "stage"
+     ],
+     "rows": [
+      [
+       "101",
+       "Deliv"
+      ],
+      [
+       "102",
+       "Ship"
+      ],
+      [
+       "103",
+       "Deliv"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "at": "sync",
+      "sql": "Goal: Update status if stage is Deliv"
+     }
+    ]
+   },
+   "cap": "Rahul ke paas orders hain aur Amit ke paas tracking data. Humein orders ka status 'DONE' tabhi karna hai jab tracking stage 'Deliv' ho. Ye tables dekho, inhein sync karna hai!",
+   "say": "Rahul ke paas orders hain aur Amit ke paas tracking data. Humein orders ka status 'DONE' tabhi karna hai jab tracking stage 'Deliv' ho. Ye tables dekho, inhein sync karna hai!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Amit",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "sync",
+     "do": "kinetic",
+     "target": "SYNC ⚡"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **JOIN** Update",
+   "visual": {
+    "type": "query",
+    "file": "update.sql",
+    "lines": [
+     {
+      "code": "UPDATE orders o",
+      "at": "Pehle",
+      "explain": "Target table select karo"
+     },
+     {
+      "code": "JOIN tracking t ON o.id = t.oid",
+      "at": "Phir",
+      "explain": "Common ID se tables link karo"
+     },
+     {
+      "code": "SET o.status = 'DONE'",
+      "at": "SET",
+      "explain": "Naya value update karo"
+     },
+     {
+      "code": "WHERE t.stage = 'Deliv';",
+      "at": "Aakhir",
+      "explain": "Doosri table ka condition lagao"
+     }
+    ],
+    "output": "2 rows updated"
+   },
+   "cap": "Pehle `UPDATE orders o` likho taaki SQL ko target pata chale, bro. Phir `JOIN tracking t` karke tables ko `ON` clause se link karo. `SET` se naya status 'DONE' assign karo, aur `WHERE` se sirf 'Deliv' waali rows pakdo, literally no cap!",
+   "say": "Pehle `UPDATE orders o` likho taaki SQL ko target pata chale, bro. Phir `JOIN tracking t` karke tables ko `ON` clause se link karo. `SET` se naya status 'DONE' assign karo, aur `WHERE` se sirf 'Deliv' waali rows pakdo, literally no cap!",
+   "cues": [
+    {
+     "word": "target",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "pakdo,",
+     "do": "emoji",
+     "target": "🎯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo** Run",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "id",
+     "status"
+    ],
+    "rows": [
+     [
+      "101",
+      "Pending"
+     ],
+     [
+      "102",
+      "Pending"
+     ],
+     [
+      "103",
+      "Pending"
+     ]
+    ],
+    "link": "⚡ SYNCING",
+    "table2": {
+     "name": "track",
+     "columns": [
+      "oid",
+      "stage"
+     ],
+     "rows": [
+      [
+       "101",
+       "Deliv"
+      ],
+      [
+       "102",
+       "Ship"
+      ],
+      [
+       "103",
+       "Deliv"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 1,
+      "value": "DONE",
+      "at": "Pending",
+      "sql": "Row 101 updated"
+     },
+     {
+      "op": "update",
+      "row_index": 2,
+      "col": 1,
+      "value": "DONE",
+      "at": "DONE",
+      "sql": "Row 103 updated"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gayi,"
+     }
+    ]
+   },
+   "cap": "Demo dekho! Row 101 aur 103 match hui kyunki unka stage 'Deliv' tha. Query ne unka status 'Pending' se 'DONE' kar diya. Row 102 skip ho gayi, scene ekdum clear hai!",
+   "say": "Demo dekho! Row 101 aur 103 match hui kyunki unka stage 'Deliv' tha. Query ne unka status 'Pending' se 'DONE' kar diya. Row 102 skip ho gayi, scene ekdum clear hai!",
+   "cues": [
+    {
+     "word": "match",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "clear",
+     "do": "kinetic",
+     "target": "SORTED ✌️"
+    },
+    {
+     "word": "stage",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Postgres **Scene**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MySQL",
+     "at": "MySQL",
+     "points": [
+      {
+       "text": "UPDATE...JOIN...SET",
+       "at": "JOIN"
+      }
+     ]
+    },
+    "right": {
+     "label": "Postgres",
+     "at": "Postgres",
+     "points": [
+      {
+       "text": "UPDATE...SET...FROM",
+       "at": "FROM"
+      }
+     ]
+    }
+   },
+   "cap": "Postgres mein `UPDATE...SET...FROM` use hota hai, logic same hai. Doosri table se data utha ke sync karna sach mein life-saver hai, full on engineering wali vibes!",
+   "say": "Postgres mein `UPDATE...SET...FROM` use hota hai, logic same hai. Doosri table se data utha ke sync karna sach mein life-saver hai, full on engineering wali vibes!",
+   "cues": [
+    {
+     "word": "Postgres",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "engineering",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "same",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "UPDATE orders SET status = 'DONE'",
+      "at": "UPDATE"
+     },
+     {
+      "code": "WHERE stage = 'Deliv'; -- ❌ ERROR",
+      "at": "ERROR"
+     }
+    ],
+    "output": "Error: Column 'stage' not found in table 'orders'"
+   },
+   "cap": "Bina JOIN ke `WHERE stage = 'Deliv'` likhna 💀 mistake hai. SQL ko doosri table ka rasta batana padta hai, no cap!",
+   "say": "Bina JOIN ke `WHERE stage = 'Deliv'` likhna 💀 mistake hai. SQL ko doosri table ka rasta batana padta hai, no cap!",
+   "cues": [
+    {
+     "word": "mistake",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap!",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "stage",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Rules",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "UPDATE + JOIN = Sync",
+      "at": "sync"
+     },
+     {
+      "text": "MySQL: UPDATE JOIN SET",
+      "at": "MySQL"
+     },
+     {
+      "text": "Postgres: UPDATE SET FROM",
+      "at": "Postgres"
+     },
+     {
+      "text": "Always use WHERE",
+      "at": "WHERE"
+     }
+    ]
+   },
+   "cap": "JOIN se data sync karo, MySQL-Postgres syntax yaad rakho, aur WHERE hamesha lagao. Chill scene!",
+   "say": "JOIN se data sync karo, MySQL-Postgres syntax yaad rakho, aur WHERE hamesha lagao. Chill scene!",
+   "cues": [
+    {
+     "word": "sync",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene!",
+     "do": "kinetic",
+     "target": "DONE! 🚀"
+    },
+    {
+     "word": "karo,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Swiggy par order 'Delivered' kaise hota hai? 🤝\n\nUpdate ek table ko karna hai, par condition doosri table mein hai? JOIN karke dono ko sync karo ⚡\n\n✅ MySQL: UPDATE table1 JOIN table2 SET...\n✅ Postgres: UPDATE table1 SET... FROM table2\n✅ Logic: Use cross-table filters like a pro\n✅ Catch: Don't forget the JOIN or it's an Error ❌\n\nSQL Series · Part 124\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #backend #engineering #mysql #postgresql #codingtips #developer #techindia #hinglish #softwareengineering #datasync #sqljoin #interviewtips #dbms #webdev #programming #codinglife #30secdev #swiggy #zomato #dataanalytics #query #joins #backenddeveloper #techtips #genztech #learnsql #codingbootcamp",
+ "beat_times": [
+  [
+   0.0,
+   4.53
+  ],
+  [
+   4.53,
+   13.58
+  ],
+  [
+   13.58,
+   26.53
+  ],
+  [
+   26.53,
+   34.95
+  ],
+  [
+   34.95,
+   43.01
+  ],
+  [
+   43.01,
+   49.61
+  ],
+  [
+   49.61,
+   54.77
+  ]
+ ],
+ "voice": "gemini"
+}

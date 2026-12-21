@@ -1,0 +1,385 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'Interviewer Asks' format to present a classic date overlap problem. A 'table' followed by a 'query' walkthrough and a live 'demo' filter is the best way to visualize date ranges colliding.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Dates overlap ho gayi? Tension mat lo! Ye interview trap literally sabko phansata hai, no cap!",
+   "say": "Dates overlap ho gayi? Tension mat lo! Ye interview trap literally sabko phansata hai, no cap!",
+   "cues": [
+    {
+     "word": "gayi?",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "trap",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Overlap **samjho** pehle",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "proj",
+     "start",
+     "end"
+    ],
+    "rows": [
+     [
+      "1",
+      "P1",
+      "01-Jan",
+      "10-Jan"
+     ],
+     [
+      "2",
+      "P2",
+      "05-Jan",
+      "15-Jan"
+     ],
+     [
+      "3",
+      "P3",
+      "20-Jan",
+      "25-Jan"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "projects",
+     "ekdum"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Rahul teen projects manage kar raha hai. P1 ends on tenth, par P2 starts on fifth. Jab do projects ki dates takra jaayein, usey overlap kehte hain. Table dekho, ye full on interview trap hai!",
+   "say": "Rahul teen projects manage kar raha hai. P1 ends on tenth, par P2 starts on fifth. Jab do projects ki dates takra jaayein, usey overlap kehte hain. Table dekho, ye full on interview trap hai!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "takra",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "trap",
+     "do": "kinetic",
+     "target": "INTERVIEW 🏆"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "SQL **Query**",
+   "visual": {
+    "type": "query",
+    "file": "overlap.sql",
+    "lines": [
+     {
+      "code": "SELECT a.proj, b.proj",
+      "at": "Pehle,",
+      "explain": "Dono instances se project names uthao"
+     },
+     {
+      "code": "FROM projects a JOIN projects b",
+      "at": "Phir,",
+      "explain": "Table ko khud se join karo"
+     },
+     {
+      "code": "ON a.id < b.id",
+      "at": "Uske",
+      "explain": "Same pair repeat na ho"
+     },
+     {
+      "code": "WHERE a.start_dt <= b.end_dt",
+      "at": "Phir,",
+      "explain": "Project A pehle khatam na ho"
+     },
+     {
+      "code": "AND b.start_dt <= a.end_dt",
+      "at": "Aakhir",
+      "explain": "Project B pehle khatam na ho"
+     }
+    ],
+    "output": "P1 | P2",
+    "output_at": "sorted"
+   },
+   "cap": "Pehle, dono instances se project names uthao. Phir, table ko khud se join karo. Uske baad, same pair repeat na ho. Phir, project A pehle khatam na ho. Aakhir mein, project B pehle khatam na ho.",
+   "say": "Pehle, dono instances se project names uthao. Phir, table ko khud se join karo. Uske baad, same pair repeat na ho. Phir, project A pehle khatam na ho. Aakhir mein, project B pehle khatam na ho.",
+   "cues": [
+    {
+     "word": "JOIN",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "repeat",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic ka **funda**",
+   "visual": {
+    "type": "demo",
+    "name": "projects",
+    "columns": [
+     "proj",
+     "start",
+     "end"
+    ],
+    "rows": [
+     [
+      "P1",
+      "01-Jan",
+      "10-Jan"
+     ],
+     [
+      "P2",
+      "05-Jan",
+      "15-Jan"
+     ],
+     [
+      "P3",
+      "20-Jan",
+      "25-Jan"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "WHERE 01-Jan <= 15-Jan AND 05-Jan <= 10-Jan",
+      "note": "Overlap found! ✅",
+      "at": "logic"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1
+      ],
+      "sql": "Overlap logic matched",
+      "note": "P1 and P2 collide",
+      "at": "literally"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "cap!"
+     }
+    ]
+   },
+   "cap": "Logic simple hai: project A ka start, B ke end se pehle hona chahiye, AND B ka start, A ke end se pehle. Ye WHERE clause overlap dhoond nikaalta hai, literally no cap!",
+   "say": "Logic simple hai: project A ka start, B ke end se pehle hona chahiye, AND B ka start, A ke end se pehle. Ye WHERE clause overlap dhoond nikaalta hai, literally no cap!",
+   "cues": [
+    {
+     "word": "simple",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clause",
+     "do": "flash"
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Overlap",
+     "at": "P1",
+     "points": [
+      {
+       "text": "P1 vs P2",
+       "at": "conditions"
+      },
+      {
+       "text": "Both True",
+       "at": "satisfy"
+      }
+     ]
+    },
+    "right": {
+     "label": "No Overlap",
+     "at": "P3",
+     "points": [
+      {
+       "text": "P1 vs P3",
+       "at": "end"
+      },
+      {
+       "text": "Start > End",
+       "at": "chill"
+      }
+     ]
+    }
+   },
+   "cap": "P1 aur P2 dono conditions satisfy karte hain, isliye results mein aaye. P3 ka start date P1 ke end ke bahut baad hai, toh wo chill hai. Ye logic har jagah kaam aayega.",
+   "say": "P1 aur P2 dono conditions satisfy karte hain, isliye results mein aaye. P3 ka start date P1 ke end ke bahut baad hai, toh wo chill hai. Ye logic har jagah kaam aayega.",
+   "cues": [
+    {
+     "word": "satisfy",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "❄️"
+    },
+    {
+     "word": "isliye",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Ye **galti** mat karna",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "ONLY SAME",
+      "at": "same"
+     },
+     {
+      "text": "START DATE",
+      "at": "date"
+     },
+     {
+      "text": "IS WRONG ❌",
+      "at": "takrana"
+     }
+    ]
+   },
+   "cap": "Log sirf same start date check karte hain. Overlap matlab dates ka beech mein takrana, sirf same day shuru hona nahi. Sach mein, ye mistake mat karna!",
+   "say": "Log sirf same start date check karte hain. Overlap matlab dates ka beech mein takrana, sirf same day shuru hona nahi. Sach mein, ye mistake mat karna!",
+   "cues": [
+    {
+     "word": "mistake",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Sach",
+     "do": "flash"
+    },
+    {
+     "word": "hain.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Recap **Cheat Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Self JOIN for comparison",
+      "at": "king"
+     },
+     {
+      "text": "A.start <= B.end logic",
+      "at": "cross-check"
+     },
+     {
+      "text": "a.id < b.id for duplicates",
+      "at": "filter"
+     }
+    ]
+   },
+   "cap": "Self JOIN is king, start aur end dates cross-check karo, aur duplicates ke liye ID filter use karo. Full on clear scene!",
+   "say": "Self JOIN is king, start aur end dates cross-check karo, aur duplicates ke liye ID filter use karo. Full on clear scene!",
+   "cues": [
+    {
+     "word": "king",
+     "do": "emoji",
+     "target": "👑"
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "DONE 🚀"
+    },
+    {
+     "word": "dates",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Dates overlap ho gayi? Tension mat lo! 📅\n\nInterviewers ka favorite sawal: do dates ke beech overlap kaise dhoondein? Ye raha uska golden logic!\n\n✅ Self JOIN is king for row comparison\n✅ Logic: Start_A <= End_B AND Start_B <= End_A\n✅ Avoid duplicates using a.id < b.id\n✅ Dry run karke interviewer ko impress karo\n\nSQL Series · Part 128\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #interviewprep #coding #datanalysis #backend #softwareengineering #projects #overlap #selfjoin #sqltricks #hinglish #genztech #Rahul #P1 #P2 #dates #logic #dbms #codingtips #programmer #sqlcourse #mysql #postgresql #sqlserver #dataskills #techinterview #overlapcheck #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.54
+  ],
+  [
+   4.54,
+   13.29
+  ],
+  [
+   13.29,
+   25.41
+  ],
+  [
+   25.41,
+   33.35
+  ],
+  [
+   33.35,
+   43.37
+  ],
+  [
+   43.37,
+   50.84
+  ],
+  [
+   50.84,
+   56.77
+  ]
+ ],
+ "voice": "gemini"
+}

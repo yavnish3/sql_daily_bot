@@ -1,0 +1,134 @@
+{
+ "id": "SQL118",
+ "part": 118,
+ "module": "Interview Prep",
+ "topic": "Pass All Subjects",
+ "next": "3 Tables JOIN",
+ "revisit_of": null,
+ "hook": "Ek bhi subject mein fail toh [[result]] fail! 📉",
+ "cover_sticker": "🎓",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Pass All]] Subjects?",
+   "sticker": "🤔",
+   "points": [
+    "Interview mein table deke kahenge...",
+    "Sirf un bachon ke naam batao...",
+    "Jo **saare subjects** mein pass hue hain",
+    "Ek bhi subject fail → student fail ❌"
+   ],
+   "note": "Bole toh: Humein check karna hai ki koi score < 40 na ho",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[Marks]] ki Table",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "SUBJECT",
+    "MARKS"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "Maths",
+     "80"
+    ],
+    [
+     "Rahul",
+     "Science",
+     "75"
+    ],
+    [
+     "Priya",
+     "Maths",
+     "90"
+    ],
+    [
+     "Priya",
+     "Science",
+     "35"
+    ],
+    [
+     "Amit",
+     "Science",
+     "50"
+    ]
+   ],
+   "note": "Priya Science mein fail hai (35 < 40). Amit pass hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Logic]] yahan hai",
+   "sticker": "💻",
+   "file": "pass_query.sql",
+   "code": "SELECT student_name\nFROM student_marks\nGROUP BY student_name\nHAVING MIN(marks) >= 40;",
+   "note": "Passing marks 40 maan ke chal rahe hain 📝",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "[[Breakdown]] clause by clause",
+   "sticker": "🔍",
+   "points": [
+    "**SELECT**: student_name dikhao",
+    "**GROUP BY**: Har student ka group banao",
+    "**HAVING**: Group par filter lagao",
+    "**MIN(marks)**: Sabse kam marks check karo"
+   ],
+   "note": "HAVING tabhi use hota hai jab query mein GROUP BY ho!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "[[Final]] Pass List",
+   "sticker": "✅",
+   "columns": [
+    "STUDENT_NAME"
+   ],
+   "rows": [
+    [
+     "Rahul"
+    ],
+    [
+     "Amit"
+    ]
+   ],
+   "note": "Priya list mein nahi aayi kyunki uska MIN marks 35 tha.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "[[Kyun]] MIN use kiya?",
+   "sticker": "💡",
+   "points": [
+    "Simple funda hai yaar...",
+    "Agar student ka **sabse kam** marks 40+ hai",
+    "Toh logic se baaki saare 40+ hi honge!",
+    "Query fast hai aur code readable hai 🚀"
+   ],
+   "note": "Ye interview mein samjhana bahut impact daalta hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT name FROM marks WHERE marks >= 40;",
+   "right": "SELECT name FROM marks GROUP BY name HAVING MIN(marks) >= 40;",
+   "why": "WHERE sirf individual rows filter karta hai. Priya ke '90' wali row pass ho jati, par use poora fail hona chahiye tha! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "GROUP BY se student-wise group banao",
+    "MIN(marks) se lowest score dhoondo",
+    "HAVING MIN >= 40 se fail log bahar",
+    "Logic: Lowest pass = Everyone pass ✅"
+   ]
+  }
+ ],
+ "caption": "Ek bhi subject mein fail toh [[result]] fail! 📉\n\nInterview mein ye query aksar poochte hain 'Pass All Subjects' ka logic check karne ke liye.\n\nIs post mein:\n✅ Problem Statement\n✅ MIN() function logic\n✅ GROUP BY aur HAVING ka mel\n✅ Final result table\n\nSQL Series · Part 118\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalytics #database #coding #programming #dataanalyst #datascience #mysql #postgresql #sqlserver #techhindi #interviewprep #sqlquestions #backend #developer #codinglife #dbms #sqlforbeginners #the30secdev #logic #analytics #jobs #softwaredevelopment #codingtips #engineer #computer-science",
+ "interview": true
+}

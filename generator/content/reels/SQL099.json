@@ -1,0 +1,348 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I used the 'Interviewer Asks' format to create high-stakes energy around a common SQL trap. Visuals like 'demo' and 'compare' will explicitly show how the denominator in AVG changes when NULLs are present, which is the core concept of the topic.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: NULL values aggregate functions ka pura game kaise palat deti hain?",
+   "say": "Interviewer ne poocha: NULL values aggregate functions ka pura game kaise palat deti hain?",
+   "cues": [
+    {
+     "word": "values",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "game",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "NULL is **Khaali**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "Name",
+     "Salary"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "100"
+     ],
+     [
+      "Neha",
+      "NULL"
+     ],
+     [
+      "Rohan",
+      "200"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Neha",
+     "Rohan"
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "cap": "Amit, Neha, aur Rohan ki salary table dekho. Amit 100 hai, Rohan 200, par Neha ki salary literally NULL hai. NULL matlab zero nahi, ye ek khaali dibba hai, no cap. Dhyaan do, ye calculation bigadega!",
+   "say": "Amit, Neha, aur Rohan ki salary table dekho. Amit 100 hai, Rohan 200, par Neha ki salary literally NULL hai. NULL matlab zero nahi, ye ek khaali dibba hai, no cap. Dhyaan do, ye calculation bigadega!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "khaali",
+     "do": "kinetic",
+     "target": "EMPTY 📦"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "aggregates.sql",
+    "lines": [
+     {
+      "code": "SELECT COUNT(*),",
+      "at": "rows",
+      "explain": "Table ki saari rows count hogi"
+     },
+     {
+      "code": "COUNT(salary),",
+      "at": "non-NULL",
+      "explain": "Sirf salary wali non-NULL cells"
+     },
+     {
+      "code": "SUM(salary),",
+      "at": "total",
+      "explain": "Salary columns ka sum nikalo"
+     },
+     {
+      "code": "AVG(salary)",
+      "at": "ignore",
+      "explain": "NULL ko skip karke average"
+     },
+     {
+      "code": "FROM employees;",
+      "at": "employees",
+      "explain": "Humari main table se data lo"
+     }
+    ],
+    "output": "COUNT(*): 3 | COUNT(sal): 2 | SUM: 300 | AVG: 150",
+    "output_at": "output"
+   },
+   "cap": "Ab ye query chalao. COUNT(*) poori table ki rows ginta hai. COUNT salary sirf non-NULL values dekhta hai. SUM aur AVG bhi NULL ko ignore kar dete hain. SQL mein aggregates NULL ke liye ignore mode on kar lete hain, bro.",
+   "say": "Ab ye query chalao. COUNT(*) poori table ki rows ginta hai. COUNT salary sirf non-NULL values dekhta hai. SUM aur AVG bhi NULL ko ignore kar dete hain. SQL mein aggregates NULL ke liye ignore mode on kar lete hain, bro.",
+   "cues": [
+    {
+     "word": "ignore",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "COUNT",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Maths ka **Jhol**",
+   "visual": {
+    "type": "demo",
+    "name": "calc",
+    "columns": [
+     "Func",
+     "Logic",
+     "Result"
+    ],
+    "rows": [
+     [
+      "SUM",
+      "100 + 200",
+      "300"
+     ],
+     [
+      "AVG",
+      "300 / 2",
+      "150"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "divide",
+      "note": "SQL divides by 2, not 3!"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai!"
+     }
+    ]
+   },
+   "cap": "Result dekho! COUNT(*) ne 3 diya, par COUNT salary ne sirf 2. SUM 300 aaya, lekin AVG 150 hai! Kyun? Kyunki SQL ne total sum ko 3 se nahi, sirf 2 rows se divide kiya. Scene full on risky hai!",
+   "say": "Result dekho! COUNT(*) ne 3 diya, par COUNT salary ne sirf 2. SUM 300 aaya, lekin AVG 150 hai! Kyun? Kyunki SQL ne total sum ko 3 se nahi, sirf 2 rows se divide kiya. Scene full on risky hai!",
+   "cues": [
+    {
+     "word": "divide",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "risky",
+     "do": "kinetic",
+     "target": "CAREFUL ⚠️"
+    },
+    {
+     "word": "sirf",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Fix**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Standard AVG",
+     "at": "Standard",
+     "points": [
+      {
+       "text": "300 / 2 = 150",
+       "at": "150"
+      }
+     ]
+    },
+    "right": {
+     "label": "COALESCE Fix",
+     "at": "COALESCE",
+     "points": [
+      {
+       "text": "300 / 3 = 100",
+       "at": "100"
+      }
+     ]
+    }
+   },
+   "cap": "Agar Neha ko include karna hai, toh COALESCE use karo. AVG(COALESCE(salary, 0)) likhne se NULL zero ban jayega. Phir denominator 3 hoga aur average 100 aayega. Ye trick literally har interview mein kaam aati hai, sach mein!",
+   "say": "Agar Neha ko include karna hai, toh COALESCE use karo. AVG(COALESCE(salary, 0)) likhne se NULL zero ban jayega. Phir denominator 3 hoga aur average 100 aayega. Ye trick literally har interview mein kaam aati hai, sach mein!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "zero",
+     "do": "flash"
+    },
+    {
+     "word": "likhne",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "NULL != 0",
+      "at": "zero"
+     },
+     {
+      "text": "SKIP MODE",
+      "at": "skip"
+     }
+    ]
+   },
+   "cap": "Sabse badi galti? Ye sochna ki AVG hamesha total rows se divide karta hai. SQL NULL ko skip karta hai, zero nahi maanta!",
+   "say": "Sabse badi galti? Ye sochna ki AVG hamesha total rows se divide karta hai. SQL NULL ko skip karta hai, zero nahi maanta!",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "hamesha",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Recap **Cheat Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "COUNT(*) ginta hai sab",
+      "at": "sab"
+     },
+     {
+      "text": "Functions NULL skip karte hain",
+      "at": "skip"
+     },
+     {
+      "text": "Fix ke liye COALESCE use karo",
+      "at": "fix"
+     }
+    ]
+   },
+   "cap": "COUNT(*) sab ginta hai, par baki functions NULL skip karte hain. AVG fix karne ke liye COALESCE lagao. SQL logic ab ekdum sorted hai!",
+   "say": "COUNT(*) sab ginta hai, par baki functions NULL skip karte hain. AVG fix karne ke liye COALESCE lagao. SQL logic ab ekdum sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "NULL",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "liye",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "NULL hai? Aggregates ka khel bigadega 📦\n\n✅ COUNT(*) sab rows ginta hai\n✅ Functions NULL ko ignore karte hain\n✅ AVG mein denominator kam ho jata hai\n✅ Fix: COALESCE(col, 0) use karo\n\nSQL Series · Part 99\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #dataanalytics #backend #coding #programming #interviewtips #mysql #postgresql #null #aggregates #techindia #hinglish #softwareengineer #datavisualization #developer #codinglife #learnsql #sqlserver #dataengineering #techcreator #genztech #itjobs #interviewprep #dbms #30secdev #cs #internship #placement",
+ "beat_times": [
+  [
+   0.0,
+   3.45
+  ],
+  [
+   3.45,
+   13.33
+  ],
+  [
+   13.33,
+   24.52
+  ],
+  [
+   24.52,
+   38.32
+  ],
+  [
+   38.32,
+   47.29
+  ],
+  [
+   47.29,
+   54.03
+  ],
+  [
+   54.03,
+   60.95
+  ]
+ ],
+ "voice": "gemini"
+}

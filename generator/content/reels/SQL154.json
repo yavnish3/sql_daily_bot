@@ -1,0 +1,394 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the INTERVIEWER ASKS format to tackle the 'Unsold Items' query pattern. By using a small shop table for Amit, I'll walk through the LEFT JOIN logic step-by-step to show how non-matching rows generate NULLs, and then filter those NULLs to find the unsold items. The 'query' visual in b2 will explain the 'why' behind each clause in Hinglish.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Aise items dhoondo jo kabhi nahi bike? Scene samjhati hoon bro!",
+   "say": "Interviewer ne poocha: Aise items dhoondo jo kabhi nahi bike? Scene samjhati hoon bro!",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "flash"
+    },
+    {
+     "word": "bike",
+     "do": "kinetic",
+     "target": "UNSOLD? 🛒"
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Amit ki **Shop**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "PRICE"
+    ],
+    "rows": [
+     [
+      "1",
+      "Chai",
+      "20"
+     ],
+     [
+      "2",
+      "Coffee",
+      "50"
+     ],
+     [
+      "3",
+      "Lassi",
+      "40"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "logic",
+     "zero"
+    ]
+   },
+   "cap": "Amit ki shop mein Chai, Coffee aur Lassi hai. Humein woh products nikalne hain jinka sales table mein koi record nahi, literally zero sales. Aise unsold items ka logic samjhati hoon, dhyan se dekho.",
+   "say": "Amit ki shop mein Chai, Coffee aur Lassi hai. Humein woh products nikalne hain jinka sales table mein koi record nahi, literally zero sales. Aise unsold items ka logic samjhati hoon, dhyan se dekho.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "zero",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Query**",
+   "visual": {
+    "type": "query",
+    "file": "unsold.sql",
+    "lines": [
+     {
+      "code": "SELECT p.id, p.name",
+      "at": "Pehle,",
+      "explain": "Product ki details select karo"
+     },
+     {
+      "code": "FROM products p",
+      "at": "Phir,",
+      "explain": "Amit ki main table uthao"
+     },
+     {
+      "code": "LEFT JOIN orders o",
+      "at": "Uske",
+      "explain": "Saare products bachao, sales bhale na ho"
+     },
+     {
+      "code": "ON p.id = o.product_id",
+      "at": "Phir,",
+      "explain": "Common ID se data jodo"
+     },
+     {
+      "code": "WHERE o.product_id IS NULL;",
+      "at": "Aakhir",
+      "explain": "Sirf unsold wale filter honge"
+     }
+    ]
+   },
+   "cap": "Pehle, product ki details select karo. Phir, amit ki main table uthao. Uske baad, saare products bachao, sales bhale na ho. Phir, common ID se data jodo. Aakhir mein, sirf unsold wale filter honge.",
+   "say": "Pehle, product ki details select karo. Phir, amit ki main table uthao. Uske baad, saare products bachao, sales bhale na ho. Phir, common ID se data jodo. Aakhir mein, sirf unsold wale filter honge.",
+   "cues": [
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bhale",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "sirf",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "joined",
+    "columns": [
+     "ID",
+     "NAME",
+     "ORD_ID"
+    ],
+    "rows": [
+     [
+      "1",
+      "Chai",
+      "101"
+     ],
+     [
+      "2",
+      "Coffee",
+      "NULL"
+     ],
+     [
+      "3",
+      "Lassi",
+      "102"
+     ]
+    ],
+    "link": "🔗 LEFT JOIN",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "sql": "ON p.id = o.product_id",
+      "at": "match"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "No Sale -> NULL",
+      "at": "literally"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "drop"
+     }
+    ]
+   },
+   "cap": "Dry run dekho: Chai aur Lassi ka match mil gaya, par Coffee ka koi order nahi mila, toh right side literally NULL ban gayi. LEFT JOIN unmatched data ko drop nahi karta, bas NULL bhar deta hai.",
+   "say": "Dry run dekho: Chai aur Lassi ka match mil gaya, par Coffee ka koi order nahi mila, toh right side literally NULL ban gayi. LEFT JOIN unmatched data ko drop nahi karta, bas NULL bhar deta hai.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "drop",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "match",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Filter**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "ID",
+     "NAME",
+     "ORD_ID"
+    ],
+    "rows": [
+     [
+      "1",
+      "Chai",
+      "101"
+     ],
+     [
+      "2",
+      "Coffee",
+      "NULL"
+     ],
+     [
+      "3",
+      "Lassi",
+      "102"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       1
+      ],
+      "sql": "WHERE o.product_id IS NULL",
+      "at": "filter"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sirf"
+     }
+    ]
+   },
+   "cap": "Ab WHERE clause se IS NULL filter lagao. Jinka sale hua wo filter out ho gaye aur sirf Coffee bachi. Yehi Amit ka unsold product hai, ekdum sahi result mila na, full on logic!",
+   "say": "Ab WHERE clause se IS NULL filter lagao. Jinka sale hua wo filter out ho gaye aur sirf Coffee bachi. Yehi Amit ka unsold product hai, ekdum sahi result mila na, full on logic!",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "flash"
+    },
+    {
+     "word": "Coffee",
+     "do": "kinetic",
+     "target": "COFFEE ☕"
+    },
+    {
+     "word": "full",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Ye **Galti** Mat Karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "galti",
+     "points": [
+      {
+       "text": "= NULL",
+       "at": "likhna"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "Hamesha",
+     "points": [
+      {
+       "text": "IS NULL",
+       "at": "use"
+      }
+     ]
+    }
+   },
+   "cap": "SQL mein `WHERE col = NULL` mat likhna bro. Ye hamesha unknown return karega aur query fail ho jayegi. Sach mein, NULL ke liye hamesha `IS NULL` hi use karna.",
+   "say": "SQL mein `WHERE col = NULL` mat likhna bro. Ye hamesha unknown return karega aur query fail ho jayegi. Sach mein, NULL ke liye hamesha `IS NULL` hi use karna.",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "unknown",
+     "do": "kinetic",
+     "target": "UNKNOWN ❓"
+    },
+    {
+     "word": "fail",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Pro **Summary**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LEFT JOIN + IS NULL",
+      "at": "Pattern"
+     },
+     {
+      "text": "Left Table is Safe",
+      "at": "safe"
+     },
+     {
+      "text": "Alt: NOT EXISTS",
+      "at": "Interview"
+     }
+    ]
+   },
+   "cap": "Pattern yaad rakhna: LEFT JOIN aur IS NULL. Left table safe rehti hai aur unmatched side NULL banti hai. Interview alternative NOT EXISTS bhi badiya hai. Chill scene hai!",
+   "say": "Pattern yaad rakhna: LEFT JOIN aur IS NULL. Left table safe rehti hai aur unmatched side NULL banti hai. Interview alternative NOT EXISTS bhi badiya hai. Chill scene hai!",
+   "cues": [
+    {
+     "word": "safe",
+     "do": "flash"
+    },
+    {
+     "word": "Chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "Left",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Unsold items kaise dhoondein? 🛒\n\nYe interview question baar baar poocha jata hai! Jab humein wo data nikalna ho jo dusri table mein nahi hai, toh LEFT JOIN + IS NULL pattern kaam aata hai.\n\n✅ Unsold items = LEFT JOIN + IS NULL pattern\n✅ Left table ke saare rows safe rehte hain\n✅ Match na hone par right side NULL banti hai\n✅ Interview alternative: NOT EXISTS query\n✅ Galti mat karna: Always use IS NULL, not = NULL!\n\nSQL Series · Part 154\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #softwareengineering #mysql #postgresql #the30secdev #hinglish #sqlforbeginners #dataengineer #unsolditems #leftjoin #null #queries",
+ "beat_times": [
+  [
+   0.0,
+   2.17
+  ],
+  [
+   2.17,
+   13.23
+  ],
+  [
+   13.23,
+   22.28
+  ],
+  [
+   22.28,
+   34.09
+  ],
+  [
+   34.09,
+   41.04
+  ],
+  [
+   41.04,
+   51.51
+  ],
+  [
+   51.51,
+   59.31
+  ]
+ ],
+ "voice": "gemini"
+}

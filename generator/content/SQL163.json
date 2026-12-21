@@ -1,0 +1,123 @@
+{
+ "id": "SQL163",
+ "part": 163,
+ "module": "Interview Prep",
+ "topic": "CTE vs Temp Table",
+ "next": "Same Salary Employees",
+ "hook": "CTE ya Temp Table? [[Confused]] mat ho",
+ "cover_sticker": "⚔️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "A vs B: [[Scope]] ka khel",
+   "sticker": "🤔",
+   "points": [
+    "CTE = Ek query ka mehmaan 🏠",
+    "Temp Table = Poore session ka saathi 🤝",
+    "Interviewer ka pakka sawaal! 🏆"
+   ],
+   "note": "Socho: CTE ek snack hai, Temp Table poora lunch box 🍱.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Hamari [[Orders]] Table",
+   "sticker": "📊",
+   "columns": [
+    "ID",
+    "ITEM",
+    "PRICE"
+   ],
+   "rows": [
+    [
+     "101",
+     "Chai",
+     "15"
+    ],
+    [
+     "102",
+     "Poha",
+     "30"
+    ],
+    [
+     "103",
+     "Coffee",
+     "50"
+    ]
+   ],
+   "note": "Funda: Hum 20 se sasta (price < 20) item dhoond rahe hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Method A: [[CTE]]",
+   "sticker": "📄",
+   "file": "cte_demo.sql",
+   "code": "WITH sasta AS (\n  SELECT * FROM orders\n  WHERE price < 20\n)\nSELECT * FROM sasta;",
+   "note": "Result: 101 (Chai). Query khatam, sasta CTE gayab! 💨",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Method B: [[Temp Table]]",
+   "sticker": "🗄️",
+   "file": "temp_table.sql",
+   "code": "CREATE TEMPORARY TABLE t_s\nAS SELECT * FROM orders\nWHERE price < 20;\n\nSELECT * FROM t_s;",
+   "note": "Result: Same 101. Par t_s session end tak zinda rahega 🕰️.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Key [[Differences]]",
+   "left": {
+    "label": "CTE 📄",
+    "points": [
+     "Scope: Sirf 1 Query",
+     "Indexes: No allowed",
+     "RAM mein chalta hai"
+    ]
+   },
+   "right": {
+    "label": "Temp Table 🗄️",
+    "points": [
+     "Scope: Poora Session",
+     "Indexes: Laga sakte",
+     "Disk/TempDB pe save"
+    ]
+   },
+   "note": "Recursion logic ke liye hamesha CTE hi use hota hai! 🔁",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[kya]] use karein?",
+   "sticker": "🎯",
+   "points": [
+    "Simple logic? **CTE** best hai",
+    "Data bada + Indexing? **Temp Table**",
+    "Multi-query reuse? **Temp Table**"
+   ],
+   "note": "Interview Answer: CTE readability ke liye hai, Temp Table performance ke liye.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "CTE bana kar doosri query mein call karna.",
+   "right": "CTE ko hamesha uske turant baad wali query mein use karein.",
+   "why": "CTE temporary result hai, query khatam toh memory se delete! 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "CTE = Short-lived (Single query)",
+    "Temp Table = Long-lived (Session)",
+    "CTE recursion mein king hai 👑",
+    "Temp Table indexing support karta hai"
+   ]
+  }
+ ],
+ "caption": "CTE ya Temp Table? Confused mat ho 📄 vs 🗄️\n\nIs post mein:\n✅ CTE aur Temp Table mein asli farq\n✅ Scope aur Lifespan ka desi funda\n✅ Kab kaunsa use karein\n✅ Interview ka perfect answer\n✅ Code example se live dry run\n\nSQL Series · Part 163\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #cte #temptable #learnsql #sqlinhindi #database #dataanalytics #datascience #coding #programming #mysql #postgresql #sqlserver #backend #webdevelopment #databasemanagement #dbms #sqlqueries #softwareengineering #techhindi #codinglife #datavisualization #bigdata #analytics #interviewprep #sqlquestions #the30secdev #cseducation #developer",
+ "interview": true,
+ "qtype": "difference"
+}

@@ -1,0 +1,122 @@
+{
+ "id": "SQL147",
+ "part": 147,
+ "module": "Advanced Basics",
+ "topic": "CASE statement",
+ "next": "Salary Hikes",
+ "hook": "SQL ka [[IF-ELSE]]? Simple hai bhai!",
+ "cover_sticker": "🚦",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[CASE]] bole toh logic",
+   "sticker": "🤔",
+   "points": [
+    "Data ko **categorize** karo",
+    "Conditions ke hisaab se result",
+    "Query ke beech mein **logic** 🧠"
+   ],
+   "note": "Jaise Swiggy pe: coupon code laga toh discount, nahi toh full price",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Syntax ki [[ABCD]]",
+   "sticker": "🧩",
+   "points": [
+    "**WHEN**: condition check karo",
+    "**THEN**: true ho toh kya result",
+    "**ELSE**: kuch match na ho toh",
+    "**END**: logic band karo"
+   ],
+   "note": "ELSE optional hai, par missing hua toh **NULL** aayega",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Grades]] ka logic",
+   "sticker": "📜",
+   "file": "grading.sql",
+   "code": "SELECT name, marks,\nCASE\n  WHEN marks >= 90 THEN 'A'\n  WHEN marks >= 70 THEN 'B'\n  ELSE 'C'\nEND AS grade\nFROM students;",
+   "note": "AS grade likhne se result mein column naam clean dikhega",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Result [[table]]",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "MARKS",
+    "GRADE"
+   ],
+   "rows": [
+    [
+     "Rohit",
+     "95",
+     "A"
+    ],
+    [
+     "Sneha",
+     "72",
+     "B"
+    ],
+    [
+     "Amit",
+     "40",
+     "C"
+    ]
+   ],
+   "note": "Har row ke liye logic alag se chalta hai ⚡",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "compare",
+   "title": "Simple vs [[Searched]]",
+   "left": {
+    "label": "Simple 🎯",
+    "points": [
+     "Ek column se match",
+     "Sirf = check karta",
+     "CASE col WHEN val"
+    ]
+   },
+   "right": {
+    "label": "Searched 🔍",
+    "points": [
+     "Multiple columns",
+     "> < != sab allowed",
+     "CASE WHEN cond"
+    ]
+   },
+   "note": "Searched CASE zyada powerful aur flexible hota hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Null handle [[karo]]",
+   "sticker": "💡",
+   "file": "null_check.sql",
+   "code": "SELECT name,\nCASE \n  WHEN phone IS NULL \n  THEN 'No Number'\n  ELSE phone\nEND AS contact\nFROM users;",
+   "note": "IS NULL check hamesha **Searched CASE** mein hota hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "mistake",
+   "wrong": "CASE WHEN marks > 90 THEN 'A' -- END missing",
+   "right": "CASE WHEN marks > 90 THEN 'A' END",
+   "why": "**END** likhna mat bhoolna, warna SQL error dega 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "CASE = SQL ka **IF-ELSE** logic",
+    "WHEN/THEN/ELSE/END structure",
+    "New column banane ke kaam aata",
+    "ELSE na ho toh **NULL** return"
+   ]
+  }
+ ],
+ "caption": "SQL ka IF-ELSE? Simple hai bhai! 💡\n\nIs post mein:\n✅ CASE statement kya hai\n✅ WHEN-THEN-ELSE syntax\n✅ Simple vs Searched CASE\n✅ Null values handle karna\n✅ Grades wala real example\n\nSQL Series · Part 147\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #learnsql #casestatement #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #database #mysql #postgresql #sqlserver #interviewprep #dbms #backend #softwareengineer #techhindi #codingmemes #sqlinterview #datajobs #fullstack #python #java #javascript #computerscience #webdev #100daysofcode"
+}

@@ -1,0 +1,381 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'Interviewer Asks' format to set up a classic technical challenge. A 'table' visualizes the base data, followed by a 'query' walkthrough to build the logic, a live 'demo' to show how the anti-join filters rows, and a 'compare' view to offer an alternative solution.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: iPhone liya par AirPods nahi? Ye query likho bro! 💀",
+   "say": "Interviewer ne poocha: iPhone liya par AirPods nahi? Ye query likho bro! 💀",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "kinetic",
+     "target": "INTERVIEW 🏆"
+    },
+    {
+     "word": "AirPods",
+     "do": "emoji",
+     "target": "🎧"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Shopping **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "CUST",
+     "PRODUCT"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "iPhone"
+     ],
+     [
+      "Rahul",
+      "AirPods"
+     ],
+     [
+      "Amit",
+      "iPhone"
+     ],
+     [
+      "Priya",
+      "iPhone"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "AirPods",
+     "Amit",
+     "Priya"
+    ]
+   },
+   "cap": "Rahul ne dono liye, Amit aur Priya ne sirf iPhone. Humein wahi log chahiye jinhone iPhone liya par AirPods skip kiya. Interviewer ka favourite logic hai, simple subtraction! Amit aur Priya hamara result hain.",
+   "say": "Rahul ne dono liye, Amit aur Priya ne sirf iPhone. Humein wahi log chahiye jinhone iPhone liya par AirPods skip kiya. Interviewer ka favourite logic hai, simple subtraction! Amit aur Priya hamara result hain.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "subtraction",
+     "do": "kinetic",
+     "target": "A - B ➖"
+    },
+    {
+     "word": "Humein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Anti-Join **Query**",
+   "visual": {
+    "type": "query",
+    "file": "anti_join.sql",
+    "lines": [
+     {
+      "code": "SELECT a.cust",
+      "at": "Pehle,",
+      "explain": "Humein customers ke naam chahiye"
+     },
+     {
+      "code": "FROM orders a",
+      "at": "Phir,",
+      "explain": "Pehla set iPhone buyers ka"
+     },
+     {
+      "code": "LEFT JOIN orders b ON a.cust = b.cust",
+      "at": "Uske",
+      "explain": "Matching users ko sath jodo"
+     },
+     {
+      "code": "AND b.product = 'AirPods'",
+      "at": "Phir,",
+      "explain": "Sirf AirPods wale matches dhoondo"
+     },
+     {
+      "code": "WHERE a.product = 'iPhone'",
+      "at": "Uske",
+      "explain": "Main focus iPhone walo par"
+     },
+     {
+      "code": "AND b.cust IS NULL;",
+      "at": "Aakhir",
+      "explain": "Jahan AirPods nahi mila"
+     }
+    ]
+   },
+   "cap": "Pehle, humein customers ke naam chahiye. Phir, pehla set iPhone buyers ka. Uske baad, matching users ko sath jodo. Phir, sirf AirPods wale matches dhoondo. Uske baad, main focus iPhone walo par. Aakhir mein, jahan AirPods nahi mila.",
+   "say": "Pehle, humein customers ke naam chahiye. Phir, pehla set iPhone buyers ka. Uske baad, matching users ko sath jodo. Phir, sirf AirPods wale matches dhoondo. Uske baad, main focus iPhone walo par. Aakhir mein, jahan AirPods nahi mila.",
+   "cues": [
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "matches",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "CUST",
+     "PROD_A",
+     "PROD_B"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "iPhone",
+      "AirPods"
+     ],
+     [
+      "Amit",
+      "iPhone",
+      "NULL"
+     ],
+     [
+      "Priya",
+      "iPhone",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Rahul",
+      "sql": "Match found",
+      "note": "Rahul has AirPods"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       2
+      ],
+      "at": "NULL",
+      "sql": "IS NULL",
+      "note": "Matches not found"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       1,
+       2
+      ],
+      "at": "return",
+      "sql": "Final Result",
+      "note": "Amit & Priya"
+     }
+    ]
+   },
+   "cap": "Demo time! Rahul ka match mil gaya, par Amit aur Priya ke rows mein 'b' column NULL hai. Query sirf Amit aur Priya return karegi. Isse Anti-Join kehte hain, literally filter out ho gaye existing matches!",
+   "say": "Demo time! Rahul ka match mil gaya, par Amit aur Priya ke rows mein 'b' column NULL hai. Query sirf Amit aur Priya return karegi. Isse Anti-Join kehte hain, literally filter out ho gaye existing matches!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "NO MATCH ❌"
+    },
+    {
+     "word": "matches",
+     "do": "emoji",
+     "target": "🎯"
+    },
+    {
+     "word": "rows",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "One more **Funda**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "LEFT JOIN",
+     "at": "JOIN",
+     "points": [
+      {
+       "text": "Highly Performant",
+       "at": "efficient"
+      },
+      {
+       "text": "Flexible Logic",
+       "at": "data"
+      }
+     ]
+    },
+    "right": {
+     "label": "EXCEPT",
+     "at": "EXCEPT",
+     "points": [
+      {
+       "text": "Easy to Read",
+       "at": "readable"
+      },
+      {
+       "text": "Set Subtraction",
+       "at": "minus"
+      }
+     ]
+    }
+   },
+   "cap": "Ek aur tareeka hai EXCEPT. Pehle iPhone walo ki list lo, minus AirPods wale. Ye readable hai, par JOIN approach zyada efficient hai bade data ke liye. Interview mein dono batana, full on impact padega!",
+   "say": "Ek aur tareeka hai EXCEPT. Pehle iPhone walo ki list lo, minus AirPods wale. Ye readable hai, par JOIN approach zyada efficient hai bade data ke liye. Interview mein dono batana, full on impact padega!",
+   "cues": [
+    {
+     "word": "EXCEPT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "impact",
+     "do": "flash"
+    },
+    {
+     "word": "AirPods",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "chat",
+    "name": "Interviewer",
+    "messages": [
+     {
+      "side": "r",
+      "text": "WHERE prod='iPhone' AND prod!='AirPods'",
+      "at": "likhte"
+     },
+     {
+      "side": "l",
+      "text": "Bro ek row mein 2 product kaise? 💀",
+      "at": "dega"
+     }
+    ]
+   },
+   "cap": "Log WHERE product 'iPhone' AND 'not AirPods' likhte hain. Ek row mein ek hi product hota hai, ye 0 rows dega!",
+   "say": "Log WHERE product 'iPhone' AND 'not AirPods' likhte hain. Ek row mein ek hi product hota hai, ye 0 rows dega!",
+   "cues": [
+    {
+     "word": "likhte",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "0",
+     "do": "kinetic",
+     "target": "EMPTY 💨"
+    },
+    {
+     "word": "AirPods'",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "A but not B = Anti-Join",
+      "at": "Anti-Join"
+     },
+     {
+      "text": "LEFT JOIN + IS NULL",
+      "at": "NULL"
+     },
+     {
+      "text": "EXCEPT for readability",
+      "at": "subtraction"
+     }
+    ]
+   },
+   "cap": "Anti-Join matlab LEFT JOIN plus IS NULL. Logical subtraction seekho aur interview phodo. Chill scene hai!",
+   "say": "Anti-Join matlab LEFT JOIN plus IS NULL. Logical subtraction seekho aur interview phodo. Chill scene hai!",
+   "cues": [
+    {
+     "word": "phodo",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "JOIN",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Item A liya par B nahi? Ye logic seekho 👀\n\nInterviewers ka favourite topic: Anti-Joins! Jab humein wahi rows chahiye jo ek set mein hain par doosre mein nahi, tab ye query kaam aati hai.\n\n✅ Anti-Join pattern: A but not B\n✅ LEFT JOIN + IS NULL is the secret sauce\n✅ EXCEPT can do the same but JOIN is faster\n✅ Logical subtraction approach\n\nSQL Series · Part 123\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #datascience #dataengineering #interviewtips #coding #programming #mysql #postgresql #techindia #hinglish #softwaredeveloper #backend #antijoin #joins #sqlserver #codinginterview #datavisualization #techhacks #learnsql #devcommunity #engineering #rahul #amit #priya #iphone #airpods #sqltricks #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.3
+  ],
+  [
+   4.3,
+   14.36
+  ],
+  [
+   14.36,
+   26.44
+  ],
+  [
+   26.44,
+   35.23
+  ],
+  [
+   35.23,
+   52.66
+  ],
+  [
+   52.66,
+   55.62
+  ],
+  [
+   55.62,
+   61.29
+  ]
+ ],
+ "voice": "gemini"
+}

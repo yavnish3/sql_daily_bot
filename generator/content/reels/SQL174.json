@@ -1,0 +1,400 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a 'query' walkthrough to show the nested logic and a 'demo' to visually filter out the non-single numbers (8s) so the viewer sees the subquery's result before the final MAX() application.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Sabse bada single number? 90% log interview mein phaste hain! 🪤 No cap!",
+   "say": "Sabse bada single number? 90% log interview mein phaste hain! 🪤 No cap!",
+   "cues": [
+    {
+     "word": "single",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "interview",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "num"
+    ],
+    "rows": [
+     [
+      "1",
+      "8"
+     ],
+     [
+      "2",
+      "8"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "6",
+      "4"
+     ],
+     [
+      "7",
+      "2"
+     ]
+    ],
+    "row_at": [
+     "Priya",
+     "numbers",
+     "Single",
+     "literally",
+     "baar"
+    ]
+   },
+   "cap": "Priya ke numbers dekho. Single matlab wo value jo literally sirf ek baar aayi ho, bro!",
+   "say": "Priya ke numbers dekho. Single matlab wo value jo literally sirf ek baar aayi ho, bro!",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "UNIQUE ONLY"
+    },
+    {
+     "word": "Single",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Logic **Breakdown**",
+   "visual": {
+    "type": "query",
+    "file": "biggest_single.sql",
+    "lines": [
+     {
+      "code": "SELECT MAX(num) AS num",
+      "at": "Pehle,",
+      "explain": "Bache huye numbers ka max uthao"
+     },
+     {
+      "code": "FROM (",
+      "at": "Phir,",
+      "explain": "Is list ko table ki tarah use karo"
+     },
+     {
+      "code": "  SELECT num FROM numbers",
+      "at": "Uske",
+      "explain": "Saare numbers pick karo"
+     },
+     {
+      "code": "  GROUP BY num",
+      "at": "Phir,",
+      "explain": "Same numbers ka group banao"
+     },
+     {
+      "code": "  HAVING COUNT(num) = 1",
+      "at": "Uske",
+      "explain": "Sirf ek baar aane wale rakho"
+     },
+     {
+      "code": ") AS t;",
+      "at": "Aakhir",
+      "explain": "Subquery ka alias dena zaroori hai"
+     }
+    ]
+   },
+   "cap": "Pehle, bache huye numbers ka max uthao. Phir, is list ko table ki tarah use karo. Uske baad, saare numbers pick karo. Phir, same numbers ka group banao. Uske baad, sirf ek baar aane wale rakho. Aakhir mein, subquery ka alias dena zaroori hai.",
+   "say": "Pehle, bache huye numbers ka max uthao. Phir, is list ko table ki tarah use karo. Uske baad, saare numbers pick karo. Phir, same numbers ka group banao. Uske baad, sirf ek baar aane wale rakho. Aakhir mein, subquery ka alias dena zaroori hai.",
+   "cues": [
+    {
+     "word": "GROUP",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "banao.",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Inner **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "numbers",
+    "columns": [
+     "id",
+     "num"
+    ],
+    "rows": [
+     [
+      "1",
+      "8"
+     ],
+     [
+      "2",
+      "8"
+     ],
+     [
+      "3",
+      "3"
+     ],
+     [
+      "6",
+      "4"
+     ],
+     [
+      "7",
+      "2"
+     ]
+    ],
+    "link": "⚡ GROUPING",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       2,
+       3,
+       4
+      ],
+      "sql": "HAVING COUNT(num) = 1",
+      "note": "8 repeat ho raha hai, out!",
+      "at": "repeat"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "at": "Inner"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "nikalegi."
+     }
+    ]
+   },
+   "cap": "Table mein 8 repeat ho raha hai toh wo out. Bach gaye 3, 4 aur 2. Inner query bas inhi ko nikalegi. Ekdum simple, bro!",
+   "say": "Table mein 8 repeat ho raha hai toh wo out. Bach gaye 3, 4 aur 2. Inner query bas inhi ko nikalegi. Ekdum simple, bro!",
+   "cues": [
+    {
+     "word": "out",
+     "do": "emoji",
+     "target": "❌"
+    },
+    {
+     "word": "Inner",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "raha",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "List: 3, 4, 2",
+      "at": "values"
+     },
+     {
+      "text": "MAX(3,4,2)",
+      "at": "choose"
+     },
+     {
+      "text": "Result: 4",
+      "at": "4"
+     },
+     {
+      "text": "NULL (if empty)",
+      "at": "NULL"
+     }
+    ]
+   },
+   "cap": "In values mein se MAX function 4 choose karega. Agar koi single na hota, toh output seedha NULL aata.",
+   "say": "In values mein se MAX function 4 choose karega. Agar koi single na hota, toh output seedha NULL aata.",
+   "cues": [
+    {
+     "word": "4",
+     "do": "flash"
+    },
+    {
+     "word": "NULL",
+     "do": "kinetic",
+     "target": "NULL SAFE"
+    },
+    {
+     "word": "choose",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** Mat Karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong",
+     "at": "Seedha",
+     "points": [
+      {
+       "text": "MAX with HAVING",
+       "at": "lagao"
+      },
+      {
+       "text": "No Grouping",
+       "at": "grouping"
+      }
+     ]
+    },
+    "right": {
+     "label": "Correct",
+     "at": "Correct",
+     "points": [
+      {
+       "text": "Subquery used",
+       "at": "Correct"
+      },
+      {
+       "text": "GROUP BY included",
+       "at": "Correct"
+      }
+     ]
+    }
+   },
+   "cap": "Seedha MAX ke saath HAVING mat lagao, grouping ke bina COUNT poori table ka nikalta hai.",
+   "say": "Seedha MAX ke saath HAVING mat lagao, grouping ke bina COUNT poori table ka nikalta hai.",
+   "cues": [
+    {
+     "word": "Seedha",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "lagao,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "COUNT",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Logic **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GROUP BY se single dhoondo",
+      "at": "single"
+     },
+     {
+      "text": "HAVING COUNT = 1",
+      "at": "HAVING"
+     },
+     {
+      "text": "Subquery mein MAX()",
+      "at": "MAX"
+     },
+     {
+      "text": "No single? NULL result",
+      "at": "cap"
+     }
+    ]
+   },
+   "cap": "GROUP BY se single dhoondo aur subquery se MAX. Interview sorted, no cap!",
+   "say": "GROUP BY se single dhoondo aur subquery se MAX. Interview sorted, no cap!",
+   "cues": [
+    {
+     "word": "MAX",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "single",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Sabse bada single number? 90% log yahan phaste hain! 🪤\n\n✅ GROUP BY + HAVING se duplicates filter karo\n✅ Subquery use karke aggregation manage karo\n✅ MAX() handle karta hai final calculation\n✅ Empty result par logically NULL return hoga\n\n💬 Comment karo: Agar subquery ka alias hata dein toh kya query chalegi?\n\nSQL Series · Part 174\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   4.09
+  ],
+  [
+   4.09,
+   8.93
+  ],
+  [
+   8.93,
+   23.25
+  ],
+  [
+   23.25,
+   30.25
+  ],
+  [
+   30.25,
+   35.85
+  ],
+  [
+   35.85,
+   40.62
+  ],
+  [
+   40.62,
+   45.17
+  ]
+ ],
+ "voice": "gemini"
+}

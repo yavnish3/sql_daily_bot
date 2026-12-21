@@ -1,0 +1,151 @@
+{
+ "id": "SQL196",
+ "part": 196,
+ "module": "Interview Prep",
+ "topic": "Confirmation Rate",
+ "revisit_of": null,
+ "next": "Trips and Users",
+ "hook": "User [[Rate]] ka formula? 📊",
+ "cover_sticker": "📈",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Confirmation Rate]] nikalna",
+   "sticker": "📊",
+   "points": [
+    "Har user ka success rate dhoondo 📈",
+    "Rate = Confirmed / Total requests",
+    "Jinpe no data, unka rate 0.00 ho"
+   ],
+   "note": "Bole toh: Kitne logon ne OTP enter kiya vs kitne ne ignore kiya.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]] dekho",
+   "sticker": "📋",
+   "columns": [
+    "user_id",
+    "action"
+   ],
+   "rows": [
+    [
+     "3",
+     "confirmed"
+    ],
+    [
+     "3",
+     "timeout"
+    ],
+    [
+     "7",
+     "confirmed"
+    ],
+    [
+     "2",
+     "null"
+    ]
+   ],
+   "note": "User 2 ne koi request nahi bheji, isliye uski action NULL hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Final [[Query]]",
+   "sticker": "💻",
+   "file": "rate_query.sql",
+   "code": "SELECT s.user_id,\nROUND(AVG(CASE WHEN \n  c.action = 'confirmed'\n  THEN 1 ELSE 0 END), 2)\n  AS confirmation_rate\nFROM signups s\nLEFT JOIN confirmations c \n  ON s.user_id = c.user_id\nGROUP BY s.user_id;",
+   "note": "CASE se hum boolean logic ko numbers 1 aur 0 mein badalte hain 🔢",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Logic]]",
+   "sticker": "🧠",
+   "points": [
+    "**LEFT JOIN**: User 2 jaise log list mein rahenge",
+    "**CASE WHEN**: 'confirmed' ko 1 aur baaki 0 gina",
+    "**AVG**: In 1s aur 0s ka mean nikala"
+   ],
+   "note": "User 3 ke 2 requests (1 confirmed, 1 timeout) ka avg (1+0)/2 = 0.5 hua.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Processing [[Steps]]",
+   "sticker": "🔄",
+   "columns": [
+    "USER",
+    "SCORE (1/0)",
+    "AVG"
+   ],
+   "rows": [
+    [
+     "3",
+     "1, 0",
+     "0.50"
+    ],
+    [
+     "7",
+     "1",
+     "1.00"
+    ],
+    [
+     "2",
+     "0",
+     "0.00"
+    ]
+   ],
+   "note": "User 2 ka score 0 hai, isliye avg 0.00 aayega 🎯",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Output [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "user_id",
+    "confirmation_rate"
+   ],
+   "rows": [
+    [
+     "3",
+     "0.50"
+    ],
+    [
+     "7",
+     "1.00"
+    ],
+    [
+     "2",
+     "0.00"
+    ]
+   ],
+   "highlight": [
+    2
+   ],
+   "followup": {
+    "q": "Action 'timeout' ko kaise handle kiya?",
+    "a": "Woh **ELSE 0** mein count ho jayega, kyunki hume sirf 'confirmed' status se matlab hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "INNER JOIN use karna kyunki 'confirmations' mein sabka data nahi hai",
+   "right": "Hamesha LEFT JOIN use karo taaki 0 rate wale users na chhutein",
+   "why": "Inner join se user 2 result se gayab ho jata, par humein uska 0.00 rate chahiye 🚫"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Rate = Confirmed / Total requests",
+    "**LEFT JOIN** se inactive users bachate hain",
+    "**AVG(CASE)** calculation ka shortcut hai",
+    "**ROUND** se output clean (0.00) dikhta hai"
+   ]
+  }
+ ],
+ "caption": "User Confirmation Rate nikalna seekho 📊\n\nIs post mein:\n✅ Rate calculation ka logic\n✅ AVG + CASE WHEN shortcut\n✅ Inactive users ko handle karna\n✅ Real dry run aur result\n\n💬 Comment karo: Agar user ne 4 requests ki aur 1 confirm hui, toh rate kya hoga?\n\nSQL Series · Part 196\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #confirmationrate #sqlinterview #sqlinhindi #dataanalyst #learnsql #coding #datascience #mysql #postgresql",
+ "interview": true,
+ "qtype": "query"
+}

@@ -1,0 +1,342 @@
+{
+ "format": "REAL WORLD",
+ "plan": "This format uses a relatable Swiggy/order scenario. I'll show the LEFT JOIN process visually with a live demo table to clearly explain why unmatched rows become NULL, which is the key to identifying non-ordering customers. A Venn diagram reinforces the 'left-only' concept.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy tumhara order kaise dhoondta hai, unhone kabhi khana order nahi kiya?",
+   "say": "Swiggy tumhara order kaise dhoondta hai, unhone kabhi khana order nahi kiya?",
+   "cues": [
+    {
+     "word": "Swiggy",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "nahi",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "No-Order **Define**",
+   "visual": {
+    "type": "define",
+    "term": "No-Order Customers",
+    "meaning": "Database mein aise records jinka koi matching transaction exist nahi karta.",
+    "at": "No-Order",
+    "meaning_at": "Database"
+   },
+   "cap": "No-order customers matlab wo users, jinka koi transaction record database mein exist hi nahi karta.",
+   "say": "No-order customers matlab wo users, jinka koi transaction record database mein exist hi nahi karta.",
+   "cues": [
+    {
+     "word": "users",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "database",
+     "do": "emoji",
+     "target": "🤯"
+    },
+    {
+     "word": "nahi",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "no_orders.sql",
+    "lines": [
+     {
+      "code": "SELECT c.name",
+      "at": "Pehle,",
+      "explain": "Customer ka naam hume fetch karna hai."
+     },
+     {
+      "code": "FROM customers c",
+      "at": "Phir,",
+      "explain": "Source ke liye customers table lo."
+     },
+     {
+      "code": "LEFT JOIN orders o",
+      "at": "Uske",
+      "explain": "Sare customers rakho, orders se jodo."
+     },
+     {
+      "code": "ON c.id = o.cust_id",
+      "at": "Phir,",
+      "explain": "ID match karke data link karo."
+     },
+     {
+      "code": "WHERE o.id IS NULL",
+      "at": "Aakhir",
+      "explain": "Match na mila toh NULL filter karo."
+     }
+    ],
+    "output": "Kabir",
+    "output_at": "Kabir"
+   },
+   "cap": "Pehle, customer ka naam hume fetch karna hai. Phir, source ke liye customers table lo. Uske baad, sare customers rakho, orders se jodo. Phir, ID match karke data link karo. Aakhir mein, match na mila toh NULL filter karo.",
+   "say": "Pehle, customer ka naam hume fetch karna hai. Phir, source ke liye customers table lo. Uske baad, sare customers rakho, orders se jodo. Phir, ID match karke data link karo. Aakhir mein, match na mila toh NULL filter karo.",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "👻"
+    },
+    {
+     "word": "customers",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "customers",
+    "columns": [
+     "ID",
+     "Name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Aarav"
+     ],
+     [
+      "2",
+      "Priya"
+     ],
+     [
+      "3",
+      "Kabir"
+     ]
+    ],
+    "link": "🔗 JOIN",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "cust_id"
+     ],
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "order_id",
+      "values": [
+       "101",
+       "102",
+       "NULL"
+      ],
+      "sql": "LEFT JOIN",
+      "note": "Aarav aur Priya match ho gaye.",
+      "at": "join"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       2
+      ],
+      "sql": "WHERE o.id IS NULL",
+      "note": "Kabir ka koi record nahi mila.",
+      "at": "Kabir"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "raha"
+     }
+    ]
+   },
+   "cap": "Dekho, join hote hi Aarav aur Priya ka record mil gaya, par Kabir ka result NULL show ho raha hai. Bass, yahi scene identify karna tha!",
+   "say": "Dekho, join hote hi Aarav aur Priya ka record mil gaya, par Kabir ka result NULL show ho raha hai. Bass, yahi scene identify karna tha!",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "emoji",
+     "target": "⚡"
+    },
+    {
+     "word": "record",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Venn **Logic**",
+   "visual": {
+    "type": "venn",
+    "left": "customers",
+    "right": "orders",
+    "highlight": "left_only",
+    "label": "Left Only (No Orders)",
+    "at": "venn"
+   },
+   "cap": "Venn diagram dekho, hume sirf wo part chahiye jo overlap nahi hua. Lowkey, yahi left-only logic Kabir ko select kar raha hai, full on sahi kaam!",
+   "say": "Venn diagram dekho, hume sirf wo part chahiye jo overlap nahi hua. Lowkey, yahi left-only logic Kabir ko select kar raha hai, full on sahi kaam!",
+   "cues": [
+    {
+     "word": "overlap",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Kabir",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "part",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "NOT IN (SELECT id FROM orders)",
+      "at": "NOT"
+     }
+    ]
+   },
+   "cap": "NOT IN use mat karo, agar subquery mein NULL aaya toh query zero rows degi. NOT IN mein NULL trap se bacho, hamesha LEFT JOIN use karo.",
+   "say": "NOT IN use mat karo, agar subquery mein NULL aaya toh query zero rows degi. NOT IN mein NULL trap se bacho, hamesha LEFT JOIN use karo.",
+   "cues": [
+    {
+     "word": "trap",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "degi.",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "aaya",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Pro **Tips**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "No-order = LEFT JOIN + NULL",
+      "at": "LEFT"
+     },
+     {
+      "text": "Unmatched rows mein NULL aata",
+      "at": "NULL"
+     },
+     {
+      "text": "NOT IN mein NULL trap hai",
+      "at": "trap"
+     },
+     {
+      "text": "NOT EXISTS is safe",
+      "at": "safe"
+     }
+    ]
+   },
+   "cap": "No-order ke liye LEFT JOIN aur IS NULL best hai. NULL trap se bachna seekho. NOT EXISTS ekdum safe option hai, code ekdum clean rakho bro.",
+   "say": "No-order ke liye LEFT JOIN aur IS NULL best hai. NULL trap se bachna seekho. NOT EXISTS ekdum safe option hai, code ekdum clean rakho bro.",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "safe",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "best",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Swiggy tumhara order kaise dhoondta hai? 🎯\n\n✅ No-order = LEFT JOIN + IS NULL\n✅ Unmatched rows mein NULL aata hai\n✅ NOT IN se bacho, use NOT EXISTS\n\nSQL Series · Part 96\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye! #sql #coding #database #interview #tech #learning #programming #data #query #techindia #development #career #webdev #backend #intern #jobs #software #sqlqueries #coders #engineering #learnsql #sqlserver #postgresql #mysql #datascientist #bigdata #techies #codinglife #fullstack #hiring",
+ "beat_times": [
+  [
+   0.0,
+   4.09
+  ],
+  [
+   4.09,
+   10.36
+  ],
+  [
+   10.36,
+   19.75
+  ],
+  [
+   19.75,
+   29.68
+  ],
+  [
+   29.68,
+   36.32
+  ],
+  [
+   36.32,
+   45.01
+  ],
+  [
+   45.01,
+   52.4
+  ]
+ ],
+ "voice": "gemini"
+}

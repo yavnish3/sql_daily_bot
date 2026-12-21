@@ -1,0 +1,368 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will contrast Rahul (two visits) and Priya (bulk buy on one day) to highlight the 'DISTINCT date' trap. b2 will walk through the query clause-by-clause with exact Hinglish explanations, while b3 uses a live demo to show the count logic on specific rows.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Repeat customers kaise nikaloge jo do alag din aaye hon? Scene samjhati hoon!",
+   "say": "Interviewer ne poocha: Repeat customers kaise nikaloge jo do alag din aaye hon? Scene samjhati hoon!",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Repeat",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Rahul vs **Priya**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "c_id",
+     "dt"
+    ],
+    "rows": [
+     [
+      "1",
+      "101",
+      "Oct-01"
+     ],
+     [
+      "2",
+      "101",
+      "Oct-02"
+     ],
+     [
+      "3",
+      "102",
+      "Oct-01"
+     ],
+     [
+      "4",
+      "102",
+      "Oct-01"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "dates",
+     "Priya",
+     "bulk"
+    ]
+   },
+   "cap": "Rahul (101) do alag dates pe aaya, par Priya (102) ne ek hi din do orders pel diye. Humein sirf Rahul jaise loyal log chahiye, literally no cap!",
+   "say": "Rahul (101) do alag dates pe aaya, par Priya (102) ne ek hi din do orders pel diye. Humein sirf Rahul jaise loyal log chahiye, literally no cap!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "pel",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "repeat_cust.sql",
+    "lines": [
+     {
+      "code": "SELECT c_id",
+      "at": "Pehle,",
+      "explain": "Target customer ka ID nikalne ke liye"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Phir,",
+      "explain": "Saara orders wala data access karne ke liye"
+     },
+     {
+      "code": "GROUP BY c_id",
+      "at": "Uske",
+      "explain": "Har ek customer ka bundle banane ke liye"
+     },
+     {
+      "code": "HAVING COUNT(DISTINCT dt) >= 2;",
+      "at": "Aakhir",
+      "explain": "Sirf do plus unique dates filter karne ke liye"
+     }
+    ],
+    "output": "c_id: 101",
+    "output_at": "final"
+   },
+   "cap": "Pehle, target customer ka ID nikalne ke liye. Phir, saara orders wala data access karne ke liye. Uske baad, har ek customer ka bundle banane ke liye. Aakhir mein, sirf do plus unique dates filter karne ke liye.",
+   "say": "Pehle, target customer ka ID nikalne ke liye. Phir, saara orders wala data access karne ke liye. Uske baad, har ek customer ka bundle banane ke liye. Aakhir mein, sirf do plus unique dates filter karne ke liye.",
+   "cues": [
+    {
+     "word": "bundle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unique",
+     "do": "flash"
+    },
+    {
+     "word": "wala",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "c_id",
+     "dt"
+    ],
+    "rows": [
+     [
+      "101",
+      "Oct-01"
+     ],
+     [
+      "101",
+      "Oct-02"
+     ],
+     [
+      "102",
+      "Oct-01"
+     ],
+     [
+      "102",
+      "Oct-01"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "at": "Rahul",
+      "sql": "GROUP BY c_id",
+      "note": "Rahul ka group"
+     },
+     {
+      "op": "add_col",
+      "name": "uniq_dt",
+      "values": [
+       2,
+       1
+      ],
+      "at": "distinct",
+      "sql": "COUNT(DISTINCT dt)",
+      "note": "Unique dates count karo"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "jayega."
+     }
+    ]
+   },
+   "cap": "Rahul ke bundle mein do unique dates hain, count two aayega. Par Priya ke orders ek hi date ke hain, toh distinct use karke uska count sirf one reh jayega. Scene full on sorted hai!",
+   "say": "Rahul ke bundle mein do unique dates hain, count two aayega. Par Priya ke orders ek hi date ke hain, toh distinct use karke uska count sirf one reh jayega. Scene full on sorted hai!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "SORTED ✅"
+    },
+    {
+     "word": "one",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "bars",
+    "unit": "days",
+    "bars": [
+     {
+      "label": "101",
+      "value": 2,
+      "at": "Rahul"
+     },
+     {
+      "label": "102",
+      "value": 1,
+      "at": "Priya"
+     }
+    ]
+   },
+   "cap": "Result mein sirf Rahul bachega. Interviewer ko ye logic hamesha dry run ke saath samjhana, lowkey bohot impact padta hai. Aise traps SQL interviews mein kafi common hote hain, bro!",
+   "say": "Result mein sirf Rahul bachega. Interviewer ko ye logic hamesha dry run ke saath samjhana, lowkey bohot impact padta hai. Aise traps SQL interviews mein kafi common hote hain, bro!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "flash"
+    },
+    {
+     "word": "impact",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "sirf",
+     "points": [
+      {
+       "text": "COUNT(id) >= 2",
+       "at": "sirf"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "distinct",
+     "points": [
+      {
+       "text": "COUNT(DISTINCT dt)",
+       "at": "distinct"
+      }
+     ]
+    }
+   },
+   "cap": "Sirf COUNT id mat likhna, warna Priya jaise single-day buyers bhi select ho jayenge. Hamesha DISTINCT date filter karo taaki count sahi aaye!",
+   "say": "Sirf COUNT id mat likhna, warna Priya jaise single-day buyers bhi select ho jayenge. Hamesha DISTINCT date filter karo taaki count sahi aaye!",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "DISTINCT",
+     "do": "flash"
+    },
+    {
+     "word": "jaise",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GROUP BY customers",
+      "at": "bundle"
+     },
+     {
+      "text": "COUNT DISTINCT dates",
+      "at": "unique"
+     },
+     {
+      "text": "HAVING filter",
+      "at": "chill"
+     }
+    ]
+   },
+   "cap": "Bundle banao, unique dates count karo, aur HAVING filter lagao. SQL interview ekdum chill jayega!",
+   "say": "Bundle banao, unique dates count karo, aur HAVING filter lagao. SQL interview ekdum chill jayega!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "HIRED! 🏆"
+    },
+    {
+     "word": "dates",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Loyal Customers dhundo 🛍️\n\nInterviewer: Kaunse users 2 alag din aaye? 🤔\n\n✅ GROUP BY customer groups\n✅ DISTINCT dates dhoondo\n✅ HAVING count >= 2 lagao\n✅ Interview mein dry run zaroori\n\nSQL Series · Part 162\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #analytics #mysql #postgresql #interviewtips #sqlqueries #dataengineering #techindia #the30secdev #hinglish #codinglife #backend #repeatcustomers",
+ "beat_times": [
+  [
+   0.0,
+   4.75
+  ],
+  [
+   4.75,
+   13.67
+  ],
+  [
+   13.67,
+   24.95
+  ],
+  [
+   24.95,
+   34.76
+  ],
+  [
+   34.76,
+   46.25
+  ],
+  [
+   46.25,
+   54.06
+  ],
+  [
+   54.06,
+   59.64
+  ]
+ ],
+ "voice": "gemini"
+}

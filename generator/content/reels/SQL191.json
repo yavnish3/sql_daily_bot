@@ -1,0 +1,361 @@
+{
+ "format": "BUILD-UP",
+ "plan": "I will use the BUILD-UP format to layer the Self-JOIN and logic step-by-step. The 'query' walkthrough will detail the clause logic, while the 'demo' will visually show the cross-comparison of time windows to make the overlap condition intuitive.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Shift timing overlap? Ye logic kabhi fail nahi hoga 🕒 No cap!",
+   "say": "Shift timing overlap? Ye logic kabhi fail nahi hoga 🕒 No cap!",
+   "cues": [
+    {
+     "word": "timing",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "fail",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Shifts** Table",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "emp",
+     "start",
+     "end"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit",
+      "09:00",
+      "17:00"
+     ],
+     [
+      "2",
+      "Priya",
+      "16:00",
+      "22:00"
+     ],
+     [
+      "3",
+      "Raj",
+      "15:00",
+      "18:00"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Priya",
+     "Raj"
+    ]
+   },
+   "cap": "Amit 5 baje jaata hai, par Priya 4 baje aa gayi. Is overlap ko dhoondne ka scene batati hoon, shifts table dekho.",
+   "say": "Amit 5 baje jaata hai, par Priya 4 baje aa gayi. Is overlap ko dhoondne ka scene batati hoon, shifts table dekho.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "OVERLAP? 🤝"
+    },
+    {
+     "word": "baje",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Self **JOIN** Query",
+   "visual": {
+    "type": "query",
+    "file": "overlap.sql",
+    "lines": [
+     {
+      "code": "SELECT s1.id, s2.id",
+      "at": "Pehle,",
+      "explain": "Dono employees ki IDs select karo"
+     },
+     {
+      "code": "FROM shifts s1 JOIN shifts s2",
+      "at": "Phir,",
+      "explain": "Same table ki do copies compare karo"
+     },
+     {
+      "code": "ON s1.id < s2.id",
+      "at": "Uske",
+      "explain": "Duplicate pairs aur self-pairing hatane ke liye"
+     },
+     {
+      "code": "WHERE s1.start_t < s2.end_t",
+      "at": "Phir,",
+      "explain": "Check: 1st start timing 2nd ke end se pehle"
+     },
+     {
+      "code": "AND s2.start_t < s1.end_t;",
+      "at": "Aakhir",
+      "explain": "Check: 2nd start timing 1st ke end se pehle"
+     }
+    ],
+    "output": "id: 1 | id: 2"
+   },
+   "cap": "Pehle, dono employees ki IDs select karo. Phir, same table ki do copies compare karo. Uske baad, duplicate pairs aur self-pairing hatane ke liye. Phir, check: 1st start timing 2nd ke end se pehle. Aakhir mein, check: 2nd start timing 1st ke end se pehle.",
+   "say": "Pehle, dono employees ki IDs select karo. Phir, same table ki do copies compare karo. Uske baad, duplicate pairs aur self-pairing hatane ke liye. Phir, check: 1st start timing 2nd ke end se pehle. Aakhir mein, check: 2nd start timing 1st ke end se pehle.",
+   "cues": [
+    {
+     "word": "copies",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "liye.",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Logic** Breakdown",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "S1 < E2",
+      "at": "Logic"
+     },
+     {
+      "text": "S2 < E1",
+      "at": "overlap"
+     },
+     {
+      "text": "MATCH FOUND",
+      "at": "literally"
+     }
+    ]
+   },
+   "cap": "Logic: s1 ka start s2 ke end se pehle AND s2 ka start s1 ke end se pehle. Tabhi overlap hoga, literally!",
+   "say": "Logic: s1 ka start s2 ke end se pehle AND s2 ka start s1 ke end se pehle. Tabhi overlap hoga, literally!",
+   "cues": [
+    {
+     "word": "Logic",
+     "do": "flash"
+    },
+    {
+     "word": "overlap",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally!",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "shifts",
+    "columns": [
+     "e1",
+     "e2",
+     "result"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "Priya",
+      "WAIT"
+     ],
+     [
+      "Amit",
+      "Raj",
+      "WAIT"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "Overlap ✅",
+      "sql": "16:00 < 17:00 AND 09:00 < 22:00",
+      "note": "Condition matched!",
+      "at": "match"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "cap"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "cap!"
+     }
+    ]
+   },
+   "cap": "Amit 17:00 tak hai, Priya 16:00 pe aayi. 16:00 < 17:00 match hua aur overlap result mil gaya, no cap!",
+   "say": "Amit 17:00 tak hai, Priya 16:00 pe aayi. 16:00 < 17:00 match hua aur overlap result mil gaya, no cap!",
+   "cues": [
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "match",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "FOUND IT!"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "pairs",
+     "points": [
+      {
+       "text": "s1.id != s2.id",
+       "at": "pairs"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "clean",
+     "points": [
+      {
+       "text": "s1.id < s2.id",
+       "at": "clean"
+      }
+     ]
+    }
+   },
+   "cap": "Sirf != lagane se same pair do baar aayega. < operator se result hamesha clean rehta hai.",
+   "say": "Sirf != lagane se same pair do baar aayega. < operator se result hamesha clean rehta hai.",
+   "cues": [
+    {
+     "word": "clean",
+     "do": "flash"
+    },
+    {
+     "word": "pair",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "operator",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Sheet",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Self JOIN is the hero",
+      "at": "Self-JOIN"
+     },
+     {
+      "text": "S1 < E2 AND S2 < E1",
+      "at": "solid"
+     },
+     {
+      "text": "id1 < id2 for unique pairs",
+      "at": "on"
+     }
+    ]
+   },
+   "cap": "Overlap matlab windows match hona. Self-JOIN aur ye condition master kar lo, full on!",
+   "say": "Overlap matlab windows match hona. Self-JOIN aur ye condition master kar lo, full on!",
+   "cues": [
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "on",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "windows",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Shift timing overlap? Ye logic kabhi fail nahi hoga 🕒\n\n✅ Overlap means time windows intersect hona\n✅ Self JOIN comparison ka asli weapon hai\n✅ id1 < id2 fixes duplicate pairs issue\n✅ Magic Condition: S1 < E2 AND S2 < E1\n\n💬 Comment karo: Agar boundary touch ko overlap maanna ho toh kaunsa operator use karenge?\n\nSQL Series · Part 191\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.59
+  ],
+  [
+   3.59,
+   9.7
+  ],
+  [
+   9.7,
+   24.17
+  ],
+  [
+   24.17,
+   32.28
+  ],
+  [
+   32.28,
+   37.64
+  ],
+  [
+   37.64,
+   43.08
+  ],
+  [
+   43.08,
+   47.6
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,377 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use Rahul's data migration story to explain INSERT INTO SELECT as bulk copy. I'll use a source table 'old_users' and a target table 'active_users' to visually demonstrate how SELECT filters data before INSERT puts it in the destination.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri migration query galat rows de rahi thi, phir ye bulk copy seekha 💀",
+   "say": "Meri migration query galat rows de rahi thi, phir ye bulk copy seekha 💀",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "phir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Migration** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "CITY"
+    ],
+    "rows": [
+     [
+      "1",
+      "Raj",
+      "Delhi"
+     ],
+     [
+      "2",
+      "Simran",
+      "Mumbai"
+     ],
+     [
+      "3",
+      "Priya",
+      "Delhi"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "headache",
+     "users"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Rahul ke paas old_users table hai. Use Delhi waale users ko active_users mein move karna hai. Ek-ek row insert karna literally headache hai, toh hum INSERT INTO SELECT se asli copy-paste samjhati hoon.",
+   "say": "Rahul ke paas old_users table hai. Use Delhi waale users ko active_users mein move karna hai. Ek-ek row insert karna literally headache hai, toh hum INSERT INTO SELECT se asli copy-paste samjhati hoon.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "headache",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "copy-paste",
+     "do": "kinetic",
+     "target": "BULK 📦"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query** Logic",
+   "visual": {
+    "type": "query",
+    "file": "copy.sql",
+    "lines": [
+     {
+      "code": "INSERT INTO active_users (id, name)",
+      "at": "active_users",
+      "explain": "Target table aur specific columns batao"
+     },
+     {
+      "code": "SELECT id, name",
+      "at": "fetch",
+      "explain": "Source se wahi columns uthao"
+     },
+     {
+      "code": "FROM old_users",
+      "at": "old_users",
+      "explain": "Old source table ka name"
+     },
+     {
+      "code": "WHERE city = 'Delhi';",
+      "at": "Delhi",
+      "explain": "Sirf filtered rows copy karne ke liye"
+     }
+    ],
+    "output": "Query OK, 2 rows affected",
+    "output_at": "manual"
+   },
+   "cap": "Pehle INSERT INTO likho jahan data jaana hai, phir SELECT query jodo jo Delhi wale rows fetch kare. Values manually likhne ki tension nahi, query khud data uthayegi, no cap!",
+   "say": "Pehle INSERT INTO likho jahan data jaana hai, phir SELECT query jodo jo Delhi wale rows fetch kare. Values manually likhne ki tension nahi, query khud data uthayegi, no cap!",
+   "cues": [
+    {
+     "word": "fetch",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "tension",
+     "do": "emoji",
+     "target": "😌"
+    },
+    {
+     "word": "phir",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "old_users",
+    "columns": [
+     "ID",
+     "NAME",
+     "CITY"
+    ],
+    "rows": [
+     [
+      "1",
+      "Raj",
+      "Delhi"
+     ],
+     [
+      "2",
+      "Simran",
+      "Mumbai"
+     ],
+     [
+      "3",
+      "Priya",
+      "Delhi"
+     ]
+    ],
+    "link": "🔗 BULK COPY",
+    "table2": {
+     "name": "active_users",
+     "columns": [
+      "ID",
+      "NAME"
+     ],
+     "rows": []
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "sql": "WHERE city = 'Delhi'",
+      "at": "filter"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "1",
+       "Raj"
+      ],
+      "table": 2,
+      "sql": "INSERT Raj",
+      "at": "target"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "3",
+       "Priya"
+      ],
+      "table": 2,
+      "sql": "INSERT Priya",
+      "at": "skip"
+     }
+    ]
+   },
+   "cap": "SQL pehle WHERE filter se Raj aur Priya ko dhoondta hai aur seedha target table mein insert kar deta hai. Simran skip ho gayi kyunki wo Mumbai se thi, chill scene hai bro!",
+   "say": "SQL pehle WHERE filter se Raj aur Priya ko dhoondta hai aur seedha target table mein insert kar deta hai. Simran skip ho gayi kyunki wo Mumbai se thi, chill scene hai bro!",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "flash"
+    },
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Query **Flow**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "SELECT Data",
+      "at": "fetch"
+     },
+     {
+      "text": "Check Order",
+      "at": "order"
+     },
+     {
+      "text": "INSERT Rows",
+      "at": "insert"
+     }
+    ]
+   },
+   "cap": "Iska scene kya hai? SQL pehle SELECT query chala ke data fetch karta hai aur phir usey naye table mein insert karta hai. Bas columns ka order aur type match hona chahiye, varna error aayega.",
+   "say": "Iska scene kya hai? SQL pehle SELECT query chala ke data fetch karta hai aur phir usey naye table mein insert karta hai. Bas columns ka order aur type match hona chahiye, varna error aayega.",
+   "cues": [
+    {
+     "word": "fetch",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "order",
+     "do": "kinetic",
+     "target": "SAME TYPE ✅"
+    },
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "The **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "check",
+     "points": [
+      {
+       "text": "SELECT * FROM t2",
+       "at": "bina"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "explicit",
+     "points": [
+      {
+       "text": "SELECT c1, c2",
+       "at": "hamesha"
+      }
+     ]
+    }
+   },
+   "cap": "Log aksar SELECT * use karte hain bina columns check kiye. Hamesha explicit column names likho taaki mismatch ka scene na ho.",
+   "say": "Log aksar SELECT * use karte hain bina columns check kiye. Hamesha explicit column names likho taaki mismatch ka scene na ho.",
+   "cues": [
+    {
+     "word": "check",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "explicit",
+     "do": "flash"
+    },
+    {
+     "word": "bina",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Checklist**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "INSERT INTO SELECT = Bulk Copy",
+      "at": "shortcut"
+     },
+     {
+      "text": "SELECT filters first",
+      "at": "fetch"
+     },
+     {
+      "text": "Column Types must match",
+      "at": "chipka"
+     }
+    ]
+   },
+   "cap": "INSERT INTO SELECT bulk migration ka shortcut hai. Select fetch karta hai, Insert chipka deta hai. Simple aur fast!",
+   "say": "INSERT INTO SELECT bulk migration ka shortcut hai. Select fetch karta hai, Insert chipka deta hai. Simple aur fast!",
+   "cues": [
+    {
+     "word": "shortcut",
+     "do": "kinetic",
+     "target": "PRO MOVE 🚀"
+    },
+    {
+     "word": "fast",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "migration",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Meri migration query galat rows de rahi thi, phir ye bulk copy seekha 💀\n\n✅ INSERT INTO SELECT = bulk copy\n✅ Select ka result target table mein\n✅ WHERE filter use kar sakte ho 🎯\n✅ Column order aur type match karein\n\nSQL Series · Part 104\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #coding #programming #sqltips #migration #datamigration #bulkinsert #mysql #postgresql #sqlqueries #dbms #webdev #fullstack #softwareengineering #codinglife #tech #learnsql #sqltricks #genz #rahul #simran #the30secdev #interviewtips #sqlquestions",
+ "beat_times": [
+  [
+   0.0,
+   4.1
+  ],
+  [
+   4.1,
+   14.95
+  ],
+  [
+   14.95,
+   22.45
+  ],
+  [
+   22.45,
+   33.18
+  ],
+  [
+   33.18,
+   43.0
+  ],
+  [
+   43.0,
+   49.53
+  ],
+  [
+   49.53,
+   55.54
+  ]
+ ],
+ "voice": "gemini"
+}

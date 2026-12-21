@@ -1,0 +1,137 @@
+{
+ "id": "SQL174",
+ "part": 174,
+ "module": "Interview Prep",
+ "topic": "Biggest Single Number",
+ "next": "Dirty Read",
+ "hook": "Interview ka [[tricky]] question solved! 🏆",
+ "cover_sticker": "🥇",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Sabse Bada]] Single",
+   "sticker": "❓",
+   "points": [
+    "Table mein jo number **ek hi baar** aaye...",
+    "Un sab 'single' numbers mein se...",
+    "Sabse **bada (max)** kaunsa hai?",
+    "Socho: Pehle filter, phir max logic."
+   ],
+   "note": "Agar koi number 2 baar aaya, toh wo race se bahar! ❌",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[numbers]] data",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "num"
+   ],
+   "rows": [
+    [
+     "1",
+     "8"
+    ],
+    [
+     "2",
+     "8"
+    ],
+    [
+     "3",
+     "3"
+    ],
+    [
+     "6",
+     "4"
+    ],
+    [
+     "7",
+     "2"
+    ]
+   ],
+   "note": "Yahan 8 repeat ho raha hai, toh use ignore karenge. 🚫",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[SQL Query]]",
+   "sticker": "💻",
+   "file": "biggest_single.sql",
+   "code": "SELECT MAX(num) AS num\nFROM (\n  SELECT num\n  FROM numbers\n  GROUP BY num\n  HAVING COUNT(num) = 1\n) AS single_nums;",
+   "note": "Subquery se pehle saare single numbers ki list banayi. 📝"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**GROUP BY**: Har number ka group banaya.",
+    "**HAVING COUNT = 1**: 8 ko nikaal diya.",
+    "**SELECT MAX**: Bache (4, 2, 3) mein se 4 chuna.",
+    "**Alias**: subquery ko 'single_nums' naam diya."
+   ],
+   "note": "Group by bina HAVING ke sirf duplicates dikhata. 🧐"
+  },
+  {
+   "type": "table",
+   "title": "Dry Run: [[Subquery]]",
+   "sticker": "🔄",
+   "columns": [
+    "num"
+   ],
+   "rows": [
+    [
+     "3"
+    ],
+    [
+     "4"
+    ],
+    [
+     "2"
+    ]
+   ],
+   "note": "Is list mein 8 nahi hai kyunki wo single nahi tha. 💡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]] 🎯",
+   "sticker": "🥇",
+   "columns": [
+    "num"
+   ],
+   "rows": [
+    [
+     "4"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar koi number single na ho toh?",
+    "a": "**MAX()** function automatically **NULL** return karega, jo ki sahi answer hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT MAX(num) FROM numbers HAVING COUNT(num) = 1",
+   "right": "SELECT MAX(num) FROM (SELECT num FROM numbers GROUP BY num HAVING COUNT(num) = 1) AS t",
+   "why": "Bina grouping ke COUNT poori table ka nikalta hai, har number ka nahi. ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Single number = jo sirf **ek baar** aaye.",
+    "**GROUP BY + HAVING** se filter karo.",
+    "**MAX()** se sabse bada dhoondo.",
+    "No match? Result **NULL** aayega."
+   ]
+  }
+ ],
+ "caption": "Interview ka tricky question solved! 🏆\n\nIs post mein:\n✅ Biggest Single Number ka logic\n✅ Subquery + HAVING ka combo\n✅ Dry run real values ke saath\n✅ Follow-up: NULL kab aayega\n\n💬 Comment karo: Agar table mein values [5, 5, 2, 2] ho toh output kya hoga?\n\nSQL Series · Part 174\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #learnsql #coding #sqlinhindi #dataanalyst #programming #dbms",
+ "interview": true,
+ "qtype": "query"
+}

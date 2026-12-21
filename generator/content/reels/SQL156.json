@@ -1,0 +1,374 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a query walkthrough to show the nested logic and a live demo to explain how the grouping and filtering happen step-by-step. b1 uses a 4-row summary table to clearly show the manager hierarchy within limits.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Wo managers dhoondo jinke 5+ reports hain, scene kya hai?",
+   "say": "Interviewer ne poocha: Wo managers dhoondo jinke 5+ reports hain, scene kya hai?",
+   "cues": [
+    {
+     "word": "managers",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Data** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "MGR_ID"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul",
+      "NULL"
+     ],
+     [
+      "102",
+      "Amit",
+      "101"
+     ],
+     [
+      "103-106",
+      "4 reps",
+      "101"
+     ],
+     [
+      "107",
+      "Pooja",
+      "102"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Amit",
+     "chaar",
+     "Pooja"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Rahul boss hai, jiske under Amit aur chaar log literally report karte hain. Amit ke under sirf Pooja hai. Hume wo manager chahiye jiske 5+ reports hon, logic lagao, full on!",
+   "say": "Rahul boss hai, jiske under Amit aur chaar log literally report karte hain. Amit ke under sirf Pooja hai. Hume wo manager chahiye jiske 5+ reports hon, logic lagao, full on!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "5 REPORTS"
+    },
+    {
+     "word": "Pooja",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "reports.sql",
+    "lines": [
+     {
+      "code": "SELECT name FROM employees",
+      "at": "Pehle,",
+      "explain": "Main query se manager ka naam uthao"
+     },
+     {
+      "code": "WHERE id IN (",
+      "at": "Phir,",
+      "explain": "Sirf wo IDs rakho jo filter honge"
+     },
+     {
+      "code": "SELECT mgr_id FROM employees",
+      "at": "Uske",
+      "explain": "Inner query se managers ki list lo"
+     },
+     {
+      "code": "GROUP BY mgr_id",
+      "at": "Phir,",
+      "explain": "Har manager ke reports ke bundles banao"
+     },
+     {
+      "code": "HAVING COUNT(*) >= 5",
+      "at": "Uske",
+      "explain": "Aggregate filter se 5+ wale pakdo"
+     },
+     {
+      "code": ");",
+      "at": "Aakhir",
+      "explain": "Query syntax ko khatam kar do"
+     }
+    ],
+    "output": "NAME: Rahul",
+    "output_at": "clean"
+   },
+   "cap": "Pehle, main query se manager ka naam uthao. Phir, sirf wo IDs rakho jo filter honge. Uske baad, inner query se managers ki list lo. Phir, har manager ke reports ke bundles banao. Uske baad, aggregate filter se 5+ wale pakdo. Aakhir mein, query syntax ko khatam kar do.",
+   "say": "Pehle, main query se manager ka naam uthao. Phir, sirf wo IDs rakho jo filter honge. Uske baad, inner query se managers ki list lo. Phir, har manager ke reports ke bundles banao. Uske baad, aggregate filter se 5+ wale pakdo. Aakhir mein, query syntax ko khatam kar do.",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "reports",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "Aakhir",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Inner **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "mgr_counts",
+    "columns": [
+     "MGR_ID",
+     "COUNT"
+    ],
+    "rows": [
+     [
+      "101",
+      "5"
+     ],
+     [
+      "102",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "HAVING COUNT(*) >= 5",
+      "note": "Rahul passes!",
+      "at": "Rahul"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "Result: 101",
+      "note": "102 filtered out",
+      "at": "Amit"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "filter"
+     }
+    ]
+   },
+   "cap": "Subquery ka scene samjho: Rahul ke 5 counts mile, so wo pass ho gaya. Amit ka sirf 1 count tha, toh wo filter ho gaya. Result mein sirf 101 bacha, lowkey easy hai!",
+   "say": "Subquery ka scene samjho: Rahul ke 5 counts mile, so wo pass ho gaya. Amit ka sirf 1 count tha, toh wo filter ho gaya. Result mein sirf 101 bacha, lowkey easy hai!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "Amit",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "easy",
+     "do": "kinetic",
+     "target": "101 SAVED"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME"
+    ],
+    "rows": [
+     [
+      "Rahul"
+     ]
+    ],
+    "row_at": [
+     "Rahul"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Ab main query WHERE id IN (101) check karegi. 101 ke liye humein 'Rahul' mila. Agar kisi aur ke bhi 5 reports hote, toh naam list mein aa jata, sach mein!",
+   "say": "Ab main query WHERE id IN (101) check karegi. 101 ke liye humein 'Rahul' mila. Agar kisi aur ke bhi 5 reports hote, toh naam list mein aa jata, sach mein!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kisi",
+     "do": "kinetic",
+     "target": "DYNAMIC"
+    },
+    {
+     "word": "mein",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**WHERE** vs HAVING",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "WHERE",
+     "points": [
+      {
+       "text": "WHERE COUNT(*) >= 5",
+       "at": "chalta"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "HAVING",
+     "points": [
+      {
+       "text": "GROUP BY + HAVING",
+       "at": "zaroori"
+      }
+     ]
+    }
+   },
+   "cap": "Galti mat karna bro! Aggregates ke liye WHERE nahi chalta, GROUP BY ke baad HAVING lagana zaroori hai, no cap!",
+   "say": "Galti mat karna bro! Aggregates ke liye WHERE nahi chalta, GROUP BY ke baad HAVING lagana zaroori hai, no cap!",
+   "cues": [
+    {
+     "word": "WHERE",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "zaroori",
+     "do": "kinetic",
+     "target": "MUST USE"
+    },
+    {
+     "word": "liye",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**SQL** Recap",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Group by manager_id",
+      "at": "grouping"
+     },
+     {
+      "text": "Filter with HAVING",
+      "at": "HAVING"
+     },
+     {
+      "text": "Fetch Names with IN",
+      "at": "names"
+     }
+    ]
+   },
+   "cap": "Manager ID pe grouping, HAVING se count filter, aur subquery se names fetch. Full chill karo!",
+   "say": "Manager ID pe grouping, HAVING se count filter, aur subquery se names fetch. Full chill karo!",
+   "cues": [
+    {
+     "word": "fetch",
+     "do": "kinetic",
+     "target": "CRACKED IT 🚀"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "count",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "[[5+ Reports]]? Query likho boss 💼\n\nKaise dhoonde un managers ko jinke under puri team hai? Simple!\n✅ Manager ID par grouping zaroori hai\n✅ HAVING COUNT(*) se aggregate filter lagao\n✅ Subquery use karke names fetch karo\n\nSQL Series · Part 156\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #analytics #interviewquestions #sqlqueries #backend #engineering #codinglife #techindia #hinglish #sqlgrouping #havingclause #dbms #mysql #postgresql",
+ "beat_times": [
+  [
+   0.0,
+   3.55
+  ],
+  [
+   3.55,
+   13.16
+  ],
+  [
+   13.16,
+   27.65
+  ],
+  [
+   27.65,
+   36.88
+  ],
+  [
+   36.88,
+   45.4
+  ],
+  [
+   45.4,
+   51.04
+  ],
+  [
+   51.04,
+   55.83
+  ]
+ ],
+ "voice": "gemini"
+}

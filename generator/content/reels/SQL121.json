@@ -1,0 +1,400 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Interview question format with a typed query and live demo dry run teaches multi-month active users logic best. Visuals: table -> query -> demo -> checklist.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: loyal active user SQL se kaise dhundoge bro?",
+   "say": "Interviewer ne poocha: loyal active user SQL se kaise dhundoge bro?",
+   "cues": [
+    {
+     "word": "loyal",
+     "do": "emoji",
+     "target": "👑"
+    },
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Logins **Table**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_id",
+     "login_date"
+    ],
+    "rows": [
+     [
+      "101",
+      "2023-01-10"
+     ],
+     [
+      "101",
+      "2023-02-15"
+     ],
+     [
+      "102",
+      "2023-01-05"
+     ],
+     [
+      "102",
+      "2023-01-20"
+     ]
+    ],
+    "row_at": [
+     "101",
+     "101",
+     "102",
+     "102"
+    ],
+    "highlight": [
+     2,
+     3
+    ]
+   },
+   "cap": "Table dekho, user 102 ne do baar login kiya par sirf January mein. Literally!",
+   "say": "Table dekho, user 102 ne do baar login kiya par sirf January mein. Literally!",
+   "cues": [
+    {
+     "word": "Table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "January",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "user",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "SQL **Query**",
+   "visual": {
+    "type": "query",
+    "file": "active_users.sql",
+    "lines": [
+     {
+      "code": "SELECT user_id",
+      "at": "Pehle,",
+      "explain": "Result mein user id column select karo"
+     },
+     {
+      "code": "FROM logins",
+      "at": "Phir,",
+      "explain": "Logins table se pura data uthao"
+     },
+     {
+      "code": "WHERE YEAR(login_date) = 2023",
+      "at": "Uske",
+      "explain": "Sirf 2023 ka records filter karo"
+     },
+     {
+      "code": "GROUP BY user_id",
+      "at": "Phir,",
+      "explain": "Har user ka data group karo"
+     },
+     {
+      "code": "HAVING COUNT(DISTINCT",
+      "at": "Uske",
+      "explain": "Unique months ka count nikalna hai"
+     },
+     {
+      "code": "MONTH(login_date)) >= 2",
+      "at": "Aakhir",
+      "explain": "Do ya zyada mahine hone chahiye"
+     }
+    ],
+    "output": "101",
+    "output_at": "hai"
+   },
+   "cap": "Pehle, result mein user id column select karo. Phir, logins table se pura data uthao. Uske baad, sirf 2023 ka records filter karo. Phir, har user ka data group karo. Uske baad, unique months ka count nikalna hai. Aakhir mein, do ya zyada mahine hone chahiye.",
+   "say": "Pehle, result mein user id column select karo. Phir, logins table se pura data uthao. Uske baad, sirf 2023 ka records filter karo. Phir, har user ka data group karo. Uske baad, unique months ka count nikalna hai. Aakhir mein, do ya zyada mahine hone chahiye.",
+   "cues": [
+    {
+     "word": "Pehle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Aakhir",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Query **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "logins",
+    "columns": [
+     "user_id",
+     "month"
+    ],
+    "rows": [
+     [
+      "101",
+      1
+     ],
+     [
+      "101",
+      2
+     ],
+     [
+      "102",
+      1
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1,
+       2
+      ],
+      "sql": "WHERE 2023",
+      "at": "Pehle"
+     },
+     {
+      "op": "add_col",
+      "name": "month",
+      "values": [
+       1,
+       2,
+       1
+      ],
+      "sql": "EXTRACT",
+      "at": "phir"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "sql": "GROUP BY",
+      "at": "grouping"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1
+      ],
+      "sql": "HAVING >= 2",
+      "at": "sirf"
+     }
+    ]
+   },
+   "cap": "Pehle 2023 ka data filter hua, phir month nikaala. Grouping ke baad, sirf wo users bache jinka distinct month count do ya usse zyada hai. Ekdum simple, bro!",
+   "say": "Pehle 2023 ka data filter hua, phir month nikaala. Grouping ke baad, sirf wo users bache jinka distinct month count do ya usse zyada hai. Ekdum simple, bro!",
+   "cues": [
+    {
+     "word": "Pehle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "grouping",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sirf",
+     "do": "emoji",
+     "target": "🎯"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_id"
+    ],
+    "rows": [
+     [
+      "101"
+     ]
+    ],
+    "row_at": [
+     "Sirf"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Sirf user 101 hi loyal hai kyunki uska Jan aur Feb dono active hai.",
+   "say": "Sirf user 101 hi loyal hai kyunki uska Jan aur Feb dono active hai.",
+   "cues": [
+    {
+     "word": "101",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "active",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "loyal",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "Galat",
+     "points": [
+      {
+       "text": "COUNT(MONTH())",
+       "at": "bina"
+      },
+      {
+       "text": "Duplicates ginta hai",
+       "at": "bina"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "Sahi",
+     "points": [
+      {
+       "text": "COUNT(DISTINCT)",
+       "at": "Sahi"
+      },
+      {
+       "text": "Unique months",
+       "at": "Sahi"
+      }
+     ]
+    }
+   },
+   "cap": "Galat hai bina DISTINCT ke, kyunki wo duplicates bhi ginta hai. Sahi tareeka DISTINCT use karna hai.",
+   "say": "Galat hai bina DISTINCT ke, kyunki wo duplicates bhi ginta hai. Sahi tareeka DISTINCT use karna hai.",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "DISTINCT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kyunki",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Active user = multi-month",
+      "at": "Active"
+     },
+     {
+      "text": "MONTH() extracts month",
+      "at": "MONTH"
+     },
+     {
+      "text": "DISTINCT removes dupes",
+      "at": "DISTINCT"
+     },
+     {
+      "text": "HAVING filters groups",
+      "at": "HAVING"
+     }
+    ]
+   },
+   "cap": "Active user ke liye MONTH aur DISTINCT COUNT use karna lowkey zaroori hai. Full on clear hai?",
+   "say": "Active user ke liye MONTH aur DISTINCT COUNT use karna lowkey zaroori hai. Full on clear hai?",
+   "cues": [
+    {
+     "word": "Active",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clear",
+     "do": "emoji",
+     "target": "📌"
+    },
+    {
+     "word": "MONTH",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Kaun hai loyal user? SQL se pata karo 👥\n\n✅ Active user = multi-month activity\n✅ MONTH() function mahina batata hai\n✅ COUNT(DISTINCT) duplicates hataega\n✅ HAVING se aggregated data filter\n\nSQL Series · Part 121\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datascience #interview #coding #query #analytics #tech #learning #database #mysql #postgresql #sqlqueries #softwareengineer #dev #programming #datastructures #code #techtips #career #developer #backend #webdev #computerscience #engineering #data #bigdata #techreels #hinenglish #codeoptimization #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   3.16
+  ],
+  [
+   3.16,
+   7.57
+  ],
+  [
+   7.57,
+   22.46
+  ],
+  [
+   22.46,
+   30.31
+  ],
+  [
+   30.31,
+   35.78
+  ],
+  [
+   35.78,
+   41.48
+  ],
+  [
+   41.48,
+   45.82
+  ]
+ ],
+ "voice": "gemini"
+}

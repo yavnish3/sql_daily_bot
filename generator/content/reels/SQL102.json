@@ -1,0 +1,349 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use a food delivery app scenario with Priya and Amit to explain how thousands of rows are managed. The query walkthrough and live demo will show exactly how LIMIT skips and fetches rows for Page 2, while a formula flow makes the math intuitive.",
+ "theme": "candy",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Badi list? Pagination se handle karo bhai. Swiggy tumhare liye hazaron items ek saath load nahi karta!",
+   "say": "Badi list? Pagination se handle karo bhai. Swiggy tumhare liye hazaron items ek saath load nahi karta!",
+   "cues": [
+    {
+     "word": "hazaron",
+     "do": "emoji",
+     "target": "🍔"
+    },
+    {
+     "word": "load",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Pagination **Matlab**?",
+   "visual": {
+    "type": "define",
+    "term": "Pagination",
+    "meaning": "Lakhon rows ko chote chote pages mein tod kar load karna",
+    "at": "Pagination",
+    "meaning_at": "chote"
+   },
+   "cap": "Priya ek app bana rahi hai Amit ke restaurants ke liye. Pagination matlab lakhon rows ko chote chote pages mein tod kar load karna, taaki app literally crash na ho. Iska logic aaj samjhati hoon, full on simple way mein!",
+   "say": "Priya ek app bana rahi hai Amit ke restaurants ke liye. Pagination matlab lakhon rows ko chote chote pages mein tod kar load karna, taaki app literally crash na ho. Iska logic aaj samjhati hoon, full on simple way mein!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "crash",
+     "do": "kinetic",
+     "target": "CRASH 💀"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "paging.sql",
+    "lines": [
+     {
+      "code": "SELECT name FROM restaurants",
+      "at": "Query",
+      "explain": "Pehle data columns select karo"
+     },
+     {
+      "code": "ORDER BY rating DESC",
+      "at": "ORDER",
+      "explain": "Sequence fix karo varna results badlenge"
+     },
+     {
+      "code": "LIMIT 5",
+      "at": "LIMIT",
+      "explain": "Batata hai ki ek page par kitni rows chahiye"
+     },
+     {
+      "code": "OFFSET 5;",
+      "at": "OFFSET",
+      "explain": "Pehle page ki rows skip karke Page 2 lao"
+     }
+    ],
+    "output": "Page 2: 5 restaurants skip hone ke baad",
+    "output_at": "OFFSET"
+   },
+   "cap": "Query dekho: SELECT se data uthao, ORDER BY se sequence fix karo. LIMIT 5 se page size set karo, aur OFFSET 5 se pehla page skip karke direct Page 2 par jump maaro. Literally ek line ka game hai bro!",
+   "say": "Query dekho: SELECT se data uthao, ORDER BY se sequence fix karo. LIMIT 5 se page size set karo, aur OFFSET 5 se pehla page skip karke direct Page 2 par jump maaro. Literally ek line ka game hai bro!",
+   "cues": [
+    {
+     "word": "Query",
+     "do": "flash"
+    },
+    {
+     "word": "OFFSET",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bro!",
+     "do": "kinetic",
+     "target": "EASY ✨"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "menu",
+    "columns": [
+     "id",
+     "item",
+     "page"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pizza",
+      "P1"
+     ],
+     [
+      "2",
+      "Burger",
+      "P1"
+     ],
+     [
+      "3",
+      "Sushi",
+      "P2"
+     ],
+     [
+      "4",
+      "Tacos",
+      "P2"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "OFFSET 2",
+      "note": "Page 1 skip kiya",
+      "at": "skip"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       2,
+       3
+      ],
+      "sql": "LIMIT 2",
+      "note": "Page 2 highlight",
+      "at": "LIMIT"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sirf"
+     }
+    ]
+   },
+   "cap": "Live dekho: OFFSET ne pehle 2 items ko skip kiya, phir LIMIT ne next 2 rows select ki. Results mein sirf Page 2 ka data aaya. Sach mein, server ka bojh ekdum kam ho gaya, scene sorted hai!",
+   "say": "Live dekho: OFFSET ne pehle 2 items ko skip kiya, phir LIMIT ne next 2 rows select ki. Results mein sirf Page 2 ka data aaya. Sach mein, server ka bojh ekdum kam ho gaya, scene sorted hai!",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "ekdum",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Formula**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Page N Chahiye",
+      "at": "Formula"
+     },
+     {
+      "text": "(N-1) * Size",
+      "at": "skip"
+     },
+     {
+      "text": "Set OFFSET",
+      "at": "OFFSET"
+     },
+     {
+      "text": "App Fast ⚡",
+      "at": "smooth"
+     }
+    ]
+   },
+   "cap": "Formula yaad rakho: Page number minus 1, into Page Size. Agar Page 3 chahiye aur size 5 hai, toh 10 rows skip karni hongi. Isse bandwidth bachti hai aur app lowkey smooth chalti hai, no cap!",
+   "say": "Formula yaad rakho: Page number minus 1, into Page Size. Agar Page 3 chahiye aur size 5 hai, toh 10 rows skip karni hongi. Isse bandwidth bachti hai aur app lowkey smooth chalti hai, no cap!",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "flash"
+    },
+    {
+     "word": "smooth",
+     "do": "kinetic",
+     "target": "FAST ⚡"
+    },
+    {
+     "word": "cap!",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** Mat Karna",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "random",
+     "points": [
+      {
+       "text": "LIMIT bina ORDER BY",
+       "at": "random"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "repeat",
+     "points": [
+      {
+       "text": "Hamesha ORDER BY",
+       "at": "repeat"
+      }
+     ]
+    }
+   },
+   "cap": "Bina ORDER BY ke LIMIT mat lagana. SQL random rows dikhayega aur users ko page change par duplicate data dikh sakta hai. Ye galti mat karna!",
+   "say": "Bina ORDER BY ke LIMIT mat lagana. SQL random rows dikhayega aur users ko page change par duplicate data dikh sakta hai. Ye galti mat karna!",
+   "cues": [
+    {
+     "word": "random",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "duplicate",
+     "do": "flash"
+    },
+    {
+     "word": "karna!",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LIMIT = Page Size",
+      "at": "LIMIT"
+     },
+     {
+      "text": "OFFSET = Skip rows",
+      "at": "OFFSET"
+     },
+     {
+      "text": "Always ORDER BY",
+      "at": "Hamesha"
+     }
+    ]
+   },
+   "cap": "Pagination pages hai, LIMIT size, OFFSET skip logic. Hamesha ORDER BY use karo data stable rakhne ke liye. Ab scene sorted hai!",
+   "say": "Pagination pages hai, LIMIT size, OFFSET skip logic. Hamesha ORDER BY use karo data stable rakhne ke liye. Ab scene sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "Hamesha",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "stable",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Badi list? Pagination se handle karo bhai 📄\n\n✅ Pagination = Data divided into pages\n✅ LIMIT = How many rows per page\n✅ OFFSET = How many rows to skip\n✅ ORDER BY = Stable results for users\n\nSQL Series · Part 102\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #pagination #webdev #coding #programming #interviewtips #swiggy #amazon #developer #hinglish #softwareengineering #mysql #postgresql #dataanalyst #techindia #codinglife #dbms #optimization #performance #codingtips #engineering #queries #datavisualization #internship #placement #limit #offset #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   5.91
+  ],
+  [
+   5.91,
+   16.4
+  ],
+  [
+   16.4,
+   29.1
+  ],
+  [
+   29.1,
+   39.12
+  ],
+  [
+   39.12,
+   50.14
+  ],
+  [
+   50.14,
+   57.5
+  ],
+  [
+   57.5,
+   64.3
+  ]
+ ],
+ "voice": "gemini"
+}

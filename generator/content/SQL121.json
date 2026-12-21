@@ -1,0 +1,121 @@
+{
+ "id": "SQL121",
+ "part": 121,
+ "module": "Interview Prep",
+ "topic": "Active Users",
+ "next": "INTERSECT & EXCEPT",
+ "revisit_of": null,
+ "hook": "Kaun hai [[loyal]] user? SQL se pata karo",
+ "cover_sticker": "📊",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Loyal [[Active]] Users dhundo",
+   "sticker": "👥",
+   "points": [
+    "Company ko dekhna hai kaun loyal hai",
+    "Humein wo log chahiye jo **active** rahe",
+    "Bole toh: Alag alag months mein login",
+    "Interview mein kafi baar puchte hain"
+   ],
+   "note": "Funda: Kya user har mahine Swiggy se order kar raha hai?",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[logins]] table",
+   "sticker": "📋",
+   "columns": [
+    "user_id",
+    "login_date"
+   ],
+   "rows": [
+    [
+     "101",
+     "2023-01-10"
+    ],
+    [
+     "101",
+     "2023-02-15"
+    ],
+    [
+     "102",
+     "2023-01-05"
+    ],
+    [
+     "102",
+     "2023-01-20"
+    ]
+   ],
+   "note": "User 102 ne 2 baar login kiya, par sirf **January** mein 📅",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Final [[SQL]] Query",
+   "sticker": "💻",
+   "file": "active_users.sql",
+   "code": "SELECT user_id\nFROM logins\nWHERE YEAR(login_date) = 2023\nGROUP BY user_id\nHAVING COUNT(DISTINCT\n  MONTH(login_date)) >= 2;",
+   "note": "MySQL syntax: **MONTH()** aur **YEAR()** functions use kiye hain",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[kaise]] kaam karegi?",
+   "sticker": "⚙️",
+   "points": [
+    "**WHERE**: Pehle 2023 ka data filter kiya",
+    "**GROUP BY**: Har user ka data ek saath",
+    "**MONTH()**: Date se mahina nikala",
+    "**HAVING**: Group banne ke baad filter"
+   ],
+   "note": "Pehle rows filter hoti hain, phir grouping, phir groups filter!",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "[[DISTINCT]] ka jaadu",
+   "sticker": "✨",
+   "points": [
+    "Ek month mein user 10 baar bhi aaye",
+    "Hum use **1 hi count** karenge",
+    "Humein **alag alag** months chahiye",
+    "Tabhi loyal active user kehlayega"
+   ],
+   "note": "Bina distinct ke logic galat ho jayega ❌",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Output]] Table",
+   "sticker": "✅",
+   "columns": [
+    "user_id"
+   ],
+   "rows": [
+    [
+     "101"
+    ]
+   ],
+   "note": "User 101 ke 2 distinct months (Jan, Feb) mile. ✅",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "mistake",
+   "wrong": "HAVING COUNT(MONTH(login_date)) >= 2",
+   "right": "HAVING COUNT(DISTINCT MONTH(login_date)) >= 2",
+   "why": "Bina DISTINCT ke, ek hi month mein 2 baar login karne pe count 2 ho jayega! Humne multiple months maange hain 📅"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Active user = multi-month activity",
+    "**MONTH()** function mahina batata hai",
+    "**COUNT(DISTINCT)** duplicates hataega",
+    "**HAVING** se aggregated data filter"
+   ]
+  }
+ ],
+ "caption": "Kaun hai loyal user? SQL se pata karo 📊\n\nInterview mein aksar 'Active Users' ka logic pucha jaata hai. Iska secret COUNT(DISTINCT) mein chhupa hai!\n\nIs post mein:\n✅ Active user query ka logic\n✅ MONTH() aur YEAR() ka use\n✅ GROUP BY + HAVING ka combo\n✅ Distinct count kyun zaroori hai\n\nSQL Series · Part 121\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #activeusers #sqlqueries #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #dataanalyst #datascience #mysql #postgresql #sqlserver #database #sqlforbeginners #interviewprep #codinglife #techindia #programming #dbms #sqltricks #datavisualization #backend #fullstack #engineer #analyticsskills #sqltips #loyalcustomers #businessintelligence #the30secdev",
+ "interview": true
+}

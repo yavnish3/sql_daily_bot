@@ -1,0 +1,158 @@
+{
+ "id": "SQL151",
+ "part": 151,
+ "module": "Interview Prep",
+ "topic": "Monthly Revenue",
+ "next": "2nd Highest per Dept",
+ "hook": "Monthly Revenue report? [[SUM + GROUP BY]]",
+ "cover_sticker": "💰",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal aur [[Socho]]",
+   "sticker": "💡",
+   "points": [
+    "Sawaal: Har mahine ka total revenue?",
+    "Socho: Date se month extract karo 🗓️",
+    "Socho: Month ke basis pe groups banao",
+    "Socho: Har group ka total amount SUM karo"
+   ],
+   "note": "Bhai simple funda: mahine-mahine ki thaili banao aur paise gino 💰",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[orders]] data",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "ORDER_DATE",
+    "AMOUNT"
+   ],
+   "rows": [
+    [
+     "1",
+     "2024-01-10",
+     "1000"
+    ],
+    [
+     "2",
+     "2024-01-25",
+     "500"
+    ],
+    [
+     "3",
+     "2024-02-12",
+     "2000"
+    ],
+    [
+     "4",
+     "2024-02-28",
+     "1500"
+    ]
+   ],
+   "note": "January mein 2 orders hain, February mein 2 🗓️",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Revenue]] Query",
+   "sticker": "💻",
+   "file": "monthly_rev.sql",
+   "code": "SELECT \n  DATE_FORMAT(order_date, '%Y-%m') \n  AS month,\n  SUM(amount) AS total_revenue\nFROM orders\nGROUP BY month\nORDER BY month;",
+   "note": "Postgres mein DATE_FORMAT ki jagah TO_CHAR use karo 🐘",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🛠️",
+   "points": [
+    "DATE_FORMAT: '2024-01-10' ko '2024-01' kiya",
+    "SUM(amount): Jan ke 1000 + 500 ko joda",
+    "GROUP BY: Jan ki rows ka ek bundle banaya",
+    "ORDER BY: Purane se naye mahine ka sequence"
+   ],
+   "note": "Jan group mein 1500 aur Feb mein 3500 revenue bana 💰",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Table [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "ORDER_DATE",
+    "AMOUNT",
+    "MONTH_COL"
+   ],
+   "rows": [
+    [
+     "2024-01-10",
+     "1000",
+     "2024-01"
+    ],
+    [
+     "2024-01-25",
+     "500",
+     "2024-01"
+    ],
+    [
+     "2024-02-12",
+     "2000",
+     "2024-02"
+    ],
+    [
+     "2024-02-28",
+     "1500",
+     "2024-02"
+    ]
+   ],
+   "note": "Dekho, 'month' column ab grouping ke liye ready hai 🎯",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "MONTH",
+    "TOTAL_REVENUE"
+   ],
+   "rows": [
+    [
+     "2024-01",
+     "1500"
+    ],
+    [
+     "2024-02",
+     "3500"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "Har mahine ki ek single row, total kamai ke saath! ✅",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT order_date, SUM(amount) FROM orders GROUP BY order_date",
+   "right": "SELECT DATE_FORMAT(order_date, '%Y-%m') FROM orders GROUP BY month",
+   "why": "Date se group karoge toh har din ki alag row ayegi, mahine ki nahi! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Date se month extract karna zaroori hai",
+    "SUM(amount) se total kamai nikalti hai",
+    "GROUP BY month bundles banata hai",
+    "ORDER BY report ko sequence mein rakhta hai"
+   ]
+  }
+ ],
+ "caption": "Monthly revenue report nikalna hai? 💰\n\nIs post mein:\n✅ Date se month extract karna\n✅ SUM() aggregate ka use\n✅ GROUP BY month logic\n✅ Real data dry run\n✅ Interview ready answer\n\nSQL Series · Part 151\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #monthlyrevenue #learnsql #sqltutorial #dataanalytics #sqlinterview #mysql #postgresql #coding #dataanalyst #datascience #businessintelligence #reportingsql #database #sqlforbeginners #sqltips #backend #programming #hindi #hinglish #dataengineering #interviewprep #sqlskills #query #groupbysql #datesql #sumsql #the30secdev #sqlcoding",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

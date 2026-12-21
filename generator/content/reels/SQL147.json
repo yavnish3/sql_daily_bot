@@ -1,0 +1,360 @@
+{
+ "format": "BUILD UP",
+ "plan": "I will use BUILD UP to show how a basic SELECT query evolves into a powerful logic-based grading report. The visual transition from raw marks to categorized grades through a line-by-line query walkthrough makes the CASE structure intuitive.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek clause at a time - CASE statement ka full logic samjhati hoon!",
+   "say": "SELECT * se shuru, ek clause at a time - CASE statement ka full logic samjhati hoon!",
+   "cues": [
+    {
+     "word": "shuru",
+     "do": "flash"
+    },
+    {
+     "word": "logic",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Logic ka **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "Rohit",
+      "95"
+     ],
+     [
+      "Sneha",
+      "72"
+     ],
+     [
+      "Amit",
+      "40"
+     ]
+    ],
+    "row_at": [
+     "Rohit",
+     "Sneha",
+     "Amit"
+    ],
+    "highlight": [
+     0,
+     1,
+     2
+    ]
+   },
+   "cap": "Priya ko students ke grades nikalne hain. Rohit, Sneha aur Amit table mein hain. CASE matlab SQL ka IF-ELSE logic jo data categorize karta hai. Literally scene set!",
+   "say": "Priya ko students ke grades nikalne hain. Rohit, Sneha aur Amit table mein hain. CASE matlab SQL ka IF-ELSE logic jo data categorize karta hai. Literally scene set!",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "emoji",
+     "target": "👩‍💻"
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "IF-ELSE 🧠"
+    },
+    {
+     "word": "Sneha",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Syntax ki **ABCD**",
+   "visual": {
+    "type": "query",
+    "file": "grading.sql",
+    "lines": [
+     {
+      "code": "SELECT name, marks,",
+      "at": "Pehle,",
+      "explain": "Base columns select karne ke liye"
+     },
+     {
+      "code": "CASE",
+      "at": "Phir,",
+      "explain": "Yahan se if-else logic start hoga"
+     },
+     {
+      "code": "WHEN marks >= 90 THEN 'A'",
+      "at": "Uske",
+      "explain": "Condition check karke result dene ke liye"
+     },
+     {
+      "code": "WHEN marks >= 70 THEN 'B'",
+      "at": "Phir,",
+      "explain": "Baaki conditions add karne ke liye"
+     },
+     {
+      "code": "ELSE 'C'",
+      "at": "Uske",
+      "explain": "Kuch match na ho toh default value"
+     },
+     {
+      "code": "END AS grade",
+      "at": "Phir,",
+      "explain": "Logic band karke column name do"
+     },
+     {
+      "code": "FROM students;",
+      "at": "Aakhir",
+      "explain": "Student table se data uthao"
+     }
+    ],
+    "output": "Grade column added dynamically",
+    "output_at": "table"
+   },
+   "cap": "Pehle, base columns select karne ke liye. Phir, yahan se if-else logic start hoga. Uske baad, condition check karke result dene ke liye. Phir, baaki conditions add karne ke liye. Uske baad, kuch match na ho toh default value. Phir, logic band karke column name do. Aakhir mein, student table se data uthao.",
+   "say": "Pehle, base columns select karne ke liye. Phir, yahan se if-else logic start hoga. Uske baad, condition check karke result dene ke liye. Phir, baaki conditions add karne ke liye. Uske baad, kuch match na ho toh default value. Phir, logic band karke column name do. Aakhir mein, student table se data uthao.",
+   "cues": [
+    {
+     "word": "name",
+     "do": "flash"
+    },
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Grades ka **Logic**",
+   "visual": {
+    "type": "demo",
+    "name": "students",
+    "columns": [
+     "NAME",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "Rohit",
+      "95"
+     ],
+     [
+      "Sneha",
+      "72"
+     ],
+     [
+      "Amit",
+      "40"
+     ]
+    ],
+    "link": "⚡ CASE",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "grade",
+      "values": [
+       "A",
+       "B",
+       "C"
+      ],
+      "sql": "CASE WHEN marks >= 90...",
+      "note": "New column dynamic ban gaya!",
+      "at": "assign"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "mil"
+     }
+    ]
+   },
+   "cap": "Rohit ke 95 marks pe logic A dega. Sneha ke 72 pe B assign hoga. Amit ke 40 pe ELSE wala C mil jayega. Full on simple logic, bro!",
+   "say": "Rohit ke 95 marks pe logic A dega. Sneha ke 72 pe B assign hoga. Amit ke 40 pe ELSE wala C mil jayega. Full on simple logic, bro!",
+   "cues": [
+    {
+     "word": "Rohit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "assign",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "bro!",
+     "do": "kinetic",
+     "target": "DYNAMIC ⚡"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Null **Handling**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Simple 🎯",
+     "at": "Searched",
+     "points": [
+      {
+       "text": "Equality only",
+       "at": "Searched"
+      }
+     ]
+    },
+    "right": {
+     "label": "Searched 🔍",
+     "at": "Searched",
+     "points": [
+      {
+       "text": "IS NULL allowed",
+       "at": "handle"
+      }
+     ]
+    }
+   },
+   "cap": "Searched CASE powerful hai, IS NULL bhi handle karta hai. ELSE miss kiya toh NULL return hoga, lowkey risky scene hai. Logic handle karna ekdum easy hai.",
+   "say": "Searched CASE powerful hai, IS NULL bhi handle karta hai. ELSE miss kiya toh NULL return hoga, lowkey risky scene hai. Logic handle karna ekdum easy hai.",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "lowkey",
+     "do": "emoji",
+     "target": "⚠️"
+    },
+    {
+     "word": "ELSE",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Ye **Galti** Mat Karna",
+   "visual": {
+    "type": "code",
+    "file": "error.sql",
+    "lines": [
+     {
+      "code": "CASE WHEN marks > 90 THEN 'A' -- ❌",
+      "at": "bhool"
+     },
+     {
+      "code": "CASE WHEN marks > 90 THEN 'A' END -- ✅",
+      "at": "Sahi"
+     }
+    ]
+   },
+   "cap": "Interview mein END likhna mat bhoolna, warna SQL error dega. Sahi syntax hamesha END se khatam hota hai, no cap.",
+   "say": "Interview mein END likhna mat bhoolna, warna SQL error dega. Sahi syntax hamesha END se khatam hota hai, no cap.",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "END",
+     "do": "flash"
+    },
+    {
+     "word": "bhoolna,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CASE = IF-ELSE",
+      "at": "IF-ELSE"
+     },
+     {
+      "text": "WHEN/THEN/ELSE",
+      "at": "Structure"
+     },
+     {
+      "text": "END is Mandatory",
+      "at": "END"
+     }
+    ]
+   },
+   "cap": "CASE matlab SQL ka IF-ELSE logic. Structure yaad rakho aur hamesha END lagao. Chill scene hai!",
+   "say": "CASE matlab SQL ka IF-ELSE logic. Structure yaad rakho aur hamesha END lagao. Chill scene hai!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "logic.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rakho",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SELECT * se shuru, ek clause at a time - CASE statement ka full logic samjhati hoon! 🧠\n\n✅ CASE = SQL ka IF-ELSE logic\n✅ WHEN/THEN/ELSE/END structure\n✅ New column banane ke kaam aata\n✅ ELSE missing toh NULL return hoga\n\nSQL Series · Part 147\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #casestatements #sqlqueries #backend #codingtips #programming #interviewprep #datacleaning #sqltutorial #hinglish #sqlforbeginners #dbms #mysql #postgresql #Rohit #Amit #Sneha #the30secdev #techtips #genztech #logic #codinglife #softwareengineer #dataanalytics #sqlserver #codingbootcamp #learntocode #itjobs #techindia",
+ "beat_times": [
+  [
+   0.0,
+   4.86
+  ],
+  [
+   4.86,
+   13.19
+  ],
+  [
+   13.19,
+   28.31
+  ],
+  [
+   28.31,
+   36.22
+  ],
+  [
+   36.22,
+   45.05
+  ],
+  [
+   45.05,
+   49.97
+  ],
+  [
+   49.97,
+   55.11
+  ]
+ ],
+ "voice": "gemini"
+}

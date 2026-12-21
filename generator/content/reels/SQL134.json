@@ -1,0 +1,354 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use Priya's messy table story to explain physical sorting. I'll use a 'query' walkthrough to show the SQL Server syntax, a 'define' beat for the core concept, and a 'demo' to show the data moving physically on disk.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "visual": null,
+   "cap": "Meri range queries full on slow thi, phir maine seekha Clustered Index ka scene.",
+   "say": "Meri range queries full on slow thi, phir maine seekha Clustered Index ka scene.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "kinetic",
+     "target": "SLOW 🐢"
+    },
+    {
+     "word": "scene",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Bikhra hua **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "NAME",
+     "CITY"
+    ],
+    "rows": [
+     [
+      "105",
+      "Rahul",
+      "Delhi"
+     ],
+     [
+      "101",
+      "Amit",
+      "Pune"
+     ],
+     [
+      "103",
+      "Priya",
+      "Goa"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Amit",
+     "Priya"
+    ],
+    "highlight": [
+     0,
+     1,
+     2
+    ]
+   },
+   "cap": "Priya ka users table ekdum bikhra hua hai, bro. Amit ko IDs 101 se 103 dhoondne mein literally poora table scan karna pad raha hai kyunki physical storage random hai.",
+   "say": "Priya ka users table ekdum bikhra hua hai, bro. Amit ko IDs 101 se 103 dhoondne mein literally poora table scan karna pad raha hai kyunki physical storage random hai.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "random",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Create **Index**",
+   "visual": {
+    "type": "query",
+    "file": "cluster.sql",
+    "lines": [
+     {
+      "code": "CREATE CLUSTERED INDEX idx_id",
+      "at": "CREATE",
+      "explain": "Naya clustered index define karo"
+     },
+     {
+      "code": "ON users(ID);",
+      "at": "ID",
+      "explain": "Is column ke order mein table rakho"
+     }
+    ],
+    "output": "Table physically sorted by ID",
+    "output_at": "sorted"
+   },
+   "cap": "Toh main solution batati hoon! Pehle CREATE CLUSTERED INDEX likho, idx_id iska naam rakho; phir ON users bracket mein ID likh kar database ko batao ki data physically sort karna hai.",
+   "say": "Toh main solution batati hoon! Pehle CREATE CLUSTERED INDEX likho, idx_id iska naam rakho; phir ON users bracket mein ID likh kar database ko batao ki data physically sort karna hai.",
+   "cues": [
+    {
+     "word": "solution",
+     "do": "flash"
+    },
+    {
+     "word": "physically",
+     "do": "kinetic",
+     "target": "PHYSICAL 🏗️"
+    },
+    {
+     "word": "INDEX",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dictionary **Magic**",
+   "visual": {
+    "type": "define",
+    "term": "Clustered Index",
+    "meaning": "Table ka data physically disk par usi sorted order mein store hota hai",
+    "at": "sorted",
+    "meaning_at": "physically"
+   },
+   "cap": "Clustered Index matlab table ka data disk par usi order mein save hoga. Jaise dictionary mein words sorted hote hain, waise hi primary key bante hi ye magic auto ho jata hai.",
+   "say": "Clustered Index matlab table ka data disk par usi order mein save hoga. Jaise dictionary mein words sorted hote hain, waise hi primary key bante hi ye magic auto ho jata hai.",
+   "cues": [
+    {
+     "word": "dictionary",
+     "do": "emoji",
+     "target": "📚"
+    },
+    {
+     "word": "magic",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "order",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Live **Sorting**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "ID",
+     "NAME",
+     "CITY"
+    ],
+    "rows": [
+     [
+      "105",
+      "Rahul",
+      "Delhi"
+     ],
+     [
+      "101",
+      "Amit",
+      "Pune"
+     ],
+     [
+      "103",
+      "Priya",
+      "Goa"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "sort",
+      "order": [
+       1,
+       2,
+       0
+      ],
+      "sql": "CREATE CLUSTERED INDEX...",
+      "note": "Data physically line se lag gaya",
+      "at": "physically"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1
+      ],
+      "sql": "WHERE ID BETWEEN 101 AND 103",
+      "note": "Range search ekdum fast!",
+      "at": "search"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "seedha"
+     }
+    ]
+   },
+   "cap": "Ab demo dekho! Jaise hi index lagaya, data physically sort ho gaya. Jab Rahul ne range search maari, database ne skip-scan nahi kiya, seedha lines utha li. Result ekdum chill hai!",
+   "say": "Ab demo dekho! Jaise hi index lagaya, data physically sort ho gaya. Jab Rahul ne range search maari, database ne skip-scan nahi kiya, seedha lines utha li. Result ekdum chill hai!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "FAST ⚡"
+    },
+    {
+     "word": "Rahul",
+     "do": "emoji",
+     "target": "👨‍💻"
+    },
+    {
+     "word": "physically",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Interview **Trap**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "zyada",
+     "points": [
+      {
+       "text": "5 Clustered Index",
+       "at": "bana"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "Sach",
+     "points": [
+      {
+       "text": "Only 1 allowed",
+       "at": "sirf"
+      }
+     ]
+    }
+   },
+   "cap": "Interviewer poochta hai kya 5-6 clustered index bana sakte hain? No cap, physical order sirf ek hi ho sakta hai. 1 Table is equal to 1 Clustered Index, sach mein!",
+   "say": "Interviewer poochta hai kya 5-6 clustered index bana sakte hain? No cap, physical order sirf ek hi ho sakta hai. 1 Table is equal to 1 Clustered Index, sach mein!",
+   "cues": [
+    {
+     "word": "No",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "ek",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "sakte",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap** Time",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Physical Data Order",
+      "at": "Physical"
+     },
+     {
+      "text": "Only 1 per Table",
+      "at": "allowed"
+     },
+     {
+      "text": "Primary Key = Default",
+      "at": "Default"
+     },
+     {
+      "text": "Best for Range Reads",
+      "at": "Range"
+     }
+    ]
+   },
+   "cap": "Clustered Index physical order hai, sirf ek allowed hai, aur range queries ke liye best hai. Concept ekdum clear!",
+   "say": "Clustered Index physical order hai, sirf ek allowed hai, aur range queries ke liye best hai. Concept ekdum clear!",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "flash"
+    },
+    {
+     "word": "best",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "order",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Data physically line mein lagao, query fast! 🚀\n\n✅ Clustered Index = Physical order of data\n✅ Only ONE allowed per table\n✅ Usually Primary Key hi index hoti hai\n✅ Best for range and sequential reads\n\nSQL Series · Part 134\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #indexing #clusteredindex #backend #engineering #dbms #coding #programming #techindia #hinglish #interviewprep #softwaredeveloper #mysql #postgresql #sqlserver #dataengineering #optimization #performance #codinglife #developer #coder #tech #computerscience #studygram #tipsandtricks #30secdev #rahul #priya #amit",
+ "beat_times": [
+  [
+   0.0,
+   4.67
+  ],
+  [
+   4.67,
+   12.61
+  ],
+  [
+   12.61,
+   24.22
+  ],
+  [
+   24.22,
+   32.58
+  ],
+  [
+   32.58,
+   41.71
+  ],
+  [
+   41.71,
+   50.04
+  ],
+  [
+   50.04,
+   55.21
+  ]
+ ],
+ "voice": "gemini"
+}

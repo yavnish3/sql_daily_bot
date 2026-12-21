@@ -1,0 +1,122 @@
+{
+ "id": "SQL188",
+ "part": 188,
+ "module": "Interview Prep",
+ "topic": "CTE vs Subquery",
+ "next": "SQL Data Cleaning",
+ "hook": "[[CTE vs Subquery]] mein kaun jeeta?",
+ "cover_sticker": "⚔️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[CTE vs Subquery]]",
+   "sticker": "🤔",
+   "points": [
+    "Interviewer: 'Bhai kya farq hai?'",
+    "**CTE**: Query ke pehle logic (WITH).",
+    "**Subquery**: Query ke andar logic 📦"
+   ],
+   "note": "Kaam same hai, bas likhne ka tareeka alag hai.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample: [[prices]] table",
+   "sticker": "📋",
+   "columns": [
+    "item",
+    "amt"
+   ],
+   "rows": [
+    [
+     "Tea",
+     "20"
+    ],
+    [
+     "Samosa",
+     "40"
+    ],
+    [
+     "Coffee",
+     "60"
+    ]
+   ],
+   "note": "Humein wo item chahiye jo avg (40) se upar ho.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Subquery]] approach",
+   "sticker": "📦",
+   "file": "sub.sql",
+   "code": "SELECT * FROM prices\nWHERE amt > (\n  SELECT AVG(amt)\n  FROM prices\n);",
+   "note": "Output: Coffee (60). Logic nested (andar) hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "[[CTE]] approach",
+   "sticker": "🏗️",
+   "file": "cte.sql",
+   "code": "WITH avg_tab AS (\n  SELECT AVG(amt) AS v\n  FROM prices\n)\nSELECT * FROM prices, avg_tab\nWHERE amt > v;",
+   "note": "Output: Coffee (60). Logic sabse upar, neat hai 🧼",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Key [[Differences]]",
+   "left": {
+    "label": "CTE 🏗️",
+    "points": [
+     "Top-down reading",
+     "Reusable in query",
+     "Recursive support"
+    ]
+   },
+   "right": {
+    "label": "Subquery 📦",
+    "points": [
+     "Nested reading",
+     "Sirf ek baar use",
+     "No recursion"
+    ]
+   },
+   "note": "CTE complex queries ko 'spaghetti' banne se bachata hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "[[Kab kya]] use karein?",
+   "sticker": "🎯",
+   "points": [
+    "Chhoti calculation? **Subquery**",
+    "Badi logic? **CTE** chuno ✅",
+    "Recursion? Sirf **CTE** possible",
+    "Clean code chahiye? **CTE**"
+   ],
+   "followup": {
+    "q": "Performance mein kaun fast hai?",
+    "a": "Modern DBs mein **dono same** hain. Optimizer dono ko same treat karta hai, par CTE clean lagta hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Ek hi query mein 4-5 nested subqueries likhna 🍝",
+   "right": "Multiple CTEs ko comma (,) se alag karke likho 🧼",
+   "why": "Nested queries 'Spaghetti code' banati hain, debug karna mushkil hota hai."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**CTE** query ko readable banata hai",
+    "**Subquery** simple filtering ke liye",
+    "CTE supports **recursion** (loops)",
+    "Interviews mein **CTE** prefer karo"
+   ]
+  }
+ ],
+ "caption": "CTE vs Subquery mein confusion? ⚔️\n\nIs post mein:\n✅ CTE vs Subquery: Kaun jeetega?\n✅ Readable code ka raaz\n✅ Recursion aur Reuse ka farq\n✅ Kab kya use karein (Interview Tip)\n\n💬 Comment karo: Kya Subquery recursive ho sakti hai?\n\nSQL Series · Part 188\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #cte #subquery #sqlinterview #learnsql #sqlinhindi #dataanalyst #database #coding #datascience",
+ "revisit_of": "SQL040",
+ "interview": true,
+ "qtype": "difference"
+}

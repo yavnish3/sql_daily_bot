@@ -1,0 +1,113 @@
+{
+ "id": "SQL105",
+ "part": 105,
+ "module": "Create & Insert",
+ "topic": "AUTO_INCREMENT",
+ "next": "YoY Growth %",
+ "hook": "ID likhna [[chhod]] do! Auto hoga",
+ "cover_sticker": "🆔",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "ID khud [[banega]]!",
+   "sticker": "🤖",
+   "points": [
+    "Har row ko **unique ID** dena zaroori hai",
+    "Bar baar manual entry bahut **boring** hai",
+    "SQL khud **+1** karke ID de dega ⚡"
+   ],
+   "note": "Bank ki **token machine** jaisa simple funda hai",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Table mein [[setup]]",
+   "sticker": "💻",
+   "file": "users.sql",
+   "code": "CREATE TABLE users (\n  id INT AUTO_INCREMENT,\n  name VARCHAR(50),\n  PRIMARY KEY (id)\n);\n\n-- ID skip karo\nINSERT INTO users (name)\nVALUES ('Raj'), ('Sona');",
+   "note": "Postgres mein **SERIAL** use hota hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Result [[dekho]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Raj"
+    ],
+    [
+     "2",
+     "Sona"
+    ]
+   ],
+   "note": "Humne ID nahi di, SQL ne **khud** chipka di!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kuch zaroori [[rules]]",
+   "sticker": "⚖️",
+   "points": [
+    "Ek table mein sirf **ek** hi ho sakta hai",
+    "Is par **Primary Key** hona zaroori hai",
+    "Sirf **numbers** (INT) par chalta hai"
+   ],
+   "note": "**BIGINT** lo agar millions mein data aane wala hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Number [[badalna]] hai?",
+   "sticker": "⚙️",
+   "file": "custom_id.sql",
+   "code": "-- 100 se shuru\nALTER TABLE users\nAUTO_INCREMENT = 100;\n\nINSERT INTO users (name)\nVALUES ('Ali');",
+   "note": "Agli ID ab **100** banegi, 3 nahi 🎯",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "Manual vs [[Auto]] ID",
+   "left": {
+    "label": "Manual ✍️",
+    "points": [
+     "Duplicate ka darr",
+     "Slow entry process",
+     "Hard to manage"
+    ]
+   },
+   "right": {
+    "label": "Auto 🤖",
+    "points": [
+     "Hamesha unique",
+     "SQL handles it",
+     "Error-free entry"
+    ]
+   },
+   "note": "Har professional app mein yahi standard hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Row delete karne pe SQL **ID reuse** karega",
+   "right": "ID mein **gaps** aayenge, reuse nahi hoga",
+   "why": "Consistency ke liye deleted ID wapas nahi aati 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**AUTO_INCREMENT** = auto +1 counting",
+    "INSERT mein ID column **skip** karo",
+    "Table mein sirf **ek** allowed hai",
+    "Postgres: **SERIAL**, SQL Server: **IDENTITY**"
+   ]
+  }
+ ],
+ "caption": "ID likhna chhod do! Auto hoga 🆔\n\nIs post mein:\n✅ AUTO_INCREMENT ka funda\n✅ ID auto-generate kaise karein\n✅ Custom start value (ALTER)\n✅ Deleted ID gaps explain\n✅ SQL variants (Serial/Identity)\n\nSQL Series · Part 105\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #autoincrement #sqltips #sqlinhindi #learnsql #dataanalyst #mysql #postgresql #sqlserver #coding #database #backend #datascience #sqlinterview #primarykey #dbms #itjobs #techindia #programming #softwareengineering #databasemanagement #the30secdev #sqlqueries #sqlforbeginners #webdev #dataskills #itcareer #sqlcommands #codinglife #sqltricks"
+}

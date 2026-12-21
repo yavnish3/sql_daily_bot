@@ -1,0 +1,121 @@
+{
+ "id": "SQL120",
+ "part": 120,
+ "module": "Joins",
+ "topic": "Anti Join",
+ "next": "Active Users",
+ "hook": "Match nahi mila? [[Anti Join]] lagao!",
+ "cover_sticker": "🚫",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Anti Join]] kya hai?",
+   "sticker": "🔍",
+   "points": [
+    "Pehli table ki **unmatched** rows",
+    "Doosri table mein data nahi mila",
+    "Filter output: **No match** found"
+   ],
+   "note": "Bole toh: Woh log jinhone abhi tak **form nahi bhara** 📄",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[3 raaste]] hain!",
+   "sticker": "🛣️",
+   "points": [
+    "**NOT EXISTS**: Sabse fast aur safe",
+    "**LEFT JOIN**: IS NULL filter lagao",
+    "**NOT IN**: Chhota par risky"
+   ],
+   "note": "Interviewer hamesha **NOT EXISTS** expect karta hai 💡",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "[[Users]] aur Orders",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit"
+    ],
+    [
+     "2",
+     "Priya"
+    ],
+    [
+     "3",
+     "Raj"
+    ]
+   ],
+   "note": "Assume: Orders mein sirf user **1 aur 3** hain",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Query]] likho",
+   "sticker": "💻",
+   "file": "anti_join.sql",
+   "code": "SELECT name FROM Users u\nWHERE NOT EXISTS (\n  SELECT 1 FROM Orders o\n  WHERE o.user_id = u.id\n);",
+   "note": "Subquery mein match milte hi row **reject** ho jaati hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Anti Join [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "NAME"
+   ],
+   "rows": [
+    [
+     "Priya"
+    ]
+   ],
+   "note": "Priya ki ID Orders mein **nahi mili**, toh output mein aayi",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "JOIN vs [[Anti Join]]",
+   "left": {
+    "label": "JOIN 🤝",
+    "points": [
+     "Common records",
+     "Match hona zaroori",
+     "Venn center part"
+    ]
+   },
+   "right": {
+    "label": "Anti Join 🚫",
+    "points": [
+     "Unique records",
+     "Match nahi hona",
+     "Venn left-only"
+    ]
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "NOT IN (SELECT user_id FROM Orders) -- If Orders has NULLs",
+   "right": "NOT EXISTS (SELECT 1 FROM Orders WHERE ...)",
+   "why": "Subquery mein ek bhi **NULL** hua toh NOT IN poora result **khaali** kar dega 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Anti Join = **Unmatched** rows",
+    "NOT EXISTS is the **best** way",
+    "LEFT JOIN + **IS NULL** is an alternative",
+    "**NULL values** se NOT IN fail ho sakta hai"
+   ]
+  }
+ ],
+ "caption": "Match nahi mila? Anti Join lagao! 🚫\n\nIs post mein:\n✅ Anti Join kya hai\n✅ NOT EXISTS vs LEFT JOIN\n✅ Sample tables aur logic\n✅ NULL trap se kaise bachein\n\nSQL Series · Part 120\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlantijoin #sqljoins #sqlinterview #sqlqueries #learnsql #sqltips #database #mysql #postgresql #coding #programming #dataanalytics #dataanalyst #datascience #techhindi #sqlinhindi #dbms #backend #softwareengineer #itjobs #datavisualization #bigdata #developers #codinglife #interviewprep #sqlskills #sqlforbeginners #the30secdev #learncoding",
+ "revisit_of": null
+}

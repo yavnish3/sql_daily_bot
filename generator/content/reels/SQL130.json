@@ -1,0 +1,335 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use the story of Rahul (a data analyst) to explain how Temporary Tables help in processing complex reports without cluttering the production database. I'll use a 'define' beat for clarity, a 'query' walkthrough for syntax, and a 'timeline' for the session-based lifecycle.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Rahul Flipkart ka data clutter kare bina heavy report kaise nikalta hai? Dekho! 🧊",
+   "say": "Rahul Flipkart ka data clutter kare bina heavy report kaise nikalta hai? Dekho! 🧊",
+   "cues": [
+    {
+     "word": "clutter",
+     "do": "shake",
+     "target": 0
+    },
+    {
+     "word": "Dekho",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Temporary** Table",
+   "visual": {
+    "type": "define",
+    "term": "Temporary Table",
+    "meaning": "Session-based table jo session end hote hi apne aap delete ho jati hai",
+    "at": "Table",
+    "meaning_at": "session"
+   },
+   "cap": "Temporary Table matlab ek session-based table jo kaam khatam hote hi literally gayab ho jati hai. Rahul ko heavy calculation karni hai bina DB ganda kiye, toh main batati hoon solution! Ek private temp table use karo.",
+   "say": "Temporary Table matlab ek session-based table jo kaam khatam hote hi literally gayab ho jati hai. Rahul ko heavy calculation karni hai bina DB ganda kiye, toh main batati hoon solution! Ek private temp table use karo.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "GAYAB 👻"
+    },
+    {
+     "word": "batati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hote",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Create **Temp** Logic",
+   "visual": {
+    "type": "query",
+    "file": "temp.sql",
+    "lines": [
+     {
+      "code": "CREATE TEMPORARY TABLE top_sales AS",
+      "at": "CREATE",
+      "explain": "Pehle temp table define karo"
+     },
+     {
+      "code": "SELECT name, SUM(amt) AS total",
+      "at": "SELECT",
+      "explain": "Report logic yahan dalo"
+     },
+     {
+      "code": "FROM orders",
+      "at": "FROM",
+      "explain": "Main data source pick karo"
+     },
+     {
+      "code": "GROUP BY name;",
+      "at": "GROUP",
+      "explain": "Intermediate aggregate save karo"
+     }
+    ],
+    "output": "Table 'top_sales' created (Private Session)",
+    "output_at": "total"
+   },
+   "cap": "Pehle `CREATE TEMPORARY TABLE` likho, phir `AS` ke baad logic dalo. Rahul ne item-wise total nikala. Intermediate results save karne se complex logic ekdum sorted ho jata hai, query walkthrough dekho, full on pro move!",
+   "say": "Pehle `CREATE TEMPORARY TABLE` likho, phir `AS` ke baad logic dalo. Rahul ne item-wise total nikala. Intermediate results save karne se complex logic ekdum sorted ho jata hai, query walkthrough dekho, full on pro move!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "walkthrough",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "dalo.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Private **Access** 🔒",
+   "visual": {
+    "type": "demo",
+    "name": "top_sales",
+    "columns": [
+     "NAME",
+     "TOTAL"
+    ],
+    "rows": [
+     [
+      "iPhone",
+      "150000"
+     ],
+     [
+      "Pixel",
+      "80000"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "at": "dikhegi",
+      "sql": "SELECT * FROM top_sales;",
+      "note": "Rahul ko data dikh raha hai"
+     },
+     {
+      "op": "add_col",
+      "name": "Access",
+      "values": [
+       "Rahul ✅",
+       "Priya ❌"
+      ],
+      "sql": "No access for other users",
+      "at": "Priya"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "toh"
+     }
+    ]
+   },
+   "cap": "Ye table sirf Rahul ko dikhegi, Priya ko nahi. Data lowkey RAM mein hai, toh performance fast rehti hai. Production data safe aur workspace clean, no cap! Sirf aapke session tak hi iska access hai.",
+   "say": "Ye table sirf Rahul ko dikhegi, Priya ko nahi. Data lowkey RAM mein hai, toh performance fast rehti hai. Production data safe aur workspace clean, no cap! Sirf aapke session tak hi iska access hai.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "safe",
+     "do": "kinetic",
+     "target": "PRIVATE 🔒"
+    },
+    {
+     "word": "Data",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Auto** Cleanup 🧹",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "Login",
+      "note": "Session starts",
+      "at": "Login"
+     },
+     {
+      "text": "Temp Table",
+      "note": "Logic runs",
+      "at": "Table"
+     },
+     {
+      "text": "Logout",
+      "note": "Table vanishes!",
+      "at": "Logout"
+     }
+    ]
+   },
+   "cap": "Logout karte hi table auto-delete ho jayegi. Manual cleanup ka zero tension, bro! Database ganda nahi hota aur processing smooth rehti hai, sach mein ekdum chill scene hai. Table delete matlab delete!",
+   "say": "Logout karte hi table auto-delete ho jayegi. Manual cleanup ka zero tension, bro! Database ganda nahi hota aur processing smooth rehti hai, sach mein ekdum chill scene hai. Table delete matlab delete!",
+   "cues": [
+    {
+     "word": "Logout",
+     "do": "flash"
+    },
+    {
+     "word": "smooth",
+     "do": "emoji",
+     "target": "🌊"
+    },
+    {
+     "word": "zero",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Galti Mat **Karna**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Socha ❌",
+     "at": "permanent",
+     "points": [
+      {
+       "text": "Data save rahega",
+       "at": "save"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sach ✅",
+     "at": "session",
+     "points": [
+      {
+       "text": "Session end = Delete",
+       "at": "delete"
+      }
+     ]
+    }
+   },
+   "cap": "Log sochte hain Temp table permanent storage hai. Sach ye hai ki session close hote hi table aur data delete ho jate hain!",
+   "say": "Log sochte hain Temp table permanent storage hai. Sach ye hai ki session close hote hi table aur data delete ho jate hain!",
+   "cues": [
+    {
+     "word": "delete",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "permanent",
+     "do": "emoji",
+     "target": "🛑"
+    },
+    {
+     "word": "hote",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Quick** Recap",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Session-based life",
+      "at": "Logic"
+     },
+     {
+      "text": "Private to user",
+      "at": "cleanup"
+     },
+     {
+      "text": "Auto-delete on exit",
+      "at": "simplified"
+     }
+    ]
+   },
+   "cap": "Temp tables session-based aur private hoti hain. Logic simplify karo aur auto-cleanup enjoy karo. SQL simplified!",
+   "say": "Temp tables session-based aur private hoti hain. Logic simplify karo aur auto-cleanup enjoy karo. SQL simplified!",
+   "cues": [
+    {
+     "word": "simplified",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "private",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simplify",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Rahul Flipkart ka data clutter kare bina heavy report kaise nikalta hai? Dekho! 🧊\n\n✅ Session-based life: Kaam khatam, table gayab\n✅ Complex logic ko simplify karti hai\n✅ Auto-cleanup: Manual delete ki tension nahi\n✅ Sirf current user ko access hota hai\n\nSQL Series · Part 130\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #coding #interviewtips #mysql #postgresql #temptable #developer #techindia #hindi #hinglish #sqlqueries #datacleaning #codinglife #softwareengineer #internshiptips #dbms #webdevelopment #backenddeveloper #fullstack #engineer #computerscience #30secdev #techtips #productivity #cleanstack #sqlserver",
+ "beat_times": [
+  [
+   0.0,
+   4.64
+  ],
+  [
+   4.64,
+   15.43
+  ],
+  [
+   15.43,
+   25.09
+  ],
+  [
+   25.09,
+   36.06
+  ],
+  [
+   36.06,
+   45.73
+  ],
+  [
+   45.73,
+   50.93
+  ],
+  [
+   50.93,
+   56.47
+  ]
+ ],
+ "voice": "gemini"
+}

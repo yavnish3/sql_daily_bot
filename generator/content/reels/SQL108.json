@@ -1,0 +1,379 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'Interviewer Asks' format to solve the missing ID problem. I will use a 'query' walkthrough to build the logic line-by-line and a 'demo' to show how the generated sequence identifies the gap through a NULL join.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Table mein IDs missing hain, gap kaise dhoondoge?",
+   "say": "Interviewer ne poocha: Table mein IDs missing hain, gap kaise dhoondoge?",
+   "cues": [
+    {
+     "word": "Table",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "missing",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Missing **ID** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "item"
+    ],
+    "rows": [
+     [
+      "1",
+      "Chai"
+     ],
+     [
+      "2",
+      "Samosa"
+     ],
+     [
+      "4",
+      "Coffee"
+     ],
+     [
+      "5",
+      "Bun"
+     ]
+    ],
+    "row_at": [
+     "Priya",
+     "canteen",
+     "manage",
+     "ID"
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "cap": "Priya canteen orders manage kar rahi hai jahan IDs 1, 2, 4, 5 hain. Bro, ID 3 literally gayab hai! Hazaaron rows mein manual check karna impossible hai, full on scene ho jayega.",
+   "say": "Priya canteen orders manage kar rahi hai jahan IDs 1, 2, 4, 5 hain. Bro, ID 3 literally gayab hai! Hazaaron rows mein manual check karna impossible hai, full on scene ho jayega.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "3 MISSING 🔍"
+    },
+    {
+     "word": "impossible",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Recursive **CTE** Hero",
+   "visual": {
+    "type": "query",
+    "file": "find_gaps.sql",
+    "lines": [
+     {
+      "code": "WITH RECURSIVE seq AS (",
+      "at": "Pehle,",
+      "explain": "Pehle virtual sequence table banao"
+     },
+     {
+      "code": "  SELECT 1 AS n UNION ALL",
+      "at": "Phir,",
+      "explain": "1 se ginti shuru karo"
+     },
+     {
+      "code": "  SELECT n + 1 FROM seq WHERE n < 5",
+      "at": "Uske",
+      "explain": "Max limit tak loop chalao"
+     },
+     {
+      "code": ") SELECT n FROM seq s",
+      "at": "Phir,",
+      "explain": "Generated sequence ko select karo"
+     },
+     {
+      "code": "LEFT JOIN orders o ON s.n = o.id",
+      "at": "Uske",
+      "explain": "Orders ke saath match karo"
+     },
+     {
+      "code": "WHERE o.id IS NULL;",
+      "at": "Aakhir",
+      "explain": "Jahan match nahi, wahi gap hai"
+     }
+    ],
+    "output": "n: 3",
+    "output_at": "gap"
+   },
+   "cap": "Pehle, virtual sequence table banao. Phir, 1 se ginti shuru karo. Uske baad, max limit tak loop chalao. Phir, generated sequence ko select karo. Uske baad, orders ke saath match karo. Aakhir mein, jahan match nahi, wahi gap hai.",
+   "say": "Pehle, virtual sequence table banao. Phir, 1 se ginti shuru karo. Uske baad, max limit tak loop chalao. Phir, generated sequence ko select karo. Uske baad, orders ke saath match karo. Aakhir mein, jahan match nahi, wahi gap hai.",
+   "cues": [
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karo.",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **JOIN** Logic",
+   "visual": {
+    "type": "demo",
+    "name": "seq",
+    "columns": [
+     "n"
+    ],
+    "rows": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ],
+     [
+      "3"
+     ],
+     [
+      "4"
+     ],
+     [
+      "5"
+     ]
+    ],
+    "link": "🔗 LEFT JOIN",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "id"
+     ],
+     "rows": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ],
+      [
+       "4"
+      ],
+      [
+       "5"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       2
+      ],
+      "sql": "WHERE o.id IS NULL",
+      "note": "ID 3 ke liye match nahi mila",
+      "at": "NULL"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gaya."
+     }
+    ]
+   },
+   "cap": "seq table mein 1 se 5 tak ginti hai. Jab LEFT JOIN hua, toh 1, 2, 4, 5 ko match mila, par ID 3 ke liye orders mein kuch nahi tha, toh lowkey NULL aa gaya.",
+   "say": "seq table mein 1 se 5 tak ginti hai. Jab LEFT JOIN hua, toh 1, 2, 4, 5 ko match mila, par ID 3 ke liye orders mein kuch nahi tha, toh lowkey NULL aa gaya.",
+   "cues": [
+    {
+     "word": "lowkey",
+     "do": "kinetic",
+     "target": "NULL DETECTED 🕵️"
+    },
+    {
+     "word": "JOIN",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result** ⚡",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "GAP FOUND",
+      "at": "mil"
+     },
+     {
+      "text": "ID: 3",
+      "at": "gayi"
+     },
+     {
+      "text": "DYNAMIC 🔄",
+      "at": "fast"
+     }
+    ]
+   },
+   "cap": "WHERE clause ne sirf wo row rakhi jiska mapping nahi mila. Scene ye hai ki missing ID 3 mil gayi. Ye logic million rows par bhi fast kaam karta hai, sach mein!",
+   "say": "WHERE clause ne sirf wo row rakhi jiska mapping nahi mila. Scene ye hai ki missing ID 3 mil gayi. Ye logic million rows par bhi fast kaam karta hai, sach mein!",
+   "cues": [
+    {
+     "word": "fast",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "mein",
+     "do": "flash"
+    },
+    {
+     "word": "mapping",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** Mat Karna",
+   "visual": {
+    "type": "code",
+    "file": "wrong.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM orders",
+      "at": "hardcoding"
+     },
+     {
+      "code": "WHERE id NOT IN (1,2,3,4,5)",
+      "at": "fail"
+     }
+    ],
+    "output": "❌ Hardcoded & Slow",
+    "output_at": "fail"
+   },
+   "cap": "Hardcoding se NOT IN mat use karna, data badalne par query fail ho jayegi. CTE hamesha dynamic aur chill rehta hai, no cap!",
+   "say": "Hardcoding se NOT IN mat use karna, data badalne par query fail ho jayegi. CTE hamesha dynamic aur chill rehta hai, no cap!",
+   "cues": [
+    {
+     "word": "fail",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "badalne",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Quick** Recap",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CTE se sequence banao",
+      "at": "sequence"
+     },
+     {
+      "text": "LEFT JOIN se compare karo",
+      "at": "compare"
+     },
+     {
+      "text": "IS NULL se gaps pakdo",
+      "at": "pakdo"
+     }
+    ]
+   },
+   "cap": "Sequence banao, LEFT JOIN se compare karo, aur IS NULL se gaps pakdo. Yehi pro tareeka hai!",
+   "say": "Sequence banao, LEFT JOIN se compare karo, aur IS NULL se gaps pakdo. Yehi pro tareeka hai!",
+   "cues": [
+    {
+     "word": "pro",
+     "do": "kinetic",
+     "target": "SQL BOSS 👑"
+    },
+    {
+     "word": "tareeka",
+     "do": "flash"
+    },
+    {
+     "word": "JOIN",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Gap in IDs? Churao mat, dhundho! 🔍\n\n✅ Recursive CTE se sequence banao\n✅ Table ke saath LEFT JOIN karo\n✅ WHERE id IS NULL se gap milega\n✅ Sequence analysis ka best way\n\nSQL Series · Part 108\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #missingids #recursivecte #leftjoin #codinginterview #backend #datascience #softwareengineering #sqlqueries #dbms #mysql #postgresql #engineering #techindia #hinglish #30secdev #interviewprep #dataanalytics #codinglife #programmer #gapanalysis #sqltricks #learntocode #webdev #backenddeveloper #fullstack #dataskills #sqlmastery #techhacks",
+ "beat_times": [
+  [
+   0.0,
+   2.75
+  ],
+  [
+   2.75,
+   13.05
+  ],
+  [
+   13.05,
+   22.38
+  ],
+  [
+   22.38,
+   32.7
+  ],
+  [
+   32.7,
+   40.41
+  ],
+  [
+   40.41,
+   46.42
+  ],
+  [
+   46.42,
+   51.51
+  ]
+ ],
+ "voice": "gemini"
+}

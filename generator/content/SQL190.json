@@ -1,0 +1,122 @@
+{
+ "id": "SQL190",
+ "part": 190,
+ "module": "Interview Prep",
+ "topic": "What is Surrogate Key",
+ "next": "Overlapping Shifts",
+ "hook": "Database ki [[Secret ID]]? Surrogate Key 🎭",
+ "cover_sticker": "🆔",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Surrogate Key [[kya hai?]]",
+   "sticker": "🎭",
+   "points": [
+    "Ek **artificial** unique ID jo row ko pehchaanti hai",
+    "Iska business data se koi **len-den nahi** hota",
+    "Usually ek **Auto-increment** integer hota hai"
+   ],
+   "note": "Bole toh: Cinema seat number - seat ki identity hai, customer ki nahi 🎟️",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Table bina [[ID]] ke",
+   "sticker": "📋",
+   "columns": [
+    "NAME",
+    "EMAIL"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "rahul@x.com"
+    ],
+    [
+     "Priya",
+     "priya@y.com"
+    ],
+    [
+     "Rahul",
+     "rahul2@z.com"
+    ]
+   ],
+   "note": "Dekho, do **Rahul** hain! Pehchanne ke liye ek unique **ID** chahiye ✨",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[kaam]] karta hai?",
+   "sticker": "⚙️",
+   "points": [
+    "DB har nayi row ko ek **nayi ID** deta hai",
+    "Ye value **fixed** rehti hai, kabhi nahi badalti",
+    "Joins aur indexing is par **fast** chalti hain"
+   ],
+   "note": "Agar user email badal le, toh bhi surrogate key **same** rahegi 🔗"
+  },
+  {
+   "type": "code",
+   "title": "SQL mein [[banayein]]",
+   "sticker": "💻",
+   "file": "surrogate.sql",
+   "code": "CREATE TABLE users (\n  id INT AUTO_INCREMENT,\n  name VARCHAR(50),\n  email VARCHAR(50),\n  PRIMARY KEY (id)\n);\n\n-- id yahan Surrogate Key hai",
+   "note": "Postgres mein **SERIAL** aur SQL Server mein **IDENTITY** use hota hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "Natural vs [[Surrogate]]",
+   "left": {
+    "label": "Natural Key 📧",
+    "points": [
+     "Email ya Phone",
+     "Badal sakta hai",
+     "Data entry error"
+    ]
+   },
+   "right": {
+    "label": "Surrogate Key 🆔",
+    "points": [
+     "Internal ID",
+     "Kabhi nahi badalta",
+     "Super fast joins"
+    ]
+   },
+   "note": "Hamesha **Surrogate Key** use karna best practice maani jaati hai 🏆",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Mastery]]",
+   "sticker": "🎓",
+   "points": [
+    "Artificial ID ka concept",
+    "Business vs Internal logic"
+   ],
+   "followup": {
+    "q": "Surrogate key INT rakhein ya UUID?",
+    "a": "Small apps ke liye **INT** fast hai, par distributed systems ke liye **UUID** best hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Surrogate key (ID) ko user ko front-end par filter ke liye dikhana.",
+   "right": "Ise sirf backend/joins ke liye rakho, user ko email/username dikhao.",
+   "why": "IDs migration ya DB change mein badal sakti hain, business data stable hai 🛡️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Surrogate = **Artificial** unique ID 🆔",
+    "Business data se iska **taluk nahi**",
+    "Joins aur indexing mein **tez** ⚡",
+    "Unique aur **permanent** identity 🔒"
+   ]
+  }
+ ],
+ "caption": "Database ki Secret ID? Surrogate Key samjho 🎭\n\nIs post mein:\n✅ Surrogate Key kya hai\n✅ Real example table\n✅ Natural vs Surrogate ka farq\n✅ Interview follow-up tips\n\n💬 Comment karo: Kya UUID ek surrogate key hai? (Yes/No)\n\nSQL Series · Part 190\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #surrogatekey #databasemodeling #sqlinhindi #learnsql #dataanalyst #coding #datascience #sqlinterview",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "definition"
+}

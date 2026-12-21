@@ -1,0 +1,159 @@
+{
+ "id": "SQL143",
+ "part": 143,
+ "module": "Interview Prep",
+ "topic": "Top 3 Products",
+ "next": "SQL vs NoSQL",
+ "hook": "Top 3 products? [[DENSE_RANK]] use karo",
+ "cover_sticker": "🏆",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Problem: [[Top 3]] nikalo",
+   "sticker": "🤔",
+   "points": [
+    "Har **category** ke top products",
+    "**Revenue** ke basis par rank",
+    "Ties handle honi chahiye",
+    "Result table mein **rank** dikhao"
+   ],
+   "note": "Interview mein 'Top N per Group' sabse zyada pucha jata hai 🚀",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Sales [[Table]]",
+   "sticker": "📊",
+   "columns": [
+    "prod",
+    "cat",
+    "rev"
+   ],
+   "rows": [
+    [
+     "Laptop",
+     "Elec",
+     "50k"
+    ],
+    [
+     "Phone",
+     "Elec",
+     "40k"
+    ],
+    [
+     "Mouse",
+     "Elec",
+     "2k"
+    ],
+    [
+     "T-Shirt",
+     "Fash",
+     "5k"
+    ]
+   ],
+   "note": "Elec mein 3 products hain, humein rank assign karni hai",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Window [[Function]] Query",
+   "sticker": "💻",
+   "file": "top_n.sql",
+   "code": "WITH ranked AS (\n  SELECT *,\n  DENSE_RANK() OVER(\n    PARTITION BY cat\n    ORDER BY rev DESC\n  ) as rnk\n  FROM sales\n)\nSELECT * FROM ranked\nWHERE rnk <= 3;",
+   "note": "CTE use kiya taaki code **saaf** aur readable rahe ✨",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**PARTITION BY**: Category wise groups",
+    "**ORDER BY**: Revenue high to low",
+    "**DENSE_RANK**: No gap numbering",
+    "**WHERE**: Sirf top 3 filter"
+   ],
+   "note": "Bole toh: Har dukan ke apne top 3 winners! 🥇",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "prod",
+    "cat",
+    "rev",
+    "rnk"
+   ],
+   "rows": [
+    [
+     "Laptop",
+     "Elec",
+     "50k",
+     "1"
+    ],
+    [
+     "Phone",
+     "Elec",
+     "40k",
+     "2"
+    ],
+    [
+     "Mouse",
+     "Elec",
+     "2k",
+     "3"
+    ],
+    [
+     "T-Shirt",
+     "Fash",
+     "5k",
+     "1"
+    ]
+   ],
+   "note": "Har category ki numbering **1 se fresh** shuru hui 🔄",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "Rank vs [[Dense]]",
+   "left": {
+    "label": "RANK() 🥇",
+    "points": [
+     "Gaps chhod deta hai",
+     "1, 1, 3, 4 numbering",
+     "Tie ke baad skip"
+    ]
+   },
+   "right": {
+    "label": "DENSE_RANK() 🥈",
+    "points": [
+     "Gaps nahi hote",
+     "1, 1, 2, 3 numbering",
+     "Interview favourite"
+    ]
+   },
+   "note": "Agar 2 log 1st hain, toh RANK agle ko 3rd bolega, DENSE 2nd",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM sales WHERE DENSE_RANK() OVER(...) <= 3",
+   "right": "CTE ya Subquery mein rank lo, phir bahar filter karo",
+   "why": "Window functions WHERE clause mein seedha use nahi ho sakte 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**DENSE_RANK** ties handle karta hai",
+    "**PARTITION BY** se groups bante hain",
+    "**CTE** use karke query filter karo",
+    "Top N ke liye **rnk <= N** lagao"
+   ]
+  }
+ ],
+ "caption": "Top 3 products? DENSE_RANK use karo 🏆\n\nIs post mein:\n✅ Top N per group problem\n✅ DENSE_RANK logic\n✅ PARTITION BY ka kamaal\n✅ Query breakdown aur result\n\nSQL Series · Part 143\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #windowfunctions #denserank #learnsql #sqltips #sqltutorial #coding #programming #datascientist #dataanalyst #database #mysql #postgresql #interviewprep #the30secdev #backend #sqlinhindi #techhindi #sqlqueries #topn #analytics #businessintelligence #jobs #career #engineer #software #developer #data",
+ "interview": true
+}

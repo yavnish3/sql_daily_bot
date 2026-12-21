@@ -1,0 +1,126 @@
+{
+ "id": "SQL110",
+ "part": 110,
+ "module": "Database Design",
+ "topic": "Primary vs Unique",
+ "next": "Median Salary",
+ "hook": "Dono unique rakhte hain, toh [[farq]] kya hai?",
+ "cover_sticker": "⚔️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Primary vs [[Unique]]",
+   "sticker": "⚖️",
+   "points": [
+    "Dono **duplicate** block karte hain",
+    "Par dono ka **kaam** alag hai",
+    "Aadhaar card vs **PAN card** jaisa"
+   ],
+   "note": "Bole toh: Ek table ka **KING** hai, doosra sirf **rule** follow karta hai",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Primary Key ki [[kahani]]",
+   "sticker": "👑",
+   "points": [
+    "Unique + **NOT NULL** (khaali nahi)",
+    "Ek table mein **sirf ek**",
+    "Table ki **pehchaan** (ID)"
+   ],
+   "note": "Aadhaar no. kabhi blank nahi ho sakta aur sabka alag hota hai 🪪",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Unique Key ki [[kahani]]",
+   "sticker": "🛡️",
+   "points": [
+    "Unique hota hai, par **NULL allowed**",
+    "Ek table mein **kai** ho sakte hain",
+    "Email ya phone number jaise"
+   ],
+   "note": "Email ID unique hai, par guest user ke liye **khaali** chhod sakte ho",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Table mein [[kaise]]?",
+   "sticker": "💻",
+   "file": "keys_demo.sql",
+   "code": "CREATE TABLE users (\n  id INT PRIMARY KEY,\n  email VARCHAR(50) UNIQUE,\n  phone VARCHAR(15) UNIQUE\n);\n\n-- Ek PK, do Unique!"
+  },
+  {
+   "type": "table",
+   "title": "Allowed vs [[Blocked]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "EMAIL",
+    "ACTION"
+   ],
+   "rows": [
+    [
+     "1",
+     "a@gmail.com",
+     "✅ First"
+    ],
+    [
+     "NULL",
+     "b@gmail.com",
+     "❌ PK error"
+    ],
+    [
+     "2",
+     "NULL",
+     "✅ Allowed"
+    ]
+   ],
+   "highlight": [
+    1,
+    2
+   ],
+   "note": "Primary key mein **NULL** allowed nahi, par Unique mein chal jata hai 🛑",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Dono mein [[farq]]",
+   "left": {
+    "label": "Primary Key 👑",
+    "points": [
+     "NOT NULL zaroori",
+     "Sirf 1 per table",
+     "Clustered index banta"
+    ]
+   },
+   "right": {
+    "label": "Unique Key 🛡️",
+    "points": [
+     "NULL ho sakta hai",
+     "Multiple allowed",
+     "Secondary index"
+    ]
+   },
+   "note": "Unique key **ek NULL** allow karta hai (MySQL/Postgres rule)",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Unique key mein **ek se zyada** NULL values allowed nahi hoti",
+   "right": "Standard SQL mein multiple NULLs allowed hain (Unique rule)",
+   "why": "SQL mein **NULL = NULL** false hai, isliye multiple NULL values insert ho sakti hain 🧠"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Primary Key = Unique + **NOT NULL** + Only 1",
+    "Unique Key = Unique + **NULL allowed** + Multiple",
+    "Dono duplicate data **block** karte hain",
+    "Interview ka **favourite** sawaal 🏆"
+   ]
+  }
+ ],
+ "caption": "Dono duplicate rokتے hain, toh Primary aur Unique mein farq kya hai? ⚔️\n\nIs post mein:\n✅ Primary Key kya hai (Aadhaar jaisi)\n✅ Unique Key kya hai (Email jaisi)\n✅ NULL values ka chakkar\n✅ Table example aur interview point\n\nSQL Series · Part 110\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #primarykey #database #learnsql #sqlinhindi #dataanalyst #coding #datascience #sqlinterview #programming #techhindi #sqlconstraints #databaseadmin #sqlqueries #devcommunity #backend #sqlbasics #softwareengineer #databasete Design #techreels #codinglife #sqldeveloper #dataengineering #interviewprep #mysql #postgresql #sqlserver #query #codehelp #datastructures",
+ "revisit_of": null
+}

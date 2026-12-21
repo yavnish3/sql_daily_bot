@@ -1,0 +1,156 @@
+{
+ "id": "SQL154",
+ "part": 154,
+ "module": "Interview Prep",
+ "topic": "Products Never Sold",
+ "next": "What is Deadlock",
+ "hook": "[[Never sold]] items kaise dhoondein?",
+ "cover_sticker": "📦",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Unsold Items]]",
+   "sticker": "🎯",
+   "points": [
+    "Aise items nikalo jo **kabhi nahi bike**",
+    "**Socho 1:** Products ko orders se jodo",
+    "**Socho 2:** Jo nahi bika, order col **NULL** hoga",
+    "**Socho 3:** WHERE se sirf **NULL** filter karo"
+   ],
+   "note": "Dukan ka stock: jo shelf par hi reh gaya, use identify karo",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "products [[table]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "PRICE"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chai",
+     "20"
+    ],
+    [
+     "2",
+     "Coffee",
+     "50"
+    ],
+    [
+     "3",
+     "Samosa",
+     "15"
+    ],
+    [
+     "4",
+     "Lassi",
+     "40"
+    ]
+   ],
+   "note": "Orders table mein items 1, 3 aur 4 hain, item 2 gayab hai!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[query]] dekho",
+   "sticker": "💻",
+   "file": "unsold.sql",
+   "code": "SELECT p.id, p.name\nFROM products p\nLEFT JOIN orders o\n  ON p.id = o.product_id\nWHERE o.product_id IS NULL;",
+   "note": "LEFT JOIN se sab aayenge, unmatched side NULL ban jayegi",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**LEFT JOIN**: saare products rakhega (1,2,3,4)",
+    "**ON p.id = o.product_id**: order match karega",
+    "Coffee (id=2) ka koi order nahi → **o.id is NULL**",
+    "**WHERE ... IS NULL**: sirf baki bachega"
+   ],
+   "note": "1, 3, 4 ke orders mile, isliye filter ne unhe drop kar diya",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Dry run: [[LEFT JOIN]]",
+   "sticker": "⚙️",
+   "columns": [
+    "P.ID",
+    "P.NAME",
+    "O.PROD_ID"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chai",
+     "1"
+    ],
+    [
+     "2",
+     "Coffee",
+     "NULL"
+    ],
+    [
+     "3",
+     "Samosa",
+     "3"
+    ],
+    [
+     "4",
+     "Lassi",
+     "4"
+    ]
+   ],
+   "highlight": [
+    1
+   ],
+   "note": "Row 2: Coffee ka match nahi mila toh right side NULL aayi!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[result]]",
+   "sticker": "🏆",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "2",
+     "Coffee"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "Sirf Coffee aayi kyunki iska ek bhi order record nahi tha",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE o.product_id = NULL",
+   "right": "WHERE o.product_id IS NULL",
+   "why": "SQL mein NULL ke sath **=** hamesha unknown deta hai, **IS NULL** use karo!"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Unsold items = **LEFT JOIN + IS NULL** pattern",
+    "Left table ke **saare rows** safe rehte hain",
+    "Match na hone par right side **NULL** banti hai",
+    "Interview alternative: **NOT EXISTS** query"
+   ]
+  }
+ ],
+ "caption": "Never sold items kaise dhoondein? 📦\n\nIs post mein:\n✅ Unsold products problem logic\n✅ LEFT JOIN + IS NULL ka magic\n✅ In-between dry run step\n✅ NULL comparison ki common mistake\n\nSQL Series · Part 154\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #leftjoin #sqlinhindi #learnsql #dataanalyst #datascience #coding #sqlqueries #database #programming #techhindi #sqlskills #analytics #mysql #postgresql #interviewprep #coder #sqlquery #dataskills #developer #softwareengineer #techcommunity #computerscience #sqltips #sqltraining #btech #jobs #python #dataanalytics",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

@@ -1,0 +1,379 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the 'query' type for b2 to walkthrough the logic line-by-line and 'demo' in b3/b4 to show how rows are bundled and summed, making the concept of aggregation physical and easy to grasp.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Har mahine ka total revenue kaise nikaloge? SQL mein scene dekho! 💰",
+   "say": "Interviewer ne poocha: Har mahine ka total revenue kaise nikaloge? SQL mein scene dekho! 💰",
+   "cues": [
+    {
+     "word": "total",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "nikaloge?",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Bikhra hua **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ID",
+     "ORD_DATE",
+     "AMT"
+    ],
+    "rows": [
+     [
+      "1",
+      "2024-01-10",
+      "1000"
+     ],
+     [
+      "2",
+      "2024-01-25",
+      "500"
+     ],
+     [
+      "3",
+      "2024-02-12",
+      "2000"
+     ],
+     [
+      "4",
+      "2024-02-28",
+      "1500"
+     ]
+    ],
+    "row_at": [
+     "10",
+     "25",
+     "12",
+     "28"
+    ]
+   },
+   "cap": "Rahul ke paas ye orders table hai but usse report Monthly chahiye. Literally, har individual date ko bundle karna padega month-wise. Table mein orders January aur February ke hain, ekdum bikhre huye, bro!",
+   "say": "Rahul ke paas ye orders table hai but usse report Monthly chahiye. Literally, har individual date ko bundle karna padega month-wise. Table mein orders January aur February ke hain, ekdum bikhre huye, bro!",
+   "cues": [
+    {
+     "word": "Literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bikhre",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chahiye.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Revenue** Query",
+   "visual": {
+    "type": "query",
+    "file": "revenue.sql",
+    "lines": [
+     {
+      "code": "SELECT DATE_FORMAT(order_date, '%Y-%m')",
+      "at": "Pehle,",
+      "explain": "Date se Year-Month extract karne ke liye"
+     },
+     {
+      "code": "AS month, SUM(amount) AS revenue",
+      "at": "Phir,",
+      "explain": "Har group ka total revenue calculate karo"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Uske",
+      "explain": "Orders table se data uthao"
+     },
+     {
+      "code": "GROUP BY month",
+      "at": "Phir,",
+      "explain": "Har mahine ka ek bundle banane ke liye"
+     },
+     {
+      "code": "ORDER BY month;",
+      "at": "Aakhir",
+      "explain": "Report ko chronological order mein rakhne ke liye"
+     }
+    ]
+   },
+   "cap": "Pehle, date se Year-Month extract karne ke liye. Phir, har group ka total revenue calculate karo. Uske baad, orders table se data uthao. Phir, har mahine ka ek bundle banane ke liye. Aakhir mein, report ko chronological order mein rakhne ke liye.",
+   "say": "Pehle, date se Year-Month extract karne ke liye. Phir, har group ka total revenue calculate karo. Uske baad, orders table se data uthao. Phir, har mahine ka ek bundle banane ke liye. Aakhir mein, report ko chronological order mein rakhne ke liye.",
+   "cues": [
+    {
+     "word": "revenue",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "chronological",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Row **Bundling**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "DATE",
+     "AMT",
+     "MONTH"
+    ],
+    "rows": [
+     [
+      "2024-01-10",
+      "1000",
+      "2024-01"
+     ],
+     [
+      "2024-01-25",
+      "500",
+      "2024-01"
+     ],
+     [
+      "2024-02-12",
+      "2000",
+      "2024-02"
+     ],
+     [
+      "2024-02-28",
+      "1500",
+      "2024-02"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "GROUP BY month",
+      "note": "Jan rows grouped",
+      "at": "pakdega"
+     },
+     {
+      "op": "add_col",
+      "name": "rev",
+      "values": [
+       1500,
+       1500,
+       3500,
+       3500
+      ],
+      "sql": "SUM(amount)",
+      "at": "magic"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai!"
+     }
+    ]
+   },
+   "cap": "Scene kya hai? SQL pehle har date ko '2024-01' mein extract karega. Phir Jan ke 1000 aur 500 wale orders ko pakdega aur unka bundle bana dega. Yahi grouping ka real magic hai!",
+   "say": "Scene kya hai? SQL pehle har date ko '2024-01' mein extract karega. Phir Jan ke 1000 aur 500 wale orders ko pakdega aur unka bundle bana dega. Yahi grouping ka real magic hai!",
+   "cues": [
+    {
+     "word": "Scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "magic",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "karega.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Report**",
+   "visual": {
+    "type": "bars",
+    "unit": "$",
+    "bars": [
+     {
+      "label": "2024-01",
+      "value": 1500,
+      "at": "January"
+     },
+     {
+      "label": "2024-02",
+      "value": 3500,
+      "at": "February"
+     }
+    ]
+   },
+   "cap": "Final result mein January ki ek single row aayegi 1500 ke saath aur February ki 3500 ke saath. SUM aggregate function NULLs ko ignore karta hai, toh data ekdum chill aur accurate milega, full on solid!",
+   "say": "Final result mein January ki ek single row aayegi 1500 ke saath aur February ki 3500 ke saath. SUM aggregate function NULLs ko ignore karta hai, toh data ekdum chill aur accurate milega, full on solid!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "solid",
+     "do": "kinetic",
+     "target": "ACCURATE ✅"
+    },
+    {
+     "word": "1500",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong ❌",
+     "at": "order_date",
+     "points": [
+      {
+       "text": "GROUP BY order_date",
+       "at": "kardete"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right ✅",
+     "at": "month",
+     "points": [
+      {
+       "text": "GROUP BY month",
+       "at": "formatted"
+      }
+     ]
+    }
+   },
+   "cap": "Galti ye hai ki log seedha order_date pe group kardete hain. Isse har din ki alag row aayegi! Hamesha formatted month column pe hi group karo.",
+   "say": "Galti ye hai ki log seedha order_date pe group kardete hain. Isse har din ki alag row aayegi! Hamesha formatted month column pe hi group karo.",
+   "cues": [
+    {
+     "word": "Galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Hamesha",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kardete",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Extract Month from date",
+      "at": "extract"
+     },
+     {
+      "text": "SUM(amount) for revenue",
+      "at": "SUM"
+     },
+     {
+      "text": "GROUP BY for bundles",
+      "at": "bundles"
+     }
+    ]
+   },
+   "cap": "Date se month extract karo, SUM se kamai nikaloge, aur GROUP BY se bundles banao. Monthly revenue report ready hai, full on logic!",
+   "say": "Date se month extract karo, SUM se kamai nikaloge, aur GROUP BY se bundles banao. Monthly revenue report ready hai, full on logic!",
+   "cues": [
+    {
+     "word": "ready",
+     "do": "flash"
+    },
+    {
+     "word": "logic",
+     "do": "kinetic",
+     "target": "CLEARED 🎯"
+    },
+    {
+     "word": "kamai",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Monthly Revenue report? [[SUM + GROUP BY]] 💰\n\nInterviews mein aksar pucha jata hai aggregation ka logic. Date se month extract karna mat bhoolna warna report bigad jayegi! 🗓️\n\n✅ DATE_FORMAT(date, '%Y-%m') se month nikalo\n✅ SUM(amount) se total kamai\n✅ GROUP BY month se bundles banao\n✅ ORDER BY se sequence set karo\n\nSQL Series · Part 151\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #mysql #postgresql #coding #softwareengineering #backend #interviewprep #monthlyrevenue #groupby #sqlqueries #techindia #hindi #hinglish #30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.65
+  ],
+  [
+   4.65,
+   16.09
+  ],
+  [
+   16.09,
+   29.79
+  ],
+  [
+   29.79,
+   41.49
+  ],
+  [
+   41.49,
+   52.58
+  ],
+  [
+   52.58,
+   61.27
+  ],
+  [
+   61.27,
+   68.84
+  ]
+ ],
+ "voice": "gemini"
+}

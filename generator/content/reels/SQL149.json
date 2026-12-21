@@ -1,0 +1,333 @@
+{
+ "format": "REAL WORLD",
+ "plan": "I will use a real-world user registration scenario to contrast the rigid storage of CHAR with the flexible storage of VARCHAR, using a tiffin-box vs. polybag analogy to make it intuitive.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy tumhara name aur country code database mein kaise rakhta hai? Scene samjhati hoon!",
+   "say": "Swiggy tumhara name aur country code database mein kaise rakhta hai? Scene samjhati hoon!",
+   "cues": [
+    {
+     "word": "country",
+     "do": "emoji",
+     "target": "🇮🇳"
+    },
+    {
+     "word": "kaise",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Fixed vs **Variable**",
+   "visual": {
+    "type": "define",
+    "term": "CHAR vs VARCHAR",
+    "meaning": "Fixed vs Variable storage ka pura logic",
+    "at": "scene",
+    "meaning_at": "logic"
+   },
+   "cap": "CHAR vs VARCHAR matlab fixed vs variable storage ka pura scene. Priya table bana rahi hai. CHAR fixed hai, jaise rigid tiffin box. VARCHAR variable hai, jaise polybag—jitna ration, utni hi space, literally storage king hai, no cap!",
+   "say": "CHAR vs VARCHAR matlab fixed vs variable storage ka pura scene. Priya table bana rahi hai. CHAR fixed hai, jaise rigid tiffin box. VARCHAR variable hai, jaise polybag—jitna ration, utni hi space, literally storage king hai, no cap!",
+   "cues": [
+    {
+     "word": "tiffin",
+     "do": "kinetic",
+     "target": "FIXED 🔒"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Table **Definition**",
+   "visual": {
+    "type": "query",
+    "file": "schema.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE users (",
+      "at": "Query",
+      "explain": "Users table create karte hain"
+     },
+     {
+      "code": "  country_code CHAR(2),",
+      "at": "CHAR(2)",
+      "explain": "Code hamesha 2 chars ka hoga"
+     },
+     {
+      "code": "  full_name VARCHAR(50)",
+      "at": "VARCHAR",
+      "explain": "Names ki length fix nahi hoti"
+     },
+     {
+      "code": ");",
+      "at": "logic",
+      "explain": "Schema for flexible data"
+     }
+    ],
+    "output": "Query OK, 0 rows affected",
+    "output_at": "logic"
+   },
+   "cap": "Query dekho. country_code 2 chars ka hota hai, isliye CHAR(2) lagao. Names ki length badalti hai, toh VARCHAR(50) best hai. Ek clause size fix karega, dusra storage flexible rakhega, ekdum chill logic!",
+   "say": "Query dekho. country_code 2 chars ka hota hai, isliye CHAR(2) lagao. Names ki length badalti hai, toh VARCHAR(50) best hai. Ek clause size fix karega, dusra storage flexible rakhega, ekdum chill logic!",
+   "cues": [
+    {
+     "word": "size",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "SMART 🧠"
+    },
+    {
+     "word": "CHAR(2)",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Storage **Magic**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "Value",
+     "Type",
+     "Bytes"
+    ],
+    "rows": [
+     [
+      "'IN'",
+      "CHAR(5)",
+      "?"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "5 bytes",
+      "sql": "Pads with 3 spaces",
+      "note": "3 extra spaces add ho gaye",
+      "at": "spaces"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "waste"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gaya!"
+     }
+    ]
+   },
+   "cap": "Storage magic dekho. Priya ne 'IN' dala CHAR(5) mein, toh DB ne teen slots spaces se bhar diye. Pure 5 bytes kharch ho gaye, sach mein space waste ho gaya!",
+   "say": "Storage magic dekho. Priya ne 'IN' dala CHAR(5) mein, toh DB ne teen slots spaces se bhar diye. Pure 5 bytes kharch ho gaye, sach mein space waste ho gaya!",
+   "cues": [
+    {
+     "word": "spaces",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "kharch",
+     "do": "kinetic",
+     "target": "5 BYTES 💸"
+    },
+    {
+     "word": "waste",
+     "do": "emoji",
+     "target": "🗑️"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "VARCHAR **Efficiency**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "CHAR(5)",
+     "at": "Priya",
+     "points": [
+      {
+       "text": "5 bytes fixed",
+       "at": "fixed"
+      },
+      {
+       "text": "Padded with ' '",
+       "at": "extra"
+      }
+     ]
+    },
+    "right": {
+     "label": "VARCHAR(5)",
+     "at": "Amit",
+     "points": [
+      {
+       "text": "3 bytes total",
+       "at": "khatam"
+      },
+      {
+       "text": "2 data + 1 len",
+       "at": "efficiency"
+      }
+     ]
+    }
+   },
+   "cap": "Ab Amit ne 'IN' dala VARCHAR(5) mein. Isne sirf do characters liye aur ek extra byte length ke liye. Total 3 bytes mein kaam khatam, full on efficiency bro!",
+   "say": "Ab Amit ne 'IN' dala VARCHAR(5) mein. Isne sirf do characters liye aur ek extra byte length ke liye. Total 3 bytes mein kaam khatam, full on efficiency bro!",
+   "cues": [
+    {
+     "word": "efficiency",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "khatam",
+     "do": "flash"
+    },
+    {
+     "word": "sirf",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "chat",
+    "name": "Dev Squad",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Sab CHAR(255) kar doon?",
+      "at": "banao"
+     },
+     {
+      "side": "r",
+      "text": "Nahi! Storage fat jayega! 💀",
+      "at": "explode"
+     }
+    ]
+   },
+   "cap": "Har column ko CHAR mat banao. Flexible text ke liye VARCHAR hi best hai varna database size faltu mein explode ho jayega.",
+   "say": "Har column ko CHAR mat banao. Flexible text ke liye VARCHAR hi best hai varna database size faltu mein explode ho jayega.",
+   "cues": [
+    {
+     "word": "banao",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "explode",
+     "do": "kinetic",
+     "target": "STOP 🛑"
+    },
+    {
+     "word": "text",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The **Pro** Choice",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Fixed data? Use CHAR ✅",
+      "at": "Fixed"
+     },
+     {
+      "text": "Flexible? Use VARCHAR ✅",
+      "at": "Flexible"
+     },
+     {
+      "text": "Balance Speed & Storage",
+      "at": "balance"
+     }
+    ]
+   },
+   "cap": "Fixed length ke liye CHAR, variable ke liye VARCHAR. Speed aur storage ka sahi balance rakho boss.",
+   "say": "Fixed length ke liye CHAR, variable ke liye VARCHAR. Speed aur storage ka sahi balance rakho boss.",
+   "cues": [
+    {
+     "word": "balance",
+     "do": "flash"
+    },
+    {
+     "word": "boss",
+     "do": "emoji",
+     "target": "👑"
+    },
+    {
+     "word": "CHAR,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "CHAR vs VARCHAR: Length ka chakkar hamesha phansata hai! 🔒🎈\n\nKaunsa kab use karein?\n✅ CHAR: Jab data ki length fixed ho (Pincodes, Gender, ISO Codes)\n✅ VARCHAR: Jab data ki length badalti ho (Names, Emails, Addresses)\n✅ Storage: VARCHAR space save karta hai, CHAR padding se waste karta hai\n\nSQL Series · Part 149\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #webdevelopment #codingtips #interviewtips #mysql #postgresql #charvsvarchar #softwareengineering #dbms #sqlqueries #fullstack #internshiptips #datastructures #codingbootcamp #genztech #hinglish #the30secdev #rahul #amit #priya #storage #performance",
+ "beat_times": [
+  [
+   0.0,
+   4.58
+  ],
+  [
+   4.58,
+   16.58
+  ],
+  [
+   16.58,
+   27.42
+  ],
+  [
+   27.42,
+   36.03
+  ],
+  [
+   36.03,
+   45.88
+  ],
+  [
+   45.88,
+   53.2
+  ],
+  [
+   53.2,
+   58.09
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,325 @@
+{
+ "format": "STORYTIME",
+ "plan": "I will use Priya (Admin) and Rahul (Intern) to illustrate the transition from 'Access Denied' to granted permissions and then specific revocation. This teaches DCL using a query walkthrough for GRANT and a live demo for REVOKE to make the TO vs FROM distinction clear.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query 'Access Denied' de rahi thi, phir maine permission control seekha.",
+   "say": "Meri query 'Access Denied' de rahi thi, phir maine permission control seekha.",
+   "cues": [
+    {
+     "word": "Denied'",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "maine",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Database ki **Security**",
+   "visual": {
+    "type": "define",
+    "term": "DCL Commands",
+    "meaning": "Data Control Language: Taye karna kaun data read ya write karega",
+    "at": "DCL",
+    "meaning_at": "Taye"
+   },
+   "cap": "Priya admin hai aur Rahul intern. Rahul ko employees table ka access chahiye, toh hum **DCL** yani Data Control Language use karenge. Ye commands permissions manage karte hain, main samjhati hoon, literally security ke liye!",
+   "say": "Priya admin hai aur Rahul intern. Rahul ko employees table ka access chahiye, toh hum **DCL** yani Data Control Language use karenge. Ye commands permissions manage karte hain, main samjhati hoon, literally security ke liye!",
+   "cues": [
+    {
+     "word": "admin",
+     "do": "emoji",
+     "target": "👩‍💼"
+    },
+    {
+     "word": "DCL",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "SAFE 🛡️"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Access **GRANT** karo",
+   "visual": {
+    "type": "query",
+    "file": "grant_access.sql",
+    "lines": [
+     {
+      "code": "GRANT SELECT, INSERT",
+      "at": "SELECT",
+      "explain": "Specific permissions select karo"
+     },
+     {
+      "code": "ON employees",
+      "at": "employees",
+      "explain": "Target table ka naam batao"
+     },
+     {
+      "code": "TO 'rahul'@'localhost';",
+      "at": "rahul",
+      "explain": "User specify karke access allow karo"
+     }
+    ],
+    "output": "Query OK, 0 rows affected",
+    "output_at": "payega"
+   },
+   "cap": "Priya `GRANT` use karti hai. `GRANT SELECT, INSERT` permissions allow karo, `ON employees` table specify karo, aur `TO` laga kar Rahul ko access dedo. Ab Rahul query run kar payega, no cap!",
+   "say": "Priya `GRANT` use karti hai. `GRANT SELECT, INSERT` permissions allow karo, `ON employees` table specify karo, aur `TO` laga kar Rahul ko access dedo. Ab Rahul query run kar payega, no cap!",
+   "cues": [
+    {
+     "word": "GRANT",
+     "do": "flash"
+    },
+    {
+     "word": "allow",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Access ka **Scene**",
+   "visual": {
+    "type": "timeline",
+    "events": [
+     {
+      "text": "Before GRANT",
+      "note": "403 Forbidden 🚫",
+      "at": "Pehle"
+     },
+     {
+      "text": "Query Execute",
+      "note": "GRANT Applied ⚡",
+      "at": "Query"
+     },
+     {
+      "text": "After GRANT",
+      "note": "Read/Write OK ✅",
+      "at": "set"
+     }
+    ]
+   },
+   "cap": "Timeline dekho bro. Pehle access denied tha, par Query run hote hi Rahul ko full on entry mil gayi. Wo data dekh bhi sakta hai aur add bhi, scene ekdum set hai!",
+   "say": "Timeline dekho bro. Pehle access denied tha, par Query run hote hi Rahul ko full on entry mil gayi. Wo data dekh bhi sakta hai aur add bhi, scene ekdum set hai!",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "entry",
+     "do": "flash"
+    },
+    {
+     "word": "set",
+     "do": "kinetic",
+     "target": "SUCCESS ✅"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Permissions **REVOKE**",
+   "visual": {
+    "type": "demo",
+    "name": "perms",
+    "columns": [
+     "User",
+     "Privilege"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "SELECT"
+     ],
+     [
+      "Rahul",
+      "INSERT"
+     ]
+    ],
+    "link": "❌ REVOKE",
+    "steps": [
+     {
+      "op": "delete",
+      "row_index": 1,
+      "sql": "REVOKE INSERT FROM 'rahul';",
+      "note": "Access wapas liya",
+      "at": "REVOKE"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "read"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "scene!"
+     }
+    ]
+   },
+   "cap": "Lekin access wapas kaise len? Main batati hoon. Priya `REVOKE` use karegi. `REVOKE INSERT` specify karo aur hamesha `FROM` use karke Rahul se access wapas lo. Ab wo sirf data read kar sakta hai, lowkey strict scene!",
+   "say": "Lekin access wapas kaise len? Main batati hoon. Priya `REVOKE` use karegi. `REVOKE INSERT` specify karo aur hamesha `FROM` use karke Rahul se access wapas lo. Ab wo sirf data read kar sakta hai, lowkey strict scene!",
+   "cues": [
+    {
+     "word": "wapas",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "REVOKE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "lowkey",
+     "do": "emoji",
+     "target": "🔒"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GRANT",
+     "at": "GRANT",
+     "points": [
+      {
+       "text": "Uses 'TO'",
+       "at": "TO"
+      }
+     ]
+    },
+    "right": {
+     "label": "REVOKE",
+     "at": "REVOKE",
+     "points": [
+      {
+       "text": "Uses 'FROM'",
+       "at": "FROM"
+      }
+     ]
+    }
+   },
+   "cap": "Log aksar `REVOKE` ke saath bhi `TO` laga dete hain. Sach ye hai ki GRANT mein hamesha `TO` use hota hai aur REVOKE mein hamesha `FROM`!",
+   "say": "Log aksar `REVOKE` ke saath bhi `TO` laga dete hain. Sach ye hai ki GRANT mein hamesha `TO` use hota hai aur REVOKE mein hamesha `FROM`!",
+   "cues": [
+    {
+     "word": "Sach",
+     "do": "flash"
+    },
+    {
+     "word": "FROM",
+     "do": "kinetic",
+     "target": "IMPORTANT ⭐"
+    },
+    {
+     "word": "dete",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GRANT: Permission allow karo",
+      "at": "allow"
+     },
+     {
+      "text": "REVOKE: Access wapas lo",
+      "at": "wapas"
+     },
+     {
+      "text": "DCL: Security ka funda",
+      "at": "solid"
+     }
+    ]
+   },
+   "cap": "GRANT se access do, REVOKE se wapas lo. Security ke liye DCL ekdum solid funda hai. DB secure rakho!",
+   "say": "GRANT se access do, REVOKE se wapas lo. Security ke liye DCL ekdum solid funda hai. DB secure rakho!",
+   "cues": [
+    {
+     "word": "solid",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "secure",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "wapas",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Meri query 'Access Denied' de rahi thi, phir maine permission control seekha! 🛡️\n\nKaun data read karega aur kaun edit, ye control karna seekho! 💻\n\n✅ GRANT: Permission dene ke liye\n❌ REVOKE: Access wapas lene ke liye\n🛡️ DCL: Inhe Data Control Language bolte hain\n🔑 Security: DB ko safe rakhne ka asli funda\n\nSQL Series · Part 140\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataengineering #backend #coding #programming #sqltips #dbms #grant #revoke #dcl #techtips #hindi #hinglish #interviewtips #sqlqueries #security #datasecurity #internship #developer #womenintech #genztech #learncoding #mysql #postgresql #sqlserver #the30secdev #codinglife #techindia #codewithme",
+ "beat_times": [
+  [
+   0.0,
+   4.27
+  ],
+  [
+   4.27,
+   14.6
+  ],
+  [
+   14.6,
+   24.34
+  ],
+  [
+   24.34,
+   34.3
+  ],
+  [
+   34.3,
+   45.88
+  ],
+  [
+   45.88,
+   54.03
+  ],
+  [
+   54.03,
+   59.97
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,391 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the INTERVIEWER ASKS format to simulate a real-world scenario where Priya needs to calculate YoY growth for Rahul's business. We'll use a 'query' walkthrough to build the CTE and a 'demo' to show how LAG() creates the previous year's column and calculates the percentage step-by-step.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Sales kitni badhi? YoY Growth query likh ke dikhao! 👀",
+   "say": "Interviewer ne poocha: Sales kitni badhi? YoY Growth query likh ke dikhao! 👀",
+   "cues": [
+    {
+     "word": "Sales",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "Growth",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Statement**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "yr",
+     "rev"
+    ],
+    "rows": [
+     [
+      "2021",
+      "100"
+     ],
+     [
+      "2022",
+      "150"
+     ],
+     [
+      "2023",
+      "120"
+     ],
+     [
+      "2024",
+      "180"
+     ]
+    ],
+    "row_at": [
+     "table",
+     "revenue",
+     "saal",
+     "comparison"
+    ]
+   },
+   "cap": "Bro, Rahul ki startup ka revenue har saal change ho raha hai. YoY Growth matlab pichle saal ke comparison mein is saal ka scene kya hai. Table dekho, humein har saal ki growth percentage nikalni hai, ekdum simply!",
+   "say": "Bro, Rahul ki startup ka revenue har saal change ho raha hai. YoY Growth matlab pichle saal ke comparison mein is saal ka scene kya hai. Table dekho, humein har saal ki growth percentage nikalni hai, ekdum simply!",
+   "cues": [
+    {
+     "word": "Bro",
+     "do": "emoji",
+     "target": "👋"
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simply",
+     "do": "kinetic",
+     "target": "EASY ⚡"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Query**",
+   "visual": {
+    "type": "query",
+    "file": "growth.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (",
+      "at": "CTE",
+      "explain": "Calculation ke liye temp table banayi"
+     },
+     {
+      "code": "  SELECT yr, rev, LAG(rev)",
+      "at": "LAG",
+      "explain": "LAG pichle saal ka data uthayega"
+     },
+     {
+      "code": "  OVER(ORDER BY yr) AS prev",
+      "at": "OVER",
+      "explain": "Years ko sahi order mein rakha"
+     },
+     {
+      "code": "  FROM sales )",
+      "at": "sales",
+      "explain": "Source table se data fetch kiya"
+     },
+     {
+      "code": "SELECT yr, (rev-prev)*100.0/prev",
+      "at": "formula",
+      "explain": "Percentage formula use kiya"
+     }
+    ],
+    "output": "yr | yoy_pct: 2022 | 50.0",
+    "output_at": "formula"
+   },
+   "cap": "Query likhte hain! Pehle CTE banao jisme LAG function pichle saal ki revenue ko prev column mein le aaye. Phir main query mein (rev minus prev) into 100.0 divide by prev formula lagao. Ye readable query full on clean lagti hai!",
+   "say": "Query likhte hain! Pehle CTE banao jisme LAG function pichle saal ki revenue ko prev column mein le aaye. Phir main query mein (rev minus prev) into 100.0 divide by prev formula lagao. Ye readable query full on clean lagti hai!",
+   "cues": [
+    {
+     "word": "LAG",
+     "do": "flash"
+    },
+    {
+     "word": "clean",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "readable",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "LAG **Hero** Hai",
+   "visual": {
+    "type": "demo",
+    "name": "sales",
+    "columns": [
+     "yr",
+     "rev"
+    ],
+    "rows": [
+     [
+      "2021",
+      "100"
+     ],
+     [
+      "2022",
+      "150"
+     ],
+     [
+      "2023",
+      "120"
+     ]
+    ],
+    "link": "⚡ LAG",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "prev",
+      "values": [
+       "NULL",
+       "100",
+       "150"
+      ],
+      "sql": "LAG(rev) OVER(ORDER BY yr)",
+      "note": "Pichle saal ka revenue shift hua",
+      "at": "shift"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ka"
+     }
+    ]
+   },
+   "cap": "Ab dekho table pe LAG chala toh kya hua? 2022 ke samne 2021 ki 100 revenue shift ho gayi. 2021 ke liye prev NULL hai kyunki pichle saal ka koi data nahi hai. Literally simple logic hai, bro!",
+   "say": "Ab dekho table pe LAG chala toh kya hua? 2022 ke samne 2021 ki 100 revenue shift ho gayi. 2021 ke liye prev NULL hai kyunki pichle saal ka koi data nahi hai. Literally simple logic hai, bro!",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "❓"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simple",
+     "do": "kinetic",
+     "target": "LOGIC 🧠"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "cte",
+    "columns": [
+     "yr",
+     "rev",
+     "prev"
+    ],
+    "rows": [
+     [
+      "2021",
+      "100",
+      "NULL"
+     ],
+     [
+      "2022",
+      "150",
+      "100"
+     ],
+     [
+      "2023",
+      "120",
+      "150"
+     ]
+    ],
+    "link": "🚀 CALC",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "yoy",
+      "values": [
+       "NULL",
+       "50.0",
+       "-20.0"
+      ],
+      "sql": "(rev-prev)*100.0/prev",
+      "note": "Growth percentage calculation",
+      "at": "lagaya"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "negative"
+     }
+    ]
+   },
+   "cap": "Ab calculation dekho! 2022 mein revenue 150 thi, prev 100. Formula lagaya toh aaya 50 percent growth! 2023 mein revenue giri toh result negative 20 percent aaya. Data analysts ka daily kaam hai ye, sach mein!",
+   "say": "Ab calculation dekho! 2022 mein revenue 150 thi, prev 100. Formula lagaya toh aaya 50 percent growth! 2023 mein revenue giri toh result negative 20 percent aaya. Data analysts ka daily kaam hai ye, sach mein!",
+   "cues": [
+    {
+     "word": "negative",
+     "do": "emoji",
+     "target": "📉"
+    },
+    {
+     "word": "growth",
+     "do": "flash"
+    },
+    {
+     "word": "sach",
+     "do": "kinetic",
+     "target": "REAL DATA 📊"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Integer **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat ❌",
+     "at": "sirf",
+     "points": [
+      {
+       "text": "100 se multiply",
+       "at": "multiply"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "Hamesha",
+     "points": [
+      {
+       "text": "100.0 use karo",
+       "at": "float"
+      }
+     ]
+    }
+   },
+   "cap": "Log sirf 100 se multiply karte hain, jisse integer division ho sakti hai. Hamesha 100.0 use karo warna result lowkey 0 aa jayega!",
+   "say": "Log sirf 100 se multiply karte hain, jisse integer division ho sakti hai. Hamesha 100.0 use karo warna result lowkey 0 aa jayega!",
+   "cues": [
+    {
+     "word": "lowkey",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "jisse",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "100.0",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "YoY **Cheat-Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LAG() for previous data",
+      "at": "hero"
+     },
+     {
+      "text": "CTE for clean logic",
+      "at": "clean"
+     },
+     {
+      "text": "Use 100.0 for decimals",
+      "at": "decimal"
+     }
+    ]
+   },
+   "cap": "LAG function hero hai, CTE se code clean rakho aur decimal handling mat bhoolna. Interview full on sorted hai!",
+   "say": "LAG function hero hai, CTE se code clean rakho aur decimal handling mat bhoolna. Interview full on sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "CRACKED IT! 🏆"
+    },
+    {
+     "word": "hero",
+     "do": "flash"
+    },
+    {
+     "word": "clean",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Sales kitni badhi? YoY Growth query 📈\n\nBusiness analysis ka sabse important part hai pichle saal se comparison! LAG() function use karke ye query ekdum smoothly likhi ja sakti hai.\n\n✅ LAG() function pichle saal ka data lata hai\n✅ CTE use karne se complex calculation readable banti hai\n✅ Integer division se bachne ke liye 100.0 use karo\n✅ Formula: (Current - Prev) * 100.0 / Prev\n\nSQL Series · Part 106\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datascience #dataanalytics #coding #interviewtips #dbms #sqlqueries #yoygrowth #backend #engineering #techindia #hinglish #softwaredeveloper #mysql #postgresql",
+ "beat_times": [
+  [
+   0.0,
+   3.94
+  ],
+  [
+   3.94,
+   15.1
+  ],
+  [
+   15.1,
+   26.39
+  ],
+  [
+   26.39,
+   37.97
+  ],
+  [
+   37.97,
+   48.0
+  ],
+  [
+   48.0,
+   55.38
+  ],
+  [
+   55.38,
+   60.64
+  ]
+ ],
+ "voice": "gemini"
+}

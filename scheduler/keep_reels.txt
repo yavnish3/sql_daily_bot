@@ -1,0 +1,2 @@
+# Watchdog never drops these reels (checked by eye). One ID per line, e.g. SQL098
+SQL197

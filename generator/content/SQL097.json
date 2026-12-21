@@ -1,0 +1,124 @@
+{
+ "id": "SQL097",
+ "part": 97,
+ "module": "Aggregate Functions",
+ "topic": "COUNT(*) vs COUNT Part 2",
+ "next": "Above Dept Average",
+ "hook": "COUNT(*) ya COUNT(col)? [[Confusion]] khatam",
+ "cover_sticker": "🔢",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Dono alag [[kaam]] karte",
+   "sticker": "💡",
+   "points": [
+    "COUNT(*): **Saari rows** ginta hai",
+    "COUNT(col): Sirf **non-NULL** values",
+    "NULL values = count mein **skip** 🚫"
+   ],
+   "note": "Aisa samjho: Attendance sheet mein sabka naam (count *) vs present bacche (count col)",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📊",
+   "columns": [
+    "ID",
+    "NAME"
+   ],
+   "rows": [
+    [
+     "1",
+     "Amit"
+    ],
+    [
+     "2",
+     "NULL"
+    ],
+    [
+     "3",
+     "Rahul"
+    ]
+   ],
+   "note": "Total rows = 3, par NAME column mein sirf 2 hi values hain",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Query ka [[khel]]",
+   "sticker": "💻",
+   "file": "count_demo.sql",
+   "code": "SELECT \n  COUNT(*) AS total_rows,\n  COUNT(name) AS filled_names\nFROM users;"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "total_rows",
+    "filled_names"
+   ],
+   "rows": [
+    [
+     "3",
+     "2"
+    ]
+   ],
+   "note": "COUNT(*) ne NULL ko bhi gin liya, par COUNT(name) ne nahi",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "Kab kya [[use]]?",
+   "left": {
+    "label": "COUNT(*)",
+    "points": [
+     "Table ka size",
+     "Sab rows ginna",
+     "NULL ka dar nahi"
+    ]
+   },
+   "right": {
+    "label": "COUNT(col)",
+    "points": [
+     "Data availability",
+     "NULL skip karna",
+     "Specific field check"
+    ]
+   },
+   "note": "Pro tip: COUNT(1) aur COUNT(*) same fast hote hain",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Interview mein [[trap]]",
+   "sticker": "🚨",
+   "points": [
+    "Interview mein **NULL** pe phansate hain",
+    "COUNT(DISTINCT col) = unique non-NULL",
+    "Empty table → COUNT(*) return 0"
+   ],
+   "note": "Hamesha check karo kya column mein NULL ho sakta hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "COUNT(col) NULL ko 0 ginta hai",
+   "right": "COUNT(col) NULL ko ignore (skip) karta hai",
+   "why": "SQL mein NULL ka matlab 'unknown' hota hai, isliye calculation mein exclude hota hai"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "COUNT(*) = **Total rows** (incl. NULL)",
+    "COUNT(col) = **Non-NULL values only**",
+    "NULL values count mein **skip** hoti hain",
+    "Business report ke liye **sahi function** chuno"
+   ]
+  }
+ ],
+ "caption": "COUNT(*) vs COUNT(col) ka confusion aaj hi khatam karo 🔢\n\nIs post mein:\n✅ Dono ke beech ka fark\n✅ NULL values ka role\n✅ Practical example table ke saath\n✅ Interview tips\n\nSQL Series · Part 97/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #learnsql #sqlinhindi #dataanalyst #coding #sqlquery #datascience #sqlinterview #database #techhindi #sqltricks #programming #data #analytics #backend #codinglife #sqlbasics #query #interviewprep #softwareengineering #developer #tech #learning #sqlhelp #databaseadmin #computercode #dataengineer #code #studygram #sqltips",
+ "revisit_of": "SQL021",
+ "reel_tries": 1
+}

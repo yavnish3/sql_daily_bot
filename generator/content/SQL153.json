@@ -1,0 +1,123 @@
+{
+ "id": "SQL153",
+ "part": 153,
+ "module": "Interview Prep",
+ "topic": "Primary vs Foreign Key",
+ "revisit_of": null,
+ "next": "Products Never Sold",
+ "hook": "PK vs FK? Interviewer ko aise [[samjhao]]",
+ "cover_sticker": "🔑",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "PK vs FK: Kya [[farq]] hai?",
+   "sticker": "🤔",
+   "points": [
+    "**Primary Key**: Har row ki unique identity 🆔",
+    "**Foreign Key**: Doosri table se rishta 🤝",
+    "Dono data ko organized rakhte hain"
+   ],
+   "note": "PK bole toh tumhara Aadhaar, FK bole toh bank mein link kiya Aadhaar",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Example: [[Dono]] ek saath",
+   "sticker": "📊",
+   "columns": [
+    "S_ID (PK)",
+    "NAME",
+    "C_ID (FK)"
+   ],
+   "rows": [
+    [
+     "101",
+     "Rahul",
+     "1"
+    ],
+    [
+     "102",
+     "Simran",
+     "1"
+    ],
+    [
+     "103",
+     "Vijay",
+     "2"
+    ]
+   ],
+   "note": "S_ID unique hai (PK), par C_ID 1 repeat ho raha hai (FK) ✅",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Primary Key [[Identity]]",
+   "sticker": "🆔",
+   "file": "primary.sql",
+   "code": "CREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(50)\n);",
+   "note": "Har student ko ek unique ID mil gayi, jo kabhi blank nahi hogi",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Foreign Key [[Relation]]",
+   "sticker": "🔗",
+   "file": "foreign.sql",
+   "code": "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  sid INT,\n  FOREIGN KEY (sid) \n  REFERENCES students(id)\n);",
+   "note": "Orders ka 'sid' sirf wahi hoga jo Students table mein 'id' hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Key [[Differences]]",
+   "left": {
+    "label": "Primary Key 🔑",
+    "points": [
+     "Hamesha Unique 😎",
+     "NULL nahi ho sakta",
+     "Sirf 1 per table"
+    ]
+   },
+   "right": {
+    "label": "Foreign Key 🔗",
+    "points": [
+     "Repeat ho sakta hai",
+     "NULL allowed hai",
+     "Multiple ho sakte"
+    ]
+   },
+   "note": "FK ka kaam tables ko connect karna aur rules maintain karna hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kab kya [[use]] karein?",
+   "sticker": "🎯",
+   "points": [
+    "Row ko pehchanne ke liye **PK** lagao",
+    "Tables jodne ke liye **FK** lagao",
+    "Data integrity ke liye FK zaroori hai"
+   ],
+   "note": "Interview Answer: PK identity hai, FK reference hai jo relationship banata hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Ek table mein 2 Primary Keys bana dena",
+   "right": "Sirf 1 Primary Key rakho, multiple Foreign Keys chalti hain",
+   "why": "PK hamesha unique identity hoti hai, isliye ek table mein ek hi allowed hai 🔑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "PK: Unique + NOT NULL + 1 per table",
+    "FK: Duplicate OK + NULL OK + Multiple OK",
+    "PK identity banata hai, FK rishta 🤝",
+    "FK hamesha doosri table ki PK ko point karta hai"
+   ]
+  }
+ ],
+ "caption": "PK vs FK? Interviewer ko aise samjhao 🔑🤝\n\nIs post mein:\n✅ PK aur FK ka asan matlab\n✅ Table example se comparison\n✅ SQL Syntax for both\n✅ Interview mein kya bole\n\nSQL Series · Part 153\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #primarykey #foreignkey #learnsql #sqlinhindi #database #dbms #coding #dataanalyst #softwareengineering #backend #mysql #postgresql #sqlserver #dataanalytics #datascience #programming #sqlqueries #interviewprep #webdevelopment #techhindi #sqlcommands #datarelationships #sqlforbeginners #dataskills #computer science #developer #codinglife #sqltricks",
+ "interview": true,
+ "qtype": "difference"
+}

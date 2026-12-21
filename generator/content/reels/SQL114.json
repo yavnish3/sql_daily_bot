@@ -1,0 +1,343 @@
+{
+ "format": "BEFORE AFTER",
+ "plan": "I will show how messy decimal prices become clean integers using a BEFORE/AFTER comparison of a canteen bill table, using a query walkthrough to distinguish the three functions.",
+ "theme": "candy",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Decimal values pehle messy lagti thi, ab ROUND, CEIL aur FLOOR se clean hain!",
+   "say": "Decimal values pehle messy lagti thi, ab ROUND, CEIL aur FLOOR se clean hain!",
+   "cues": [
+    {
+     "word": "messy",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "clean",
+     "do": "flash",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Numbers ki **safai**",
+   "visual": {
+    "type": "define",
+    "term": "ROUND, CEIL, FLOOR",
+    "meaning": "Decimals ko whole numbers banane ke teen alag SQL functions",
+    "at": "tareeke",
+    "meaning_at": "tareeke"
+   },
+   "cap": "ROUND, CEIL aur FLOOR matlab decimals ko whole numbers banane ke teen tareeke. Scene kya hai? Amit ki canteen ke bills decimals mein hain bro, jinhe reporting ke liye ekdum clean karna batati hoon.",
+   "say": "ROUND, CEIL aur FLOOR matlab decimals ko whole numbers banane ke teen tareeke. Scene kya hai? Amit ki canteen ke bills decimals mein hain bro, jinhe reporting ke liye ekdum clean karna batati hoon.",
+   "cues": [
+    {
+     "word": "Scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clean",
+     "do": "emoji",
+     "target": "🧹"
+    },
+    {
+     "word": "banane",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query** Hero",
+   "visual": {
+    "type": "query",
+    "file": "billing.sql",
+    "lines": [
+     {
+      "code": "SELECT item, price,",
+      "at": "Pehle",
+      "explain": "Item aur decimal price select karo"
+     },
+     {
+      "code": "ROUND(price) AS r,",
+      "at": "ROUND",
+      "explain": "Closest integer pakdega (0.5 up)"
+     },
+     {
+      "code": "CEIL(price) AS c,",
+      "at": "CEIL",
+      "explain": "Hamesha upar wala integer (Chatt)"
+     },
+     {
+      "code": "FLOOR(price) AS f",
+      "at": "FLOOR",
+      "explain": "Hamesha neeche wala integer (Zameen)"
+     },
+     {
+      "code": "FROM bills;",
+      "at": "bills",
+      "explain": "Data source specify karo"
+     }
+    ],
+    "output": "Chai | 12.4 | 12 | 13 | 12",
+    "output_at": "bills"
+   },
+   "cap": "Pehle price column lo, phir ROUND closest integer pakdega. CEIL matlab chatt, toh hamesha upar wala number lega, aur FLOOR hamesha neeche zameen pe girega. Aakhir mein bills table jodo, literally simple hai.",
+   "say": "Pehle price column lo, phir ROUND closest integer pakdega. CEIL matlab chatt, toh hamesha upar wala number lega, aur FLOOR hamesha neeche zameen pe girega. Aakhir mein bills table jodo, literally simple hai.",
+   "cues": [
+    {
+     "word": "chatt",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "zameen",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Result **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "bills",
+    "columns": [
+     "ITEM",
+     "PRICE",
+     "R",
+     "C"
+    ],
+    "rows": [
+     [
+      "Chai",
+      "12.4",
+      "12",
+      "13"
+     ],
+     [
+      "Samosa",
+      "15.6",
+      "16",
+      "16"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "F",
+      "values": [
+       "12",
+       "15"
+      ],
+      "sql": "FLOOR(price)",
+      "note": "FLOOR hamesha peeche",
+      "at": "Samosa"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "ROUND"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "16"
+     }
+    ]
+   },
+   "cap": "Demo dekho, Chai ka 12.4 hai, toh ROUND ne 12 rakha aur CEIL ne 13. Samosa 15.6 hai, toh ROUND ne point six ko upar bhej ke 16 kiya, full on calculation sorted!",
+   "say": "Demo dekho, Chai ka 12.4 hai, toh ROUND ne 12 rakha aur CEIL ne 13. Samosa 15.6 hai, toh ROUND ne point six ko upar bhej ke 16 kiya, full on calculation sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "ROUND",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rakha",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Precision **Trick**",
+   "visual": {
+    "type": "code",
+    "file": "round_2.sql",
+    "lines": [
+     {
+      "code": "SELECT ROUND(10.556, 2);",
+      "at": "ROUND"
+     }
+    ],
+    "output": "10.56",
+    "output_at": "10.56"
+   },
+   "cap": "Rounding decimals tak bhi ho sakti hai. ROUND 10.556 comma 2 likhne se output 10.56 aayega, lowkey accurate stats ke liye yeh ekdum best trick hai.",
+   "say": "Rounding decimals tak bhi ho sakti hai. ROUND 10.556 comma 2 likhne se output 10.56 aayega, lowkey accurate stats ke liye yeh ekdum best trick hai.",
+   "cues": [
+    {
+     "word": "lowkey",
+     "do": "kinetic",
+     "target": "ACCURATE ⚡"
+    },
+    {
+     "word": "best",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "comma",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT",
+     "at": "GALAT",
+     "points": [
+      {
+       "text": "ROUND(10.1) -> 11",
+       "at": "11"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI",
+     "at": "SAHI",
+     "points": [
+      {
+       "text": "CEIL(10.1) -> 11",
+       "at": "11"
+      }
+     ]
+    }
+   },
+   "cap": "Log galti se ROUND(10.1) use karte hain 11 laane ke liye, but ROUND use 10 hi rakhega. Hamesha upar jana hai toh sirf CEIL use karo.",
+   "say": "Log galti se ROUND(10.1) use karte hain 11 laane ke liye, but ROUND use 10 hi rakhega. Hamesha upar jana hai toh sirf CEIL use karo.",
+   "cues": [
+    {
+     "word": "galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "CEIL",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "laane",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "ROUND: Sabse paas wala",
+      "at": "ROUND"
+     },
+     {
+      "text": "CEIL: Hamesha upar (Chatt)",
+      "at": "CEIL"
+     },
+     {
+      "text": "FLOOR: Hamesha neeche",
+      "at": "FLOOR"
+     },
+     {
+      "text": "Clean prices & ratings",
+      "at": "Clean"
+     }
+    ]
+   },
+   "cap": "ROUND closest value deta hai, CEIL hamesha upar aur FLOOR hamesha neeche, prices aur ratings ekdum clean rakho.",
+   "say": "ROUND closest value deta hai, CEIL hamesha upar aur FLOOR hamesha neeche, prices aur ratings ekdum clean rakho.",
+   "cues": [
+    {
+     "word": "clean",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "ROUND",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "CEIL",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Decimal values pehle messy lagti thi, ab ROUND, CEIL aur FLOOR se clean hain! 📊\n\n✅ ROUND: Closest number (0.5 pe upar)\n✅ CEIL: Hamesha upar wala integer (Chatt)\n✅ FLOOR: Hamesha neeche wala integer (Zameen)\n✅ Use: Price, Ratings, aur Stats clean karne ke liye\n\nSQL Series · Part 114\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coding #learnsql #database #query #dataanalyst #tech #hindi #programming #developer #webdev #datascience #code #interview #software #backend #analytics #engineering #computerscience #techtips #learning #postgresql #mysql #mysqlqueries #datastructures #codequality #cleancode #webdevelopment #techreels #codinglife",
+ "beat_times": [
+  [
+   0.0,
+   4.49
+  ],
+  [
+   4.49,
+   15.58
+  ],
+  [
+   15.58,
+   25.59
+  ],
+  [
+   25.59,
+   35.5
+  ],
+  [
+   35.5,
+   44.28
+  ],
+  [
+   44.28,
+   51.65
+  ],
+  [
+   51.65,
+   57.36
+  ]
+ ],
+ "voice": "gemini"
+}

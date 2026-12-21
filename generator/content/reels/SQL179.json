@@ -1,0 +1,374 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a table of 5 students to show the swap logic. Beat b2 walks through the full CASE statement with window functions, b3 demonstrates the LEAD/LAG swap on the first pair, and b4 addresses the odd-numbered edge case to ensure the logic is complete and correct.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Adjacent seats swap logic? Isme 90% log phaste hain! 🪤",
+   "say": "Adjacent seats swap logic? Isme 90% log phaste hain! 🪤",
+   "cues": [
+    {
+     "word": "phaste",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "logic?",
+     "do": "emoji",
+     "target": "🧠"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Swap** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "student"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit"
+     ],
+     [
+      "2",
+      "Priya"
+     ],
+     [
+      "3",
+      "Raj"
+     ],
+     [
+      "4",
+      "Simran"
+     ],
+     [
+      "5",
+      "Vijay"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Priya",
+     "Raj",
+     "Simran",
+     "Vijay"
+    ]
+   },
+   "cap": "Amit aur Priya baithe hain. Inhe swap karne ka logic batati hoon, IDs literally vahi rahengi.",
+   "say": "Amit aur Priya baithe hain. Inhe swap karne ka logic batati hoon, IDs literally vahi rahengi.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "SWAP 🔄"
+    },
+    {
+     "word": "Amit",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hain.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "SQL **CASE** Logic",
+   "visual": {
+    "type": "query",
+    "file": "swap.sql",
+    "lines": [
+     {
+      "code": "SELECT id, CASE",
+      "at": "Pehle,",
+      "explain": "Result columns define karo"
+     },
+     {
+      "code": "WHEN id%2=1 AND",
+      "at": "Phir,",
+      "explain": "Odd row logic shuru"
+     },
+     {
+      "code": "id=(SELECT MAX(id) FROM seats)",
+      "at": "Uske",
+      "explain": "Aakhri row check karo"
+     },
+     {
+      "code": "THEN student WHEN id%2=1 THEN",
+      "at": "Phir,",
+      "explain": "Same naam ya agla"
+     },
+     {
+      "code": "LEAD(student) OVER(ORDER BY id)",
+      "at": "Uske",
+      "explain": "Odd ID, agla naam lao"
+     },
+     {
+      "code": "ELSE LAG(student) OVER(ORDER BY id)",
+      "at": "Phir,",
+      "explain": "Even ID, pichla naam lao"
+     },
+     {
+      "code": "END AS student FROM seats;",
+      "at": "Aakhir",
+      "explain": "Logic sorted, query ready"
+     }
+    ],
+    "output": "1: Priya | 2: Amit"
+   },
+   "cap": "Pehle, result columns define karo. Phir, odd row logic shuru. Uske baad, aakhri row check karo. Phir, same naam ya agla. Uske baad, odd ID, agla naam lao. Phir, even ID, pichla naam lao. Aakhir mein, logic sorted, query ready.",
+   "say": "Pehle, result columns define karo. Phir, odd row logic shuru. Uske baad, aakhri row check karo. Phir, same naam ya agla. Uske baad, odd ID, agla naam lao. Phir, even ID, pichla naam lao. Aakhir mein, logic sorted, query ready.",
+   "cues": [
+    {
+     "word": "sorted!",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "baad,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "seats",
+    "columns": [
+     "id",
+     "student"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit"
+     ],
+     [
+      "2",
+      "Priya"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 1,
+      "value": "Priya",
+      "sql": "LEAD(student)",
+      "note": "ID 1 gets Priya",
+      "at": "Priya"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 1,
+      "value": "Amit",
+      "sql": "LAG(student)",
+      "note": "ID 2 gets Amit",
+      "at": "Amit"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "scene!"
+     }
+    ]
+   },
+   "cap": "ID 1 odd hai toh LEAD se Priya mili, 2 even hai toh LAG se Amit. Swap done, chill scene!",
+   "say": "ID 1 odd hai toh LEAD se Priya mili, 2 even hai toh LAG se Amit. Swap done, chill scene!",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene!",
+     "do": "kinetic",
+     "target": "FULL ON ⚡"
+    },
+    {
+     "word": "mili,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Edge Case** Check",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "ID 5 (Input)",
+     "at": "Last",
+     "points": [
+      {
+       "text": "5 | Vijay",
+       "at": "odd"
+      }
+     ]
+    },
+    "right": {
+     "label": "ID 5 (Output)",
+     "at": "cap",
+     "points": [
+      {
+       "text": "5 | Vijay",
+       "at": "cap"
+      }
+     ]
+    }
+   },
+   "cap": "Last ID 5 odd hai, pair nahi hai toh waisa hi rahega. Humne sirf values badli, no cap.",
+   "say": "Last ID 5 odd hai, pair nahi hai toh waisa hi rahega. Humne sirf values badli, no cap.",
+   "cues": [
+    {
+     "word": "cap.",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "nahi",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Humne",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Mistake** Alert",
+   "visual": {
+    "type": "chat",
+    "name": "Interviewer",
+    "messages": [
+     {
+      "side": "l",
+      "text": "SET id = id + 1?",
+      "at": "update"
+     },
+     {
+      "side": "r",
+      "text": "No bro, primary key mat chhedo! 🛑",
+      "at": "values"
+     }
+    ]
+   },
+   "cap": "ID update mat karo bro, hamesha values swap karo varna mapping toot jayegi.",
+   "say": "ID update mat karo bro, hamesha values swap karo varna mapping toot jayegi.",
+   "cues": [
+    {
+     "word": "bro,",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "toot",
+     "do": "flash"
+    },
+    {
+     "word": "values",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Logic **Summary**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Odd pe LEAD",
+      "at": "LEAD"
+     },
+     {
+      "text": "Even pe LAG",
+      "at": "LAG"
+     },
+     {
+      "text": "Last odd untouched",
+      "at": "unchanged"
+     }
+    ]
+   },
+   "cap": "Odd pe LEAD, even pe LAG, last odd unchanged. Interview sorted!",
+   "say": "Odd pe LEAD, even pe LAG, last odd unchanged. Interview sorted!",
+   "cues": [
+    {
+     "word": "sorted!",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "even",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unchanged.",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Adjacent seats swap logic: interviewer ka favorite trap! 🪤\n\n✅ Odd ID? LEAD use karke agla student lao\n✅ Even ID? LAG use karke pichla student lao\n✅ Last odd row ko handle karna mat bhoolna\n✅ Don't change IDs, always swap values!\n\n💬 Comment karo: SWAP\n\nSQL Series · Part 179\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #leetcode #programming #backend",
+ "beat_times": [
+  [
+   0.0,
+   2.05
+  ],
+  [
+   2.05,
+   7.86
+  ],
+  [
+   7.86,
+   20.52
+  ],
+  [
+   20.52,
+   27.94
+  ],
+  [
+   27.94,
+   33.33
+  ],
+  [
+   33.33,
+   37.45
+  ],
+  [
+   37.45,
+   40.41
+  ]
+ ],
+ "voice": "gemini"
+}

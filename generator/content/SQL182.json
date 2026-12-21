@@ -1,0 +1,141 @@
+{
+ "id": "SQL182",
+ "part": 182,
+ "module": "Interview Prep",
+ "topic": "Max Orders per Cust",
+ "revisit_of": null,
+ "next": "GROUP BY vs DISTINCT",
+ "hook": "Sabse zyada [[Orders]] kisne diye?",
+ "cover_sticker": "🛍️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Aaj ka [[Sawaal]]",
+   "sticker": "❓",
+   "points": [
+    "Find the customer with most orders",
+    "**Socho:**",
+    "1. Customer-wise groups banao",
+    "2. Har group ke orders count karo",
+    "3. Highest count wala row uthao"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[orders]] table",
+   "sticker": "📋",
+   "columns": [
+    "order_id",
+    "cust_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "101"
+    ],
+    [
+     "2",
+     "102"
+    ],
+    [
+     "3",
+     "101"
+    ],
+    [
+     "4",
+     "103"
+    ]
+   ],
+   "note": "Idhar 101 ne 2 orders diye hain, baaki sab ne sirf 1-1 baar",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Query]]",
+   "sticker": "💻",
+   "file": "max_orders.sql",
+   "code": "SELECT cust_id, COUNT(*) AS total\nFROM orders\nGROUP BY cust_id\nORDER BY total DESC\nLIMIT 1;",
+   "note": "MySQL/Postgres query. SQL Server mein SELECT TOP 1 likhte hain",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise [[Chala]]?",
+   "sticker": "⚙️",
+   "points": [
+    "**GROUP BY**: 101, 102, 103 ke bundles",
+    "**COUNT(*)**: 101 ke 2, baaki ke 1-1",
+    "**ORDER BY**: 2 ko sabse upar laya",
+    "**LIMIT 1**: Sirf top customer chuna"
+   ],
+   "note": "101 ka total 2 hai, jo 102 aur 103 ke count 1 se zyada hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Intermediate [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "cust_id",
+    "total"
+   ],
+   "rows": [
+    [
+     "101",
+     "2"
+    ],
+    [
+     "102",
+     "1"
+    ],
+    [
+     "103",
+     "1"
+    ]
+   ],
+   "note": "GROUP BY + COUNT ke baad result aisa dikhta hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "cust_id",
+    "total"
+   ],
+   "rows": [
+    [
+     "101",
+     "2"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar do log ki orders same ho?",
+    "a": "**RANK()** ya **DENSE_RANK()** lagao, phir WHERE rnk = 1 karke saare winners mil jayenge."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT cust_id, MAX(COUNT(*)) FROM orders GROUP BY cust_id",
+   "right": "ORDER BY COUNT(*) DESC LIMIT 1",
+   "why": "SQL mein aggregate ke upar aggregate seedha nahi chalta, sorting best hai 📈"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**GROUP BY** se customer grouping",
+    "**COUNT(*)** se orders ki ginti",
+    "**ORDER BY** DESC se winner top par",
+    "**LIMIT 1** se sirf top row fetch"
+   ]
+  }
+ ],
+ "caption": "Sabse zyada orders kisne diye? Ye query seekh lo! 🛍️\n\nIs post mein:\n✅ Problem logic breakdown\n✅ GROUP BY + COUNT ka combo\n✅ Sorting se winner nikalna\n✅ Dry run with real values\n✅ Interview followup logic\n\n💬 Comment karo: Agar LIMIT 1 na lagayein, toh kitni rows milengi?\n\nSQL Series · Part 182\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #datascience #mysql",
+ "interview": true,
+ "qtype": "query"
+}

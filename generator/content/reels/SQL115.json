@@ -1,0 +1,370 @@
+{
+ "format": "BUILD UP",
+ "plan": "Using the BUILD-UP format, we start with raw data and add clauses one by one to show how STRING_AGG transforms rows into a single string. This visual progression combined with a live demo makes the grouping logic clear.",
+ "theme": "candy",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek clause at a time, dekho rows comma-string kaise banti hain!",
+   "say": "SELECT * se shuru, ek clause at a time, dekho rows comma-string kaise banti hain!",
+   "cues": [
+    {
+     "word": "comma-string",
+     "do": "kinetic",
+     "target": "STRING_AGG 🔗"
+    },
+    {
+     "word": "banti",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Rows to **String**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "name",
+     "dept"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "Sales"
+     ],
+     [
+      "Priya",
+      "Sales"
+     ],
+     [
+      "Amit",
+      "IT"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Amit"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Imagine Rahul aur Priya Sales team mein hain. STRING_AGG matlab multiple rows ko ek single string mein jodhna, batati hoon kaise, lowkey magic hai bro.",
+   "say": "Imagine Rahul aur Priya Sales team mein hain. STRING_AGG matlab multiple rows ko ek single string mein jodhna, batati hoon kaise, lowkey magic hai bro.",
+   "cues": [
+    {
+     "word": "Sales",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "magic",
+     "do": "emoji",
+     "target": "🪄"
+    },
+    {
+     "word": "hain.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query ka **sahi tarika**",
+   "visual": {
+    "type": "query",
+    "file": "string_agg.sql",
+    "lines": [
+     {
+      "code": "SELECT dept,",
+      "at": "SELECT",
+      "explain": "Department select karo grouping ke liye"
+     },
+     {
+      "code": "STRING_AGG(name, ', ') AS names",
+      "at": "separator",
+      "explain": "Comma separator dena compulsory hai bro"
+     },
+     {
+      "code": "FROM employees",
+      "at": "FROM",
+      "explain": "Employees table se data uthao"
+     },
+     {
+      "code": "GROUP BY dept;",
+      "at": "GROUP",
+      "explain": "Har dept ki rows ko combine karo"
+     }
+    ],
+    "output": "Sales | Rahul, Priya",
+    "output_at": "names"
+   },
+   "cap": "Query likhte hain: SELECT dept lo, phir STRING_AGG mein name aur comma separator pass karna zaroori hai, warna error aayega. Phir GROUP BY dept lagao har team ke liye.",
+   "say": "Query likhte hain: SELECT dept lo, phir STRING_AGG mein name aur comma separator pass karna zaroori hai, warna error aayega. Phir GROUP BY dept lagao har team ke liye.",
+   "cues": [
+    {
+     "word": "separator",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "STRING_AGG",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "dept",
+     "name"
+    ],
+    "rows": [
+     [
+      "Sales",
+      "Rahul"
+     ],
+     [
+      "Sales",
+      "Priya"
+     ],
+     [
+      "IT",
+      "Amit"
+     ]
+    ],
+    "link": "🔗 AGGREGATE",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "names",
+      "values": [
+       "Rahul, Priya",
+       "Rahul, Priya",
+       "Amit"
+      ],
+      "sql": "STRING_AGG(name, ', ')",
+      "note": "Rows ek cell mein merge ho gayi",
+      "at": "cell"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "GROUP BY dept",
+      "note": "Final grouping done",
+      "at": "sorted"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "sorted."
+     }
+    ]
+   },
+   "cap": "Demo dekho! SQL Sales ke saare names uthata hai aur ek hi cell mein comma ke saath chipka deta hai. Ab Rahul aur Priya ek line mein hain, literally scene sorted.",
+   "say": "Demo dekho! SQL Sales ke saare names uthata hai aur ek hi cell mein comma ke saath chipka deta hai. Ab Rahul aur Priya ek line mein hain, literally scene sorted.",
+   "cues": [
+    {
+     "word": "cell",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "LIT ⚡"
+    },
+    {
+     "word": "Rahul",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Consistent **Sorting**",
+   "visual": {
+    "type": "code",
+    "file": "order.sql",
+    "lines": [
+     {
+      "code": "STRING_AGG(name, ', '",
+      "at": "Sorting"
+     },
+     {
+      "code": "WITHIN GROUP (ORDER BY name ASC))",
+      "at": "ASC"
+     }
+    ],
+    "output": "Sales | Priya, Rahul",
+    "output_at": "ASC"
+   },
+   "cap": "Sorting ke liye WITHIN GROUP ORDER BY use karo, samjhati hoon kyun. Isse names alphabetical set ho jayenge. Postgres mein ye full on consistent results deta hai, no cap.",
+   "say": "Sorting ke liye WITHIN GROUP ORDER BY use karo, samjhati hoon kyun. Isse names alphabetical set ho jayenge. Postgres mein ye full on consistent results deta hai, no cap.",
+   "cues": [
+    {
+     "word": "Postgres",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "karo,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat ❌",
+     "at": "fail",
+     "points": [
+      {
+       "text": "No separator",
+       "at": "fail"
+      },
+      {
+       "text": "No GROUP BY",
+       "at": "fail"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "grouping",
+     "points": [
+      {
+       "text": "STRING_AGG(n, ',')",
+       "at": "grouping"
+      },
+      {
+       "text": "GROUP BY dept",
+       "at": "grouping"
+      }
+     ]
+    }
+   },
+   "cap": "Bina separator ya bina GROUP BY ke query fail hogi. Aggregate function hai toh grouping toh mangta hai na!",
+   "say": "Bina separator ya bina GROUP BY ke query fail hogi. Aggregate function hai toh grouping toh mangta hai na!",
+   "cues": [
+    {
+     "word": "fail",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "grouping",
+     "do": "flash"
+    },
+    {
+     "word": "GROUP",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "STRING_AGG text banata hai",
+      "at": "text"
+     },
+     {
+      "text": "Separator pass karo",
+      "at": "pass"
+     },
+     {
+      "text": "MySQL: GROUP_CONCAT",
+      "at": "MySQL"
+     }
+    ]
+   },
+   "cap": "STRING_AGG rows ko text banata hai, separator do aur MySQL mein GROUP_CONCAT use hota hai. Ekdum chill!",
+   "say": "STRING_AGG rows ko text banata hai, separator do aur MySQL mein GROUP_CONCAT use hota hai. Ekdum chill!",
+   "cues": [
+    {
+     "word": "MySQL",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "banata",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SELECT * se shuru, ek clause at a time, dekho rows comma-string kaise banti hain! 🔗\n\n✅ STRING_AGG rows ko text banata hai\n✅ Separator pass karna zaroori hai\n✅ WITHIN GROUP (ORDER BY) se sort karo\n✅ MySQL mein GROUP_CONCAT use hota hai\n\nSQL Series · Part 115\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #programming #coding #learnsql #database #techreels #hindi #developer #query #postgresql #mysql #datastructures #softwareengineering #code #interview #webdev #backend #tech #computerscience #data #analytics #engineering #learncoding #codinglife #devlife #SQLqueries #dbms #techtips #codingbootcamp #developerlife",
+ "beat_times": [
+  [
+   0.0,
+   6.02
+  ],
+  [
+   6.02,
+   9.59
+  ],
+  [
+   9.59,
+   18.05
+  ],
+  [
+   18.05,
+   27.03
+  ],
+  [
+   27.03,
+   35.42
+  ],
+  [
+   35.42,
+   41.41
+  ],
+  [
+   41.41,
+   47.83
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,156 @@
+{
+ "id": "SQL171",
+ "part": 171,
+ "module": "Interview Prep",
+ "topic": "Last Person in Bus",
+ "next": "Price on a Date",
+ "hook": "Bus full hone se pehle [[kaun]] chadha?",
+ "cover_sticker": "🚌",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Aaj ka [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Bus ki weight limit **1000kg** hai",
+    "Log apni **turn** ke hisaab se chadh rahe",
+    "Aakhir mein kaun fit hua? 🚌"
+   ],
+   "note": "Socho: 1. Turn wise vajan jodo. 2. Limit check karo. 3. Last banda chuno.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample Table: [[Queue]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "name",
+    "weight",
+    "turn"
+   ],
+   "rows": [
+    [
+     "1",
+     "Alice",
+     "250",
+     "1"
+    ],
+    [
+     "2",
+     "Bob",
+     "400",
+     "2"
+    ],
+    [
+     "3",
+     "Alex",
+     "350",
+     "3"
+    ],
+    [
+     "4",
+     "John",
+     "200",
+     "4"
+    ]
+   ],
+   "note": "Alice sabse pehle hai, John sabse aakhir mein.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Solution [[Query]]",
+   "sticker": "💻",
+   "file": "last_person.sql",
+   "code": "WITH CTE AS (\n  SELECT name,\n  SUM(weight) OVER\n  (ORDER BY turn) as total\n  FROM Queue\n)\nSELECT name FROM CTE\nWHERE total <= 1000\nORDER BY total DESC\nLIMIT 1;",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**SUM() OVER** ne running total kiya",
+    "Bob tak **650kg** (250+400) total hua",
+    "Alex tak **1000kg** limit hit ho gayi",
+    "**WHERE** ne John(1200) ko hata diya"
+   ],
+   "note": "Alex hi wo aakhri banda hai jo 1000kg limit ke andar fit baitha 🎯",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Step 5: [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "name",
+    "weight",
+    "total"
+   ],
+   "rows": [
+    [
+     "Alice",
+     "250",
+     "250"
+    ],
+    [
+     "Bob",
+     "400",
+     "650"
+    ],
+    [
+     "Alex",
+     "350",
+     "1000"
+    ],
+    [
+     "John",
+     "200",
+     "1200"
+    ]
+   ],
+   "highlight": [
+    2
+   ],
+   "note": "Alex tak limit 1000 thi, John aate hi 1200 ho gayi ❌",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Alex"
+    ]
+   ],
+   "followup": {
+    "q": "ORDER BY turn kyun zaroori hai?",
+    "a": "Kyunki boarding **turn** wise ho rahi hai, bina order ke running total galat aayega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT name FROM Queue WHERE SUM(weight) <= 1000",
+   "right": "SUM(weight) OVER (ORDER BY turn) AS running_total",
+   "why": "Aggregate functions seedha WHERE mein nahi chalte, Window function zaroori hai! ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**Running Total** is logic ka hero hai",
+    "**Window Function** use karna simple hai",
+    "**WHERE** se limit filter karo",
+    "**ORDER BY DESC + LIMIT 1** winner deta hai"
+   ]
+  }
+ ],
+ "caption": "Bus full hone se pehle kaun chadha? 🚌\n\nIs post mein:\n✅ Running total logic\n✅ Window function ka use\n✅ DESC + LIMIT 1 pattern\n✅ Interview dry run\n\n💬 Comment karo: Agar bus limit 600kg hoti, toh answer kya hota?\n\nSQL Series · Part 171\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #windowfunctions #learnsql #sqltips #sqlinhindi #dataanalytics #coding #datascience #sqlforbeginners",
+ "interview": true,
+ "qtype": "query"
+}

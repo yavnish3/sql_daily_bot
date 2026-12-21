@@ -1,0 +1,144 @@
+{
+ "id": "SQL161",
+ "part": 161,
+ "module": "Interview Prep",
+ "topic": "Highest Avg Salary Dept",
+ "next": "Repeat Customers",
+ "revisit_of": null,
+ "hook": "Kis [[dept]] ki average salary highest?",
+ "cover_sticker": "🏆",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Highest]] Avg Sal?",
+   "sticker": "❓",
+   "points": [
+    "Har department ki **average salary** nikalo",
+    "Pata karo sabse **ameer** dept kaunsa hai",
+    "Result mein sirf **ek winning** row chahiye"
+   ],
+   "note": "Socho: Swiggy pe kis area ki **avg order value** highest hai? 🍔",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Example [[employees]] table",
+   "sticker": "📊",
+   "columns": [
+    "ID",
+    "NAME",
+    "DEPT",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aman",
+     "IT",
+     "80000"
+    ],
+    [
+     "2",
+     "Priya",
+     "IT",
+     "60000"
+    ],
+    [
+     "3",
+     "Rahul",
+     "HR",
+     "50000"
+    ],
+    [
+     "4",
+     "Suman",
+     "HR",
+     "40000"
+    ]
+   ],
+   "note": "Yahan IT ka total 1.4L aur HR ka 90k hai 💰",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]]",
+   "sticker": "💻",
+   "file": "top_dept.sql",
+   "code": "SELECT dept, AVG(salary) AS avg_sal\nFROM employees\nGROUP BY dept\nORDER BY avg_sal DESC\nLIMIT 1;",
+   "note": "PostgreSQL/MySQL mein **LIMIT**, SQL Server mein **TOP 1**",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**GROUP BY**: IT (2 log) aur HR (2 log) ke groups",
+    "**AVG**: IT (70k) aur HR (45k) ki average nikali",
+    "**ORDER BY**: 70k ko top par rakha (DESC)",
+    "**LIMIT 1**: Sirf IT ko select kiya"
+   ],
+   "note": "IT ka calculation: (80000 + 60000) / 2 = 70000 avg 🧮",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Dry Run: [[In-between]]",
+   "sticker": "⏳",
+   "columns": [
+    "DEPT",
+    "AVG_SAL"
+   ],
+   "rows": [
+    [
+     "IT",
+     "70000.00"
+    ],
+    [
+     "HR",
+     "45000.00"
+    ]
+   ],
+   "note": "ORDER BY ne IT ko upar rakha kyunki 70k > 45k 🔼",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]] 🏆",
+   "sticker": "🎯",
+   "columns": [
+    "DEPT",
+    "AVG_SAL"
+   ],
+   "rows": [
+    [
+     "IT",
+     "70000.00"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "LIMIT 1 ki wajah se baaki rows discard ho gayi ✅",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT dept, MAX(AVG(salary)) FROM employees GROUP BY dept",
+   "right": "SELECT dept, AVG(salary) AS a FROM employees GROUP BY dept ORDER BY a DESC LIMIT 1",
+   "why": "SQL mein aggregate ke upar aggregate (nested) direct nahi chalta ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**GROUP BY** se category bundles banao",
+    "**AVG()** se mean value nikalo",
+    "**ORDER BY DESC** se highest top pe laao",
+    "**LIMIT 1** se winner pick karo"
+   ]
+  }
+ ],
+ "caption": "Kis department ki average salary highest hai? 🏆\n\nIs post mein:\n✅ GROUP BY + AVG logic\n✅ Sorting for Rank #1\n✅ LIMIT vs TOP usage\n✅ Nested aggregate mistake\n\nSQL Series · Part 161\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #highestsalary #sqlinterview #learnsql #dataanalytics #sqlinhindi #dataanalyst #coding #datascience #mysql #postgresql #sqlserver #techhindi #programming #database #backend #analyst #interviewprep #sqlforbeginners #dataskills #dbms #sqlshortcuts #topdept #averagesalary #sqlgrouping #sqlsorting #queries #sqltricks #codinglife",
+ "interview": true,
+ "qtype": "query"
+}

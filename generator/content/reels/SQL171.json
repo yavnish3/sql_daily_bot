@@ -1,0 +1,373 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use a 'query' walkthrough to build the CTE and window function logic, then a 'demo' to show the running total accumulation, and a 'flow' to explain how the final filtering picks the winner.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Running total ka ye trap interview mein phasa dega 🪤",
+   "say": "Running total ka ye trap interview mein phasa dega 🪤",
+   "cues": [
+    {
+     "word": "trap",
+     "do": "kinetic",
+     "target": "INTERVIEW TRAP"
+    },
+    {
+     "word": "phasa",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Queue** Scene",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "name",
+     "weight",
+     "turn"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "250",
+      "1"
+     ],
+     [
+      "Priya",
+      "400",
+      "2"
+     ],
+     [
+      "Amit",
+      "350",
+      "3"
+     ],
+     [
+      "Sanya",
+      "200",
+      "4"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Amit",
+     "Sanya"
+    ]
+   },
+   "cap": "Rahul, Priya, Amit aur Sanya line mein hain. 1000kg limit mein aakhri banda kaun? Main samjhati hoon, scene ekdum chill hai!",
+   "say": "Rahul, Priya, Amit aur Sanya line mein hain. 1000kg limit mein aakhri banda kaun? Main samjhati hoon, scene ekdum chill hai!",
+   "cues": [
+    {
+     "word": "Rahul,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**Query** Breakdown",
+   "visual": {
+    "type": "query",
+    "file": "last_person.sql",
+    "lines": [
+     {
+      "code": "WITH CTE AS (",
+      "at": "Pehle,",
+      "explain": "Temp result set setup karo"
+     },
+     {
+      "code": "  SELECT name, SUM(weight) OVER",
+      "at": "Phir,",
+      "explain": "Cumulative total calculate karo"
+     },
+     {
+      "code": "  (ORDER BY turn) AS total FROM Queue )",
+      "at": "Uske",
+      "explain": "Turn wise vajan joddte jao"
+     },
+     {
+      "code": "SELECT name FROM CTE",
+      "at": "Phir,",
+      "explain": "CTE se data fetch karo"
+     },
+     {
+      "code": "WHERE total <= 1000",
+      "at": "Uske",
+      "explain": "Weight limit check apply karo"
+     },
+     {
+      "code": "ORDER BY total DESC LIMIT 1;",
+      "at": "Aakhir",
+      "explain": "Aakhri valid person pick karo"
+     }
+    ],
+    "output": "name: Amit"
+   },
+   "cap": "Pehle, temp result set setup karo. Phir, cumulative total calculate karo. Uske baad, turn wise vajan joddte jao. Phir, CTE se data fetch karo. Uske baad, weight limit check apply karo. Aakhir mein, aakhri valid person pick karo.",
+   "say": "Pehle, temp result set setup karo. Phir, cumulative total calculate karo. Uske baad, turn wise vajan joddte jao. Phir, CTE se data fetch karo. Uske baad, weight limit check apply karo. Aakhir mein, aakhri valid person pick karo.",
+   "cues": [
+    {
+     "word": "Uske",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein,",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Running** Total",
+   "visual": {
+    "type": "demo",
+    "name": "Queue",
+    "columns": [
+     "name",
+     "weight",
+     "total"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "250",
+      "?"
+     ],
+     [
+      "Priya",
+      "400",
+      "?"
+     ],
+     [
+      "Amit",
+      "350",
+      "?"
+     ],
+     [
+      "Sanya",
+      "200",
+      "?"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "250",
+      "at": "Rahul"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "650",
+      "at": "Priya"
+     },
+     {
+      "op": "update",
+      "row_index": 2,
+      "col": 2,
+      "value": "1000",
+      "at": "1000kg!"
+     },
+     {
+      "op": "update",
+      "row_index": 3,
+      "col": 2,
+      "value": "1200",
+      "at": "1200,"
+     }
+    ]
+   },
+   "cap": "Rahul tak 250, Priya tak 650, Amit tak poore 1000kg! Sanya aate hi 1200, toh wo literally out hai, full on fail.",
+   "say": "Rahul tak 250, Priya tak 650, Amit tak poore 1000kg! Sanya aate hi 1200, toh wo literally out hai, full on fail.",
+   "cues": [
+    {
+     "word": "1000kg!",
+     "do": "flash"
+    },
+    {
+     "word": "fail.",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "poore",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Filter**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "at": "limit",
+      "text": "Filter <= 1000"
+     },
+     {
+      "at": "winner",
+      "text": "Sort Total DESC"
+     },
+     {
+      "at": "Amit",
+      "text": "LIMIT 1"
+     }
+    ]
+   },
+   "cap": "WHERE ne limit lagayi, aur LIMIT 1 ne Amit ko winner banaya. Logic ekdum simple hai, no cap!",
+   "say": "WHERE ne limit lagayi, aur LIMIT 1 ne Amit ko winner banaya. Logic ekdum simple hai, no cap!",
+   "cues": [
+    {
+     "word": "winner",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap!",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "LIMIT",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "illegal",
+     "points": [
+      {
+       "text": "WHERE SUM(w) <= 1000",
+       "at": "SUM"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "Always",
+     "points": [
+      {
+       "text": "Window SUM() in CTE",
+       "at": "Always"
+      }
+     ]
+    }
+   },
+   "cap": "WHERE mein SUM likhna illegal hai. Always window functions use karo, bro.",
+   "say": "WHERE mein SUM likhna illegal hai. Always window functions use karo, bro.",
+   "cues": [
+    {
+     "word": "illegal",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bro.",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "likhna",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "at": "hero",
+      "text": "Running Total is hero"
+     },
+     {
+      "at": "sorted",
+      "text": "LIMIT 1 for winner"
+     }
+    ]
+   },
+   "cap": "Running total hero hai. Window function aur LIMIT 1 se logic sorted hai.",
+   "say": "Running total hero hai. Window function aur LIMIT 1 se logic sorted hai.",
+   "cues": [
+    {
+     "word": "hero",
+     "do": "flash"
+    },
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "SOLVED ✅"
+    },
+    {
+     "word": "function",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Running total ka ye trap interview mein phasa dega 🪤\n\n✅ Running total is logic ka hero hai\n✅ Window Function se turn-wise weight jodo\n✅ WHERE se limit filter karo\n✅ ORDER BY DESC + LIMIT 1 se winner milega\n\n💬 Comment karo: Kya hum ise GROUP BY se kar sakte hain?\n\nSQL Series · Part 171\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #database #analytics #dataengineering #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   2.89
+  ],
+  [
+   2.89,
+   10.16
+  ],
+  [
+   10.16,
+   22.79
+  ],
+  [
+   22.79,
+   30.91
+  ],
+  [
+   30.91,
+   35.98
+  ],
+  [
+   35.98,
+   40.83
+  ],
+  [
+   40.83,
+   44.82
+  ]
+ ],
+ "voice": "gemini"
+}

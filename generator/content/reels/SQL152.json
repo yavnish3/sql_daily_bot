@@ -1,0 +1,421 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "This format directly addresses the common interview question. I will use a 'query' walkthrough to build the CTE and window function, then a 'demo' to show how DENSE_RANK handles the tie between Sana and Aman in IT.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Har department ka second ameer banda dhoondo, ties ke saath!",
+   "say": "Interviewer ne poocha: Har department ka second ameer banda dhoondo, ties ke saath!",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "kinetic",
+     "target": "INTERVIEW 💼"
+    },
+    {
+     "word": "ameer",
+     "do": "emoji",
+     "target": "💰"
+    },
+    {
+     "word": "ties",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Sample **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME",
+     "DEPT",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "IT",
+      "90000"
+     ],
+     [
+      "Sana",
+      "IT",
+      "85000"
+     ],
+     [
+      "Aman",
+      "IT",
+      "85000"
+     ],
+     [
+      "Amit",
+      "HR",
+      "60000"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Sana",
+     "Aman",
+     "Amit"
+    ]
+   },
+   "cap": "Table dikhati hoon bro. Rahul, Sana, Aman IT mein hain, Amit HR mein. IT mein Sana aur Aman dono 85k kama rahe hain, toh dono runner-up hone chahiye, literally!",
+   "say": "Table dikhati hoon bro. Rahul, Sana, Aman IT mein hain, Amit HR mein. IT mein Sana aur Aman dono 85k kama rahe hain, toh dono runner-up hone chahiye, literally!",
+   "cues": [
+    {
+     "word": "Table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Sana",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "REAL SCENE"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Breakdown**",
+   "visual": {
+    "type": "query",
+    "file": "runner_up.sql",
+    "lines": [
+     {
+      "code": "WITH Ranked AS (",
+      "at": "Pehle,",
+      "explain": "Result filter karne ke liye use karo"
+     },
+     {
+      "code": "SELECT *, DENSE_RANK() OVER(",
+      "at": "Phir,",
+      "explain": "Ties handle karne ke liye function"
+     },
+     {
+      "code": "PARTITION BY dept",
+      "at": "Uske",
+      "explain": "Dept wise alag bundles banaye"
+     },
+     {
+      "code": "ORDER BY salary DESC",
+      "at": "Phir,",
+      "explain": "Badi salary ko rank one do"
+     },
+     {
+      "code": ") as rnk FROM employees)",
+      "at": "Uske",
+      "explain": "Employees table se data liya"
+     },
+     {
+      "code": "SELECT * FROM Ranked WHERE rnk=2;",
+      "at": "Aakhir",
+      "explain": "Sirf runner up rows rakho"
+     }
+    ]
+   },
+   "cap": "Pehle, result filter karne ke liye use karo. Phir, ties handle karne ke liye function. Uske baad, dept wise alag bundles banaye. Phir, badi salary ko rank one do. Uske baad, employees table se data liya. Aakhir mein, sirf runner up rows rakho.",
+   "say": "Pehle, result filter karne ke liye use karo. Phir, ties handle karne ke liye function. Uske baad, dept wise alag bundles banaye. Phir, badi salary ko rank one do. Uske baad, employees table se data liya. Aakhir mein, sirf runner up rows rakho.",
+   "cues": [
+    {
+     "word": "bundles",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "liye",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "salary",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "employees",
+    "columns": [
+     "NAME",
+     "DEPT",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "IT",
+      "90000"
+     ],
+     [
+      "Sana",
+      "IT",
+      "85000"
+     ],
+     [
+      "Aman",
+      "IT",
+      "85000"
+     ],
+     [
+      "Amit",
+      "HR",
+      "60000"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rnk",
+      "values": [
+       1,
+       2,
+       2,
+       1
+      ],
+      "sql": "DENSE_RANK()",
+      "at": "hai.",
+      "note": "IT mein tie, HR akela"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "mein"
+     }
+    ]
+   },
+   "cap": "Dry run dekho. IT mein Rahul rank one hai. Sana aur Aman dono rank two hain. HR mein Amit akela rank one hai. DENSE_RANK gaps nahi chhodta, no cap!",
+   "say": "Dry run dekho. IT mein Rahul rank one hai. Sana aur Aman dono rank two hain. HR mein Amit akela rank one hai. DENSE_RANK gaps nahi chhodta, no cap!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Sana",
+     "do": "flash"
+    },
+    {
+     "word": "Amit",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "Ranked",
+    "columns": [
+     "NAME",
+     "DEPT",
+     "SALARY",
+     "RNK"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "IT",
+      "90000",
+      "1"
+     ],
+     [
+      "Sana",
+      "IT",
+      "85000",
+      "2"
+     ],
+     [
+      "Aman",
+      "IT",
+      "85000",
+      "2"
+     ],
+     [
+      "Amit",
+      "HR",
+      "60000",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       1,
+       2
+      ],
+      "sql": "WHERE rnk = 2",
+      "at": "two",
+      "note": "Sana aur Aman selected"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "HR"
+     }
+    ]
+   },
+   "cap": "Query ko CTE mein dalo aur WHERE rnk equals two lagao. Output mein IT se Sana aur Aman dikhenge. HR gayab kyunki wahan koi second banda nahi hai, full on logic!",
+   "say": "Query ko CTE mein dalo aur WHERE rnk equals two lagao. Output mein IT se Sana aur Aman dikhenge. HR gayab kyunki wahan koi second banda nahi hai, full on logic!",
+   "cues": [
+    {
+     "word": "CTE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "HR",
+     "do": "emoji",
+     "target": "💨"
+    },
+    {
+     "word": "logic",
+     "do": "kinetic",
+     "target": "2ND HIGHEST ✅"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "ROW_NUMBER",
+     "at": "unique",
+     "points": [
+      {
+       "text": "1, 2, 3 (No ties)",
+       "at": "unique"
+      }
+     ]
+    },
+    "right": {
+     "label": "DENSE_RANK",
+     "at": "gaps",
+     "points": [
+      {
+       "text": "1, 1, 2 (Correct)",
+       "at": "gaps"
+      }
+     ]
+    }
+   },
+   "cap": "ROW_NUMBER unique rank deta hai, par ties ke liye DENSE_RANK use karo kyunki woh gaps nahi chhodta (1,1,2).",
+   "say": "ROW_NUMBER unique rank deta hai, par ties ke liye DENSE_RANK use karo kyunki woh gaps nahi chhodta (1,1,2).",
+   "cues": [
+    {
+     "word": "ROW_NUMBER",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "DENSE_RANK",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "deta",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Pro **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DENSE_RANK for ties",
+      "at": "ties"
+     },
+     {
+      "text": "PARTITION BY for groups",
+      "at": "groups"
+     },
+     {
+      "text": "CTE for Rank Filter",
+      "at": "easy"
+     }
+    ]
+   },
+   "cap": "DENSE_RANK ties ke liye, PARTITION BY groups ke liye. Second highest nikalna ekdum easy hai, sach mein!",
+   "say": "DENSE_RANK ties ke liye, PARTITION BY groups ke liye. Second highest nikalna ekdum easy hai, sach mein!",
+   "cues": [
+    {
+     "word": "ties",
+     "do": "emoji",
+     "target": "🤝"
+    },
+    {
+     "word": "groups",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "easy",
+     "do": "kinetic",
+     "target": "SOLVED! 🚀"
+    }
+   ]
+  }
+ ],
+ "caption": "Har dept ka 2nd ameer banda dhoondo! 💰\n\nInterview mein ye query bohot puchte hain. Ties handle karne ke liye DENSE_RANK() use karna seekho bro!\n\n✅ DENSE_RANK() ties handle karta hai\n✅ PARTITION BY groups banata hai\n✅ WHERE filter ke liye CTE use karo\n\nSQL Series · Part 152\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #datascience #coding #programming #interviewtips #techhindi #sqlqueries #backend #developer #internship #placement #the30secdev #mysql #postgresql #windowfunctions #analytics",
+ "beat_times": [
+  [
+   0.0,
+   3.15
+  ],
+  [
+   3.15,
+   12.05
+  ],
+  [
+   12.05,
+   24.1
+  ],
+  [
+   24.1,
+   32.25
+  ],
+  [
+   32.25,
+   40.71
+  ],
+  [
+   40.71,
+   46.15
+  ],
+  [
+   46.15,
+   51.1
+  ]
+ ],
+ "voice": "gemini"
+}

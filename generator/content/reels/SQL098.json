@@ -1,0 +1,407 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "Using the 'Interviewer Asks' format to present the 'Top Earner' query as a real-world coding challenge. Visuals walk from data table to the CTE calculation, then the final filter, making the logic intuitive for the viewer.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Dept ka Star Performer dhoondhna hai, query likho?",
+   "say": "Interviewer ne poocha: Dept ka Star Performer dhoondhna hai, query likho?",
+   "cues": [
+    {
+     "word": "Dept",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "Performer",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Data **Samjho**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "NAME",
+     "DEPT",
+     "SALARY"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "IT",
+      "90"
+     ],
+     [
+      "Neha",
+      "IT",
+      "70"
+     ],
+     [
+      "Raj",
+      "HR",
+      "60"
+     ],
+     [
+      "Pooja",
+      "HR",
+      "80"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Neha",
+     "Raj",
+     "Pooja"
+    ],
+    "highlight": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "cap": "Dekho bro, scene kya hai: Amit aur Neha IT mein hain, Raj aur Pooja HR mein. Humein wahi log chahiye jin-ka Salary apne Dept ke Average se zyada hai, no cap!",
+   "say": "Dekho bro, scene kya hai: Amit aur Neha IT mein hain, Raj aur Pooja HR mein. Humein wahi log chahiye jin-ka Salary apne Dept ke Average se zyada hai, no cap!",
+   "cues": [
+    {
+     "word": "scene",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Average",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hain,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "star_perf.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (",
+      "at": "Pehle,",
+      "explain": "Temp table banane ke liye WITH use karo"
+     },
+     {
+      "code": "SELECT *, AVG(salary) OVER",
+      "at": "Phir,",
+      "explain": "Har row ke liye avg calculate karo"
+     },
+     {
+      "code": "(PARTITION BY dept) AS avg_s",
+      "at": "Uske",
+      "explain": "Dept wise grouping ke liye partition lagao"
+     },
+     {
+      "code": "FROM employees) SELECT *",
+      "at": "Phir,",
+      "explain": "Ab final result select karo"
+     },
+     {
+      "code": "FROM cte WHERE salary > avg_s;",
+      "at": "Aakhir",
+      "explain": "Bas avg se zyada wale filter karo"
+     }
+    ],
+    "output": "Amit | 90, Pooja | 80",
+    "output_at": "filter"
+   },
+   "cap": "Pehle, temp table banane ke liye WITH use karo. Phir, har row ke liye avg calculate karo. Uske baad, dept wise grouping ke liye partition lagao. Phir, ab final result select karo. Aakhir mein, bas avg se zyada wale filter karo.",
+   "say": "Pehle, temp table banane ke liye WITH use karo. Phir, har row ke liye avg calculate karo. Uske baad, dept wise grouping ke liye partition lagao. Phir, ab final result select karo. Aakhir mein, bas avg se zyada wale filter karo.",
+   "cues": [
+    {
+     "word": "PARTITION",
+     "do": "flash",
+     "target": 0
+    },
+    {
+     "word": "calculate",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "lagao.",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "NAME",
+     "DEPT",
+     "SALARY",
+     "AVG_S"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "IT",
+      "90",
+      80
+     ],
+     [
+      "Neha",
+      "IT",
+      "70",
+      80
+     ],
+     [
+      "Raj",
+      "HR",
+      "60",
+      70
+     ],
+     [
+      "Pooja",
+      "HR",
+      "80",
+      70
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "avg_s",
+      "values": [
+       80,
+       80,
+       70,
+       70
+      ],
+      "sql": "OVER(PARTITION BY dept)",
+      "at": "average"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       3
+      ],
+      "sql": "WHERE salary > avg_s",
+      "at": "final"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "Pooja"
+     }
+    ]
+   },
+   "cap": "Demo dekho: Window function har row mein avg average add kar deta hai. Ab jab filter final apply hua, sirf Amit aur Pooja bache, ekdum correct results!",
+   "say": "Demo dekho: Window function har row mein avg average add kar deta hai. Ab jab filter final apply hua, sirf Amit aur Pooja bache, ekdum correct results!",
+   "cues": [
+    {
+     "word": "add",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bache",
+     "do": "emoji",
+     "target": 0
+    },
+    {
+     "word": "average",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Window **Logic**",
+   "visual": {
+    "type": "bars",
+    "unit": "k",
+    "bars": [
+     {
+      "label": "Amit",
+      "value": 90,
+      "at": "salary"
+     },
+     {
+      "label": "Neha",
+      "value": 70,
+      "at": "salary"
+     },
+     {
+      "label": "Raj",
+      "value": 60,
+      "at": "salary"
+     },
+     {
+      "label": "Pooja",
+      "value": 80,
+      "at": "salary"
+     }
+    ]
+   },
+   "cap": "Window functions rows ko compress nahi karte, isliye har salary row ka comparison smooth rehta hai. Subquery mein rows gayab ho jati hain, window is full on pro!",
+   "say": "Window functions rows ko compress nahi karte, isliye har salary row ka comparison smooth rehta hai. Subquery mein rows gayab ho jati hain, window is full on pro!",
+   "cues": [
+    {
+     "word": "smooth",
+     "do": "shake",
+     "target": 0
+    },
+    {
+     "word": "pro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karte,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "galat",
+     "points": [
+      {
+       "text": "WHERE salary > AVG()",
+       "at": "galat"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "Sahi",
+     "points": [
+      {
+       "text": "Window function",
+       "at": "Sahi"
+      }
+     ]
+    }
+   },
+   "cap": "Galat galti: WHERE clause mein direct AVG mat lagao. WHERE aggregate functions nahi jhel sakta, Window function use karo bhai!",
+   "say": "Galat galti: WHERE clause mein direct AVG mat lagao. WHERE aggregate functions nahi jhel sakta, Window function use karo bhai!",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 0
+    },
+    {
+     "word": "direct",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "nahi",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Key **Takeaways**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "PARTITION BY dept avg",
+      "at": "PARTITION"
+     },
+     {
+      "text": "CTE mein store",
+      "at": "CTE"
+     },
+     {
+      "text": "WHERE se filter",
+      "at": "WHERE"
+     },
+     {
+      "text": "Window is best",
+      "at": "best"
+     }
+    ]
+   },
+   "cap": "PARTITION BY se dept avg nikala, CTE mein data store kiya, aur WHERE se filter kiya. Window functions sach mein best hain!",
+   "say": "PARTITION BY se dept avg nikala, CTE mein data store kiya, aur WHERE se filter kiya. Window functions sach mein best hain!",
+   "cues": [
+    {
+     "word": "best",
+     "do": "flash",
+     "target": 3
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kiya.",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Dept ka Star Performer dhoondhna hai? Window functions se easy aur kuch nahi! 🌟\n\n✅ PARTITION BY dept wise avg nikala\n✅ CTE mein results store kiye\n✅ WHERE se sahi data filter kiya\n✅ Window functions are best\n\nSQL Series · Part 98\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #coding #datascience #interviewtips #sqlqueries #learnsql #techtips #windowfunctions #database #backend #devlife #codingtips #sqltips #programming #techreels #engineering #dataanalysis #sqlserver #postgresql #mysql #cte #interviewpreparation #developer #softareengineering #100daysofcode #codinglife #techcareer #data #analytics #techcommunity",
+ "beat_times": [
+  [
+   0.0,
+   2.86
+  ],
+  [
+   2.86,
+   12.2
+  ],
+  [
+   12.2,
+   23.77
+  ],
+  [
+   23.77,
+   32.05
+  ],
+  [
+   32.05,
+   40.2
+  ],
+  [
+   40.2,
+   47.41
+  ],
+  [
+   47.41,
+   53.31
+  ]
+ ],
+ "voice": "gemini"
+}

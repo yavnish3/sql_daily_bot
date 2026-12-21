@@ -1,0 +1,365 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I used the INTERVIEWER ASKS format because 'Bought All Products' (Relational Division) is a high-frequency FAANG question. Visuals transition from a clear sample table to a clause-by-clause query walkthrough and a live filtering demo to ensure the logic clicks.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: Woh customer dhoondo jisne catalog ka har ek product kharida hai?",
+   "say": "Interviewer ne poocha: Woh customer dhoondo jisne catalog ka har ek product kharida hai?",
+   "cues": [
+    {
+     "word": "Interviewer",
+     "do": "flash"
+    },
+    {
+     "word": "har",
+     "do": "kinetic",
+     "target": "ALL PRODUCTS 🛍️"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Shop ka **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "Name",
+     "PID",
+     "Item"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "101",
+      "Chai"
+     ],
+     [
+      "Rahul",
+      "102",
+      "Rusk"
+     ],
+     [
+      "Priya",
+      "101",
+      "Chai"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Rusk",
+     "Priya"
+    ]
+   },
+   "cap": "Rahul aur Priya ki shop dekho, scene kya hai samjhati hoon. Catalog mein Chai aur Rusk hai. Rahul ne dono liye, Priya ne sirf Chai. Isse dhoondne ko literally Relational Division kehte hain.",
+   "say": "Rahul aur Priya ki shop dekho, scene kya hai samjhati hoon. Catalog mein Chai aur Rusk hai. Rahul ne dono liye, Priya ne sirf Chai. Isse dhoondne ko literally Relational Division kehte hain.",
+   "cues": [
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "DIVISION ➗"
+    },
+    {
+     "word": "Catalog",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Full **Query**",
+   "visual": {
+    "type": "query",
+    "file": "all_bought.sql",
+    "lines": [
+     {
+      "code": "SELECT customer_id",
+      "at": "Pehle,",
+      "explain": "Pehle customer IDs select karo"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Phir,",
+      "explain": "Orders table se data uthao"
+     },
+     {
+      "code": "GROUP BY customer_id",
+      "at": "Uske",
+      "explain": "Har user ka bundle banao"
+     },
+     {
+      "code": "HAVING COUNT(DISTINCT pid) =",
+      "at": "Phir,",
+      "explain": "Unique items count check karo"
+     },
+     {
+      "code": "(SELECT COUNT(*) FROM products);",
+      "at": "Aakhir",
+      "explain": "Catalog ke total items se match"
+     }
+    ],
+    "output": "customer_id: Rahul",
+    "output_at": "sorted"
+   },
+   "cap": "Pehle, customer IDs select karo. Phir, orders table se data uthao. Uske baad, har user ka bundle banao. Phir, unique items count check karo. Aakhir mein, catalog ke total items se match.",
+   "say": "Pehle, customer IDs select karo. Phir, orders table se data uthao. Uske baad, har user ka bundle banao. Phir, unique items count check karo. Aakhir mein, catalog ke total items se match.",
+   "cues": [
+    {
+     "word": "bundle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unique",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Breakdown**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "GROUP BY User",
+      "at": "Code"
+     },
+     {
+      "text": "Unique Count",
+      "at": "DISTINCT"
+     },
+     {
+      "text": "Catalog Total",
+      "at": "subquery"
+     },
+     {
+      "text": "Match = Winner",
+      "at": "equate"
+     }
+    ]
+   },
+   "cap": "HAVING mein COUNT(DISTINCT product_id) likho aur equate karo subquery SELECT COUNT star FROM products se. Subquery total catalog count degi, 2 items. DISTINCT lagana zaroori hai, ye baat lowkey dimaag mein fit kar lo.",
+   "say": "HAVING mein COUNT(DISTINCT product_id) likho aur equate karo subquery SELECT COUNT star FROM products se. Subquery total catalog count degi, 2 items. DISTINCT lagana zaroori hai, ye baat lowkey dimaag mein fit kar lo.",
+   "cues": [
+    {
+     "word": "DISTINCT",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "subquery",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "Name",
+     "Unique",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "2",
+      "2"
+     ],
+     [
+      "Priya",
+      "1",
+      "2"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Rahul",
+      "note": "2=2 Match!"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "at": "reject",
+      "sql": "HAVING 2 = 2",
+      "note": "Priya filtered out"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "mein"
+     }
+    ]
+   },
+   "cap": "Live demo dekho. Rahul ka count 2 hai aur catalog bhi 2, toh Rahul select ho gaya. Priya ka count 1 hai, isliye woh reject ho gayi. Final result Rahul hai, sach mein pro logic!",
+   "say": "Live demo dekho. Rahul ka count 2 hai aur catalog bhi 2, toh Rahul select ho gaya. Priya ka count 1 hai, isliye woh reject ho gayi. Final result Rahul hai, sach mein pro logic!",
+   "cues": [
+    {
+     "word": "demo",
+     "do": "flash"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "reject",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong ❌",
+     "at": "bro",
+     "points": [
+      {
+       "text": "COUNT(*)",
+       "at": "bro"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right ✅",
+     "at": "DISTINCT",
+     "points": [
+      {
+       "text": "COUNT(DISTINCT)",
+       "at": "DISTINCT"
+      }
+     ]
+    }
+   },
+   "cap": "Galti se COUNT star mat likhna bro! Bina DISTINCT ke duplicate items count ko kharab kar denge, sach mein.",
+   "say": "Galti se COUNT star mat likhna bro! Bina DISTINCT ke duplicate items count ko kharab kar denge, sach mein.",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "kinetic",
+     "target": "USE DISTINCT"
+    },
+    {
+     "word": "likhna",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Relational Division logic",
+      "at": "Relational"
+     },
+     {
+      "text": "GROUP BY for bundling",
+      "at": "bundle"
+     },
+     {
+      "text": "HAVING for count match",
+      "at": "match"
+     }
+    ]
+   },
+   "cap": "Relational Division matlab full catalog match. GROUP BY bundle karo aur COUNT check karo. Scene sorted!",
+   "say": "Relational Division matlab full catalog match. GROUP BY bundle karo aur COUNT check karo. Scene sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "catalog",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karo",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Interviewer ne poocha: Sab kuch kharida? 🛍️\n\nIs query ko Relational Division kehte hain, aur ye FAANG interviews mein logic test karne ke liye aati hai. \n\n✅ GROUP BY se users ko bundle karo\n✅ Subquery se total products gino\n✅ HAVING COUNT(DISTINCT) se match karo\n\nSQL Series · Part 157\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #relationaldivision #dataengineering #sqlqueries #interviewquestions #backend #codingtips #zepto #mysql #postgresql #sqltricks #programming #hinglish #sqlforbeginners #techinterview #faang #dbms #developerlife #datanalyics #queries #logic #codingbootcamp #learntocode #engineering #softwareengineer #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.53
+  ],
+  [
+   3.53,
+   13.51
+  ],
+  [
+   13.51,
+   23.34
+  ],
+  [
+   23.34,
+   33.93
+  ],
+  [
+   33.93,
+   43.17
+  ],
+  [
+   43.17,
+   48.3
+  ],
+  [
+   48.3,
+   53.2
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -1,0 +1,177 @@
+{
+ "id": "SQL169",
+ "part": 169,
+ "module": "Interview Prep",
+ "topic": "Students & Exams",
+ "next": "What is a Cursor",
+ "hook": "Har student + Har subject = [[CROSS JOIN]]",
+ "cover_sticker": "📝",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Har exam]] ka count?",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Har student ne kaunsa exam kitni baar diya?",
+    "Jo exam nahi diya, wahan **0** aana chahiye.",
+    "Socho: Pehle har student ko har subject se match karo.",
+    "Phir unke exams count karo 📊"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Hamara [[Input]] data",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "name",
+    "sub",
+    "sid"
+   ],
+   "rows": [
+    [
+     "1",
+     "Alice",
+     "Math",
+     "1"
+    ],
+    [
+     "2",
+     "Bob",
+     "Phy",
+     "1"
+    ],
+    [
+     "S1: Alice",
+     "S2: Bob",
+     "B1: Math",
+     "B2: Phy"
+    ]
+   ],
+   "note": "Students: Alice, Bob. Subjects: Math, Phy. Exams: Alice ne Math diya.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Master]] Query",
+   "sticker": "💻",
+   "file": "exam_count.sql",
+   "code": "SELECT s.id, s.name, sb.name,\nCOUNT(e.sid) AS attended\nFROM Students s\nCROSS JOIN Subjects sb\nLEFT JOIN Exams e\nON s.id = e.sid AND sb.name = e.sub\nGROUP BY 1, 2, 3\nORDER BY 1, 3;",
+   "note": "CROSS JOIN se har student-subject combo mil jayega 🤝",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**CROSS JOIN**: Alice ko Math aur Phy dono se joda.",
+    "**LEFT JOIN**: Exams table se real exams match kiye.",
+    "**COUNT(e.sid)**: Alice-Phy ka match nahi mila (NULL), toh count 0.",
+    "**GROUP BY**: Har combo ka total nikalne ke liye."
+   ],
+   "note": "COUNT(*) mat use karna, warna NULL ko bhi 1 gin lega ⚠️",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Joining ka [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "NAME",
+    "SUB",
+    "EXAM_SID"
+   ],
+   "rows": [
+    [
+     "Alice",
+     "Math",
+     "1"
+    ],
+    [
+     "Alice",
+     "Phy",
+     "NULL"
+    ],
+    [
+     "Bob",
+     "Math",
+     "NULL"
+    ],
+    [
+     "Bob",
+     "Phy",
+     "NULL"
+    ]
+   ],
+   "note": "Alice-Phy aur Bob ke rows mein **NULL** aaya kyunki records nahi the.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "ID",
+    "NAME",
+    "SUB",
+    "ATTENDED"
+   ],
+   "rows": [
+    [
+     "1",
+     "Alice",
+     "Math",
+     "1"
+    ],
+    [
+     "1",
+     "Alice",
+     "Phy",
+     "0"
+    ],
+    [
+     "2",
+     "Bob",
+     "Math",
+     "0"
+    ],
+    [
+     "2",
+     "Bob",
+     "Phy",
+     "0"
+    ]
+   ],
+   "highlight": [
+    1,
+    2,
+    3
+   ],
+   "followup": {
+    "q": "Agar 0 wale log nahi chahiye toh?",
+    "a": "**INNER JOIN** use karo ya HAVING count > 0 lagao, missing combos gayab ho jayenge."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM Students JOIN Exams -- bina CROSS JOIN ke",
+   "right": "Students CROSS JOIN Subjects LEFT JOIN Exams",
+   "why": "Bina CROSS JOIN ke woh subjects kabhi nahi dikhenge jo kisi ne nahi diye 🚫"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Har combo ke liye **CROSS JOIN** best hai.",
+    "Missing data match karne ke liye **LEFT JOIN**.",
+    "**COUNT(column)** NULL ko skip karke 0 deta hai.",
+    "Reporting queries mein ye pattern super hit hai 🎯"
+   ]
+  }
+ ],
+ "caption": "Har student + Har subject = CROSS JOIN 🤝\n\nIs post mein:\n✅ Har student ke exams count karna\n✅ CROSS JOIN kyun zaroori hai\n✅ 0 count handle karne ka logic\n✅ Dry run with real values\n\n💬 Comment karo: Is query mein COUNT(*) use karte toh Alice-Phy ka result kya aata?\n\nSQL Series · Part 169\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #crossjoin #leftjoin #sqlinhindi #learnsql #dataanalyst #coding #dbms #sqlqueries",
+ "interview": true,
+ "qtype": "query"
+}

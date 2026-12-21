@@ -1,0 +1,121 @@
+{
+ "id": "SQL135",
+ "part": 135,
+ "module": "Database Design",
+ "topic": "Composite Index",
+ "revisit_of": null,
+ "next": "Busy Store Days",
+ "hook": "Multiple columns? Ek [[Composite]] index kaafi hai!",
+ "cover_sticker": "🗂️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Composite [[Index]] kya hai?",
+   "sticker": "📚",
+   "points": [
+    "Ek index mein **2 ya zyada** columns",
+    "Search speed **double** ho jaati hai",
+    "Columns ka **order** bahut important hai"
+   ],
+   "note": "Jaise Phone Directory: Pehle **Surname**, phir **First Name** 📖",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Banaein [[kaise]]?",
+   "sticker": "🛠️",
+   "file": "composite.sql",
+   "code": "CREATE INDEX idx_user_city_age\nON users (city, age);\n\n-- Query use case:\nSELECT * FROM users\nWHERE city = 'Delhi'\nAND age = 25;",
+   "note": "Ye index dono filters ko **ek saath** handle karega ⚡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "[[Prefix]] Rule ka chakkar",
+   "sticker": "⬅️",
+   "points": [
+    "Index (A, B) tabhi chalega jab **A** filter mein ho",
+    "Sirf **B** par query ki toh index **skip** hoga",
+    "A + B filter = **Perfect** combination"
+   ],
+   "note": "Phone book mein bina Surname ke 'Rahul' dhoondna mushkil hai",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Single vs [[Composite]]",
+   "left": {
+    "label": "Single Index ☝️",
+    "points": [
+     "1 column filter fast",
+     "Multiple index merge slow",
+     "Disk space kam leta"
+    ]
+   },
+   "right": {
+    "label": "Composite ✌️",
+    "points": [
+     "Multi-col filters fast",
+     "Order par depend karta",
+     "Data size bada hota"
+    ]
+   },
+   "note": "Interview Tip: Hamesha **Most Selective** column pehle rakho",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "Query [[Optimization]]",
+   "sticker": "⚡",
+   "file": "explain_index.sql",
+   "code": "EXPLAIN SELECT * FROM orders\nWHERE status = 'Paid'\nAND user_id = 101;\n\n-- Index order:\n-- (status, user_id)",
+   "note": "EXPLAIN plan mein **Using index** dikhega agar combo sahi hai 🎯",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Index [[Performance]]",
+   "sticker": "📊",
+   "columns": [
+    "Query Filter",
+    "Index(A,B)",
+    "Speed"
+   ],
+   "rows": [
+    [
+     "WHERE A=1",
+     "✅ Chalta hai",
+     "Fast ⚡"
+    ],
+    [
+     "WHERE A&B",
+     "✅ Chalta hai",
+     "Fastest 🚀"
+    ],
+    [
+     "WHERE B=2",
+     "❌ Nahi chalta",
+     "Slow 🐌"
+    ]
+   ],
+   "note": "Leading column (A) missing toh index **bekaar** 🚫",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Index (A, B) hai toh column **B** ke filters hamesha fast honge",
+   "right": "Nahi bhai, **A (leading column)** filter mein hona zaroori hai",
+   "why": "B-Tree mein data pehle **A** se sort hota hai, phir **B** se 🧱"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Composite = **multiple** columns",
+    "**Order** of columns is king 👑",
+    "Follows **Left-to-Right** prefix rule",
+    "WHERE aur ORDER BY dono mein useful"
+   ]
+  }
+ ],
+ "caption": "Multiple columns? Ek Composite index kaafi hai! 🗂️\n\nIs post mein:\n✅ Composite Index kya hai\n✅ CREATE INDEX syntax\n✅ Prefix Rule ka logic\n✅ Single vs Composite Index comparison\n\nSQL Series · Part 135\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #compositeindex #sqlindex #sqlperformance #database #dbms #backend #dataengineering #sqltips #codinglife #learnsql #sqlinhindi #dataanalyst #dbatasks #performanceoptimization #sqlserver #postgresql #mysql #programming #softwareengineer #techhindi #sqlqueries #interviewprep #sqlinterview #indexing #btech #codingbootcamp #developer #computerscience #the30secdev"
+}

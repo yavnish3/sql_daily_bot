@@ -1,0 +1,382 @@
+{
+ "format": "BEFORE AFTER",
+ "plan": "I will use the BEFORE / AFTER format to contrast the total row count with the filtered non-NULL count, using a 'demo' visual to show exactly how NULL rows are skipped in real-time.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query pehle saari rows ginti thi, ab logic ekdum clear hai!",
+   "say": "Meri query pehle saari rows ginti thi, ab logic ekdum clear hai!",
+   "cues": [
+    {
+     "word": "pehle",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "ginti",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Data ka **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "phone"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit",
+      "9876"
+     ],
+     [
+      "2",
+      "Priya",
+      "NULL"
+     ],
+     [
+      "3",
+      "Rahul",
+      "5432"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Priya",
+     "Rahul"
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "cap": "Amit, Priya aur Rahul ka data hai. Amit aur Rahul ke phone numbers hain, par Priya ka phone literally NULL hai. Total vs valid phones ginn-ne ka scene samjhati hoon.",
+   "say": "Amit, Priya aur Rahul ka data hai. Amit aur Rahul ke phone numbers hain, par Priya ka phone literally NULL hai. Total vs valid phones ginn-ne ka scene samjhati hoon.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene",
+     "do": "flash",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "counts.sql",
+    "lines": [
+     {
+      "code": "SELECT",
+      "at": "SELECT",
+      "explain": "Results output mein show karne ke liye"
+     },
+     {
+      "code": "  COUNT(*) AS total,",
+      "at": "total",
+      "explain": "Saari rows ginn-ne ke liye bro"
+     },
+     {
+      "code": "  COUNT(phone) AS valid",
+      "at": "valid",
+      "explain": "Sirf non-NULL phone ginn-ne ke liye"
+     },
+     {
+      "code": "FROM customers;",
+      "at": "customers",
+      "explain": "Source table define karne ke liye"
+     }
+    ],
+    "output": "total: 3 | valid: 2",
+    "output_at": "logic"
+   },
+   "cap": "Query dekho: SELECT likho, phir COUNT(*) total ke liye aur COUNT(phone) valid numbers ke liye. FROM customers se table specify karo. Har clause ka kaam ekdum clear hona chahiye, no cap.",
+   "say": "Query dekho: SELECT likho, phir COUNT(*) total ke liye aur COUNT(phone) valid numbers ke liye. FROM customers se table specify karo. Har clause ka kaam ekdum clear hona chahiye, no cap.",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "total",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Total **Count**",
+   "visual": {
+    "type": "demo",
+    "name": "customers",
+    "columns": [
+     "name",
+     "phone"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "9876"
+     ],
+     [
+      "Priya",
+      "NULL"
+     ],
+     [
+      "Rahul",
+      "5432"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "sql": "COUNT(*)",
+      "note": "3 rows found",
+      "at": "milkar"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ye"
+     }
+    ]
+   },
+   "cap": "Dry run dekho! COUNT(*) saari rows ginta hai, toh Amit, Priya aur Rahul milkar 3 ho gaye. Isko NULL se koi matlab nahi, ye poori table ki length batata hai, sach mein.",
+   "say": "Dry run dekho! COUNT(*) saari rows ginta hai, toh Amit, Priya aur Rahul milkar 3 ho gaye. Isko NULL se koi matlab nahi, ye poori table ki length batata hai, sach mein.",
+   "cues": [
+    {
+     "word": "3",
+     "do": "kinetic",
+     "target": "3 ROWS"
+    },
+    {
+     "word": "matlab",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Column **Count**",
+   "visual": {
+    "type": "demo",
+    "name": "customers",
+    "columns": [
+     "name",
+     "phone"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "9876"
+     ],
+     [
+      "Priya",
+      "NULL"
+     ],
+     [
+      "Rahul",
+      "5432"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "COUNT(phone)",
+      "note": "NULL skipped",
+      "at": "skip"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "2"
+     }
+    ]
+   },
+   "cap": "Lekin COUNT(phone) sirf non-NULL values dekhta hai. Priya ka phone NULL hai, toh SQL usey lowkey skip kar dega. Sirf Amit aur Rahul count honge. Result 2 aayega, full on!",
+   "say": "Lekin COUNT(phone) sirf non-NULL values dekhta hai. Priya ka phone NULL hai, toh SQL usey lowkey skip kar dega. Sirf Amit aur Rahul count honge. Result 2 aayega, full on!",
+   "cues": [
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "2",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "skip",
+     "do": "kinetic",
+     "target": "SKIPPED!"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "MISTAKE",
+     "at": "ginta",
+     "points": [
+      {
+       "text": "NULL = 0 count",
+       "at": "0"
+      }
+     ]
+    },
+    "right": {
+     "label": "REALITY",
+     "at": "skip",
+     "points": [
+      {
+       "text": "NULL is ignored",
+       "at": "ignore"
+      }
+     ]
+    }
+   },
+   "cap": "Log bolte hain COUNT(col) NULL ko 0 ginta hai, ye galti mat karna. Wo NULL ko ignore karke skip karta hai.",
+   "say": "Log bolte hain COUNT(col) NULL ko 0 ginta hai, ye galti mat karna. Wo NULL ko ignore karke skip karta hai.",
+   "cues": [
+    {
+     "word": "galti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "skip",
+     "do": "flash",
+     "target": 2
+    },
+    {
+     "word": "NULL",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "COUNT(*) = Total rows",
+      "at": "rows"
+     },
+     {
+      "text": "COUNT(col) = Non-NULL only",
+      "at": "NULL"
+     },
+     {
+      "text": "Interview trap: NULLs",
+      "at": "trap"
+     }
+    ]
+   },
+   "cap": "COUNT(*) saari rows ke liye, COUNT(col) sirf non-NULL ke liye. Sahi logic chuno, interview trap se bacho, chill scene!",
+   "say": "COUNT(*) saari rows ke liye, COUNT(col) sirf non-NULL ke liye. Sahi logic chuno, interview trap se bacho, chill scene!",
+   "cues": [
+    {
+     "word": "trap",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "COUNT(col)",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "COUNT(*) ya COUNT(col)? Confusion khatam! 📊\n\n✅ COUNT(*) = Total rows (incl. NULL)\n✅ COUNT(col) = Non-NULL values only\n✅ NULL values count mein skip hoti hain\n✅ Business report ke liye sahi function chuno\n\nSQL Series · Part 97\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #coding #programming #datascience #dataanalytics #interviewtips #tech #learnsql #sqlqueries #devcommunity #codinglife #sqlserver #postgresql #mysql #data #learntocode #softwareengineering #developer #codingtips #techhacks #career #hiring #sqltricks #computerscience #backend #webdev #tutorial #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.73
+  ],
+  [
+   3.73,
+   12.09
+  ],
+  [
+   12.09,
+   19.26
+  ],
+  [
+   19.26,
+   30.41
+  ],
+  [
+   30.41,
+   39.03
+  ],
+  [
+   39.03,
+   44.59
+  ],
+  [
+   44.59,
+   50.17
+  ]
+ ],
+ "voice": "gemini"
+}

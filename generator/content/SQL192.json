@@ -1,0 +1,137 @@
+{
+ "id": "SQL192",
+ "part": 192,
+ "module": "Interview Prep",
+ "topic": "Mutual Friends",
+ "revisit_of": null,
+ "next": "WHERE vs ON filter",
+ "hook": "Alice aur Bob ke [[Mutual Friends]]?",
+ "cover_sticker": "👥",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Mutual Friends [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Table mein user aur friend IDs hain",
+    "Alice (1) aur Bob (2) ke dost dhoondo",
+    "Sirf woh log jo **dono ke dost** hain"
+   ],
+   "note": "Socho: Alice ki list aur Bob ki list mein common kya hai? 🔎",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[friends]] table",
+   "sticker": "📋",
+   "columns": [
+    "u_id",
+    "f_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "1",
+     "4"
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ],
+   "note": "Alice (1) ke dost: 2, 3, 4. Bob (2) ka dost: 3.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[INTERSECT]] query",
+   "sticker": "💻",
+   "file": "mutual.sql",
+   "code": "SELECT f_id FROM friends\nWHERE u_id = 1\nINTERSECT\nSELECT f_id FROM friends\nWHERE u_id = 2;",
+   "note": "INTERSECT operator do lists ka **common** part nikalta hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🛠️",
+   "points": [
+    "**SELECT f_id**: Friend ki ID uthayi",
+    "**WHERE u_id = 1**: Alice ki list (2, 3, 4)",
+    "**INTERSECT**: Common rows ko filter kiya",
+    "**WHERE u_id = 2**: Bob ki list (sirf 3)"
+   ],
+   "note": "101 ki row: f_id 3 dono mein hai, isliye select hua ✅"
+  },
+  {
+   "type": "table",
+   "title": "Dry [[Run]] sets",
+   "sticker": "🔄",
+   "columns": [
+    "Alice_List",
+    "Bob_List"
+   ],
+   "rows": [
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "-"
+    ],
+    [
+     "4",
+     "-"
+    ]
+   ],
+   "highlight": [
+    1
+   ],
+   "note": "Dono lists mein sirf **3** common hai. Bob ka 1 dost hi hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "f_id"
+   ],
+   "rows": [
+    [
+     "3"
+    ]
+   ],
+   "followup": {
+    "q": "Agar 3 log ke mutual chahiye toh?",
+    "a": "Ek aur **INTERSECT** query chain kar do, teesre user ki list ke liye."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM friends WHERE u_id=1 INTERSECT SELECT * FROM friends...",
+   "right": "SELECT f_id FROM friends WHERE u_id=1 INTERSECT SELECT f_id...",
+   "why": "INTERSECT ke liye column count aur type **match** hone chahiye. * mein u_id alag ho jayega ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**INTERSECT** common rows nikalta hai",
+    "Dono lists alag-alag select karo",
+    "Sirf **friend_id** compare karna zaroori",
+    "MySQL < 8.0.31 mein **INNER JOIN** use karo"
+   ]
+  }
+ ],
+ "caption": "Alice aur Bob ke mutual friends kaise dhoondein? 👥\n\nIs post mein:\n✅ Mutual friends logic (intersection)\n✅ INTERSECT operator ka use\n✅ Clause-by-clause breakdown\n✅ Dry run with real IDs\n\n💬 Comment karo: Agar INTERSECT ki jagah JOIN use karein, toh kaunsa JOIN lagega?\n\nSQL Series · Part 192\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #programming #mysql #postgresql",
+ "interview": true,
+ "qtype": "query"
+}

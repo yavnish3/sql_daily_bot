@@ -1,0 +1,318 @@
+{
+ "format": "BEFORE / AFTER",
+ "plan": "We show the 'Before' (messy nested subquery) vs the 'After' (clean CTE) using Rahul's canteen menu to prove how CTEs make complex logic readable and reusable.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Subquery spaghetti band karo, CTE chuno bro! 🍝",
+   "say": "Subquery spaghetti band karo, CTE chuno bro! 🍝",
+   "cues": [
+    {
+     "word": "spaghetti",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "karo,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "CTE matlab **Clean**",
+   "visual": {
+    "type": "define",
+    "term": "CTE",
+    "meaning": "Logic ko query ke upar WITH clause mein pehle hi likh dena",
+    "at": "CTE",
+    "meaning_at": "logic"
+   },
+   "cap": "CTE matlab logic query ke upar define karna. Rahul ko average se mehenge items chahiye, par style clean.",
+   "say": "CTE matlab logic query ke upar define karna. Rahul ko average se mehenge items chahiye, par style clean.",
+   "cues": [
+    {
+     "word": "define",
+     "do": "flash"
+    },
+    {
+     "word": "clean",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "upar",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Subquery **Approach**",
+   "visual": {
+    "type": "query",
+    "file": "subquery.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM menu",
+      "at": "Pehle,",
+      "explain": "Rahul ki menu table lo"
+     },
+     {
+      "code": "WHERE price > (",
+      "at": "Phir,",
+      "explain": "Average se bade filter karo"
+     },
+     {
+      "code": "  SELECT AVG(price) FROM menu",
+      "at": "Uske",
+      "explain": "Subquery pehle avg nikaalti hai"
+     },
+     {
+      "code": ");",
+      "at": "Aakhir",
+      "explain": "Output aayega sirf Coffee row"
+     }
+    ],
+    "output": "item: Coffee | price: 60",
+    "output_at": "Coffee"
+   },
+   "cap": "Pehle, rahul ki menu table lo. Phir, average se bade filter karo. Uske baad, subquery pehle avg nikaalti hai. Aakhir mein, output aayega sirf Coffee row.",
+   "say": "Pehle, rahul ki menu table lo. Phir, average se bade filter karo. Uske baad, subquery pehle avg nikaalti hai. Aakhir mein, output aayega sirf Coffee row.",
+   "cues": [
+    {
+     "word": "subquery",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Coffee",
+     "do": "flash"
+    },
+    {
+     "word": "bade",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "CTE **Approach**",
+   "visual": {
+    "type": "query",
+    "file": "cte.sql",
+    "lines": [
+     {
+      "code": "WITH avg_tab AS (",
+      "at": "Pehle,",
+      "explain": "Logic WITH se upar rakho"
+     },
+     {
+      "code": "  SELECT AVG(price) AS v FROM menu",
+      "at": "Phir,",
+      "explain": "Average nikaal ke save kiya"
+     },
+     {
+      "code": ")",
+      "at": "Uske",
+      "explain": "Yahan logic define ho gaya"
+     },
+     {
+      "code": "SELECT * FROM menu, avg_tab WHERE price > v;",
+      "at": "Aakhir",
+      "explain": "Ab query chalao, ekdum clean"
+     }
+    ],
+    "output": "item: Coffee | price: 60 | v: 40",
+    "output_at": "clean"
+   },
+   "cap": "Pehle, logic WITH se upar rakho. Phir, average nikaal ke save kiya. Uske baad, yahan logic define ho gaya. Aakhir mein, ab query chalao, ekdum clean.",
+   "say": "Pehle, logic WITH se upar rakho. Phir, average nikaal ke save kiya. Uske baad, yahan logic define ho gaya. Aakhir mein, ab query chalao, ekdum clean.",
+   "cues": [
+    {
+     "word": "WITH",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clean",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "average",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "CTE vs **Subquery**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "CTE 🏗️",
+     "at": "reusable",
+     "points": [
+      {
+       "text": "Readable logic",
+       "at": "reusable"
+      },
+      {
+       "text": "Supports Recursion",
+       "at": "reusable"
+      }
+     ]
+    },
+    "right": {
+     "label": "Subquery 📦",
+     "at": "simple",
+     "points": [
+      {
+       "text": "Nested logic",
+       "at": "simple"
+      },
+      {
+       "text": "No Recursion",
+       "at": "simple"
+      }
+     ]
+    }
+   },
+   "cap": "CTE reusable hai aur recursion support karta hai. Subquery simple filtering ke liye hai. CTE prefer karo, full on!",
+   "say": "CTE reusable hai aur recursion support karta hai. Subquery simple filtering ke liye hai. CTE prefer karo, full on!",
+   "cues": [
+    {
+     "word": "recursion",
+     "do": "emoji",
+     "target": "🔁"
+    },
+    {
+     "word": "prefer",
+     "do": "flash"
+    },
+    {
+     "word": "karta",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't be **Messy**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "SPAGHETTI 🍝",
+      "at": "spaghetti"
+     },
+     {
+      "text": "CLEAN WITH 🧼",
+      "at": "comma"
+     }
+    ]
+   },
+   "cap": "Multiple nested subqueries spaghetti code hain. CTE comma se alag likho, life chill rahegi!",
+   "say": "Multiple nested subqueries spaghetti code hain. CTE comma se alag likho, life chill rahegi!",
+   "cues": [
+    {
+     "word": "spaghetti",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "alag",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Final** Verdict",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CTE for readability",
+      "at": "readable"
+     },
+     {
+      "text": "Subquery for simple bits",
+      "at": "readable"
+     },
+     {
+      "text": "CTE supports recursion",
+      "at": "recursion"
+     },
+     {
+      "text": "Use CTE in interviews",
+      "at": "cap"
+     }
+    ]
+   },
+   "cap": "CTE readable hai aur recursion handle karta hai. No cap!",
+   "say": "CTE readable hai aur recursion handle karta hai. No cap!",
+   "cues": [
+    {
+     "word": "readable",
+     "do": "flash"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "recursion",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Subquery spaghetti band karo, CTE chuno bro! 🍝\n\n✅ CTE query ko readable banata hai\n✅ Subquery simple filtering ke liye\n✅ CTE supports recursion (loops)\n✅ Interviews mein CTE prefer karo\n\n💬 Comment karo: CTE keyword? (Answer: WITH)\n\nSQL Series · Part 188\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #cte #subquery #backend",
+ "beat_times": [
+  [
+   0.0,
+   2.92
+  ],
+  [
+   2.92,
+   7.77
+  ],
+  [
+   7.77,
+   16.47
+  ],
+  [
+   16.47,
+   23.84
+  ],
+  [
+   23.84,
+   29.94
+  ],
+  [
+   29.94,
+   34.78
+  ],
+  [
+   34.78,
+   37.8
+  ]
+ ],
+ "voice": "gemini"
+}

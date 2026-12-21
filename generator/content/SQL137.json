@@ -1,0 +1,115 @@
+{
+ "id": "SQL137",
+ "part": 137,
+ "module": "Advanced Basics",
+ "topic": "Materialized View",
+ "next": "Department Budget",
+ "hook": "Lambi query hui slow? [[Materialized View]] lo",
+ "cover_sticker": "⚡",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "View vs [[Materialized]]",
+   "sticker": "🪞",
+   "points": [
+    "Normal view = sirf **query save**",
+    "Materialized View = **data bhi save**",
+    "Har baar run nahi, **direct result** 🚀"
+   ],
+   "note": "Bole toh: Roz chai banane ki jagah **instant premix** rakh liya. Ek cup paani, kaam khatam!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Postgres mein [[banao]]",
+   "sticker": "💻",
+   "file": "mat_view.sql",
+   "code": "CREATE MATERIALIZED VIEW\n  big_sales AS\nSELECT store_id, SUM(amount)\nFROM sales\nGROUP BY store_id;\n\nSELECT * FROM big_sales;",
+   "note": "MySQL mein native mat view nahi, tables ya **triggers** use karne padte hain.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Direct table jaisa [[result]]",
+   "sticker": "📋",
+   "columns": [
+    "STORE_ID",
+    "SUM(AMOUNT)"
+   ],
+   "rows": [
+    [
+     "101",
+     "45,000"
+    ],
+    [
+     "102",
+     "72,500"
+    ],
+    [
+     "103",
+     "31,200"
+    ]
+   ],
+   "note": "Data disk par **store** ho gaya, isliye query ekdam instant chalti hai ⚡",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Catch kya [[hai]]?",
+   "sticker": "⚠️",
+   "points": [
+    "Asli table badli, view **update nahi**",
+    "Purana data tab tak jab tak **refresh**",
+    "Heavy reports ke liye **best choice** 📊"
+   ]
+  },
+  {
+   "type": "code",
+   "title": "Fresh data ke liye [[Refresh]]",
+   "sticker": "🔄",
+   "file": "refresh.sql",
+   "code": "REFRESH MATERIALIZED VIEW\n  CONCURRENTLY big_sales;",
+   "note": "CONCURRENTLY se refresh ke time bhi view **read** kar sakte hain, lock nahi lagta!",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "View vs Mat. View",
+   "left": {
+    "label": "Normal View 🪟",
+    "points": [
+     "Sirf query store",
+     "Hamesha fresh data",
+     "Heavy query slow"
+    ]
+   },
+   "right": {
+    "label": "Mat. View ⚡",
+    "points": [
+     "Data disk pe save",
+     "Refresh chahiye",
+     "Query super fast"
+    ]
+   },
+   "note": "Dashboard aur **BI reports** mein million rows ke liye yehi use hota hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Socha ki table insert hote hi materialized view **auto update** hoga",
+   "right": "Manual ya schedule karke **REFRESH** command chalani padti hai",
+   "why": "Ye normal view nahi hai, iska data alag se **disk par save** hota hai 💾"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Mat. View = **query + data** store",
+    "Read-heavy dashboards ke liye **fast** ⚡",
+    "Auto-update nahi, **REFRESH** zaroori",
+    "Postgres aur Oracle mein available"
+   ]
+  }
+ ],
+ "caption": "Lambi analytics query bar bar run karke system slow ho raha hai? Materialized View bana lo ⚡\n\nIs post mein:\n✅ Materialized View kya hai\n✅ CREATE MATERIALIZED VIEW query\n✅ Disk storage aur performance boost\n✅ REFRESH command ka use\n\nSQL Series · Part 137\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #materializedview #postgres #learnsql #sqlinhindi #dataanalyst #datascience #database #sqlqueries #coding #techhindi #sqldeveloper #backend #performance #sqlinterview #query #analytics #bigdata #dataengineering #sqlserver #mysql #programming #devlife #computerscience #code #softwareengineer #datagrid #dbms #techreels #codekarlo",
+ "revisit_of": null
+}

@@ -1,0 +1,149 @@
+{
+ "id": "SQL106",
+ "part": 106,
+ "module": "Interview Prep",
+ "topic": "YoY Growth %",
+ "next": "CHECK Constraint",
+ "hook": "Sales kitni badhi? [[YoY Growth]] query",
+ "cover_sticker": "📈",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "YoY Growth [[kya hai?]]",
+   "sticker": "🤔",
+   "points": [
+    "Year-over-Year growth check karna",
+    "Pichle saal vs is saal ka comparison",
+    "Business badh raha hai ya ghat raha?",
+    "Data Analysts ka daily kaam 📊"
+   ],
+   "note": "Formula: (Current - Previous) / Previous * 100",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sales [[ka data]]",
+   "sticker": "📅",
+   "columns": [
+    "yr",
+    "rev"
+   ],
+   "rows": [
+    [
+     "2021",
+     "100"
+    ],
+    [
+     "2022",
+     "150"
+    ],
+    [
+     "2023",
+     "120"
+    ],
+    [
+     "2024",
+     "180"
+    ]
+   ],
+   "note": "Revenue (rev) in Lakhs. Har saal ka total.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[YoY Query]]",
+   "sticker": "💻",
+   "file": "yoy_growth.sql",
+   "code": "WITH cte AS (\n  SELECT yr, rev,\n  LAG(rev) OVER(ORDER BY yr)\n  AS prev FROM sales\n)\nSELECT yr, rev,\nROUND((rev-prev)*100.0/\nprev, 2) AS yoy_pct\nFROM cte;",
+   "note": "LAG() function se pichle saal ka data milta hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**CTE**: Temp table banayi calculation ke liye",
+    "**LAG**: Pichle saal ki revenue uthayi",
+    "**OVER**: Year ke hisaab se order kiya",
+    "**ROUND**: Result ko 2 decimals tak rakha"
+   ],
+   "note": "Bina CTE ke query complex ho jati, isliye WITH best hai",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Growth [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "yr",
+    "rev",
+    "yoy_pct"
+   ],
+   "rows": [
+    [
+     "2021",
+     "100",
+     "NULL"
+    ],
+    [
+     "2022",
+     "150",
+     "50.0"
+    ],
+    [
+     "2023",
+     "120",
+     "-20.0"
+    ],
+    [
+     "2024",
+     "180",
+     "50.0"
+    ]
+   ],
+   "note": "Pehle saal ka growth NULL kyunki pichla data nahi hai",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "LAG vs [[Self Join]]",
+   "left": {
+    "label": "LAG() ⚡",
+    "points": [
+     "Super fast performance",
+     "Code chota aur clean",
+     "Modern SQL standard"
+    ]
+   },
+   "right": {
+    "label": "Self Join 🐢",
+    "points": [
+     "Thoda complex logic",
+     "Bade data pe slow",
+     "S1.yr = S2.yr + 1"
+    ]
+   },
+   "note": "Interview mein hamesha Window Function (LAG) pehle bolo!",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT (rev - prev) / prev * 100",
+   "right": "SELECT (rev - prev) * 100.0 / prev",
+   "why": "Integer division se answer 0 aa sakta hai. 100.0 use karne se float calculation hoti hai 🎯"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "YoY = Current vs Previous year comparison",
+    "**LAG()** function is the hero here 🦸",
+    "**CTE** use karke query readable banti hai",
+    "Decimal issues ke liye **100.0** multiply karo"
+   ]
+  }
+ ],
+ "caption": "Sales kitni badhi? YoY Growth query seekho 📈\n\nIs post mein:\n✅ YoY Growth ka simple funda\n✅ LAG() function ka magic\n✅ CTE ke saath clean query\n✅ Integer division trap se kaise bachein\n\nSQL Series · Part 106\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlyoy #yoygrowth #sqlinterview #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlqueries #windowfunctions #sqlquery #dbms #mysql #postgresql #sqlserver #businessintelligence #bi #data #analytics #codinglife #programmer #techhindi #interviewprep #sqltricks #sqlcourse #database #datavisualization #the30secdev",
+ "revisit_of": null,
+ "interview": true
+}

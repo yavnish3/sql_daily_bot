@@ -1,0 +1,122 @@
+{
+ "id": "SQL123",
+ "part": 123,
+ "module": "Interview Prep",
+ "topic": "Customer Purchase",
+ "next": "UPDATE with JOIN",
+ "hook": "Item A liya par [[B nahi]]? Ye query likho",
+ "cover_sticker": "🎯",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]] kya hai?",
+   "sticker": "❓",
+   "points": [
+    "Find customers who bought **iPhone**",
+    "But unhone **AirPods** nahi liye",
+    "Interview ka **favourite** logic 🏆"
+   ],
+   "note": "Bole toh: Swiggy pe Biryani mangayi par Coke nahi mangayi 🍗",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Hamara [[Orders]] Table",
+   "sticker": "📋",
+   "columns": [
+    "CUST_ID",
+    "PRODUCT"
+   ],
+   "rows": [
+    [
+     "1",
+     "iPhone"
+    ],
+    [
+     "1",
+     "AirPods"
+    ],
+    [
+     "2",
+     "iPhone"
+    ],
+    [
+     "3",
+     "iPhone"
+    ]
+   ],
+   "note": "Customer 2 aur 3 ne sirf iPhone liya hai, wahi result hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Anti-Join]] approach",
+   "sticker": "💻",
+   "file": "purchase_logic.sql",
+   "code": "SELECT a.cust_id\nFROM orders a\nLEFT JOIN orders b\n  ON a.cust_id = b.cust_id\n  AND b.product = 'AirPods'\nWHERE a.product = 'iPhone'\n  AND b.cust_id IS NULL;",
+   "note": "Left Join se unmatched rows mein NULL aata hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**SELECT**: Humein ID chahiye",
+    "**LEFT JOIN**: Dono products jodo",
+    "**ON**: Same customer + AirPods",
+    "**WHERE**: iPhone wale + No Match"
+   ],
+   "note": "Jahan AirPods nahi mila, wahan b.cust_id **NULL** hoga.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "CUST_ID"
+   ],
+   "rows": [
+    [
+     "2"
+    ],
+    [
+     "3"
+    ]
+   ],
+   "note": "Customer 1 gaya kyunki uska AirPods se match mil gaya tha.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Ek aur [[Funda]]",
+   "sticker": "💡",
+   "points": [
+    "**EXCEPT** use karna sabse easy hai",
+    "Logic: (iPhone list) - (AirPods)",
+    "Par JOIN zyada **performant** hai"
+   ],
+   "note": "Interview mein dono batana, impression achha padega! 😎",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE prod = 'iPhone' AND prod != 'AirPods'",
+   "right": "Use LEFT JOIN + IS NULL or EXCEPT",
+   "why": "Ek row mein ek hi product hota hai, AND kabhi true nahi hoga! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "A but not B = **Anti-Join** pattern",
+    "LEFT JOIN + **IS NULL** is the key",
+    "Subquery ya EXCEPT bhi option hai",
+    "Logical subtraction seekho ➖"
+   ]
+  }
+ ],
+ "caption": "Item A liya par AirPods nahi? Ye query likho 🎯\n\nIs post mein:\n✅ Interview query: Product A but not B\n✅ LEFT JOIN logic ka kamaal\n✅ Clause-by-clause breakdown\n✅ Common mistakes to avoid\n\nSQL Series · Part 123\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlqueries #learnsql #sqlinhindi #dataanalyst #datascience #coding #programming #sqlforbeginners #database #mysql #postgresql #sqlserver #techhindi #interviewprep #codinglife #sqltricks #dataanalytics #backend #softwareengineer #itjobs #dbms #sqlquestions #query #datastructures #computerscience #techindia #the30secdev #sqllearning",
+ "interview": true
+}

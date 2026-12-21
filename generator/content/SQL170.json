@@ -1,0 +1,126 @@
+{
+ "id": "SQL170",
+ "part": 170,
+ "module": "Interview Prep",
+ "topic": "What is a Cursor",
+ "next": "Last Person in Bus",
+ "hook": "Row-by-row data process? [[Cursor]] kya hai bhai?",
+ "cover_sticker": "🖱️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Cursor = [[Row-by-Row Pointer]]",
+   "sticker": "📌",
+   "points": [
+    "ResultSet ki har row ko **ek-ek karke** read karne ka tool",
+    "SQL sets par kaam karta hai, par cursor **looping** deta hai",
+    "Stored procedures mein **complex logic** ke liye use hota hai"
+   ],
+   "note": "Bole toh: Excel sheet mein arrow key se **ek-ek row neeche** jaana 🖱️",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Chota sa [[Example]]",
+   "sticker": "💻",
+   "file": "cursor_demo.sql",
+   "code": "DECLARE cur CURSOR FOR\nSELECT salary FROM employees;\n\nOPEN cur;\nFETCH NEXT FROM cur INTO @sal;\nCLOSE cur;",
+   "note": "SQL Server / PL/SQL syntax. DECLARE karo, OPEN karo, FETCH karo",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kaise kaam [[karta hai]]?",
+   "sticker": "⚙️",
+   "points": [
+    "**DECLARE**: Cursor ko query ke saath define karo",
+    "**OPEN**: Memory mein data load karke ready karo",
+    "**FETCH**: Ek-ek karke row variable mein uthao",
+    "**CLOSE / DEALLOCATE**: Memory free karo"
+   ]
+  },
+  {
+   "type": "table",
+   "title": "employees table",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "NAME",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "1",
+     "Aarav",
+     "50000"
+    ],
+    [
+     "2",
+     "Kabir",
+     "70000"
+    ],
+    [
+     "3",
+     "Meera",
+     "90000"
+    ]
+   ],
+   "note": "Cursor pehli row (50k) uthayega, phir loop mein agla data fetch karega 🔄",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "compare",
+   "title": "Types & [[Rules]]",
+   "left": {
+    "label": "Fast Forward ⚡",
+    "points": [
+     "Sirf aage ja sakta",
+     "Read-only hota hai",
+     "Performance achhi"
+    ]
+   },
+   "right": {
+    "label": "Dynamic / Scroll 📜",
+    "points": [
+     "Aage-peeche dono",
+     "Changes dikhte hain",
+     "Memory zyada leta"
+    ]
+   },
+   "note": "Cursor **slow** hote hain, hamesha set-based SQL queries prefer karo",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Interview mein [[kya bolein]]?",
+   "sticker": "🎯",
+   "points": [
+    "Cursor row-by-row processing ke liye hai jab standard SQL fail ho.",
+    "Par performance slow hoti hai, isliye **last option** maana jaata hai."
+   ],
+   "followup": {
+    "q": "Cursor ki jagah kya use karna chahiye?",
+    "a": "Hamesha **set-based** queries ya window functions use karo jo fast hain."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Har query mein **Cursor** use karo taaki data safely process ho",
+   "right": "Cursor sirf tab use karo jab **procedural logic** zaroori ho",
+   "why": "Cursor bahut slow hote hain, bulk data ke liye **normal SQL** best hai 🚀"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Cursor = **Row-by-row pointer**",
+    "Steps: Declare → Open → Fetch → Close",
+    "Types: Forward-only, Scrollable",
+    "Rule: Use only when **necessary**"
+   ]
+  }
+ ],
+ "caption": "Row-by-row data process karna hai? Cursor kya hota hai jaan lo 🖱️\n\nIs post mein:\n✅ Cursor ki crisp definition\n✅ Declare, Open, Fetch steps\n✅ Fast-forward vs Scrollable types\n✅ Interview mein kya bolna hai\n\n💬 Comment karo: Ek line mein apni definition likho 👇\n\nSQL Series · Part 170\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #cursor #database #sqlinhindi #learnsql #dataanalytics #sqlinterview #coding #techhindi #datascience",
+ "interview": true,
+ "qtype": "definition",
+ "revisit_of": null
+}

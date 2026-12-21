@@ -1,0 +1,141 @@
+{
+ "id": "SQL109",
+ "part": 109,
+ "module": "Database Design",
+ "topic": "Composite Key",
+ "next": "Primary vs Unique",
+ "revisit_of": null,
+ "hook": "Ek column se [[baat]] nahi bani?",
+ "cover_sticker": "🤝",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Composite Key]] kya hai?",
+   "sticker": "🆔",
+   "points": [
+    "2 ya zyada **columns** ka combo",
+    "Milkar bante hain **Primary Key**",
+    "Ek column akela **unique** nahi hota"
+   ],
+   "note": "Stadium seat: Section 'A' + Seat 10. Dono milkar unique bante hain.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "[[Zaroorat]] kab padti hai?",
+   "sticker": "🤔",
+   "points": [
+    "Jab data **repetitive** ho",
+    "Single ID se row **identify** na ho",
+    "Relationship tables (Many-to-Many)"
+   ],
+   "note": "Swiggy order: Ek order mein kai items, dono ka combo unique hoga 🍕",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Example: [[Student Scores]]",
+   "sticker": "📋",
+   "columns": [
+    "STU_ID",
+    "SUB_ID",
+    "MARKS"
+   ],
+   "rows": [
+    [
+     "101",
+     "SQL",
+     "90"
+    ],
+    [
+     "101",
+     "Java",
+     "85"
+    ],
+    [
+     "102",
+     "SQL",
+     "88"
+    ]
+   ],
+   "note": "STU_ID repeat hai, SUB_ID bhi. Par combo (101, SQL) unique hai.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "code",
+   "title": "Query kaise [[likhein]]?",
+   "sticker": "💻",
+   "file": "composite_key.sql",
+   "code": "CREATE TABLE scores (\n  stu_id INT,\n  sub_id VARCHAR(10),\n  marks INT,\n  PRIMARY KEY (stu_id, sub_id)\n);",
+   "note": "Column level par nahi, Table level par define karo 💡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Duplicate [[Jodi]] Block",
+   "sticker": "🚫",
+   "columns": [
+    "STU_ID",
+    "SUB_ID",
+    "STATUS"
+   ],
+   "rows": [
+    [
+     "101",
+     "SQL",
+     "Success"
+    ],
+    [
+     "101",
+     "Java",
+     "Success"
+    ],
+    [
+     "101",
+     "SQL",
+     "ERROR ❌"
+    ]
+   ],
+   "note": "(101, SQL) dobara insert nahi ho sakta. Integrity maintained! ✅",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Simple vs [[Composite]]",
+   "left": {
+    "label": "Simple PK 🆔",
+    "points": [
+     "Sirf 1 column",
+     "Auto-increment easy",
+     "Independent identity"
+    ]
+   },
+   "right": {
+    "label": "Composite 🤝",
+    "points": [
+     "2+ columns",
+     "Logic-based identity",
+     "Extra ID ki bachat"
+    ]
+   },
+   "note": "Mapping tables ke liye hamesha Composite Key use hoti hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "stu_id INT PRIMARY KEY, sub_id INT PRIMARY KEY",
+   "right": "PRIMARY KEY (stu_id, sub_id)",
+   "why": "Table mein sirf EK Primary Key ho sakti hai. Multiple cols ka combo hi ek PK banta hai! 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Combo of **2+ columns** = PK",
+    "Unique rows without extra ID",
+    "Syntax: **PRIMARY KEY (c1, c2)**",
+    "Duplicate combos blocked ✅"
+   ]
+  }
+ ],
+ "caption": "Ek column se baat nahi bani? Composite Key try karo! 🤝\n\nIs post mein:\n✅ Composite Key kya hai (combo power)\n✅ Real-life stadium seat analogy\n✅ CREATE TABLE with Composite Key\n✅ Duplicate entries kaise block hoti hain\n✅ Simple PK vs Composite PK\n\nSQL Series · Part 109\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #compositekey #database #learnsql #sqlinhindi #dataanalyst #dbms #backend #coding #programming #sqlinterview #datadesign #webdev #datascience #softwareengineer #sqltips #techhindi #mysql #postgresql #sqlserver #databasebase #codinglife #fullstack #dataengineering #interviewprep #sqlqueries #primarykey #relationaldatabase #the30secdev #learncoding"
+}

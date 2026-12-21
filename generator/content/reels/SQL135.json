@@ -1,0 +1,373 @@
+{
+ "format": "STORYTIME",
+ "plan": "I used the STORYTIME format to explain Composite Indexing through Priya's gym database scenario. The visuals progress from a core definition to a line-by-line query walkthrough, followed by a live demo to prove the 'Prefix Rule' and a comparison to highlight when it fails.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query literally snail ki tarah chal rahi thi, phir maine Composite Index ka magic seekha.",
+   "say": "Meri query literally snail ki tarah chal rahi thi, phir maine Composite Index ka magic seekha.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "snail",
+     "do": "emoji",
+     "target": "🐌"
+    },
+    {
+     "word": "magic",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Composite **Index**",
+   "visual": {
+    "type": "define",
+    "term": "Composite Index",
+    "meaning": "Ek index jo multi-column searches ko super fast banata hai",
+    "at": "multiple",
+    "meaning_at": "searches"
+   },
+   "cap": "Priya ke gym table mein Rahul search kar raha hai. Composite Index matlab ek index mein multiple columns. Isse multi-column searches super-fast ho jate hain, no cap, main batati hoon.",
+   "say": "Priya ke gym table mein Rahul search kar raha hai. Composite Index matlab ek index mein multiple columns. Isse multi-column searches super-fast ho jate hain, no cap, main batati hoon.",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "multiple",
+     "do": "flash"
+    },
+    {
+     "word": "super-fast",
+     "do": "kinetic",
+     "target": "FAST ⚡"
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Banaein **kaise**?",
+   "visual": {
+    "type": "query",
+    "file": "composite.sql",
+    "lines": [
+     {
+      "code": "CREATE INDEX idx_cp",
+      "at": "naam",
+      "explain": "Index ko naya naam do"
+     },
+     {
+      "code": "ON members (city, plan);",
+      "at": "order",
+      "explain": "Sequence: City then Plan order"
+     },
+     {
+      "code": "SELECT * FROM members",
+      "at": "query",
+      "explain": "Members table se data uthao"
+     },
+     {
+      "code": "WHERE city = 'Delhi'",
+      "at": "filters",
+      "explain": "Leading column city match karo"
+     },
+     {
+      "code": "AND plan = 'Pro';",
+      "at": "boost",
+      "explain": "Next column plan match karo"
+     }
+    ],
+    "output": "1 row (Rahul) in 0.01ms",
+    "output_at": "boost"
+   },
+   "cap": "Pehle CREATE INDEX se naam do, phir ON clause mein columns ka order set karo taaki sorting sahi ho. Query mein ye columns filters ki tarah use honge aur search speed ko literally boost karenge.",
+   "say": "Pehle CREATE INDEX se naam do, phir ON clause mein columns ka order set karo taaki sorting sahi ho. Query mein ye columns filters ki tarah use honge aur search speed ko literally boost karenge.",
+   "cues": [
+    {
+     "word": "naam",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "order",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sorting",
+     "do": "flash"
+    },
+    {
+     "word": "boost",
+     "do": "kinetic",
+     "target": "BOOST 🚀"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Prefix **Rule**",
+   "visual": {
+    "type": "demo",
+    "name": "members",
+    "columns": [
+     "name",
+     "city",
+     "plan"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "Delhi",
+      "Pro"
+     ],
+     [
+      "Amit",
+      "Mumbai",
+      "Basic"
+     ],
+     [
+      "Priya",
+      "Delhi",
+      "Basic"
+     ]
+    ],
+    "link": "🔗 INDEX SCAN",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       2
+      ],
+      "sql": "WHERE city = 'Delhi'",
+      "note": "Leading col matched! ✅",
+      "at": "Delhi"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "AND plan = 'Pro'",
+      "note": "Final row found! 🚀",
+      "at": "turant"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai."
+     }
+    ]
+   },
+   "cap": "Ye prefix rule follow karta hai. Agar query mein city hai, toh index 100% chalega. Table mein dekho, Delhi filter karte hi result turant mil gaya, sach mein, full chill scene hai.",
+   "say": "Ye prefix rule follow karta hai. Agar query mein city hai, toh index 100% chalega. Table mein dekho, Delhi filter karte hi result turant mil gaya, sach mein, full chill scene hai.",
+   "cues": [
+    {
+     "word": "100%",
+     "do": "flash"
+    },
+    {
+     "word": "Delhi",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "turant",
+     "do": "kinetic",
+     "target": "FOUND 🎯"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Leading **Column**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "City + Plan",
+     "at": "plan",
+     "points": [
+      {
+       "text": "Index Used 🎯",
+       "at": "plan"
+      },
+      {
+       "text": "Super Fast ⚡",
+       "at": "literally"
+      }
+     ]
+    },
+    "right": {
+     "label": "Only Plan",
+     "at": "skip",
+     "points": [
+      {
+       "text": "Index Skip 🚫",
+       "at": "skip"
+      },
+      {
+       "text": "Full Scan 🐢",
+       "at": "impossible"
+      }
+     ]
+    }
+   },
+   "cap": "Lekin sirf plan filter kiya toh index skip hoga. Bina surname ke phonebook mein Rahul dhoondna literally impossible hai. Leading column missing matlab index bekaar, lowkey waste of space.",
+   "say": "Lekin sirf plan filter kiya toh index skip hoga. Bina surname ke phonebook mein Rahul dhoondna literally impossible hai. Leading column missing matlab index bekaar, lowkey waste of space.",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "impossible",
+     "do": "flash"
+    },
+    {
+     "word": "bekaar",
+     "do": "kinetic",
+     "target": "SLOW 🐢"
+    },
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** mat karna",
+   "visual": {
+    "type": "chat",
+    "name": "Interview",
+    "messages": [
+     {
+      "side": "l",
+      "text": "Index (A, B) hai toh B fast hoga?",
+      "at": "Log"
+     },
+     {
+      "side": "r",
+      "text": "Nahi bro, prefix rule! A missing toh skip 💀",
+      "at": "Galti"
+     }
+    ]
+   },
+   "cap": "Log sochte hain Index (A, B) se B hamesha fast hoga. Galti hai! Leading column A filter mein hona zaroori hai.",
+   "say": "Log sochte hain Index (A, B) se B hamesha fast hoga. Galti hai! Leading column A filter mein hona zaroori hai.",
+   "cues": [
+    {
+     "word": "fast",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Galti",
+     "do": "flash"
+    },
+    {
+     "word": "zaroori",
+     "do": "kinetic",
+     "target": "A IS KEY 👑"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Composite = Multi Column",
+      "at": "multiple"
+     },
+     {
+      "text": "Order is King 👑",
+      "at": "king"
+     },
+     {
+      "text": "Prefix Rule follow karo",
+      "at": "prefix"
+     }
+    ]
+   },
+   "cap": "Composite matlab multiple columns. Order is king, aur hamesha prefix rule follow karo. Ab slow queries ka scene khatam!",
+   "say": "Composite matlab multiple columns. Order is king, aur hamesha prefix rule follow karo. Ab slow queries ka scene khatam!",
+   "cues": [
+    {
+     "word": "king",
+     "do": "emoji",
+     "target": "👑"
+    },
+    {
+     "word": "prefix",
+     "do": "flash"
+    },
+    {
+     "word": "scene",
+     "do": "kinetic",
+     "target": "SMOOTH ⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Multiple columns? Ek Composite index kaafi hai! ⚡\n\n✅ Composite = multiple columns\n✅ Order of columns is king 👑\n✅ Follows Left-to-Right prefix rule\n✅ Leading column missing toh index skip hoga\n\nSQL Series · Part 135\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #indexing #backend #softwareengineering #codinglife #sqltips #dbms #mysql #postgresql #interviewprep #techindia #hinglish #compositeindex #optimization #programming #developer #codingbootcamp #queries #performance #softwaredeveloper #databasemanagement #backenddeveloper #systemdesign #sqlqueries #learntocode #engineering #tech #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   5.84
+  ],
+  [
+   5.84,
+   15.16
+  ],
+  [
+   15.16,
+   25.03
+  ],
+  [
+   25.03,
+   33.81
+  ],
+  [
+   33.81,
+   42.9
+  ],
+  [
+   42.9,
+   49.14
+  ],
+  [
+   49.14,
+   55.19
+  ]
+ ],
+ "voice": "gemini"
+}

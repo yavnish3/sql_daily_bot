@@ -1,0 +1,158 @@
+{
+ "id": "SQL172",
+ "part": 172,
+ "module": "Interview Prep",
+ "topic": "Price on a Date",
+ "revisit_of": null,
+ "next": "ISNULL vs COALESCE",
+ "hook": "Kisi bhi date ki [[Price]] nikaalo!",
+ "cover_sticker": "🏷️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Asli [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: '2024-05-15' ko price kya thi? 💸",
+    "Socho: Humein us date ya us se **pehle** ka",
+    "**Latest** price uthana hai har item ka.",
+    "Simple: Filter → Rank → Pick #1 ✅"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Prices]] Table",
+   "sticker": "📋",
+   "columns": [
+    "pid",
+    "price",
+    "p_date"
+   ],
+   "rows": [
+    [
+     "101",
+     "500",
+     "2024-05-01"
+    ],
+    [
+     "101",
+     "550",
+     "2024-05-10"
+    ],
+    [
+     "102",
+     "300",
+     "2024-05-15"
+    ],
+    [
+     "102",
+     "350",
+     "2024-05-20"
+    ]
+   ],
+   "note": "102 ki '05-20' wali row future ki hai, ignore hogi.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The [[Price]] Finder",
+   "sticker": "💻",
+   "file": "check_price.sql",
+   "code": "WITH rnk_prices AS (\n  SELECT pid, price,\n  RANK() OVER(PARTITION BY pid\n    ORDER BY p_date DESC) as r\n  FROM prices\n  WHERE p_date <= '2024-05-15'\n)\nSELECT pid, price\nFROM rnk_prices WHERE r = 1;",
+   "note": "CTE use kiya taaki query ekdum saaf dikhe 🛁",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**WHERE**: '05-20' wali row pehle hi ud gayi.",
+    "**PARTITION**: 101 aur 102 ke alag dappe bane.",
+    "**ORDER DESC**: '05-10' ko 101 ka Rank 1 mila.",
+    "**WHERE r=1**: Humein sirf latest price mila."
+   ],
+   "note": "101 ki 05-01 wali row ka Rank 2 hoga, isliye ignore.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Query [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "pid",
+    "p_date",
+    "price",
+    "r"
+   ],
+   "rows": [
+    [
+     "101",
+     "2024-05-10",
+     "550",
+     "1"
+    ],
+    [
+     "101",
+     "2024-05-01",
+     "500",
+     "2"
+    ],
+    [
+     "102",
+     "2024-05-15",
+     "300",
+     "1"
+    ]
+   ],
+   "note": "Har pid ka r=1 wala data hi hamara winner hai 🏆",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "pid",
+    "price"
+   ],
+   "rows": [
+    [
+     "101",
+     "550"
+    ],
+    [
+     "102",
+     "300"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Agar ek hi din 2 baar price badla ho?",
+    "a": "**ROW_NUMBER** ke saath **id DESC** lagao, taaki us din ki latest entry hi pick ho."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "MAX(price) nikal lo date filter laga kar.",
+   "right": "RANK() ya ROW_NUMBER() use karke latest date wali row uthao.",
+   "why": "Zaroori nahi ki latest price hi sabse zyada (MAX) ho! 📉"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Target date ke baad ka data filter out karo.",
+    "**PARTITION BY** product zaroori hai.",
+    "**ORDER BY date DESC** se latest upar aayega.",
+    "Inner query/CTE se **Rank 1** filter karo."
+   ]
+  }
+ ],
+ "caption": "Kisi bhi date ki price nikaalna seekho! 🏷️\n\nIs post mein:\n✅ Interview query breakdown\n✅ Window function with date filter\n✅ Dry run with real values\n✅ Result filtering logic\n\n💬 Comment karo: Agar humein saari history chahiye hoti bina filter ke, toh query mein kya change hota?\n\nSQL Series · Part 172\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalytics #coding #datascience #database",
+ "interview": true,
+ "qtype": "query"
+}

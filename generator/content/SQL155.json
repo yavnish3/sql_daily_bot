@@ -1,0 +1,115 @@
+{
+ "id": "SQL155",
+ "part": 155,
+ "module": "Interview Prep",
+ "topic": "What is Deadlock",
+ "next": "Managers with 5+ Reports",
+ "revisit_of": null,
+ "hook": "[[Deadlock]] bole toh query ka jaam! 🛑",
+ "cover_sticker": "🔄",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Deadlock]] kya hai?",
+   "sticker": "🛑",
+   "points": [
+    "Do transactions ek doosre ka **wait** karein",
+    "Dono ne ek ek resource **lock** kiya hai",
+    "Koi aage nahi badh sakta, **jaam** lag gaya!",
+    "DB ko ek query kill karni padti hai 🔨"
+   ],
+   "note": "Bole toh: Do log narrow raste pe aamne-saamne, koi peeche nahi hat raha",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Asli [[Example]] Table",
+   "sticker": "🏦",
+   "columns": [
+    "ID",
+    "NAME",
+    "BALANCE"
+   ],
+   "rows": [
+    [
+     "1",
+     "Rahul",
+     "500"
+    ],
+    [
+     "2",
+     "Simran",
+     "800"
+    ]
+   ],
+   "note": "T1 Rahul ko update karega, T2 Simran ko. Dono locks lenge.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "[[Kaise]] kaam karta hai?",
+   "sticker": "🔄",
+   "points": [
+    "**T1** ne Rahul (ID 1) ko lock kiya",
+    "**T2** ne Simran (ID 2) ko lock kiya",
+    "T1 ab Simran (ID 2) ka data maang raha hai",
+    "T2 ab Rahul (ID 1) ka data maang raha hai"
+   ],
+   "note": "101 ki row T1 ke paas, 102 T2 ke paas. Ab dono ko doosra chahiye.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Deadlock]] ka scenario",
+   "sticker": "💻",
+   "file": "deadlock_demo.sql",
+   "code": "-- T1: UPDATE accounts\nSET bal = 600 WHERE id = 1;\n\n-- T2: UPDATE accounts\nSET bal = 900 WHERE id = 2;\n\n-- T1: UPDATE accounts...\nWHERE id = 2; -- WAITS FOR T2\n\n-- T2: UPDATE accounts...\nWHERE id = 1; -- DEADLOCK!",
+   "note": "Dono session ek doosre ke bharose baith gaye. Total jaam! 🛑",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Avoid [[kaise]] karein?",
+   "sticker": "🛡️",
+   "points": [
+    "**Order same rakho**: Pehle ID 1, phir ID 2",
+    "**Short tasks**: Transaction jaldi khatam karo",
+    "**Indexes use karo**: Locks kam der rahenge",
+    "**Retry logic**: App mein error handle karo"
+   ],
+   "note": "Agar dono hamesha ID 1 pehle lock karein, toh deadlock nahi hoga ✅",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "The [[Interview]] Answer",
+   "sticker": "🎓",
+   "points": [
+    "It is a **circular dependency** of locks.",
+    "DB engine automatically detects this loop.",
+    "It **rolls back** one transaction to break it.",
+    "Error: 'Deadlock found; try restarting'."
+   ],
+   "note": "Interview mein ye 4 points bolo, impact solid padega! 🚀",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Deadlock matlab server **slow** ho gaya hai ya internet down hai",
+   "right": "Deadlock ek **logical loop** hai jahan queries phasi hui hain",
+   "why": "Slow query time leti hai, par Deadlock kabhi khatam nahi hota jab tak DB ek ko na maare 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Deadlock = Queries ka **waiting loop**",
+    "Dono ek doosre ke **locks** ka wait karte hain",
+    "DB detection engine ek query **kill** karta hai",
+    "Solution: Hamesha **same order** mein lock lo"
+   ]
+  }
+ ],
+ "caption": "Deadlock bole toh query ka jaam! 🛑\n\nIs post mein:\n✅ Deadlock ki simple definition\n✅ Real example (Rahul vs Simran)\n✅ Step-by-step loop kaise banta hai\n✅ Avoid karne ke 3 solid tarike\n✅ Interview ka 2-line perfect answer\n\nSQL Series · Part 155\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqldeadlock #sqlinterview #learnsql #sqlinhindi #dataanalytics #database #coding #backend #datascience #softwareengineering #mysql #postgresql #sqlserver #dbms #interviewprep #sqlqueries #programmer #techhindi #databasemanagement #deadlock #transactions #acidproperties #sqlbasics #intermediateexplorer #dataengineer #sqlcommands #sqltips #codinglife #the30secdev",
+ "interview": true,
+ "qtype": "definition"
+}

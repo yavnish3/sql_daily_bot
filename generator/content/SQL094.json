@@ -1,0 +1,111 @@
+{
+ "id": "SQL094",
+ "part": 94,
+ "module": "Database Design",
+ "topic": "Index Merge Part 2",
+ "next": "Covering Index",
+ "hook": "Query mein [[do indexes]]? Index Merge seekho",
+ "cover_sticker": "⚡",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Index Merge [[kya hai?]]",
+   "sticker": "🤝",
+   "points": [
+    "Jab query mein **do conditions** ho",
+    "Aur dono ke liye **alag indexes** hon",
+    "SQL dono index use karke **merge** karta hai"
+   ],
+   "note": "Bole toh: Swiggy par 'Pizza' aur 'Veg' dono filters ek saath lagana",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Query [[ka example]]",
+   "sticker": "🔍",
+   "file": "index_merge.sql",
+   "code": "SELECT * FROM orders\nWHERE status = 'Paid'\nAND category = 'Shoes';\n\n-- Index 1: status_idx\n-- Index 2: cat_idx"
+  },
+  {
+   "type": "table",
+   "title": "Kaise [[chalta hai]]",
+   "sticker": "⚙️",
+   "columns": [
+    "Step",
+    "Action"
+   ],
+   "rows": [
+    [
+     "1",
+     "Fetch status_idx"
+    ],
+    [
+     "2",
+     "Fetch cat_idx"
+    ],
+    [
+     "3",
+     "Merge intersection"
+    ]
+   ],
+   "note": "Sirf matching rows uthata hai, **full table scan** se bachta hai 🚀",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "Merge vs [[Composite]]",
+   "left": {
+    "label": "Index Merge",
+    "points": [
+     "Do alag indexes",
+     "Thoda slow",
+     "Flexible"
+    ]
+   },
+   "right": {
+    "label": "Composite Index",
+    "points": [
+     "Ek combined index",
+     "Bahut fast",
+     "Specific"
+    ]
+   },
+   "note": "Composite index (status, category) hamesha best hota hai!",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[banta hai]]?",
+   "sticker": "💡",
+   "points": [
+    "WHERE mein **AND/OR** ho",
+    "Dono columns par **indexes** hon",
+    "Database ko lagta hai ki ye **efficient** hai"
+   ]
+  },
+  {
+   "type": "code",
+   "title": "Check [[karo]]",
+   "sticker": "📋",
+   "file": "explain_plan.sql",
+   "code": "EXPLAIN SELECT * FROM orders\nWHERE status = 'Paid'\nAND category = 'Shoes';\n\n-- Check 'Extra' column\n-- 'Using intersect' dikhega"
+  },
+  {
+   "type": "mistake",
+   "wrong": "Har jagah Index Merge par **depend** raho",
+   "right": "Composite Index (multi-column) **create** karo",
+   "why": "Merge mein overhead hota hai, composite index ek baar mein result deta hai 🎯"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Index Merge = 2 indexes ka **combo**",
+    "AND/OR conditions ke liye **useful**",
+    "EXPLAIN plan se **check** karo",
+    "Composite index hamesha **behtar** hai"
+   ]
+  }
+ ],
+ "caption": "Query mein do filters? Index Merge kaam aayega! ⚡\n\nIs post mein:\n✅ Index Merge ka concept\n✅ Do indexes ka milan\n✅ Index Merge vs Composite Index\n✅ EXPLAIN se check karna\n\nSQL Series · Part 94/100\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #indexmerge #databaseoptimization #learnsql #sqlinhindi #dataengineering #sqlinterview #performance #coding #techhindi #dbms #sqltricks #queryoptimization #sqlserver #postgresql #mysql #dataanalytics #datascience #softwareengineering #codinglife #database #techeducation #programming #backend #devtips #sqlquery #indexing #systemdesign #sqlbasics #developer",
+ "revisit_of": "SQL046"
+}

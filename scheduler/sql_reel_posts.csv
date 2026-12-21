@@ -1,0 +1,2042 @@
+id,module,topic,description,title,caption,hashtags
+SQL001,Introduction,Database kya hota hai?,"Is reel mein seekho: Database = organized data ka ghar, Apps data yahin store karte hain, Excel jaisa, par bahut bada aur fast, Baat karne ki language: SQL.",Part 1 | Instagram tumhari saari photos kahan chhupata hai? 🤫,"Instagram tumhari saari photos kahan chhupata hai? 🤫
+
+SQL Series Part 1: Database kya hota hai?
+Galti mat karna: Database aur Excel ko same samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: SQL kya hai?",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #database #dbms #rdbms
+SQL002,Introduction,SQL kya hai?,"Is reel mein seekho: SQL = Structured Query Language, Database se sawaal poochho, Answer table ki form mein, MySQL, PostgreSQL, SQL Server sab SQL bolte hain. Example: SELECT name FROM employees;","Part 2 | Database se baat karni hai? Hindi nahi, SQL bolo 😎","Database se baat karni hai? Hindi nahi, SQL bolo 😎
+
+SQL Series Part 2: SQL kya hai?
+Galti mat karna: SQL ko programming language jaisa loop-wala samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Table, Row aur Column",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #sql #mysql #postgresql
+SQL003,Introduction,"Table, Row aur Column","Is reel mein seekho: Table = data ka grid, Column = field (name, salary), Row = record (ek employee), Cell = ek value. Example: SELECT * FROM employees;","Part 3 | Excel ka bada bhai: Table, Row aur Column 📊","Excel ka bada bhai: Table, Row aur Column 📊
+
+SQL Series Part 3: Table, Row aur Column
+Galti mat karna: Row aur column ko ulta samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Data Types",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #table #rows #columns
+SQL004,Introduction,Data Types,"Is reel mein seekho: INT = whole numbers, VARCHAR(n) = text, DECIMAL(10,2) = paisa, DATE = taareekh, BOOLEAN = true/false. Example: CREATE TABLE products (id INT, name VARCHAR(50), price DECIMAL(10,2), added_on DATE);",Part 4 | Paise ko FLOAT mein rakha? Bank waale ro denge 😭,"Paise ko FLOAT mein rakha? Bank waale ro denge 😭
+
+SQL Series Part 4: Data Types
+Galti mat karna: Paise ke liye FLOAT use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Primary Key",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #datatypes #varchar #int
+SQL005,Introduction,Primary Key,"Is reel mein seekho: PRIMARY KEY = unique + NOT NULL, Har row ki pehchaan, Ek table, ek primary key, Usually id column. Example: CREATE TABLE employees (id INT PRIMARY KEY, name VARCHAR(50));",Part 5 | Har row ka Aadhaar card: Primary Key 🪪,"Har row ka Aadhaar card: Primary Key 🪪
+
+SQL Series Part 5: Primary Key
+Galti mat karna: Name ya phone ko primary key banana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: CREATE TABLE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #primarykey #constraints #sqlbasics
+SQL006,Create & Insert,CREATE TABLE,"Is reel mein seekho: CREATE TABLE naam (...), Har column: naam + type, Comma se alag karo, Semicolon se khatam. Example: CREATE TABLE employees (id INT PRIMARY KEY, name VARCHAR(50), dept VARCHAR(20), salary INT, city VARCHAR(30));","Part 6 | 10 second mein apni pehli table, chai thandi hone se pehle ☕","10 second mein apni pehli table, chai thandi hone se pehle ☕
+
+SQL Series Part 6: CREATE TABLE
+Galti mat karna: Last column ke baad extra comma lagana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: INSERT INTO",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #createtable #ddl #sqlbasics
+SQL007,Create & Insert,INSERT INTO,"Is reel mein seekho: INSERT INTO table (cols), VALUES (...), Text 'single quotes' mein, Multiple rows: comma se. Example: INSERT INTO employees (id, name, dept, salary, city) VALUES (1, 'Aarav', 'IT', 60000, 'Delhi'), (2, 'Meera', 'HR', 45000, 'Mumbai');","Part 7 | Khaali table udaas hai, chalo data khilaate hain 🍽️","Khaali table udaas hai, chalo data khilaate hain 🍽️
+
+SQL Series Part 7: INSERT INTO
+Galti mat karna: Text par quotes bhoolna ya double quotes use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: SELECT * FROM",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #insert #dml #sqlbasics
+SQL008,Select Basics,SELECT * FROM,"Is reel mein seekho: SELECT = kya chahiye, * = saare columns, FROM = kis table se, ; = query khatam. Example: SELECT * FROM employees;",Part 8 | SELECT * : SQL ka 'sab kuch dikha do bhai' button 👀,"SELECT * : SQL ka 'sab kuch dikha do bhai' button 👀
+
+SQL Series Part 8: SELECT * FROM
+Galti mat karna: Bade production tables par SELECT * chalana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Specific Columns Select karna",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #select #sqlquery #sqlbasics
+SQL009,Select Basics,Specific Columns Select karna,"Is reel mein seekho: SELECT col1, col2, Comma se alag, Order aap decide karo, Fast + clean result. Example: SELECT name, salary FROM employees;","Part 9 | Poori table nahi chahiye, bas naam aur salary 💸","Poori table nahi chahiye, bas naam aur salary 💸
+
+SQL Series Part 9: Specific Columns Select karna
+Galti mat karna: Column naam ki spelling galat
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Alias (AS)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #select #columns #sqlbasics
+SQL010,Select Basics,Alias (AS),"Is reel mein seekho: AS = temporary naam, Sirf result mein, Space ho toh quotes mein, Calculation ke saath useful. Example: SELECT name AS employee_name, salary * 12 AS yearly_salary FROM employees;",Part 10 | Column ka naam pasand nahi? AS laga ke naamkaran karo 🏷️,"Column ka naam pasand nahi? AS laga ke naamkaran karo 🏷️
+
+SQL Series Part 10: Alias (AS)
+Galti mat karna: Alias ko WHERE mein use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: DISTINCT",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #alias #as #sqltips
+SQL011,Select Basics,DISTINCT,"Is reel mein seekho: DISTINCT = unique values, Duplicates hatao, Multiple columns par combination unique, COUNT(DISTINCT) bhi hota hai. Example: SELECT DISTINCT city FROM employees;",Part 11 | Delhi 3 baar dikh raha hai? DISTINCT bolega 'ek hi kaafi hai' ✋,"Delhi 3 baar dikh raha hai? DISTINCT bolega 'ek hi kaafi hai' ✋
+
+SQL Series Part 11: DISTINCT
+Galti mat karna: DISTINCT ko sirf ek column par samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: WHERE Clause",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #distinct #duplicates #sqltips
+SQL012,Filtering,WHERE Clause,"Is reel mein seekho: WHERE = filter, Condition true → row rahegi, Text 'quotes' mein, FROM ke baad aata hai. Example: SELECT * FROM employees WHERE city = 'Delhi';","Part 12 | Poori duniya nahi, sirf Delhi waale chahiye 🎯","Poori duniya nahi, sirf Delhi waale chahiye 🎯
+
+SQL Series Part 12: WHERE Clause
+Galti mat karna: = ki jagah == likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Comparison Operators",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #where #filter #sqlbasics
+SQL013,Filtering,Comparison Operators,"Is reel mein seekho: = barabar, <> ya != not equal, > < bada/chhota, >= <= barabar bhi. Example: SELECT name, salary FROM employees WHERE salary > 60000;",Part 13 | 6 symbols jo tumhara data judge karte hain ⚖️,"6 symbols jo tumhara data judge karte hain ⚖️
+
+SQL Series Part 13: Comparison Operators
+Galti mat karna: > aur >= ka fark bhoolna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: AND, OR, NOT",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #operators #where #sqlbasics
+SQL014,Filtering,"AND, OR, NOT","Is reel mein seekho: AND = dono true, OR = koi ek true, NOT = ulta, Mix karo toh ( ) lagao. Example: SELECT * FROM employees WHERE dept = 'IT' AND city = 'Delhi';","Part 14 | AND, OR, NOT: SQL ka relationship status 💔","AND, OR, NOT: SQL ka relationship status 💔
+
+SQL Series Part 14: AND, OR, NOT
+Galti mat karna: AND/OR mix karte waqt brackets na lagana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: IN Operator",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #and #or #logic
+SQL015,Filtering,IN Operator,"Is reel mein seekho: IN (list) = koi bhi value match, Multiple OR ka shortcut, NOT IN = list ke bahar, Subquery ke saath bhi chalta hai. Example: SELECT name, city FROM employees WHERE city IN ('Delhi', 'Mumbai');","Part 15 | Itne saare OR? Bhai IN laga le, ungli thak jaayegi 🙏","Itne saare OR? Bhai IN laga le, ungli thak jaayegi 🙏
+
+SQL Series Part 15: IN Operator
+Galti mat karna: NOT IN ki list mein NULL hone par result khaali aa sakta hai
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: BETWEEN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #in #filter #sqltips
+SQL016,Filtering,BETWEEN,"Is reel mein seekho: BETWEEN a AND b, Dono ends include, Numbers + dates, NOT BETWEEN bhi hai. Example: SELECT name, salary FROM employees WHERE salary BETWEEN 40000 AND 60000;",Part 16 | Salary 40k se 60k ke beech? BETWEEN hai na 📏,"Salary 40k se 60k ke beech? BETWEEN hai na 📏
+
+SQL Series Part 16: BETWEEN
+Galti mat karna: Ye sochna ki boundary values exclude hoti hain
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: LIKE aur Wildcards",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #between #range #sqlbasics
+SQL017,Filtering,LIKE aur Wildcards,"Is reel mein seekho: LIKE = pattern search, % = kuch bhi, _ = ek character, 'A%' = A se shuru. Example: SELECT name FROM employees WHERE name LIKE 'A%';",Part 17 | Naam ka sirf 'A' yaad hai? LIKE detective bulao 🕵️,"Naam ka sirf 'A' yaad hai? LIKE detective bulao 🕵️
+
+SQL Series Part 17: LIKE aur Wildcards
+Galti mat karna: LIKE bina % ke = jaisa hi kaam karta hai
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: IS NULL",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #like #wildcards #search
+SQL018,Filtering,IS NULL,"Is reel mein seekho: NULL = missing value, NULL ≠ 0 ≠ '', = NULL kaam nahi karta, IS NULL / IS NOT NULL. Example: SELECT name FROM employees WHERE manager_id IS NULL;","Part 18 | NULL zero nahi hota, ye baat dil pe likh lo ✍️","NULL zero nahi hota, ye baat dil pe likh lo ✍️
+
+SQL Series Part 18: IS NULL
+Galti mat karna: WHERE col = NULL likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: ORDER BY",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #null #isnull #sqltips
+SQL019,Sorting & Limit,ORDER BY,"Is reel mein seekho: ORDER BY col, ASC = chhote se bada (default), DESC = bade se chhota, Multiple: ORDER BY dept, salary DESC. Example: SELECT name, salary FROM employees ORDER BY salary DESC;",Part 19 | Salary ke hisaab se line mein lag jao sab 📶,"Salary ke hisaab se line mein lag jao sab 📶
+
+SQL Series Part 19: ORDER BY
+Galti mat karna: ORDER BY ko WHERE se pehle likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: LIMIT / TOP",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #orderby #sorting #sqlbasics
+SQL020,Sorting & Limit,LIMIT / TOP,"Is reel mein seekho: LIMIT n = pehli n rows, ORDER BY ke saath use karo, SQL Server: SELECT TOP 3, OFFSET = rows skip. Example: SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 3;",Part 20 | Top 3 kaun? LIMIT bolega baaki ghar jao 🏆,"Top 3 kaun? LIMIT bolega baaki ghar jao 🏆
+
+SQL Series Part 20: LIMIT / TOP
+Galti mat karna: Bina ORDER BY ke LIMIT
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: COUNT()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #limit #top #sqltips
+SQL021,Aggregate Functions,COUNT(),"Is reel mein seekho: COUNT(*) = saari rows, COUNT(col) = non-NULL, COUNT(DISTINCT col) = unique, Result = ek number. Example: SELECT COUNT(*) FROM employees WHERE city = 'Delhi';",Part 21 | Kitne log Delhi mein? COUNT ginti mein topper hai 🔢,"Kitne log Delhi mein? COUNT ginti mein topper hai 🔢
+
+SQL Series Part 21: COUNT()
+Galti mat karna: COUNT(col) aur COUNT(*) ko same samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: SUM() aur AVG()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #count #aggregate #sqlbasics
+SQL022,Aggregate Functions,SUM() aur AVG(),"Is reel mein seekho: SUM(col) = total, AVG(col) = average, Sirf numbers, NULL ignore. Example: SELECT SUM(salary) AS total, AVG(salary) AS average FROM employees;",Part 22 | Company kitni salary baant rahi hai? SUM aur AVG se poochho 🧮,"Company kitni salary baant rahi hai? SUM aur AVG se poochho 🧮
+
+SQL Series Part 22: SUM() aur AVG()
+Galti mat karna: AVG mein NULL ko 0 maan lena
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: MIN() aur MAX()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #sum #avg #aggregate
+SQL023,Aggregate Functions,MIN() aur MAX(),"Is reel mein seekho: MAX(col) = sabse bada, MIN(col) = sabse chhota, Numbers, dates, text, NULL ignore. Example: SELECT MAX(salary) AS highest, MIN(salary) AS lowest FROM employees;","Part 23 | Sabse ameer aur sabse gareeb, MAX aur MIN ne expose kar diya 👑","Sabse ameer aur sabse gareeb, MAX aur MIN ne expose kar diya 👑
+
+SQL Series Part 23: MIN() aur MAX()
+Galti mat karna: MAX ke saath name select karke sochna sahi naam aayega
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: GROUP BY",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #max #min #aggregate
+SQL024,Aggregate Functions,GROUP BY,"Is reel mein seekho: GROUP BY = same value ka group, Har group par aggregate, SELECT mein group col + aggregate, Ek group = ek result row. Example: SELECT dept, COUNT(*) AS people, AVG(salary) AS avg_salary FROM employees GROUP BY dept;",Part 24 | Department wise gossip: GROUP BY 🗂️,"Department wise gossip: GROUP BY 🗂️
+
+SQL Series Part 24: GROUP BY
+Galti mat karna: SELECT mein aisa column jo GROUP BY mein nahi hai
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: HAVING",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #groupby #aggregate #dataanalysis
+SQL025,Aggregate Functions,HAVING,"Is reel mein seekho: HAVING = groups ka filter, GROUP BY ke baad, Aggregates ke saath, WHERE rows, HAVING groups. Example: SELECT dept, COUNT(*) AS people FROM employees GROUP BY dept HAVING COUNT(*) > 1;","Part 25 | WHERE groups pe nahi chalta, HAVING ko bulao 🚪","WHERE groups pe nahi chalta, HAVING ko bulao 🚪
+
+SQL Series Part 25: HAVING
+Galti mat karna: HAVING ki jagah WHERE COUNT(*) > 1 likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: WHERE vs HAVING",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #having #groupby #sqltips
+SQL026,Aggregate Functions,WHERE vs HAVING,"Is reel mein seekho: WHERE → rows, pehle, HAVING → groups, baad mein, WHERE mein aggregate nahi, Dono saath: WHERE → GROUP BY → HAVING. Example: SELECT dept, AVG(salary) FROM employees WHERE city = 'Delhi' GROUP BY dept HAVING AVG(salary) > 55000;",Part 26 | WHERE vs HAVING: interviewer ka favourite jaal 🪤,"WHERE vs HAVING: interviewer ka favourite jaal 🪤
+
+SQL Series Part 26: WHERE vs HAVING
+Galti mat karna: Dono ko interchangeable samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: UPDATE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #wherevshaving #sqlinterview #sqltips
+SQL027,Modify Data,UPDATE,"Is reel mein seekho: UPDATE table, SET col = value, WHERE zaroori!, Bina WHERE = saari rows. Example: UPDATE employees SET salary = 65000 WHERE id = 1;",Part 27 | Ek WHERE bhoola aur sabki salary same ho gayi 😱,"Ek WHERE bhoola aur sabki salary same ho gayi 😱
+
+SQL Series Part 27: UPDATE
+Galti mat karna: WHERE bhoolna — sabse khatarnaak galti
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: DELETE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #update #dml #sqltips
+SQL028,Modify Data,DELETE,"Is reel mein seekho: DELETE FROM table, WHERE se chuno, Bina WHERE = saari rows gone, Table structure rehta hai. Example: DELETE FROM employees WHERE id = 5;",Part 28 | DELETE bina WHERE ke = naukri bhi delete 💀,"DELETE bina WHERE ke = naukri bhi delete 💀
+
+SQL Series Part 28: DELETE
+Galti mat karna: Production mein bina WHERE ke DELETE
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: DELETE vs TRUNCATE vs DROP",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #delete #dml #sqlbasics
+SQL029,Modify Data,DELETE vs TRUNCATE vs DROP,"Is reel mein seekho: DELETE = kuch rows (WHERE), TRUNCATE = saari rows, fast, DROP = table hi khatam, DELETE DML, TRUNCATE/DROP DDL. Example: DELETE FROM employees WHERE id = 5; | TRUNCATE TABLE employees; | DROP TABLE employees;","Part 29 | DELETE, TRUNCATE, DROP: teeno bhai, teeno khatarnaak 💣","DELETE, TRUNCATE, DROP: teeno bhai, teeno khatarnaak 💣
+
+SQL Series Part 29: DELETE vs TRUNCATE vs DROP
+Galti mat karna: TRUNCATE ko WHERE ke saath likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: ALTER TABLE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #truncate #drop #sqlinterview
+SQL030,Modify Data,ALTER TABLE,"Is reel mein seekho: ALTER TABLE ... ADD col type, DROP COLUMN col, RENAME COLUMN, Structure badlo, data safe. Example: ALTER TABLE employees ADD email VARCHAR(100);","Part 30 | Table ban gayi, ab email column bhool gaye? ALTER hai na 🛠️","Table ban gayi, ab email column bhool gaye? ALTER hai na 🛠️
+
+SQL Series Part 30: ALTER TABLE
+Galti mat karna: Naye NOT NULL column bina DEFAULT ke existing data par add karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: NOT NULL, UNIQUE, DEFAULT",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #altertable #ddl #sqlbasics
+SQL031,Constraints,"NOT NULL, UNIQUE, DEFAULT","Is reel mein seekho: NOT NULL = khaali nahi, UNIQUE = repeat nahi, DEFAULT = automatic value, CHECK = condition (salary > 0). Example: CREATE TABLE users (id INT PRIMARY KEY, email VARCHAR(100) UNIQUE NOT NULL, country VARCHAR(20) DEFAULT 'India');","Part 31 | Data ke bouncers: NOT NULL, UNIQUE, DEFAULT 🛡️","Data ke bouncers: NOT NULL, UNIQUE, DEFAULT 🛡️
+
+SQL Series Part 31: NOT NULL, UNIQUE, DEFAULT
+Galti mat karna: UNIQUE aur PRIMARY KEY ko same samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Foreign Key",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #constraints #unique #notnull
+SQL032,Constraints,Foreign Key,"Is reel mein seekho: FOREIGN KEY = doosri table ka reference, Child → Parent, Galat value block, Relationships banata hai. Example: CREATE TABLE orders (order_id INT PRIMARY KEY, customer_id INT, amount INT, FOREIGN KEY (customer_id) REFERENCES customers(id));",Part 32 | Do tables ki dosti ka dhaaga: Foreign Key 🔗,"Do tables ki dosti ka dhaaga: Foreign Key 🔗
+
+SQL Series Part 32: Foreign Key
+Galti mat karna: Parent row delete karna jab child rows exist karti hain
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Joins kyun chahiye?",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #foreignkey #relationships #sqlbasics
+SQL033,Joins,Joins kyun chahiye?,"Is reel mein seekho: Data alag tables mein, Common column = key, JOIN = tables jodo, 4 types: INNER, LEFT, RIGHT, FULL. Example: SELECT * FROM customers JOIN orders ON customers.id = orders.customer_id;","Part 33 | Data do jagah, answer ek jagah: JOIN ka jaadu 🪄","Data do jagah, answer ek jagah: JOIN ka jaadu 🪄
+
+SQL Series Part 33: Joins kyun chahiye?
+Galti mat karna: ON condition bhoolna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: INNER JOIN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #joins #sqljoins #sqlbasics
+SQL034,Joins,INNER JOIN,"Is reel mein seekho: INNER JOIN = sirf match, Unmatched dono taraf gayab, Venn diagram ka beech, JOIN = INNER JOIN. Example: SELECT c.name, o.amount FROM customers c INNER JOIN orders o ON c.id = o.customer_id;","Part 34 | INNER JOIN: sirf jo dono taraf match ho, baaki single 💑","INNER JOIN: sirf jo dono taraf match ho, baaki single 💑
+
+SQL Series Part 34: INNER JOIN
+Galti mat karna: INNER JOIN se sab customers aane ki ummeed
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: LEFT JOIN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #innerjoin #joins #sqlinterview
+SQL035,Joins,LEFT JOIN,"Is reel mein seekho: LEFT JOIN = left ki saari rows, No match → NULL, Pura left circle, WHERE right.col IS NULL = jinka match nahi. Example: SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON c.id = o.customer_id;",Part 35 | LEFT JOIN: koi customer peeche nahi chhootega 🫂,"LEFT JOIN: koi customer peeche nahi chhootega 🫂
+
+SQL Series Part 35: LEFT JOIN
+Galti mat karna: LEFT JOIN ke baad WHERE right column par filter lagake use INNER bana dena
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: RIGHT JOIN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #leftjoin #joins #sqlinterview
+SQL036,Joins,RIGHT JOIN,"Is reel mein seekho: RIGHT JOIN = right ki saari rows, No match → NULL, Tables swap = LEFT JOIN, SQLite purane versions mein nahi. Example: SELECT c.name, o.order_id, o.amount FROM customers c RIGHT JOIN orders o ON c.id = o.customer_id;","Part 36 | RIGHT JOIN: LEFT ka ulta, par log fir bhi LEFT hi likhte hain 🙃","RIGHT JOIN: LEFT ka ulta, par log fir bhi LEFT hi likhte hain 🙃
+
+SQL Series Part 36: RIGHT JOIN
+Galti mat karna: LEFT aur RIGHT mein table ka order confuse karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: FULL OUTER JOIN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #rightjoin #joins #sqlbasics
+SQL037,Joins,FULL OUTER JOIN,"Is reel mein seekho: FULL JOIN = dono ki saari rows, Unmatched → NULL, Dono circles poore, MySQL: LEFT UNION RIGHT. Example: SELECT c.name, o.order_id FROM customers c FULL OUTER JOIN orders o ON c.id = o.customer_id;","Part 37 | FULL OUTER JOIN: sabko bulao, koi naraz na ho 🎉","FULL OUTER JOIN: sabko bulao, koi naraz na ho 🎉
+
+SQL Series Part 37: FULL OUTER JOIN
+Galti mat karna: MySQL mein FULL OUTER JOIN chalane ki koshish
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: SELF JOIN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #fullouterjoin #joins #sqlinterview
+SQL038,Joins,SELF JOIN,"Is reel mein seekho: SELF JOIN = table khud se, Do aliases zaroori, Hierarchy ke liye, Employee → Manager. Example: SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;","Part 38 | Table khud se hi join? Haan, boss dhundhne ke liye 👔","Table khud se hi join? Haan, boss dhundhne ke liye 👔
+
+SQL Series Part 38: SELF JOIN
+Galti mat karna: Alias na dena
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: UNION vs UNION ALL",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #selfjoin #joins #sqlinterview
+SQL039,Joins,UNION vs UNION ALL,"Is reel mein seekho: UNION = rows upar-neeche, UNION duplicates hatata hai, UNION ALL sab rakhta hai, fast, Columns same count + type. Example: SELECT city FROM employees WHERE dept = 'IT' UNION SELECT city FROM employees WHERE dept = 'Sales';",Part 39 | UNION vs UNION ALL: ek duplicate se nafrat karta hai 🙅,"UNION vs UNION ALL: ek duplicate se nafrat karta hai 🙅
+
+SQL Series Part 39: UNION vs UNION ALL
+Galti mat karna: Alag number of columns wali queries ko UNION karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Subquery",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #union #unionall #sqltips
+SQL040,Advanced Basics,Subquery,"Is reel mein seekho: Subquery = query ke andar query, ( ) mein, Andar wali pehle chalti hai, WHERE, FROM, SELECT mein. Example: SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",Part 40 | Query ke andar query: SQL ka Inception 🌀,"Query ke andar query: SQL ka Inception 🌀
+
+SQL Series Part 40: Subquery
+Galti mat karna: Subquery multiple rows de aur = use karo
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: CASE WHEN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #subquery #nestedquery #sqlinterview
+SQL041,Advanced Basics,CASE WHEN,"Is reel mein seekho: CASE WHEN cond THEN val, ELSE default, END se band, New column bana sakte ho. Example: SELECT name, salary, CASE WHEN salary > 70000 THEN 'High' WHEN salary >= 50000 THEN 'Mid' ELSE 'Low' END AS band FROM employees;",Part 41 | SQL mein if-else? CASE WHEN bolta hai 'main hoon na' 🤝,"SQL mein if-else? CASE WHEN bolta hai 'main hoon na' 🤝
+
+SQL Series Part 41: CASE WHEN
+Galti mat karna: END bhoolna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: String Functions",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #casewhen #ifelse #sqltips
+SQL042,Advanced Basics,String Functions,"Is reel mein seekho: UPPER / LOWER, LENGTH (SQL Server: LEN), CONCAT(a, b), TRIM = extra spaces hatao. Example: SELECT UPPER(name) AS caps, LENGTH(name) AS letters, CONCAT(name, ' - ', city) AS label FROM employees;","Part 42 | Naam ko CAPITAL kar do, lamba naap lo, jod do: text ka jaadu ✨","Naam ko CAPITAL kar do, lamba naap lo, jod do: text ka jaadu ✨
+
+SQL Series Part 42: String Functions
+Galti mat karna: Har database mein same function naam samajhna (LEN vs LENGTH)
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Date Functions",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #stringfunctions #concat #sqltips
+SQL043,Advanced Basics,Date Functions,"Is reel mein seekho: CURRENT_DATE = aaj, YEAR(date) / EXTRACT(YEAR FROM date), DATEDIFF = farq, Syntax DB ke hisaab se. Example: SELECT order_id, order_date, YEAR(order_date) AS yr FROM orders WHERE order_date >= '2025-01-01';",Part 43 | Aaj ki date se bachpan ki date tak: Date functions 📅,"Aaj ki date se bachpan ki date tak: Date functions 📅
+
+SQL Series Part 43: Date Functions
+Galti mat karna: Dates ko text ki tarah galat format mein compare karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Query Execution Order",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #datefunctions #dates #sqltips
+SQL044,Advanced Basics,Query Execution Order,"Is reel mein seekho: 1 FROM / JOIN, 2 WHERE, 3 GROUP BY, 4 HAVING, 5 SELECT, 6 ORDER BY, 7 LIMIT. Example: SELECT dept, COUNT(*) FROM employees WHERE salary > 40000 GROUP BY dept HAVING COUNT(*) > 1 ORDER BY 2 DESC LIMIT 2;","Part 44 | Tum SELECT pehle likhte ho, SQL usse pehle padhta hi nahi 🤯","Tum SELECT pehle likhte ho, SQL usse pehle padhta hi nahi 🤯
+
+SQL Series Part 44: Query Execution Order
+Galti mat karna: WHERE mein SELECT ka alias use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: VIEW",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #executionorder #sqlinterview #sqltips
+SQL045,Advanced Basics,VIEW,"Is reel mein seekho: VIEW = saved query, Virtual table, Data store nahi karta, Security + simplicity. Example: CREATE VIEW it_team AS SELECT name, salary FROM employees WHERE dept = 'IT'; SELECT * FROM it_team;","Part 45 | Lambi query baar baar likhte ho? VIEW bana lo, aalsi bano 😴","Lambi query baar baar likhte ho? VIEW bana lo, aalsi bano 😴
+
+SQL Series Part 45: VIEW
+Galti mat karna: View ko alag copy samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: INDEX",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #view #sqlviews #sqltips
+SQL046,Advanced Basics,INDEX,"Is reel mein seekho: INDEX = book ka index, Search fast, WHERE/JOIN columns par, Zyada index = slow writes. Example: CREATE INDEX idx_city ON employees(city);",Part 46 | Query 100x fast karni hai? INDEX ka shortcut 🚀,"Query 100x fast karni hai? INDEX ka shortcut 🚀
+
+SQL Series Part 46: INDEX
+Galti mat karna: Har column par index bana dena
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Second Highest Salary",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #index #performance #sqlinterview
+SQL047,Interview Prep,Second Highest Salary,"Is reel mein seekho: Method 1: MAX < MAX subquery, Method 2: ORDER BY DESC LIMIT 1 OFFSET 1, DISTINCT zaroor, Nth: OFFSET N-1. Example: SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);",Part 47 | Second highest salary: har interview ka pakka sawaal 🎯,"Second highest salary: har interview ka pakka sawaal 🎯
+
+SQL Series Part 47: Second Highest Salary
+Galti mat karna: ORDER BY + OFFSET method mein DISTINCT na lagana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: SQL Basics Recap",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #sqlinterview #secondhighestsalary #sqlquestions
+SQL048,Interview Prep,SQL Basics Recap,"Is reel mein seekho: SELECT · FROM, WHERE · ORDER BY · LIMIT, COUNT · SUM · AVG · GROUP BY · HAVING, JOINs, INSERT · UPDATE · DELETE. Example: SELECT c.name, SUM(o.amount) AS spent FROM customers c JOIN orders o ON c.id = o.customer_id GROUP BY c.name HAVING SUM(o.amount) > 400 ORDER BY spent DESC LIMIT 5;","Part 48 | Poori SQL basics 45 second mein, ab koi bahana nahi 🏁","Poori SQL basics 45 second mein, ab koi bahana nahi 🏁
+
+SQL Series Part 48: SQL Basics Recap
+Galti mat karna: Sirf padhna, practice na karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: GROUP BY Multiple Columns",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #sqlrecap #learnsql #sqlinterview
+SQL049,Aggregate Advanced,GROUP BY Multiple Columns,"Is reel mein seekho: GROUP BY col1, col2, Har unique combination = ek group, SELECT mein dono columns, Order matter nahi karta (result same). Example: SELECT dept, city, COUNT(*) AS people FROM employees GROUP BY dept, city;",Part 49 | Ek group se mann nahi bhara? Do columns se group karo 👯,"Ek group se mann nahi bhara? Do columns se group karo 👯
+
+SQL Series Part 49: GROUP BY Multiple Columns
+Galti mat karna: SELECT mein group wala column chhodna ya extra non-grouped column daalna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Conditional Aggregation",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #groupby #dataanalysis #sqltips
+SQL050,Aggregate Advanced,Conditional Aggregation,"Is reel mein seekho: SUM(CASE WHEN ... THEN 1 ELSE 0 END), Ek query, kai metrics, Reports ka favourite, COUNT(CASE WHEN ...) bhi chalta hai. Example: SELECT dept, SUM(CASE WHEN city = 'Delhi' THEN 1 ELSE 0 END) AS delhi_people, COUNT(*) AS total FROM employees GROUP BY dept;","Part 50 | Ek query, das counts: SQL ka multitasking 🤹","Ek query, das counts: SQL ka multitasking 🤹
+
+SQL Series Part 50: Conditional Aggregation
+Galti mat karna: ELSE 0 bhoolna aur SUM ka NULL aana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: ROLLUP (Subtotal + Grand Total)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #conditionalaggregation #casewhen #dataanalyst
+SQL051,Aggregate Advanced,ROLLUP (Subtotal + Grand Total),"Is reel mein seekho: ROLLUP = subtotals + grand total, Extra row mein NULL, MySQL: WITH ROLLUP, PostgreSQL/SQL Server: ROLLUP(col). Example: SELECT dept, SUM(salary) AS total FROM employees GROUP BY ROLLUP(dept);",Part 51 | Grand total ke liye calculator mat uthao 🧾,"Grand total ke liye calculator mat uthao 🧾
+
+SQL Series Part 51: ROLLUP (Subtotal + Grand Total)
+Galti mat karna: MySQL mein ROLLUP(dept) likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Pivot with CASE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #rollup #groupby #sqlreports
+SQL052,Aggregate Advanced,Pivot with CASE,"Is reel mein seekho: Pivot = rows → columns, Har naya column = ek SUM(CASE), GROUP BY se rows, Excel pivot table jaisa. Example: SELECT dept, SUM(CASE WHEN city='Delhi' THEN 1 ELSE 0 END) AS delhi, SUM(CASE WHEN city='Mumbai' THEN 1 ELSE 0 END) AS mumbai, SUM(CASE WHEN city='Pune' THEN 1 ELSE 0 END) AS pune FROM employees GROUP BY dept;","Part 52 | Rows ko 90 degree ghuma do, Excel bhi sharma jaaye 🔄","Rows ko 90 degree ghuma do, Excel bhi sharma jaaye 🔄
+
+SQL Series Part 52: Pivot with CASE
+Galti mat karna: Har city ke liye alag query likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Window Functions kya hain?",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #pivot #casewhen #sqlreports
+SQL053,Window Functions,Window Functions kya hain?,"Is reel mein seekho: Window function = har row + calculation, Keyword: OVER(), Rows merge nahi hoti, Ranking, totals, LAG/LEAD. Example: SELECT name, salary, AVG(salary) OVER () AS company_avg FROM employees;","Part 53 | GROUP BY rows kha jaata hai, ye nahi khaata 🪟","GROUP BY rows kha jaata hai, ye nahi khaata 🪟
+
+SQL Series Part 53: Window Functions kya hain?
+Galti mat karna: Window function ko WHERE mein use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Aggregate vs Window (PARTITION BY)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #windowfunctions #over #sqladvanced
+SQL054,Window Functions,Aggregate vs Window (PARTITION BY),"Is reel mein seekho: AVG() OVER (PARTITION BY dept), Rows rehti hain, Har row ko apne group ka average, Compare karna easy. Example: SELECT name, dept, salary, AVG(salary) OVER (PARTITION BY dept) AS dept_avg FROM employees;",Part 54 | Naam bhi chahiye aur average bhi? Dono milega 🤝,"Naam bhi chahiye aur average bhi? Dono milega 🤝
+
+SQL Series Part 54: Aggregate vs Window (PARTITION BY)
+Galti mat karna: PARTITION BY aur GROUP BY ko same samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: ROW_NUMBER()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #partitionby #windowfunctions #sqladvanced
+SQL055,Window Functions,ROW_NUMBER(),"Is reel mein seekho: ROW_NUMBER() = 1,2,3..., OVER (ORDER BY ...) zaroori, Tie mein bhi unique number, Duplicates hatane mein kaam aata hai. Example: SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) AS rn FROM employees;","Part 55 | Har row ko roll number do, class monitor style 🎒","Har row ko roll number do, class monitor style 🎒
+
+SQL Series Part 55: ROW_NUMBER()
+Galti mat karna: ORDER BY bhoolna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: RANK vs DENSE_RANK",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #rownumber #windowfunctions #sqlinterview
+SQL056,Window Functions,RANK vs DENSE_RANK,"Is reel mein seekho: ROW_NUMBER: 1,2,3,4, RANK: 1,2,2,4 (gap), DENSE_RANK: 1,2,2,3 (no gap), Interview favourite. Example: SELECT name, marks, ROW_NUMBER() OVER (ORDER BY marks DESC) AS rn, RANK() OVER (ORDER BY marks DESC) AS rnk, DENSE_RANK() OVER (ORDER BY marks DESC) AS drnk FROM students;","Part 56 | Do toppers ke same marks, ab rank pe jhagda 🥈","Do toppers ke same marks, ab rank pe jhagda 🥈
+
+SQL Series Part 56: RANK vs DENSE_RANK
+Galti mat karna: Nth highest ke liye RANK use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: PARTITION BY",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #rank #denserank #sqlinterview
+SQL057,Window Functions,PARTITION BY,"Is reel mein seekho: PARTITION BY = groups mein todo, Har partition mein numbering 1 se, ORDER BY partition ke andar, GROUP BY jaisa, par rows rehti hain. Example: SELECT name, dept, salary, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rank_in_dept FROM employees;","Part 57 | Har department ka apna topper, koi jealous nahi 🏅","Har department ka apna topper, koi jealous nahi 🏅
+
+SQL Series Part 57: PARTITION BY
+Galti mat karna: PARTITION BY aur ORDER BY ka order ulta likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Top N per Group",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #partitionby #windowfunctions #sqladvanced
+SQL058,Window Functions,Top N per Group,"Is reel mein seekho: Step 1: ROW_NUMBER PARTITION BY dept, Step 2: CTE/subquery, Step 3: WHERE rn = 1, Top N: rn <= N. Example: WITH r AS (SELECT name, dept, salary, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn FROM employees) SELECT name, dept, salary FROM r WHERE rn = 1;",Part 58 | Har department ka boss nikalo ek query mein 👑,"Har department ka boss nikalo ek query mein 👑
+
+SQL Series Part 58: Top N per Group
+Galti mat karna: Window function ko seedha WHERE mein likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Running Total",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #topn #windowfunctions #sqlinterview
+SQL059,Window Functions,Running Total,"Is reel mein seekho: SUM() OVER (ORDER BY ...), Har row = ab tak ka total, Cumulative sum, Finance aur sales reports. Example: SELECT month, amount, SUM(amount) OVER (ORDER BY month_no) AS running_total FROM sales;","Part 59 | Paisa jodte jao, SQL hisaab rakhega 💰","Paisa jodte jao, SQL hisaab rakhega 💰
+
+SQL Series Part 59: Running Total
+Galti mat karna: Month ko text order mein sort karna (Apr Feb Jan Mar)
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Moving Average (ROWS BETWEEN)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #runningtotal #windowfunctions #dataanalyst
+SQL060,Window Functions,Moving Average (ROWS BETWEEN),"Is reel mein seekho: ROWS BETWEEN n PRECEDING AND CURRENT ROW, Sliding window, Trend smooth karo, 7-day average jaise metrics. Example: SELECT month, amount, AVG(amount) OVER (ORDER BY month_no ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS moving_avg FROM sales;","Part 60 | Share market wala moving average, ab SQL mein 📈","Share market wala moving average, ab SQL mein 📈
+
+SQL Series Part 60: Moving Average (ROWS BETWEEN)
+Galti mat karna: Frame na dena aur cumulative average aa jaana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: LAG()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #movingaverage #windowfunctions #dataanalyst
+SQL061,Window Functions,LAG(),"Is reel mein seekho: LAG(col) = pichli row, LAG(col, 2) = do row peeche, Pehli row → NULL, Growth: amount - LAG(amount). Example: SELECT month, amount, LAG(amount) OVER (ORDER BY month_no) AS prev, amount - LAG(amount) OVER (ORDER BY month_no) AS growth FROM sales;",Part 61 | Pichle mahine se kitna badha? LAG peeche mud ke dekhta hai 👀,"Pichle mahine se kitna badha? LAG peeche mud ke dekhta hai 👀
+
+SQL Series Part 61: LAG()
+Galti mat karna: ORDER BY na dena
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: LEAD()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #lag #windowfunctions #sqlinterview
+SQL062,Window Functions,LEAD(),"Is reel mein seekho: LEAD(col) = agli row, Aakhri row → NULL, Next event, next date, LAG ka jodidaar. Example: SELECT month, amount, LEAD(amount) OVER (ORDER BY month_no) AS next_month FROM sales;",Part 62 | Future dekhna hai? LEAD agli row bata deta hai 🔮,"Future dekhna hai? LEAD agli row bata deta hai 🔮
+
+SQL Series Part 62: LEAD()
+Galti mat karna: LAG aur LEAD ki direction confuse karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: NTILE()",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #lead #windowfunctions #sqladvanced
+SQL063,Window Functions,NTILE(),"Is reel mein seekho: NTILE(n) = n barabar buckets, Quartile: NTILE(4), Top 25% nikalna, Customer segmentation. Example: SELECT name, salary, NTILE(2) OVER (ORDER BY salary DESC) AS bucket FROM employees;","Part 63 | Sabko barabar baaltiyon mein baanto, no favouritism 🪣","Sabko barabar baaltiyon mein baanto, no favouritism 🪣
+
+SQL Series Part 63: NTILE()
+Galti mat karna: Ye sochna ki buckets values ke range se bante hain
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: FIRST_VALUE & LAST_VALUE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #ntile #windowfunctions #sqladvanced
+SQL064,Window Functions,FIRST_VALUE & LAST_VALUE,"Is reel mein seekho: FIRST_VALUE = window ki pehli value, LAST_VALUE = aakhri, Trap: default frame, ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING. Example: SELECT name, dept, FIRST_VALUE(name) OVER (PARTITION BY dept ORDER BY salary DESC) AS top_earner FROM employees;",Part 64 | LAST_VALUE ka trap jisme 90% log phaste hain 🪤,"LAST_VALUE ka trap jisme 90% log phaste hain 🪤
+
+SQL Series Part 64: FIRST_VALUE & LAST_VALUE
+Galti mat karna: LAST_VALUE bina full frame ke
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Percent of Total",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #firstvalue #lastvalue #windowfunctions
+SQL065,Window Functions,Percent of Total,"Is reel mein seekho: SUM() OVER () = grand total, salary * 100.0 / total, ROUND(..., 1), Share/contribution report. Example: SELECT name, salary, ROUND(salary * 100.0 / SUM(salary) OVER (), 1) AS pct FROM employees;",Part 65 | Kiska kitna hissa? Pizza ki tarah baanto 🍕,"Kiska kitna hissa? Pizza ki tarah baanto 🍕
+
+SQL Series Part 65: Percent of Total
+Galti mat karna: 100 ki jagah 100.0 na likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Nth Highest Salary (DENSE_RANK)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #percentoftotal #windowfunctions #dataanalyst
+SQL066,Window Functions,Nth Highest Salary (DENSE_RANK),"Is reel mein seekho: DENSE_RANK() OVER (ORDER BY salary DESC), CTE mein daalo, WHERE rnk = N, Ties handle. Example: WITH r AS (SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM employees) SELECT name, salary FROM r WHERE rnk = 3;",Part 66 | 3rd highest salary ab 1 line ka kaam 🥉,"3rd highest salary ab 1 line ka kaam 🥉
+
+SQL Series Part 66: Nth Highest Salary (DENSE_RANK)
+Galti mat karna: ROW_NUMBER use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: CTE (WITH clause)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #nthhighestsalary #denserank #sqlinterview
+SQL067,CTE & Subqueries,CTE (WITH clause),"Is reel mein seekho: WITH naam AS (query), Temporary result, Table ki tarah use, Multiple CTEs: comma se. Example: WITH dept_avg AS (SELECT dept, AVG(salary) AS avg_sal FROM employees GROUP BY dept) SELECT * FROM dept_avg WHERE avg_sal > 50000;",Part 67 | Spaghetti query ko saaf thaali mein parosna 🍝,"Spaghetti query ko saaf thaali mein parosna 🍝
+
+SQL Series Part 67: CTE (WITH clause)
+Galti mat karna: CTE ko permanent table samajhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Recursive CTE",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #cte #withclause #sqladvanced
+SQL068,CTE & Subqueries,Recursive CTE,"Is reel mein seekho: WITH RECURSIVE, Anchor + recursive part, UNION ALL, Stop condition zaroori. Example: WITH RECURSIVE nums AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM nums WHERE n < 5) SELECT n FROM nums;","Part 68 | SQL mein loop? Haan bhai, ho sakta hai 🔁","SQL mein loop? Haan bhai, ho sakta hai 🔁
+
+SQL Series Part 68: Recursive CTE
+Galti mat karna: Stop condition bhoolna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Correlated Subquery",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #recursivecte #cte #sqladvanced
+SQL069,CTE & Subqueries,Correlated Subquery,"Is reel mein seekho: Inner query outer column use karti hai, Har row ke liye chalti hai, Powerful par slow, Window function se replace ho sakti hai. Example: SELECT name, dept, salary FROM employees e WHERE salary > (SELECT AVG(salary) FROM employees WHERE dept = e.dept);",Part 69 | Apne hi department se zyada kaun kamata hai? 🕵️,"Apne hi department se zyada kaun kamata hai? 🕵️
+
+SQL Series Part 69: Correlated Subquery
+Galti mat karna: Inner query mein alias galat jodna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: EXISTS vs IN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #correlatedsubquery #subquery #sqlinterview
+SQL070,CTE & Subqueries,EXISTS vs IN,"Is reel mein seekho: EXISTS = hai ya nahi, Pehla match milte hi stop, IN = list se match, NOT IN + NULL = trap, NOT EXISTS safe. Example: SELECT name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);",Part 70 | NOT IN aur NULL ka khatarnaak combo 💥,"NOT IN aur NULL ka khatarnaak combo 💥
+
+SQL Series Part 70: EXISTS vs IN
+Galti mat karna: NOT IN ko NULL wali list ke saath use karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: COALESCE & NULLIF",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #exists #subquery #sqlinterview
+SQL071,Functions,COALESCE & NULLIF,"Is reel mein seekho: COALESCE(a, b, c) = pehli non-NULL, NULL ki jagah default, NULLIF(a, b) = barabar toh NULL, x / NULLIF(y, 0) = no divide error. Example: SELECT name, COALESCE(CAST(manager_id AS VARCHAR(10)), 'No manager') AS manager FROM employees;",Part 71 | NULL ka ilaaj: COALESCE ki goli 💊,"NULL ka ilaaj: COALESCE ki goli 💊
+
+SQL Series Part 71: COALESCE & NULLIF
+Galti mat karna: Har jagah ISNULL/IFNULL likhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: CAST (Type Conversion)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #coalesce #nullif #sqltips
+SQL072,Functions,CAST (Type Conversion),"Is reel mein seekho: CAST(x AS type), '123' → 123, 123 → '123', Text sorting: '10' < '9'. Example: SELECT CAST('123' AS INT) + 7 AS result;",Part 72 | '10' chhota hai '9' se? Text ki duniya alag hai 🤨,"'10' chhota hai '9' se? Text ki duniya alag hai 🤨
+
+SQL Series Part 72: CAST (Type Conversion)
+Galti mat karna: Number ko text ki tarah sort karna (10 se pehle 9 aata hai galat)
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: CROSS JOIN",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #cast #typeconversion #sqltips
+SQL073,Joins Advanced,CROSS JOIN,"Is reel mein seekho: CROSS JOIN = har row x har row, Rows = A x B, ON nahi lagta, Combinations / calendars. Example: SELECT s.size, c.color FROM sizes s CROSS JOIN colors c;","Part 73 | 3 shirts x 2 colours = 6 outfits, SQL ne pehna diye 👕","3 shirts x 2 colours = 6 outfits, SQL ne pehna diye 👕
+
+SQL Series Part 73: CROSS JOIN
+Galti mat karna: Galti se bina ON ke JOIN karke cross join bana dena
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Duplicates dhundo aur hatao",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #crossjoin #joins #sqltips
+SQL074,Data Quality,Duplicates dhundo aur hatao,"Is reel mein seekho: Find: GROUP BY + HAVING COUNT(*) > 1, Number: ROW_NUMBER PARTITION BY email, Keep rn = 1, Delete rn > 1. Example: SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;","Part 74 | Ek email, do baar? Doppelganger pakdo 👯‍♂️","Ek email, do baar? Doppelganger pakdo 👯‍♂️
+
+SQL Series Part 74: Duplicates dhundo aur hatao
+Galti mat karna: Bina backup ke seedha DELETE chalana
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Transactions (COMMIT / ROLLBACK)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #duplicates #rownumber #sqlinterview
+SQL075,Transactions,Transactions (COMMIT / ROLLBACK),"Is reel mein seekho: BEGIN = shuru, COMMIT = pakka save, ROLLBACK = sab wapas, All or nothing. Example: BEGIN; UPDATE accounts SET balance = balance - 200 WHERE name = 'A'; UPDATE accounts SET balance = balance + 200 WHERE name = 'B'; COMMIT;",Part 75 | Paise kat gaye par pahunche nahi? Ye kabhi nahi hoga 🏦,"Paise kat gaye par pahunche nahi? Ye kabhi nahi hoga 🏦
+
+SQL Series Part 75: Transactions (COMMIT / ROLLBACK)
+Galti mat karna: COMMIT bhoolna aur changes ka save na hona
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: ACID Properties",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #transactions #commit #rollback
+SQL076,Transactions,ACID Properties,"Is reel mein seekho: A = Atomicity (all or nothing), C = Consistency (rules safe), I = Isolation (no clash), D = Durability (saved forever).",Part 76 | Bank ka database kabhi galti kyun nahi karta? 🔐,"Bank ka database kabhi galti kyun nahi karta? 🔐
+
+SQL Series Part 76: ACID Properties
+Galti mat karna: Isolation aur Consistency ko mix karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Normalization (1NF, 2NF, 3NF)",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #acid #dbms #sqlinterview
+SQL077,Database Design,"Normalization (1NF, 2NF, 3NF)","Is reel mein seekho: 1NF = ek cell, ek value, 2NF = partial dependency hatao, 3NF = transitive dependency hatao, Kam duplicate, kam bugs.",Part 77 | Ek table mein poora ghar bhar diya? Normalize karo 🧹,"Ek table mein poora ghar bhar diya? Normalize karo 🧹
+
+SQL Series Part 77: Normalization (1NF, 2NF, 3NF)
+Galti mat karna: Har cheez itni normalize karna ki har query mein 10 joins lagein
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Stored Procedure",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #normalization #dbms #databasedesign
+SQL078,Database Programming,Stored Procedure,"Is reel mein seekho: CREATE PROCEDURE, Parameters (IN), CALL proc('IT'), Reusable logic. Example: CREATE PROCEDURE get_dept(IN d VARCHAR(20)) BEGIN SELECT name, salary FROM employees WHERE dept = d; END; CALL get_dept('IT');","Part 78 | Query ko function bana do, ek button mein kaam 🔘","Query ko function bana do, ek button mein kaam 🔘
+
+SQL Series Part 78: Stored Procedure
+Galti mat karna: MySQL mein DELIMITER change bhoolna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Manager se zyada salary",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #storedprocedure #mysql #sqladvanced
+SQL079,Interview Prep,Manager se zyada salary,"Is reel mein seekho: Self JOIN: e.manager_id = m.id, WHERE e.salary > m.salary, Aliases zaroori, Classic interview question. Example: SELECT e.name AS employee, e.salary, m.name AS manager, m.salary AS manager_salary FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary;",Part 79 | Kaun apne boss se zyada kama raha hai? 👀💸,"Kaun apne boss se zyada kama raha hai? 👀💸
+
+SQL Series Part 79: Manager se zyada salary
+Galti mat karna: LEFT JOIN se boss-less row ke NULL compare mein uljhna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Month-wise Report",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #sqlinterview #selfjoin #sqlquestions
+SQL080,Interview Prep,Month-wise Report,"Is reel mein seekho: Date → month, GROUP BY month, SUM(amount), ORDER BY month. Example: SELECT DATE_FORMAT(order_date, '%Y-%m') AS month, SUM(amount) AS total FROM orders GROUP BY month ORDER BY month;",Part 80 | Boss ne monthly report maangi? 10 second ka kaam 📅,"Boss ne monthly report maangi? 10 second ka kaam 📅
+
+SQL Series Part 80: Month-wise Report
+Galti mat karna: Date ko seedha GROUP BY karna
+
+💾 Save kar lo, interview se pehle kaam aayega
+➡️ Next: Advanced SQL Recap",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #monthlyreport #dates #dataanalyst
+SQL081,Interview Prep,Advanced SQL Recap,"Is reel mein seekho: Window: ROW_NUMBER · RANK · DENSE_RANK, LAG · LEAD · Running total, CTE · Recursive CTE, EXISTS · Transactions · ACID. Example: WITH r AS (SELECT dept, name, salary, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) rnk FROM employees) SELECT * FROM r WHERE rnk <= 2;","Part 81 | Advanced SQL ek reel mein, ab interview tumhara 🚀","Advanced SQL ek reel mein, ab interview tumhara 🚀
+
+SQL Series Part 81: Advanced SQL Recap
+Galti mat karna: Window functions ko ratna, samajhna nahi
+
+💾 Save kar lo, interview se pehle kaam aayega
+🎉 Series complete!",#sql #learnsql #sqlinhindi #dataanalyst #coding #programming #sqlforbeginners #techreels #advancedsql #windowfunctions #sqlinterview
+SQL082,Advanced Basics,EXPLAIN ANALYZE,,Part 82 | EXPLAIN ANALYZE,"Query slow hai? EXPLAIN ANALYZE se pata lagao! 🔍
+
+✅ Database execution plan padhna seekho
+✅ Cost aur rows estimate analyze karo
+✅ Index add karke query turbo banao
+
+SQL Series · Part 82
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #programming #webdev #techreels #mysql #postgresql #coding #softwareengineer #devlife #learntocode #backend #data #datastructures #query #optimization #techtips #computerscience #code #developer #interview #interviewprep #learning #webdevelopment #tech #computers #engineer #software #sqlqueries #hinenglish",
+SQL083,Database Design,Partitioning Part 2,,Part 83 | Partitioning Part 2,"Badi table ko fast kaise banayein? 🚀 Partitioning ke sath data ko chote tukdo mein baanto aur queries optimize karo!
+
+✅ Table ko tukdo mein baanto
+✅ Partition pruning se speed badhao
+✅ Purana data safely drop karo
+
+SQL Series · Part 83
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #coding #database #programming #techreels #hindi #computerscience #backend #developer #learning #sqlqueries #performance #data #engineers #codinglife #techtips #webdev #mysql #postgresql #devcommunity #interview #software #code #analytics #datastructures #query #optimization #servers #softwareengineer #the30secdev",
+SQL084,Database Design,Sharding,,Part 84 | Sharding,"Ek database pe full-on bojh? Data sharding se servers par baanto! 🍕
+
+✅ Badi table ko multiple servers par divide karein
+✅ Query performance ko multiply karein
+✅ Hash aur Range sharding methods
+
+SQL Series · Part 84
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sharding #backend #systemdesign #softwareengineering #coding #programming #mysql #postgresql #scalability #dataengineer #techhindi #interviewtips #developerlife #webdevelopment #fullstack #dbms #bigdata #distributed #performance #cloudcomputing #techindia #codewithme #internship #placement #softwareengineer #the30secdev",
+SQL085,Database Design,Replication,,Part 85 | Replication,"Database load se phat raha hai? 🤯 Replication use karo!
+
+✅ Master handles all Writes (INSERT/UPDATE)
+✅ Replica handles all Reads (SELECT)
+✅ Binary Logs keep data in sync
+✅ High Availability & Performance ⚡
+
+SQL Series · Part 85
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #replication #systemdesign #codingtips #engineering #mysql #postgresql #dbms #webdev #softwareengineer #techindia #hindi #hinglish #interviewtips #scalability #dataengineering #developer #programmer #codinglife #techlife #internship #masterreplica #loadbalancing #backenddeveloper #computerscience #the30secdev #sqlqueries #databaseoptimization",
+SQL086,Interview Prep,Duplicate Emails,,Part 86 | Duplicate Emails,"Interview mein duplicate emails dhundne ka scene kya hai bro? 🧐
+
+✅ Duplicate matlab COUNT(*) > 1
+✅ Pehle GROUP BY se same entries jodo
+✅ Phir HAVING se filter maaro
+✅ WHERE aggregates par nahi chalta!
+
+SQL Series · Part 86
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #duplicate #coding #programming #techinterview #mysql #backend #softwaredeveloper #hinglish #sqlqueries #learncoding #datacleaning #engineering #interviewtips #sqlforbeginners #webdev #datascience #coderlife #development #pune #bangalore #techindia #coders #sqlgrouping #havingclause #databasequestions #codinglife #nocap #the30secdev",
+SQL088,Interview Prep,Consecutive Logins,,Part 88 | Consecutive Logins,"Rahul aur Amit ne 3-3 baar login kiya, par streak sirf ek ki count hogi! 🔥
+
+✅ Consecutive = Gap and Island problem
+✅ ROW_NUMBER partition by user lo
+✅ Date minus rank = Constant group
+✅ GROUP BY + HAVING se count check karo
+
+SQL Series · Part 88
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interview #dataanalytics #mysql #postgresql #coding #programming #tech #softwareengineering #gapandisland #dataengineering #learnsql #backend #webdevelopment #faang #datascience #logic #developer #hustle #code #itjobs #interviewprep #consecutive #sqlqueries #dsalgo #techindia #30secdev #education #career",
+SQL089,Database Programming,Database Triggers,,Part 89 | Database Triggers,"Auto-magic action chahiye? Database Triggers use karo bhai! 🤖
+
+✅ Trigger = auto-run on DML
+✅ BEFORE aur AFTER types
+✅ OLD aur NEW values
+✅ Use: Audit logs & checks
+
+SQL Series · Part 89
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #databasestriggers #codinghindi #learntosql #backend #devlife #sqlqueries #programming #techreels #coding #database #mysql #postgresql #devcommunity #interviewprep #softwareengineer #webdev #code #learncoding #techshorts #datastructures #computerscience #engineering #dev #codequality #tech #developer #sqlserver #techcontent #coderslife",
+SQL090,Advanced Database Features,JSON in SQL,,Part 90 | JSON in SQL,"NoSQL ki zaroorat nahi, JSON ab seedha SQL mein rakho 📦
+
+Is post mein:
+✅ SQL mein JSON table banana
+✅ `->` aur `->>` operators
+✅ Nested JSON se data nikalna
+✅ Common mistakes se bachna
+
+SQL Series · Part 90
+Save karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #json #sqlinhindi #learnsql #database #dataanalyst #backend #coding #postgresql #mysql #datastructure #sqlqueries #techhindi #programming #webdev #databaselogic #sqltricks #query #developer #codinglife #sqldeveloper #data #techreels #softwareengineer #computerscience #learncoding #code #analytics #dbs #devcommunity",
+SQL091,Interview Prep,Dept Top Earner,,Part 91 | Dept Top Earner,"Har department ka top earner SQL se kaise nikalein? 👑
+
+✅ Classic interview question solved
+✅ CTE + DENSE_RANK() magic
+✅ PARTITION BY dept strategy
+✅ Filter rnk = 1 for winners
+
+SQL Series · Part 91
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #interviewquestions #coding #datastructures #developers #techhacks #learnsql #codinglife #softwareengineer #programming #query #database #techreels #hinenglish #codelearning #sqlqueries #tech #webdev #backend #computerscience #interviewtips #career #growth #learning #data #analytics #engineer #hustle #code #build",
+SQL092,Database Programming,Audit Trail Log,,Part 92 | Audit Trail Log,"Kisne data delete kiya? Audit trail rakho 📹
+
+✅ Audit Trail = Data ka CCTV
+✅ OLD aur NEW values track karo
+✅ Trigger se automatic logging
+✅ Security aur debugging ke liye best
+
+SQL Series · Part 92
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #audit #database #coding #tech #learntocode #softwareengineering #backend #programming #sqlqueries #postgres #mysql #datastructures #dbms #webdev #codequality #techreels #computerscience #codinglife #hacks #interviewtips #systemdesign #engineering #techcommunity #devlife #query #databaseadmin #analytics #automation #cctv",
+SQL093,Interview Prep,Rolling 7-Day Avg,,Part 93 | Rolling 7-Day Avg,"Weekly trend? 📈 Master the Rolling 7-Day Average query in SQL!
+
+✅ Har din = aaj + pichle 6 din
+✅ 6 PRECEDING frame is crucial
+✅ Window functions best weapon
+✅ Data smooth karke insights
+
+SQL Series · Part 93
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #analytics #coding #interview #learnsql #database #query #sqlqueries #tech #developer #engineering #growth #business #insights #windowfunctions #postgresql #mysql #codinglife #programming #techtips #computerscience #softwareengineering #bigdata #dataanalytics #code #learning #dev #portfolio #career",
+SQL094,Database Design,Index Merge Part 2,SQL046,Part 94 | Index Merge Part 2,"Index Merge: Jab query mein do indexes ka milan ho! 🤝
+
+✅ Index Merge = 2 indexes ka combo
+✅ AND/OR conditions ke liye useful
+✅ EXPLAIN plan se check karo
+✅ Composite index hamesha behtar hai
+
+SQL Series · Part 94
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#SQL #Database #CodingTips #IndexMerge #Backend #SQLTutorial #Programming #Developers #Tech #LearnSQL #InterviewPrep #Databases #Optimization #Hinglish",
+SQL096,Interview Prep,No-Order Customers,,Part 96 | No-Order Customers,"Swiggy tumhara order kaise dhoondta hai? 🎯
+
+✅ No-order = LEFT JOIN + IS NULL
+✅ Unmatched rows mein NULL aata hai
+✅ NOT IN se bacho, use NOT EXISTS
+
+SQL Series · Part 96
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye! #sql #coding #database #interview #tech #learning #programming #data #query #techindia #development #career #webdev #backend #intern #jobs #software #sqlqueries #coders #engineering #learnsql #sqlserver #postgresql #mysql #datascientist #bigdata #techies #codinglife #fullstack #hiring",
+SQL095,Database Design,Covering Index Part 3,SQL046,Part 95 | Covering Index Part 3,"Query fast? Covering Index se magic karo 🚀
+
+✅ Index mein saara required data
+✅ Table lookup skip ho jaata hai
+✅ SELECT * se bachna zaroori
+✅ Sirf zaroori cols select karein
+
+SQL Series · Part 95
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #coding #database #tech #interview #learning #indexing #webdev #datascience #softwareengineering #queryoptimization #codingtips #programming #devlife #computerscience #mysql #postgresql #sqlqueries #techie #learntocode #backend #performance #optimization #codinginterview #databaseadmin #dataengineering #index #speed #webdevelopment #the30secdev",
+SQL097,Aggregate Functions,COUNT(*) vs COUNT Part 2,SQL021,Part 97 | COUNT(*) vs COUNT Part 2,"COUNT(*) ya COUNT(col)? Confusion khatam! 📊
+
+✅ COUNT(*) = Total rows (incl. NULL)
+✅ COUNT(col) = Non-NULL values only
+✅ NULL values count mein skip hoti hain
+✅ Business report ke liye sahi function chuno
+
+SQL Series · Part 97
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #coding #programming #datascience #dataanalytics #interviewtips #tech #learnsql #sqlqueries #devcommunity #codinglife #sqlserver #postgresql #mysql #data #learntocode #softwareengineering #developer #codingtips #techhacks #career #hiring #sqltricks #computerscience #backend #webdev #tutorial #the30secdev",
+SQL098,Interview Prep,Above Dept Average,,Part 98 | Above Dept Average,"Dept ka Star Performer dhoondhna hai? Window functions se easy aur kuch nahi! 🌟
+
+✅ PARTITION BY dept wise avg nikala
+✅ CTE mein results store kiye
+✅ WHERE se sahi data filter kiya
+✅ Window functions are best
+
+SQL Series · Part 98
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #coding #datascience #interviewtips #sqlqueries #learnsql #techtips #windowfunctions #database #backend #devlife #codingtips #sqltips #programming #techreels #engineering #dataanalysis #sqlserver #postgresql #mysql #cte #interviewpreparation #developer #softareengineering #100daysofcode #codinglife #techcareer #data #analytics #techcommunity",
+SQL087,Database Security,SQL Injection,,Part 87 | SQL Injection,"Meri query galat rows de rahi thi, phir SQL Injection ka scene seekha. 🔓
+
+SQL Injection se bachna hai toh ye baatein yaad rakho:
+✅ SQL Injection = Hacking via input fields
+✅ ' OR '1'='1' logic ko bypass karta hai
+✅ Never use string concatenation for queries
+✅ Always use Prepared Statements 🛡️
+
+SQL Series · Part 87
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #hacking #cybersecurity #backend #programming #coding #sqlqueries #sqlinjection #websecurity #developer #techindia #hindi #hinglish #softwareengineer #datasecurity #infosecurity #codinglife #fullstack #mysql #postgresql #interviewtips #learntocode #backenddeveloper #dbms #dataprivacy #securitytips #devcommunity #the30secdev #cs",
+SQL099,Aggregate Functions,NULL in Aggregates,,Part 99 | NULL in Aggregates,"NULL hai? Aggregates ka khel bigadega 📦
+
+✅ COUNT(*) sab rows ginta hai
+✅ Functions NULL ko ignore karte hain
+✅ AVG mein denominator kam ho jata hai
+✅ Fix: COALESCE(col, 0) use karo
+
+SQL Series · Part 99
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #dataanalytics #backend #coding #programming #interviewtips #mysql #postgresql #null #aggregates #techindia #hinglish #softwareengineer #datavisualization #developer #codinglife #learnsql #sqlserver #dataengineering #techcreator #genztech #itjobs #interviewprep #dbms #30secdev #cs #internship #placement",
+SQL100,Sorting & Limit,ORDER BY 2 Columns,,Part 100 | ORDER BY 2 Columns,"Multiple columns sorting seekho ⚡
+
+✅ Col 1 tie hone pe Col 2 chalta hai
+✅ Columns ko comma se alag karein
+✅ Mix ASC/DESC allowed hai
+✅ Result hamesha consistent rehta hai
+
+SQL Series · Part 100
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #backend #coding #interviewtips #sqlqueries #programming #techindia #hinglish #sqlforbeginners #datavisualization #mysql #postgresql #dbms #webdevelopment #sorting #rahul #priya #30secdev #techtips #softwareengineer #dataengineer #developerlife #codingbootcamp #queries #bigdata #sqlserver #sortinglogic",
+SQL102,Sorting & Limit,OFFSET Pagination,,Part 102 | OFFSET Pagination,"Badi list? Pagination se handle karo bhai 📄
+
+✅ Pagination = Data divided into pages
+✅ LIMIT = How many rows per page
+✅ OFFSET = How many rows to skip
+✅ ORDER BY = Stable results for users
+
+SQL Series · Part 102
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #pagination #webdev #coding #programming #interviewtips #swiggy #amazon #developer #hinglish #softwareengineering #mysql #postgresql #dataanalyst #techindia #codinglife #dbms #optimization #performance #codingtips #engineering #queries #datavisualization #internship #placement #limit #offset #the30secdev",
+SQL101,Interview Prep,Dept Count with 0,,Part 101 | Dept Count with 0,"Depts with 0 employees? Phansoge! 🪤
+
+SQL interview me ye count logic aksar galat hota hai. 
+
+✅ LEFT JOIN saare records rakhta hai
+✅ COUNT(column) NULL ko ignore karta hai
+✅ COUNT(*) star row ginta hai (Sales 1 dikhayega!)
+✅ Parent table se GROUP BY karo
+
+SQL Series · Part 101
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #sqlinterview #dbms #mysql #postgresql #sqlserver #techindia #hinglish #30secdev #programming #codinglife #softwareengineer #dataengineer #datavisualization #sqlcourse #learnsql #codingtips #techlife #development #joins #sqljoins #aggregation #grouping",
+SQL103,Interview Prep,Customer 1st Order,,Part 103 | Customer 1st Order,"Har customer ka pehla order? 🛍️
+
+Interviews mein ye query aksar poochte hain! ROW_NUMBER() use karke aap bina complex JOINs ke har group ki winner row nikaal sakte ho. 
+
+✅ Window function is best for First/Last
+✅ PARTITION BY se groups banaye
+✅ ORDER BY se sequence set kiya
+✅ WHERE rn = 1 se result filter kiya
+
+SQL Series · Part 103
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #interviewtips #coding #programming #hindi #hinglish #windowfunctions #analytics #backend #softwareengineer #techindia #mysql #postgresql #dataanalyst #dbms #learncoding #row_number #sqlqueries #interviewquestions #pune #bangalore #techlife #engineering #devcommunity #queries #datavisualization #firstorder #the30secdev",
+SQL104,Create & Insert,INSERT INTO SELECT,,Part 104 | INSERT INTO SELECT,"Meri migration query galat rows de rahi thi, phir ye bulk copy seekha 💀
+
+✅ INSERT INTO SELECT = bulk copy
+✅ Select ka result target table mein
+✅ WHERE filter use kar sakte ho 🎯
+✅ Column order aur type match karein
+
+SQL Series · Part 104
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #coding #programming #sqltips #migration #datamigration #bulkinsert #mysql #postgresql #sqlqueries #dbms #webdev #fullstack #softwareengineering #codinglife #tech #learnsql #sqltricks #genz #rahul #simran #the30secdev #interviewtips #sqlquestions",
+SQL105,Create & Insert,AUTO_INCREMENT,,Part 105 | AUTO_INCREMENT,"SELECT star se shuru, ek clause at a time! 🤖
+
+SQL mein AUTO_INCREMENT use karke boring manual numbering se bachao khud ko. SQL har entry pe automatically +1 karke unique ID de deta hai. 
+
+✅ AUTO_INCREMENT = automatic numbering
+✅ INSERT mein ID column skip karo
+✅ Deleted rows ke baad gaps normal hain
+✅ Postgres mein SERIAL, SQL Server mein IDENTITY
+
+SQL Series · Part 105
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #coding #programming #mysql #postgresql #webdev #datascience #softwareengineer #tech #interviewtips #sqlqueries #fullstack #genztech #hinglish #the30secdev #buildinpublic #dbms #autoincrement #codinglife #developer #computerscience #dataskills #careerintech #sqlforbeginners #codingbootcamp #techreels #codingreels #sqltricks",
+SQL106,Interview Prep,YoY Growth %,,Part 106 | YoY Growth %,"Sales kitni badhi? YoY Growth query 📈
+
+Business analysis ka sabse important part hai pichle saal se comparison! LAG() function use karke ye query ekdum smoothly likhi ja sakti hai.
+
+✅ LAG() function pichle saal ka data lata hai
+✅ CTE use karne se complex calculation readable banti hai
+✅ Integer division se bachne ke liye 100.0 use karo
+✅ Formula: (Current - Prev) * 100.0 / Prev
+
+SQL Series · Part 106
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #dataanalytics #coding #interviewtips #dbms #sqlqueries #yoygrowth #backend #engineering #techindia #hinglish #softwaredeveloper #mysql #postgresql",
+SQL107,Database Design,CHECK Constraint,,Part 107 | CHECK Constraint,"Flipkart par item price minus hundred kaise nahi hoti? Scene samjhati hoon! 🛡️
+
+✅ CHECK = Data validation rule
+✅ Insert/Update par auto-run
+✅ Multiple columns par laga sakte
+✅ Data integrity ka best weapon
+
+SQL Series · Part 107
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #coding #programming #dataintegrity #sqltips #techindia #hindi #hinglish #softwareengineer #internship #placement #dbms #mysql #postgresql #sqlserver #dataquality #backenddeveloper #codinglife #learnsql #the30secdev #amit #constraint #sqlqueries #interviewprep #webdevelopment #fullstack #techcreator",
+SQL108,Interview Prep,Find Missing IDs,,Part 108 | Find Missing IDs,"Gap in IDs? Churao mat, dhundho! 🔍
+
+✅ Recursive CTE se sequence banao
+✅ Table ke saath LEFT JOIN karo
+✅ WHERE id IS NULL se gap milega
+✅ Sequence analysis ka best way
+
+SQL Series · Part 108
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #missingids #recursivecte #leftjoin #codinginterview #backend #datascience #softwareengineering #sqlqueries #dbms #mysql #postgresql #engineering #techindia #hinglish #30secdev #interviewprep #dataanalytics #codinglife #programmer #gapanalysis #sqltricks #learntocode #webdev #backenddeveloper #fullstack #dataskills #sqlmastery #techhacks",
+SQL109,Database Design,Composite Key,,Part 109 | Composite Key,"Meri query galat rows de rahi thi, phir maine Composite Key seekha! 🆔
+
+✅ 2+ columns ka combo = PK
+✅ Unique rows without extra ID
+✅ Syntax: PRIMARY KEY (c1, c2)
+✅ Duplicate combos blocked
+
+SQL Series · Part 109
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #databases #compositekey #backend #programming #coding #learnsql #mysql #postgresql #sqlqueries #softwareengineering #datacleaning #dbms #techtips #codinglife #techindia #developer #dataintegrity #primarykey #webdevelopment #computerscience #100daysofcode #interviewtips #sqlserver #codingreels #techreels #engineers #codingbootcamp #developercommunity #the30secdev",
+SQL110,Database Design,Primary vs Unique,,Part 110 | Primary vs Unique,"Primary Key vs Unique Key: Farq kya hai? ⚖️
+
+Interview mein aksar log NULLs ke scene mein phans jaate hain. 
+
+✅ Primary Key: Table ka identity, NOT NULL aur sirf ek.
+✅ Unique Key: NULL allow karta hai aur multiple ho sakte hain.
+✅ Pro Tip: Unique key mein multiple NULLs aa sakte hain kyunki NULL != NULL.
+
+SQL Series · Part 110
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #primarykey #uniquekey #sqltips #backend #coding #interviewprep #dbms #mysql #postgresql #sqlqueries #webdevelopment #techindia #hinglish #softwareengineer #datacleaning #sqlserver #dataanalytics #programming #coderlife #codingmemes #fullstack #internshiptips #techjobs #developer #queries #engineering #the30secdev #learnsql",
+SQL111,Interview Prep,Median Salary,,Part 111 | Median Salary,"Median Salary? AVG se kaam nahi chalega bro 💀
+
+Interviewer ka favorite trap! 🏆
+✅ Median = Sorted data ki middle value
+✅ Outliers (crazy high salaries) se Median ko farq nahi padta
+✅ CTE + ROW_NUMBER() handle karta hai Even aur Odd rows dono
+
+SQL Series · Part 111
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #median #datascience #analytics #interviewtips #sqlqueries #backend #coding #hinglish #softwareengineer #dataanalysis #mysql #postgresql #windowfunctions #learnsql #techtips #programming #dbms #interviewprep #desicreator #codinglife #techindia #developer #sqlserver #data #outliers #statistics #bigdata #engineering",
+SQL112,Database Design,ON DELETE CASCADE,,Part 112 | ON DELETE CASCADE,"Swiggy account delete karne par kya hota hai? CASCADE! 🌊
+
+Database mein data cleaning manual kyun karna jab ON DELETE CASCADE hai? Jab parent row delete hoti hai, toh child rows apne aap saaf ho jati hain. No orphans, no kachra! 🧹
+
+✅ CASCADE = Auto cleanup rule
+✅ Parent gone → Child gone
+✅ Data consistency guarantee
+✅ Avoid app-side loops
+
+SQL Series · Part 112
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewtips #ondeletecascade #sqlqueries #dbms #softwareengineering #datacleaning #dataintegrity #mysql #postgresql #hinglish #sqlforbeginners #developerlife #techindia #codewithfun #fullstack #backenddeveloper #sqlserver #databaseadministration #cleancode #RahulSQL #SwiggyData #GenZTech #The30SecDev #CodingShorts #SQLInterview",
+SQL114,Functions,"ROUND, CEIL, FLOOR",,"Part 114 | ROUND, CEIL, FLOOR","Decimal values pehle messy lagti thi, ab ROUND, CEIL aur FLOOR se clean hain! 📊
+
+✅ ROUND: Closest number (0.5 pe upar)
+✅ CEIL: Hamesha upar wala integer (Chatt)
+✅ FLOOR: Hamesha neeche wala integer (Zameen)
+✅ Use: Price, Ratings, aur Stats clean karne ke liye
+
+SQL Series · Part 114
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #coding #learnsql #database #query #dataanalyst #tech #hindi #programming #developer #webdev #datascience #code #interview #software #backend #analytics #engineering #computerscience #techtips #learning #postgresql #mysql #mysqlqueries #datastructures #codequality #cleancode #webdevelopment #techreels #codinglife",
+SQL113,Interview Prep,Odd / Even Rows,,Part 113 | Odd / Even Rows,"Odd ya even rows? Interview ka favorite sawaal 🎯
+
+Ekdum simple logic se samjho:
+✅ ROW_NUMBER() se numbering karo
+✅ CTE ya subquery mein daalo
+✅ rn % 2 = 1 se odd nikalo
+✅ rn % 2 = 0 se even nikalo
+
+SQL Series · Part 113
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #dataanalytics #interviewtips #sqlqueries #codinglife #techindia #hinglish #softwareengineering #mysql #postgresql #dbms #developer #programmer #learnsql #codingtips #evenodd #data #datavisualization #backend #backenddeveloper #fullstack #techhacks #interviewquestions #placementprep #collegecoding #codingbootcamp #queries #the30secdev",
+SQL115,Functions,STRING_AGG,,Part 115 | STRING_AGG,"SELECT * se shuru, ek clause at a time, dekho rows comma-string kaise banti hain! 🔗
+
+✅ STRING_AGG rows ko text banata hai
+✅ Separator pass karna zaroori hai
+✅ WITHIN GROUP (ORDER BY) se sort karo
+✅ MySQL mein GROUP_CONCAT use hota hai
+
+SQL Series · Part 115
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #programming #coding #learnsql #database #techreels #hindi #developer #query #postgresql #mysql #datastructures #softwareengineering #code #interview #webdev #backend #tech #computerscience #data #analytics #engineering #learncoding #codinglife #devlife #SQLqueries #dbms #techtips #codingbootcamp #developerlife",
+SQL116,Interview Prep,Swap Gender,,Part 116 | Swap Gender,"Gender badalna hai? Interviewer ne poocha: 1 query mein swap karke dikhao! 🧠
+
+✅ Single UPDATE statement use karo
+✅ CASE logic se value flip karo
+✅ Bina temp table ke swap ho gaya
+✅ Interview ka classic logic sawal hai
+
+SQL Series · Part 116
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewquestions #sqlqueries #datascience #dataanalytics #coding #programming #mysql #postgresql #sqlserver #tech #hinglish #the30secdev #backend #developer #codinginterview #databasequestions #learntocode #engineering #womenintech #databasemanagement #queryoptimization #performance #casewhen #logic #sqltricks #tipsandtricks #softwareengineering #data",
+SQL117,Database Design,DDL DML DCL TCL,,Part 117 | DDL DML DCL TCL,"SQL ke 4 pillars! Interview ka favorite 🧩
+
+✅ DDL: CREATE, DROP, ALTER (Structure)
+✅ DML: INSERT, UPDATE, DELETE (Data)
+✅ DCL: GRANT, REVOKE (Access)
+✅ TCL: COMMIT, ROLLBACK (Safety)
+
+SQL Series · Part 117
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #dataanalytics #mysql #postgresql #interviewtips #coding #programming #webdevelopment #tech #genztech #hinglish #sqlqueries #backend #developer #internship #placement #dbms #4pillars #ddl #dml #dcl #tcl #rahul #amit #priya #startup #interviewpreperation #the30secdev",
+SQL118,Interview Prep,Pass All Subjects,,Part 118 | Pass All Subjects,"Ek bhi subject mein fail toh result fail! 📉
+
+Interviewer ko impress karne ke liye ye logic samjhao:
+✅ GROUP BY se student-wise group banao
+✅ MIN(marks) se lowest score dhoondo
+✅ HAVING MIN >= 40 se fail log bahar
+✅ Logic: Lowest pass = Everyone pass!
+
+SQL Series · Part 118
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewtips #coding #programming #backend #engineering #datastructures #sqlquery #passallsubjects #dbms #mysql #postgresql #techshorts #hinglish #sqlforbeginners #developer #womenintech #datanalysis #logic #techtips #sqltricks #placementpreparation #interviewquestions #careeradvice #computerscience #codingbootcamp #learntocode #sqlserver #the30secdev",
+SQL119,Joins,3 Tables JOIN,,Part 119 | 3 Tables JOIN,"SELECT * se shuru, 3 tables join kaise? ⛓️
+
+Joins don't have to be confusing! Think of them as a chain reaction using a bridge table. 🔗
+
+✅ 3 tables = chain connection
+✅ Har JOIN ke liye ek ON condition
+✅ N tables = N-1 JOIN keywords
+✅ Logic: User -> Order -> Item
+
+SQL Series · Part 119
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewprep #softwareengineer #datanalyst #sqlqueries #joins #3tablejoin #swiggy #techindia #hinglish #developer #webdev #mysql #postgresql #internship #placement #the30secdev #genztech #learncoding #codingtips #dbms #fullstack #dataengineering #queries #relationaldatabase #engineering",
+SQL120,Joins,Anti Join,,Part 120 | Anti Join,"Swiggy ke un customers ko kaise dhoondhein jinhone aaj order nahi kiya? Anti Join lagao! 🚫
+
+✅ Anti Join returns rows from the first table that have no match in the second.
+✅ NOT EXISTS is the most reliable, NULL-safe method for this.
+✅ LEFT JOIN + IS NULL is an alternative, but NOT EXISTS is usually cleaner.
+✅ Pro Tip: NOT IN fails completely if the subquery contains even one NULL!
+
+SQL Series · Part 120
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #antijoin #backend #coding #programming #sqltips #dataengineering #interviewprep #mysql #postgresql #hinglish #softwareengineer #techindia #codewithme #datavisualization #backenddeveloper #queries #sqlqueries #dbms #webdev #fullstack #genztech #priya #amit #rahul #codinglife #techreels #interviewquestions #learnsql",
+SQL121,Interview Prep,Active Users,,Part 121 | Active Users,"Kaun hai loyal user? SQL se pata karo 👥
+
+✅ Active user = multi-month activity
+✅ MONTH() function mahina batata hai
+✅ COUNT(DISTINCT) duplicates hataega
+✅ HAVING se aggregated data filter
+
+SQL Series · Part 121
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #interview #coding #query #analytics #tech #learning #database #mysql #postgresql #sqlqueries #softwareengineer #dev #programming #datastructures #code #techtips #career #developer #backend #webdev #computerscience #engineering #data #bigdata #techreels #hinenglish #codeoptimization #interviewprep",
+SQL122,Joins & Set Ops,INTERSECT & EXCEPT,,Part 122 | INTERSECT & EXCEPT,"Meri query pehle poori table scan karti thi, ab set operations se seconds mein! ⚙️
+
+✅ INTERSECT = Sirf Common
+✅ EXCEPT = A - B
+✅ MySQL mein JOINs use
+✅ Duplicates auto remove
+
+SQL Series · Part 122
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #coding #programming #learndata #tech #codinglife #sqlqueries #datascience #mysql #postgresql #devcommunity #codingtips #programminghumor #datastructures #backend #techcareer #computerscience #softwareengineering #learntocode #itjobs #dataanalytics #databaseadministration #codingjourney #codelearning #devlife #sqltricks #queryoptimization #setoperations #interviewprep",
+SQL123,Interview Prep,Customer Purchase,,Part 123 | Customer Purchase,"Item A liya par B nahi? Ye logic seekho 👀
+
+Interviewers ka favourite topic: Anti-Joins! Jab humein wahi rows chahiye jo ek set mein hain par doosre mein nahi, tab ye query kaam aati hai.
+
+✅ Anti-Join pattern: A but not B
+✅ LEFT JOIN + IS NULL is the secret sauce
+✅ EXCEPT can do the same but JOIN is faster
+✅ Logical subtraction approach
+
+SQL Series · Part 123
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #datascience #dataengineering #interviewtips #coding #programming #mysql #postgresql #techindia #hinglish #softwaredeveloper #backend #antijoin #joins #sqlserver #codinginterview #datavisualization #techhacks #learnsql #devcommunity #engineering #rahul #amit #priya #iphone #airpods #sqltricks #the30secdev",
+SQL124,Modify Data,UPDATE with JOIN,,Part 124 | UPDATE with JOIN,"Swiggy par order 'Delivered' kaise hota hai? 🤝
+
+Update ek table ko karna hai, par condition doosri table mein hai? JOIN karke dono ko sync karo ⚡
+
+✅ MySQL: UPDATE table1 JOIN table2 SET...
+✅ Postgres: UPDATE table1 SET... FROM table2
+✅ Logic: Use cross-table filters like a pro
+✅ Catch: Don't forget the JOIN or it's an Error ❌
+
+SQL Series · Part 124
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #backend #engineering #mysql #postgresql #codingtips #developer #techindia #hinglish #softwareengineering #datasync #sqljoin #interviewtips #dbms #webdev #programming #codinglife #30secdev #swiggy #zomato #dataanalytics #query #joins #backenddeveloper #techtips #genztech #learnsql #codingbootcamp",
+SQL125,Modify Data,DELETE with JOIN,,Part 125 | DELETE with JOIN,"Swiggy inactive users ko apni list se kaise clean karta hai? 🧹
+
+Cross-table cleanup is a life saver when you need to remove data based on conditions in another table. No cap, it's easier than it looks! 🎯
+
+✅ MySQL uses Alias right after DELETE
+✅ Postgres uses the USING keyword
+✅ Pro Tip: Always run a SELECT first to check what you're deleting!
+
+SQL Series · Part 125
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #mysql #postgresql #coding #backend #webdevelopment #datacleaning #softwareengineering #interviewtips #techhindi #hinglish #sqlqueries #programming #learnsql #dataskills #coderlife #developer #mysqlquery #dbms #engineering #computerscience #codinglife #techshorts #reelsindia #the30secdev #datacleanup #crossjoin #deletejoin",
+SQL126,Interview Prep,Project Deadlines,,Part 126 | Project Deadlines,"Deadline miss? Query likho! 💼
+
+✅ Deadline filter: col < 'date'
+✅ Logic: Late + Not Finished
+✅ AND use karo dono conditions ke liye
+✅ Status check karna mat bhoolna
+
+SQL Series · Part 126
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #coding #interviewprep #projectmanagement #mysql #postgresql #datediff #techindia #hinglish #softwareengineering #dataviz #queries #jobs #codinglife #sqlqueries #learning #developer #webdev #overdue #projectdeadline #productivity #techshortcuts #tipsandtricks #dbms #sqlforbeginners #the30secdev #genztech",
+SQL127,Modify Data,UPSERT,,Part 127 | UPSERT,"Meri query galat rows de rahi thi, phir maine UPSERT seekha, no cap! 🤝
+
+✅ UPSERT = Insert or Update combo
+✅ MySQL: ON DUPLICATE KEY syntax
+✅ Postgres: ON CONFLICT syntax
+✅ Requires Unique/Primary Key to work
+
+SQL Series · Part 127
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #upsert #mysql #postgresql #datastructures #interviewtips #softwareengineering #programming #techindia #hindi #hinglish #30secdev #backenddeveloper #dbms #sqlqueries #codingbootcamp #developer #computerscience #dataengineering #swiggy #techshorts #reelsindia #codingreels #fullstack #engineering #learntocode #webdev #codinglife",
+SQL128,Interview Prep,Project Overlap,,Part 128 | Project Overlap,"Dates overlap ho gayi? Tension mat lo! 📅
+
+Interviewers ka favorite sawal: do dates ke beech overlap kaise dhoondein? Ye raha uska golden logic!
+
+✅ Self JOIN is king for row comparison
+✅ Logic: Start_A <= End_B AND Start_B <= End_A
+✅ Avoid duplicates using a.id < b.id
+✅ Dry run karke interviewer ko impress karo
+
+SQL Series · Part 128
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #interviewprep #coding #datanalysis #backend #softwareengineering #projects #overlap #selfjoin #sqltricks #hinglish #genztech #Rahul #P1 #P2 #dates #logic #dbms #codingtips #programmer #sqlcourse #mysql #postgresql #sqlserver #dataskills #techinterview #overlapcheck #the30secdev",
+SQL129,CTE & Subqueries,Scalar Subquery,,Part 129 | Scalar Subquery,"SELECT * se shuru, ek clause at a time, scalar subquery seekho! 🧪
+
+✅ Scalar = Single cell (1x1) result
+✅ SELECT aur WHERE mein useful hai
+✅ Multiple rows return hui toh Query fail hogi
+✅ Aggregation use karke result scalar rakhein
+
+SQL Series · Part 129
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #programming #datascience #coding #interview #backend #webdev #mysql #postgresql #scalar #subquery #queries #tech #hinglish #sqlqueries #learnsql #developer #engineering #dataanalytics #softwareengineering #genztech #priyastore #dbms #sqltricks #codinglife #techindia #100daysofcode #the30secdev",
+SQL130,Advanced Basics,Temporary Table,,Part 130 | Temporary Table,"Rahul Flipkart ka data clutter kare bina heavy report kaise nikalta hai? Dekho! 🧊
+
+✅ Session-based life: Kaam khatam, table gayab
+✅ Complex logic ko simplify karti hai
+✅ Auto-cleanup: Manual delete ki tension nahi
+✅ Sirf current user ko access hota hai
+
+SQL Series · Part 130
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewtips #mysql #postgresql #temptable #developer #techindia #hindi #hinglish #sqlqueries #datacleaning #codinglife #softwareengineer #internshiptips #dbms #webdevelopment #backenddeveloper #fullstack #engineer #computerscience #30secdev #techtips #productivity #cleanstack #sqlserver",
+SQL131,Interview Prep,2nd Lowest Price,,Part 131 | 2nd Lowest Price,"2nd Lowest Price dhoondna hai? 💸
+
+Interview mein jab tie handle karne ki baat aaye, toh simple LIMIT fail ho jata hai. DENSE_RANK() use karo taaki results ekdum accurate milein!
+
+✅ DENSE_RANK best hai duplicates ke liye
+✅ ASC order saste se start karta hai
+✅ CTE query ko clean rakhta hai
+✅ Ties pe gaps nahi aate
+
+SQL Series · Part 131
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #interviewprep #coding #datanerd #mysql #postgresql #sqlinterview #backend #developer #techindia #hinglish #denserank #windowfunctions #codinglife #learnsql #dbms #engineering #datastructures #programming #softwareengineer #techreels #2ndlowest #sqlcommands #queries #webdev #datascience #dataanalytics #the30secdev",
+SQL132,Functions,DATEDIFF & EXTRACT,,Part 132 | DATEDIFF & EXTRACT,"SELECT * se shuru, date math ka darr khatam! ⏳
+
+✅ DATEDIFF: Do dates ka gap days mein nikalta hai
+✅ EXTRACT: Date se Year, Month ya Day alag karta hai
+✅ MySQL mein DATEDIFF(end, start) ka order dhyan rakho
+✅ Reporting aur age calculation mein super useful!
+
+SQL Series · Part 132
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datediff #extract #datemath #mysql #postgresql #sqlserver #backend #webdev #codingtips #interviewtips #techhindi #hinglish #softwareengineering #dataanalytics #Rahul #Amit #Priya #GenZTech #the30secdev #queries #codinglife #learnsql #dbms #developer #data #codingbootcamp",
+SQL133,Interview Prep,Cancelation Rate,,Part 133 | Cancelation Rate,"Ola/Uber Interview Query? Rate nikalo! 📊
+
+✅ Rate = Cancelled / Total trips
+✅ Banned users ko JOIN + WHERE se hatao
+✅ SUM(CASE) count karne ka mast shortcut hai
+✅ ROUND(..., 2) decimal fix karne ke liye
+
+SQL Series · Part 133
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #uber #interviewprep #coding #hinglish #backend #programming #dataanalytics #mysql #postgresql #leetcode #techindia #womenintech #genztech #sqlqueries #queryoptimization #sqlinterview #datastructures #internship #placement #softwareengineer #coder #dbms #sqlforbeginners #uberinterview #techjobs #development #codinglife #30secdev",
+SQL134,Database Design,Clustered Index,,Part 134 | Clustered Index,"Data physically line mein lagao, query fast! 🚀
+
+✅ Clustered Index = Physical order of data
+✅ Only ONE allowed per table
+✅ Usually Primary Key hi index hoti hai
+✅ Best for range and sequential reads
+
+SQL Series · Part 134
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #indexing #clusteredindex #backend #engineering #dbms #coding #programming #techindia #hinglish #interviewprep #softwaredeveloper #mysql #postgresql #sqlserver #dataengineering #optimization #performance #codinglife #developer #coder #tech #computerscience #studygram #tipsandtricks #30secdev #rahul #priya #amit",
+SQL135,Database Design,Composite Index,,Part 135 | Composite Index,"Multiple columns? Ek Composite index kaafi hai! ⚡
+
+✅ Composite = multiple columns
+✅ Order of columns is king 👑
+✅ Follows Left-to-Right prefix rule
+✅ Leading column missing toh index skip hoga
+
+SQL Series · Part 135
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #indexing #backend #softwareengineering #codinglife #sqltips #dbms #mysql #postgresql #interviewprep #techindia #hinglish #compositeindex #optimization #programming #developer #codingbootcamp #queries #performance #softwaredeveloper #databasemanagement #backenddeveloper #systemdesign #sqlqueries #learntocode #engineering #tech #the30secdev",
+SQL136,Interview Prep,Busy Store Days,,Part 136 | Busy Store Days,"Dukaan ke busy din kaise nikaloge? 📊 Interview ka classic sawal!
+
+✅ Busy day = Sale > Store Avg
+✅ AVG() OVER is the hero here
+✅ PARTITION BY se store filter
+✅ CTE use karo clean code ke liye
+
+SQL Series · Part 136
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #coding #analytics #interview #tech #learnsql #query #database #postgresql #mysql #programming #developer #techshorts #codinglife #sqlqueries #softwareengineer #dataanalyst #computerscience #career #devlife #techtips #codingbootcamp #backend #engineering #dbms #code #learning #databases #webdev",
+SQL137,Advanced Basics,Materialized View,,Part 137 | Materialized View,"Lambi query hui slow? Materialized View lo 🚀
+
+✅ Mat. View = query + data store
+✅ Read-heavy dashboards ke liye fast ⚡
+✅ Auto-update nahi, REFRESH zaroori
+✅ Postgres aur Oracle mein available
+
+SQL Series · Part 137
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #postgres #coding #programming #tech #developer #database #interview #learning #webdev #query #analytics #software #data #engineer #computerscience #backend #techreels #code #devlife #SQLqueries #learnsql #codinglife #fullstack #systemdesign #optimization #performance #dbms #hinenglish #codehindustani",
+SQL138,Interview Prep,Department Budget,,Part 138 | Department Budget,"Company ka budget khatam? SQL se dhoondo 💼
+
+Interviewer ka favourite question: find departments exceeding budget! 
+
+✅ JOIN se data connect karo
+✅ GROUP BY se aggregates banao
+✅ HAVING se results filter karo
+
+SQL Series · Part 138
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #sqlqueries #interviewprep #coding #tech #hinglish #backend #programming #dbms #mysql #postgresql #dataanalyst #softwareengineer #the30secdev #budget #salary #grouping #havingclause #joins #codinglife #genztech #learncoding #webdev #datavisualization #sqlmistakes #hiring #sqltricks",
+SQL139,Database Programming,Function vs Proc,,Part 139 | Function vs Proc,"Function vs Procedure ka asli farq? 🧪🛠️
+
+Meri query galat rows de rahi thi, phir seekha ye calculator vs robot logic! 💀
+
+✅ Function = Calculator (Returns 1 Value)
+✅ Procedure = Robot (Performs DML/Actions)
+✅ Function fits in SELECT query
+✅ Procedure runs with CALL keyword
+
+SQL Series · Part 139
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #storedprocedures #sqlfunctions #backend #softwareengineering #codingtips #interviewtips #sqlqueries #dbms #mysql #postgresql #techhindi #hinglish #the30secdev #rahul #amit #gst #programming #developerlife #genztech #nocap #sqlcourse #learnsql #codingbootcamp #techlife #databaseadmin #sqlserver #backenddeveloper #codingdays",
+SQL140,Database Security,GRANT & REVOKE,,Part 140 | GRANT & REVOKE,"Meri query 'Access Denied' de rahi thi, phir maine permission control seekha! 🛡️
+
+Kaun data read karega aur kaun edit, ye control karna seekho! 💻
+
+✅ GRANT: Permission dene ke liye
+❌ REVOKE: Access wapas lene ke liye
+🛡️ DCL: Inhe Data Control Language bolte hain
+🔑 Security: DB ko safe rakhne ka asli funda
+
+SQL Series · Part 140
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataengineering #backend #coding #programming #sqltips #dbms #grant #revoke #dcl #techtips #hindi #hinglish #interviewtips #sqlqueries #security #datasecurity #internship #developer #womenintech #genztech #learncoding #mysql #postgresql #sqlserver #the30secdev #codinglife #techindia #codewithme",
+SQL141,Interview Prep,Emp without Bonus,,Part 141 | Emp without Bonus,"Bonus nahi mila? LEFT JOIN hai na! 💰
+
+Interview ka sabse common question: find records that don't exist in another table. Iska secret LEFT JOIN aur NULL handling mein hai! 🕵️‍♀️
+
+✅ LEFT JOIN unmatched rows deta hai
+✅ Match na hone pe NULL bharta hai
+✅ Filter ke liye IS NULL use karein
+✅ Interview ka classic pattern hai 🏆
+
+SQL Series · Part 141
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #leftjoin #sqlqueries #datascience #dataanalytics #backend #coding #interviewprep #dbms #sqlserver #postgresql #mysql #hinglish #the30secdev #softwareengineer #techreels #engineering #programming #null #codinglife #learnsql #developer #dataviz #datacleaning #techinterview #careeradvice #sqlshortcuts #tipsandtricks",
+SQL142,Transactions,SAVEPOINT,,Part 142 | SAVEPOINT,"Transaction mein checkpoint chahiye? 📍
+
+SQL mein SAVEPOINT ka use karke poora transaction rollback karne ki zaroorat nahi padti! 
+
+✅ SAVEPOINT = Transaction ka checkpoint
+✅ ROLLBACK TO = Sirf wahan tak selective undo
+✅ RELEASE = Memory se checkpoint hatao
+✅ COMMIT = Sab kuch final save
+
+SQL Series · Part 142
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #coding #interviewtips #mysql #postgresql #savepoint #transaction #dataleaning #techindia #hinglish #softwareengineer #dbms #sqlqueries #codinglife #developer #webdev #interviewprep #dataengineering #the30secdev #computerscience #programmers #learnsql #codingbootcamp #tech #sqlserver #codingtips #genztech",
+SQL143,Interview Prep,Top 3 Products,,Part 143 | Top 3 Products,"Top N products per category interview question solved! 🚀
+
+✅ PARTITION BY category-wise groups banata hai
+✅ DENSE_RANK() ties ke baad gaps nahi chhodta (1, 1, 2)
+✅ CTE ya Subquery use karo kyunki Window functions WHERE mein directly allow nahi hote
+✅ Filter karo WHERE rnk <= N se
+
+SQL Series · Part 143
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #denserank #windowfunctions #sqlqueries #dataanalytics #datascience #softwareengineering #learnsql #codingtips #techreels #interviewprep",
+SQL144,Database Design,SQL vs NoSQL,,Part 144 | SQL vs NoSQL,"SQL architecture pehle rigid thi, ab NoSQL flexible kaise? Dekho 🧐
+
+✅ SQL = Structured, NoSQL = Flexible 🔄
+✅ SQL uses tables, NoSQL uses JSON 📄
+✅ SQL = Vertical, NoSQL = Horizontal scaling 📈
+✅ ACID (SQL) vs BASE (NoSQL) logic ⚖️
+
+SQL Series · Part 144
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #nosql #database #coding #programming #webdev #interview #learnsql #mongodb #mysql #techreels #devlife #hindi #hinglish #softwareengineering #backend #fullstack #data #bigdata #schema #acid #base #scaling #tables #json #query #tech #computerscience #code #developer",
+SQL145,Database Design,OLTP vs OLAP,,Part 145 | OLTP vs OLAP,"Database ke do chehre: OLTP vs OLAP ⚡📈
+
+Kaunsa kab use karna hai? Simple rule:
+✅ OLTP = Fast Writes (Live Orders)
+✅ OLAP = Fast Reads (Data Analytics)
+✅ ETL = Bridge between them
+
+Heavy reports OLTP pe mat chalana warna app hang ho jayegi! 🐌
+
+SQL Series · Part 145
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #oltp #olap #dataengineering #backend #coding #programming #interviewtips #dbms #mysql #postgresql #datavisualization #etl #bigdata #softwareengineer #techindia #hinglish #30secdev #amit #priya #swiggy #zomato #analytics #webdev #computerscience #developerlife #codewithme #datascientist #sqlqueries",
+SQL146,Interview Prep,Recent Order,,Part 146 | Recent Order,"Sabse latest order? Ek query mein lao 📦
+
+Interview mein jab pucha jaye 'Find the latest record per user', toh GROUP BY ki galti mat karna! ❌ ROW_NUMBER() use karke har user ke liye ranking banao aur rank 1 filter karlo.
+
+✅ ROW_NUMBER() se rank do
+✅ PARTITION BY customer group
+✅ ORDER BY date DESC for latest
+✅ WHERE rn=1 to filter winner
+
+SQL Series · Part 146
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #dataanalytics #interviewtips #sqlqueries #windowfunctions #mysql #postgresql #codingbootcamp #techlife #softwareengineering #dataengineering #sqltutorial #learnsql #the30secdev #hinglish #interviewprep #dbms #webdevelopment #backend #programmer #codingtips #rahul #priya #latestorder #row_number #partitionby #sqltricks #genztech",
+SQL147,Advanced Basics,CASE statement,,Part 147 | CASE statement,"SELECT * se shuru, ek clause at a time - CASE statement ka full logic samjhati hoon! 🧠
+
+✅ CASE = SQL ka IF-ELSE logic
+✅ WHEN/THEN/ELSE/END structure
+✅ New column banane ke kaam aata
+✅ ELSE missing toh NULL return hoga
+
+SQL Series · Part 147
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #casestatements #sqlqueries #backend #codingtips #programming #interviewprep #datacleaning #sqltutorial #hinglish #sqlforbeginners #dbms #mysql #postgresql #Rohit #Amit #Sneha #the30secdev #techtips #genztech #logic #codinglife #softwareengineer #dataanalytics #sqlserver #codingbootcamp #learntocode #itjobs #techindia",
+SQL148,Interview Prep,Salary Hikes,,Part 148 | Salary Hikes,"Kisko mila sabse zyada hike? 💼
+
+Appraisal season ke interview sawaal ka best solution: SQL LAG() function! ⚡
+
+✅ LAG() se pichli row ki value milti hai
+✅ PARTITION BY se har employee alag hua
+✅ Hike formula: (curr - prev) * 100.0 / prev
+✅ IS NOT NULL se pehla base year hatao
+
+SQL Series · Part 148
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewtips #sqlqueries #dataanalytics #backend #codinglife #techindia #hinglish #windowfunctions #career #jobs #developer #mysql #postgresql",
+SQL149,Introduction,CHAR vs VARCHAR,,Part 149 | CHAR vs VARCHAR,"CHAR vs VARCHAR: Length ka chakkar hamesha phansata hai! 🔒🎈
+
+Kaunsa kab use karein?
+✅ CHAR: Jab data ki length fixed ho (Pincodes, Gender, ISO Codes)
+✅ VARCHAR: Jab data ki length badalti ho (Names, Emails, Addresses)
+✅ Storage: VARCHAR space save karta hai, CHAR padding se waste karta hai
+
+SQL Series · Part 149
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #webdevelopment #codingtips #interviewtips #mysql #postgresql #charvsvarchar #softwareengineering #dbms #sqlqueries #fullstack #internshiptips #datastructures #codingbootcamp #genztech #hinglish #the30secdev #rahul #amit #priya #storage #performance",
+SQL150,Introduction,DATE vs DATETIME,,Part 150 | DATE vs DATETIME,"Swiggy tumhara order kab nikala, ye data SQL mein kaise store hota hai? 👀
+
+✅ DATE = Sirf din (3 bytes only)
+✅ DATETIME = Din + Time (Detailed)
+✅ Optimization: Use based on need
+✅ CURRENT_DATE vs NOW()
+
+SQL Series · Part 150
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#SQL #Database #MySQL #PostgreSQL #DataScience #DataAnalytics #Backend #WebDev #Coding #LearnSQL #IndiaTech #GenZCode #NoCap #SqlTips #DateTime #SQLQuery",
+SQL151,Interview Prep,Monthly Revenue,,Part 151 | Monthly Revenue,"Monthly Revenue report? [[SUM + GROUP BY]] 💰
+
+Interviews mein aksar pucha jata hai aggregation ka logic. Date se month extract karna mat bhoolna warna report bigad jayegi! 🗓️
+
+✅ DATE_FORMAT(date, '%Y-%m') se month nikalo
+✅ SUM(amount) se total kamai
+✅ GROUP BY month se bundles banao
+✅ ORDER BY se sequence set karo
+
+SQL Series · Part 151
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #mysql #postgresql #coding #softwareengineering #backend #interviewprep #monthlyrevenue #groupby #sqlqueries #techindia #hindi #hinglish #30secdev",
+SQL152,Interview Prep,2nd Highest per Dept,,Part 152 | 2nd Highest per Dept,"Har dept ka 2nd ameer banda dhoondo! 💰
+
+Interview mein ye query bohot puchte hain. Ties handle karne ke liye DENSE_RANK() use karna seekho bro!
+
+✅ DENSE_RANK() ties handle karta hai
+✅ PARTITION BY groups banata hai
+✅ WHERE filter ke liye CTE use karo
+
+SQL Series · Part 152
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #coding #programming #interviewtips #techhindi #sqlqueries #backend #developer #internship #placement #the30secdev #mysql #postgresql #windowfunctions #analytics",
+SQL153,Interview Prep,Primary vs Foreign Key,,Part 153 | Primary vs Foreign Key,"PK vs FK? Interviewer ko aise samjhao 🔑
+
+✅ PK: Unique + NOT NULL + 1 per table
+✅ FK: Duplicate OK + NULL OK + Multiple OK
+✅ PK identity banata hai, FK rishta 🤝
+✅ FK hamesha doosri table ki PK ko point karta hai
+
+SQL Series · Part 153
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #primarykey #foreignkey #backend #codingtips #interviewtips #sqlqueries #programming #developer #techindia #hinglish #softwareengineering #dbms #mysql #postgresql #rdbms #schema #webdev #dataintegrity #relationaldatabase #codinglife #genztech #the30secdev #rahul #sqltutorial #learnsql #codinginterview #databasebasics #coding",
+SQL154,Interview Prep,Products Never Sold,,Part 154 | Products Never Sold,"Unsold items kaise dhoondein? 🛒
+
+Ye interview question baar baar poocha jata hai! Jab humein wo data nikalna ho jo dusri table mein nahi hai, toh LEFT JOIN + IS NULL pattern kaam aata hai.
+
+✅ Unsold items = LEFT JOIN + IS NULL pattern
+✅ Left table ke saare rows safe rehte hain
+✅ Match na hone par right side NULL banti hai
+✅ Interview alternative: NOT EXISTS query
+✅ Galti mat karna: Always use IS NULL, not = NULL!
+
+SQL Series · Part 154
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #softwareengineering #mysql #postgresql #the30secdev #hinglish #sqlforbeginners #dataengineer #unsolditems #leftjoin #null #queries",
+SQL155,Interview Prep,What is Deadlock,,Part 155 | What is Deadlock,"Deadlock bole toh query ka jaam! 🛑
+
+Ever wondered why your SQL query suddenly dies with a 'Deadlock found' error? It's not a slow server, it's a circular dependency loop where two queries are waiting for each other forever!
+
+✅ Deadlock is a logical loop of locks
+✅ DB engine kills one query to break the jam
+✅ Prevention: Always lock rows in the same order
+✅ Solution: Keep transactions short & use indexes
+
+SQL Series · Part 155
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #deadlock #backend #developer #coding #interviewtips #mysql #postgresql #databasemanagement #softwareengineering #techindia #hinglish #sqlqueries #programminglife #systemdesign #codingtips #computerscience #dbms #backenddeveloper #indianengineers #genztech #RahulSimran #transactions #acid #codingbootcamp #learntocode #databaseadmin #sqlserver",
+SQL156,Interview Prep,Managers with 5+ Reports,,Part 156 | Managers with 5+ Reports,"[[5+ Reports]]? Query likho boss 💼
+
+Kaise dhoonde un managers ko jinke under puri team hai? Simple!
+✅ Manager ID par grouping zaroori hai
+✅ HAVING COUNT(*) se aggregate filter lagao
+✅ Subquery use karke names fetch karo
+
+SQL Series · Part 156
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #interviewquestions #sqlqueries #backend #engineering #codinglife #techindia #hinglish #sqlgrouping #havingclause #dbms #mysql #postgresql",
+SQL157,Interview Prep,Bought All Products,,Part 157 | Bought All Products,"Interviewer ne poocha: Sab kuch kharida? 🛍️
+
+Is query ko Relational Division kehte hain, aur ye FAANG interviews mein logic test karne ke liye aati hai. 
+
+✅ GROUP BY se users ko bundle karo
+✅ Subquery se total products gino
+✅ HAVING COUNT(DISTINCT) se match karo
+
+SQL Series · Part 157
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #relationaldivision #dataengineering #sqlqueries #interviewquestions #backend #codingtips #zepto #mysql #postgresql #sqltricks #programming #hinglish #sqlforbeginners #techinterview #faang #dbms #developerlife #datanalyics #queries #logic #codingbootcamp #learntocode #engineering #softwareengineer #the30secdev",
+SQL158,Interview Prep,JOIN vs Subquery,,Part 158 | JOIN vs Subquery,"JOIN vs Subquery: Bhed-bhaav? 🤝 vs 📦
+
+Interviewer ka favourite sawaal solve kar diya! 
+
+✅ JOIN: Tables ko side-by-side merge karta hai (Best for Reports)
+✅ Subquery: Result-based filtering ke liye useful hai
+✅ Performance: JOIN mostly fast hota hai kyunki DB use optimize karta hai
+✅ Tip: SELECT clause mein subquery likhna avoid karo, JOIN use karo!
+
+SQL Series · Part 158
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips #mysql #postgresql #codinghindi #engineering #joinvssubquery #techindia #the30secdev",
+SQL159,Interview Prep,Rising Temperature,,Part 159 | Rising Temperature,"Kal se garmi zyada? SQL se batao 🌡️
+
+Is interview question mein aksar log ID + 1 ki galti karte hain, par real world mein dates hamesha sequence mein nahi hoti. 
+
+✅ Self JOIN se data compare karo
+✅ DATEDIFF use karo for accuracy
+✅ IDs skip ho toh bhi code nahi phatega
+
+SQL Series · Part 159
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #leetcode #sqlqueries #interviewprep #coding #weather #techhindi #programming #mysql #postgresql #datediff #selfjoin #backend #risingtemperature",
+SQL160,Interview Prep,Candidate & Super Key,,Part 160 | Candidate & Super Key,"Key ka chakkar khatam! 🔑
+
+Super Key vs Candidate Key interview mein hamesha pucha jata hai. 
+
+✅ Super Key = Unique ID (Extra columns allowed)
+✅ Candidate Key = Minimal unique pehchan
+✅ Primary Key = Winner among Candidate Keys
+✅ Har Candidate Key ek Super Key hoti hai
+
+SQL Series · Part 160
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dbms #sqlqueries #interviewprep #codingindia #techhindi #sqltips #databasemanagement #backenddeveloper #programming #softwareengineer #sqlserver #postgresql #mysql #datainterview #candidatekey #superkey #primarykey #relationaldatabase #engineering #csestudents #hinglish #sqlforbeginners #the30secdev #techtips #dbmsinterview #developerlife #codingbootcamp #techshorts",
+SQL161,Interview Prep,Highest Avg Salary Dept,,Part 161 | Highest Avg Salary Dept,"Kis department ki average salary highest hai? 💰
+
+Interview mein aksar pooche jaane wala ranking query! Nested aggregation ke chakkar mein mat phasna, direct sorting logic use karo.
+
+✅ GROUP BY se category bundles banao
+✅ AVG() se mean value nikalo
+✅ ORDER BY DESC + LIMIT 1 se winner pick karo
+
+SQL Series · Part 161
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #interviewtips #sqlqueries #backend #codinglife #techindia #hinglish #softwareengineer #mysql #postgresql #sqlserver #dataengineering #the30secdev",
+SQL162,Interview Prep,Repeat Customers,,Part 162 | Repeat Customers,"Loyal Customers dhundo 🛍️
+
+Interviewer: Kaunse users 2 alag din aaye? 🤔
+
+✅ GROUP BY customer groups
+✅ DISTINCT dates dhoondo
+✅ HAVING count >= 2 lagao
+✅ Interview mein dry run zaroori
+
+SQL Series · Part 162
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #datascience #analytics #mysql #postgresql #interviewtips #sqlqueries #dataengineering #techindia #the30secdev #hinglish #codinglife #backend #repeatcustomers",
+SQL163,Interview Prep,CTE vs Temp Table,,Part 163 | CTE vs Temp Table,"CTE ya Temp Table? Confused mat ho 📄 vs 🗄️
+
+Interviewer ka favourite sawaal solve kar diya! 
+
+✅ CTE = Short-lived, query level scope
+✅ Temp Table = Long-lived, session level scope
+✅ Recursion ke liye CTE king hai 👑
+✅ Indexing chahiye toh Temp Table use karo
+
+SQL Series · Part 163
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #sqlqueries #dataanalytics #backend #interviewtips #coding #programming #mysql #postgresql #sqlserver #the30secdev #hinglish #techindia #genzcoding #dbms",
+SQL164,Interview Prep,Same Salary Employees,,Part 164 | Same Salary Employees,"Salary same, par kaam alag? query likho 📊
+
+Kaise dhoondein un employees ko jinki salary matching hai? GROUP BY akela kaafi nahi hai!
+
+✅ Pehle repeating salaries dhoondo
+✅ GROUP BY + HAVING COUNT > 1 use karo
+✅ Subquery se main table filter karo
+✅ Unique values apne aap bahar ho jayengi
+
+SQL Series · Part 164
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewtips #coding #backend #dataanalytics #mysql #postgresql #the30secdev #hinglish #techhindi #programming #developer #softwareengineering #dataviz #subquery #groupby #sqlquery #dbms #webdev #interviewprep #desitech #codinglife #learnsql #sqlqueries #datajobs #datascience #engineering #salary #techcontent",
+SQL165,Interview Prep,Isolation Levels,,Part 165 | Isolation Levels,"Data clash? Isolation levels samjho bhai, no cap! 🛑
+
+✅ Isolation defines data visibility across transactions
+✅ Standard levels balance speed and data accuracy
+✅ Serializable is safest but can make DB slow
+✅ Read Committed is the go-to for most apps
+
+💬 Comment karo: Rahul ka commit hone se pehle Amit ko data dikha toh use kya kehte hain?
+
+SQL Series · Part 165
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #interviewtips",
+SQL166,Interview Prep,Request Accept Rate,,Part 166 | Request Accept Rate,"Interviewer ye LinkedIn accept rate pakka poochega! 💼
+
+Friend request accept rate calculate karte waqt 90% log DISTINCT lagana bhool jaate hain:
+✅ Formula = Unique Accepts / Unique Requests
+✅ COUNT(DISTINCT) se duplicate pairs ignore hote hain
+✅ IFNULL lagane se division by zero error nahi aata
+✅ ROUND(..., 2) se clean decimal output milta hai
+
+💬 Comment karo: Agar requests table empty ho toh output kya aana chahiye?
+
+SQL Series · Part 166
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataanalytics #database #interviewprep #datascience",
+SQL167,Interview Prep,Top Category per Month,,Part 167 | Top Category per Month,"Har mahine ka Topper kaun? SQL se dhoondo 🏆
+
+✅ Month extraction zaroori hai
+✅ PARTITION BY month se rank lagao
+✅ WHERE rank = 1 se top chuno
+✅ Window functions grouping mein king hain
+
+💬 Comment karo: Agar sales tie ho toh RANK kya return karega?
+
+SQL Series · Part 167
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #windowfunctions #sqlqueries",
+SQL168,Interview Prep,Clustered vs Non-Clust.,,Part 168 | Clustered vs Non-Clust.,"Clustered vs Non-Clustered? 📖
+
+✅ Clustered = Table ka physical order
+✅ Non-Clustered = Separate pointer list
+✅ Har table par sirf 1 Clustered index ho sakta hai
+
+💬 Comment karo: Kya Primary Key hamesha clustered hoti hai?
+
+SQL Series · Part 168
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #indexing #backend #programming",
+SQL169,Interview Prep,Students & Exams,,Part 169 | Students & Exams,"Har student + Har subject = CROSS JOIN 🎯
+
+✅ Har combo ke liye CROSS JOIN use karo
+✅ Missing data ke liye LEFT JOIN best hai
+✅ COUNT(column) NULL ko skip karke 0 deta hai
+✅ Reporting queries ka Master Pattern!
+
+💬 Comment karo: CROSS JOIN mein kitne rows aayenge agar 5 students aur 3 subjects hon?
+
+SQL Series · Part 169
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #coding",
+SQL170,Interview Prep,What is a Cursor,,Part 170 | What is a Cursor,"SQL mein loop? Haan, Cursor ka scene samajhte hain bro! 🔄
+
+✅ Cursor = Row-by-row pointer
+✅ Process: Declare → Open → Fetch → Close
+✅ Types: Forward-only & Scrollable
+✅ Performance: Slow (use only when necessary)
+
+💬 Comment karo: Cursor fast hota hai ya slow?
+
+SQL Series · Part 170
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #the30secdev",
+SQL171,Interview Prep,Last Person in Bus,,Part 171 | Last Person in Bus,"Running total ka ye trap interview mein phasa dega 🪤
+
+✅ Running total is logic ka hero hai
+✅ Window Function se turn-wise weight jodo
+✅ WHERE se limit filter karo
+✅ ORDER BY DESC + LIMIT 1 se winner milega
+
+💬 Comment karo: Kya hum ise GROUP BY se kar sakte hain?
+
+SQL Series · Part 171
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #database #analytics #dataengineering #interviewprep",
+SQL172,Interview Prep,Price on a Date,,Part 172 | Price on a Date,"Past date ki price nikaalna real interview trap hai 🪤
+
+✅ Future data filter out karo
+✅ PARTITION BY product zaroori hai
+✅ RANK() se latest date pick karo
+✅ CTE use karo clean code ke liye
+
+💬 Comment karo: Agar ek hi din 2 prices ho, toh kya use karoge?
+
+SQL Series · Part 172
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #sqlqueries #interviewprep",
+SQL173,Interview Prep,ISNULL vs COALESCE,,Part 173 | ISNULL vs COALESCE,"ISNULL vs COALESCE ka confusion aaj khatam! 🛠️
+
+✅ ISNULL sirf SQL Server mein chalta hai (2 args max)
+✅ COALESCE global standard hai aur list mein se pehla non-NULL uthata hai
+✅ MySQL mein replacement ke liye IFNULL use karein
+✅ Portable code ke liye hamesha COALESCE best hai
+
+💬 Comment karo: Interview mein tum kaunsa farq sabse pehle bologe? 👇
+
+SQL Series · Part 173
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #coding #backend #interviewtips",
+SQL174,Interview Prep,Biggest Single Number,,Part 174 | Biggest Single Number,"Sabse bada single number? 90% log yahan phaste hain! 🪤
+
+✅ GROUP BY + HAVING se duplicates filter karo
+✅ Subquery use karke aggregation manage karo
+✅ MAX() handle karta hai final calculation
+✅ Empty result par logically NULL return hoga
+
+💬 Comment karo: Agar subquery ka alias hata dein toh kya query chalegi?
+
+SQL Series · Part 174
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
+SQL175,Interview Prep,Dirty Read,,Part 175 | Dirty Read,"Transaction mein Dirty Read kya hai? 🧐
+
+✅ Dirty Read = Uncommitted data padhna
+✅ Rollback hone par data galat ho jata hai
+✅ Solution: Read Committed isolation level
+✅ Ye DB inconsistency ka bada karan hai
+
+💬 Comment karo: Read Committed ka default level kya hota hai?
+
+SQL Series · Part 175
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #dirtyread #coding",
+SQL176,Interview Prep,Tree Node Type,,Part 176 | Tree Node Type,"Tree nodes pehchano: Root ya Leaf? 🌳
+
+Interview mein ye hierarchy wala sawaal aksar pucha jaata hai. Logic simple hai:
+✅ p_id IS NULL matlab Root node
+✅ id agar p_id ki list mein hai toh Inner node
+✅ Baaki sab default Leaf nodes
+⚠️ Danger: Subquery mein NULL ho toh NOT IN kabhi use mat karna!
+
+💬 Comment karo: AGAR table mein 1 hi row ho toh uska type kya hoga?
+
+SQL Series · Part 176
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #interviewprep #coding #techhindi",
+SQL177,Interview Prep,Employee Hierarchy,,Part 177 | Employee Hierarchy,"SQL mein Employee Tree? Bro, Recursive CTE is GOAT! 🌳
+
+✅ Recursive CTE hierarchy ke liye best hai
+✅ Anchor part se CEO/Root start hota hai
+✅ JOIN se levels connect hote hain
+✅ CONCAT se pura path build hota hai
+
+💬 Comment karo: RECURSIVE
+
+SQL Series · Part 177
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #engineering #backend #dataanalytics",
+SQL178,Interview Prep,View vs Table,,Part 178 | View vs Table,"View disk space nahi leta, par Table ki jaan hai 💀
+
+✅ Table is physical storage, View is logical window.
+✅ Views save disk space by storing only the query.
+✅ Base table delete = View becomes broken/dead.
+✅ Caution: Updating a View changes the underlying table data!
+
+💬 Comment karo: Interview mein tum kaunsa farq sabse pehle bologe? 👇
+
+SQL Series · Part 178
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #interviewtips",
+SQL179,Interview Prep,Exchange Seats,,Part 179 | Exchange Seats,"Adjacent seats swap logic: interviewer ka favorite trap! 🪤
+
+✅ Odd ID? LEAD use karke agla student lao
+✅ Even ID? LAG use karke pichla student lao
+✅ Last odd row ko handle karna mat bhoolna
+✅ Don't change IDs, always swap values!
+
+💬 Comment karo: SWAP
+
+SQL Series · Part 179
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #leetcode #programming #backend",
+SQL180,Interview Prep,Types of Constraints,,Part 180 | Types of Constraints,"Tumhara data safe nahi hai bina SQL constraints ke! 🔒
+
+✅ Constraints = Data security rules
+✅ PK, Unique, Check, Not Null, Default
+✅ Maintain Data Integrity
+✅ ALTER TABLE se baad mein bhi add ho sakte hain
+
+💬 Comment karo: PRIMARY KEY null values allow karti hai? (Yes/No)
+
+SQL Series · Part 180
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #dataengineering #coding",
+SQL181,Interview Prep,Find Duplicate Emails,SQL086,Part 181 | Find Duplicate Emails,"Ek email, do log? Duplicates pakdo! 🪤
+
+✅ GROUP BY se same items ka bundle banao
+✅ COUNT(*) > 1 matlab duplicate data
+✅ Aggregates filter karne ke liye HAVING use karo
+
+💬 Comment karo: WHERE aggregate functions ke sath chalta hai? (Haan/Nahi)
+
+SQL Series · Part 181
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
+SQL182,Interview Prep,Max Orders per Cust,,Part 182 | Max Orders per Cust,"Top customer nikaalna hai? 90% log MAX mein phaste hain 🪤
+
+✅ GROUP BY se bundling
+✅ COUNT(*) se counting
+✅ ORDER BY + LIMIT 1 for winner
+✅ SQL aggregates avoid nesting
+
+💬 Comment karo: Agar top 3 customers chahiye toh query mein kya badlav karenge?
+
+SQL Series · Part 182
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #coding",
+SQL183,Interview Prep,GROUP BY vs DISTINCT,SQL011,Part 183 | GROUP BY vs DISTINCT,"DISTINCT vs GROUP BY confusion? Bro, trap mat bano! 🪤
+
+✅ DISTINCT: Unique values nikalne aur cleaning ke liye
+✅ GROUP BY: Data bundling aur math calculations ke liye
+✅ SUM/AVG aggregates sirf GROUP BY ke saath chalte hain
+✅ Dono ki performance generally identical hoti hai
+
+💬 Comment karo: Total nikalne ke liye kya use karoge?
+
+SQL Series · Part 183
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
+SQL184,Interview Prep,Customer Retention,,Part 184 | Customer Retention,"Customer retention? Query se nikalo, scene simple hai bro. 📦
+
+✅ Retention = Common users across months
+✅ INTERSECT sabse clean logic hai
+✅ MySQL mein INNER JOIN alternative
+
+💬 Comment karo: Retention nikalne ka aur kya trick hai?
+
+SQL Series · Part 184
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataanalytics #interviewtips #database #coding",
+SQL185,Interview Prep,What is a Trigger,SQL089,Part 185 | What is a Trigger,"SQL ka automation weapon? Trigger! ⚡
+
+✅ Trigger = Event-driven automation
+✅ INSERT, UPDATE, DELETE pe auto-fire
+✅ BEFORE for validation, AFTER for logging
+✅ No manual CALL possible
+
+💬 Comment karo: Kya trigger se INFINITE loop ho sakta hai?
+
+SQL Series · Part 185
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #triggers",
+SQL186,Interview Prep,Window Frame Logic,,Part 186 | Window Frame Logic,"Window Frame logic ka funda samjho 📏
+
+✅ Window Frame = Calculation boundary
+✅ ROWS BETWEEN = Physical rows count
+✅ UNBOUNDED PRECEDING = Start line
+✅ CURRENT ROW = Stop line
+
+💬 Comment karo: AGGREGATE
+
+SQL Series · Part 186
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #dataanalytics #database #coding",
+SQL187,Interview Prep,Longest Streak,,Part 187 | Longest Streak,"Longest streak ke baare mein ye koi nahi batata! 🪤
+
+✅ ROW_NUMBER se numbering karo
+✅ Date - RN se streak groups banao
+✅ Same difference matlab consecutive login
+✅ MAX streak find karo step-by-step
+
+💬 Comment karo: STREAK
+
+SQL Series · Part 187
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataengineering #analytics #database #interviewprep",
+SQL188,Interview Prep,CTE vs Subquery,SQL040,Part 188 | CTE vs Subquery,"Subquery spaghetti band karo, CTE chuno bro! 🍝
+
+✅ CTE query ko readable banata hai
+✅ Subquery simple filtering ke liye
+✅ CTE supports recursion (loops)
+✅ Interviews mein CTE prefer karo
+
+💬 Comment karo: CTE keyword? (Answer: WITH)
+
+SQL Series · Part 188
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #cte #subquery #backend",
+SQL189,Interview Prep,SQL Data Cleaning,,Part 189 | SQL Data Cleaning,"Dirty data tumhari SQL query doobayega! 🧼
+
+✅ TRIM() leading & trailing space hatata hai
+✅ REPLACE() specific unwanted characters hatata
+✅ UPPER() / LOWER() casing standard karta hai
+✅ Data analysis se pehle cleaning zaroori hai
+
+💬 Comment karo: Agar text ke beech wale spaces hatane ho toh kya use karoge?
+
+SQL Series · Part 189
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datacleaning #database #backend #coding",
+SQL190,Interview Prep,What is Surrogate Key,,Part 190 | What is Surrogate Key,"Database ki secret identity? Surrogate Key 🎭
+
+✅ Artificial ID jo kabhi nahi badalti
+✅ Joins aur performance mein super fast
+✅ Backend logic ko stable rakhti hai
+
+💬 Comment karo: Surrogate key use karte ho?
+
+SQL Series · Part 190
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #developer #coding",
+SQL191,Interview Prep,Overlapping Shifts,,Part 191 | Overlapping Shifts,"Shift timing overlap? Ye logic kabhi fail nahi hoga 🕒
+
+✅ Overlap means time windows intersect hona
+✅ Self JOIN comparison ka asli weapon hai
+✅ id1 < id2 fixes duplicate pairs issue
+✅ Magic Condition: S1 < E2 AND S2 < E1
+
+💬 Comment karo: Agar boundary touch ko overlap maanna ho toh kaunsa operator use karenge?
+
+SQL Series · Part 191
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #programming #interviewtips",
+SQL192,Interview Prep,Mutual Friends,,Part 192 | Mutual Friends,"Alice aur Bob ke Mutual Friends? 🤝
+
+INTERSECT operator do result sets ka common part dhoondhne ke liye perfect hai. Interview mein ye set theory ka logic pakka pucha jata hai!
+
+✅ INTERSECT common rows nikalta hai
+✅ MySQL 8.0.31+ required
+✅ Both SELECT queries must match columns
+
+💬 Comment karo: Agar Alice, Bob aur Priya teeno ke mutual friends chahiye, toh kya query likhoge?
+
+SQL Series · Part 192
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #backend #mysql #interviewprep",
+SQL193,Interview Prep,WHERE vs ON filter,,Part 193 | WHERE vs ON filter,"LEFT JOIN + WHERE is a trap! 🪤
+
+✅ ON = filter during the join process
+✅ WHERE = filter after the join result
+✅ LEFT JOIN + WHERE drops NULLs (acts like INNER)
+✅ Use ON to keep unmatched left rows
+
+💬 Comment karo: Kya INNER JOIN mein output badlega? (Haan/Nahi)
+
+SQL Series · Part 193
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #backend #interviewtips",
+SQL194,Interview Prep,New vs Old Customers,,Part 194 | New vs Old Customers,"Monthly New vs Old customers count karne ka best SQL trick! 🆕
+
+✅ History ke liye MIN() OVER use karo
+✅ New: current_date = first_date
+✅ Old: current_date > first_date
+✅ Aggregation ke liye CASE WHEN use karo
+
+💬 Comment karo: Intersects?
+
+SQL Series · Part 194
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataanalytics #interviewtips #coding #learntocode",
+SQL195,Interview Prep,Data Integrity,,Part 195 | Data Integrity,"Myth: Sirf Primary Key data bachati hai. Sach: Constraints ka combo chahiye.
+
+✅ Accuracy + Reliability = Integrity
+✅ PK, FK, CHECK constraints heroes hain
+✅ Kachra data ko entry pe roko
+✅ Database level check best hai
+
+💬 Comment karo: Integrity
+
+SQL Series · Part 195
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataintegrity #database #coding #tech",
+SQL196,Interview Prep,Confirmation Rate,,Part 196 | Confirmation Rate,"User Rate ka formula? 📊
+
+✅ Rate = Confirmed / Total requests
+✅ LEFT JOIN keeps all users (even with 0 rate)
+✅ AVG(CASE) is the pro shortcut
+✅ ROUND(val, 2) for clean output
+
+💬 Comment karo: AGGREGATE
+
+SQL Series · Part 196
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #dataanalytics #database #coding #interviewprep",
+SQL197,Interview Prep,Trips and Users,,Part 197 | Trips and Users,"Hard level interview query? घबराओ मत! 🚕
+
+Trips and Users wala problem LeetCode ka classic hai. Is post mein seekho:
+✅ Banned users ko kaise filter karein
+✅ SUM(CASE) se rate calculation shortcut
+✅ Har din ka cancellation percentage nikaalna
+✅ Double JOIN ka sahi use case
+
+💬 Comment karo: Agar kisi din 0 unbanned trips hain, toh query ka output kya hoga?
+
+SQL Series · Part 197
+Save karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #tripsandusers #leetcode #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #database #learnsql",

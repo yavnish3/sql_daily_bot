@@ -1,0 +1,389 @@
+{
+ "format": "STORYTIME",
+ "plan": "I'll use Rahul's exam scores story to show why one ID isn't enough when rows repeat. A 'query' walkthrough explains the syntax, followed by 'demo' steps to show how composite keys allow different pairs but block exact duplicates.",
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Meri query galat rows de rahi thi, phir maine Composite Key seekha, literally life-saver, bro!",
+   "say": "Meri query galat rows de rahi thi, phir maine Composite Key seekha, literally life-saver, bro!",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "bro!",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Statement**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "STU_ID",
+     "SUB_ID",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "101",
+      "SQL",
+      "90"
+     ],
+     [
+      "101",
+      "Java",
+      "85"
+     ]
+    ],
+    "row_at": [
+     "subjects",
+     "unique"
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "cap": "Rahul ke exams hain. stu_id 101 repeat ho raha hai subjects ki wajah se. Akela ID unique nahi hai, lowkey tension hai. Dono ka combo unique chahiye, isse hi Composite Key bolte hain, samjhati hoon!",
+   "say": "Rahul ke exams hain. stu_id 101 repeat ho raha hai subjects ki wajah se. Akela ID unique nahi hai, lowkey tension hai. Dono ka combo unique chahiye, isse hi Composite Key bolte hain, samjhati hoon!",
+   "cues": [
+    {
+     "word": "repeat",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "lowkey",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "combo",
+     "do": "kinetic",
+     "target": "COMBO 🤝"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Syntax **Logic**",
+   "visual": {
+    "type": "query",
+    "file": "scores.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE scores (",
+      "at": "structure",
+      "explain": "Scores table create kar rahe hain"
+     },
+     {
+      "code": "  stu_id INT,",
+      "at": "columns",
+      "explain": "Student ID store karne ke liye"
+     },
+     {
+      "code": "  sub_id VARCHAR(10),",
+      "at": "columns",
+      "explain": "Subject ka naam save hoga"
+     },
+     {
+      "code": "  PRIMARY KEY (stu_id, sub_id)",
+      "at": "bracket",
+      "explain": "Dono milkar unique identity banenge"
+     },
+     {
+      "code": ");",
+      "at": "database",
+      "explain": "Table command yahan khatam hai"
+     }
+    ],
+    "output": "Table Created",
+    "output_at": "logic!"
+   },
+   "cap": "Pehle table structure banao, phir saare columns define karo. Sahi tareeka hai niche PRIMARY KEY likhna aur bracket mein dono columns daal dena, bataati hoon. Isse database samajhta hai ki ye jodi unique honi chahiye, full on syntax logic!",
+   "say": "Pehle table structure banao, phir saare columns define karo. Sahi tareeka hai niche PRIMARY KEY likhna aur bracket mein dono columns daal dena, bataati hoon. Isse database samajhta hai ki ye jodi unique honi chahiye, full on syntax logic!",
+   "cues": [
+    {
+     "word": "PRIMARY",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bracket",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "logic!",
+     "do": "emoji",
+     "target": "💡"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Successful **Insert**",
+   "visual": {
+    "type": "demo",
+    "name": "scores",
+    "columns": [
+     "STU_ID",
+     "SUB_ID",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "101",
+      "SQL",
+      "90"
+     ]
+    ],
+    "link": "🔗 COMBO OK",
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "101",
+       "Java",
+       "85"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO scores VALUES (101, 'Java', 85);",
+      "note": "New combo is unique",
+      "at": "unique"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "chill"
+     }
+    ]
+   },
+   "cap": "Demo dekho! Rahul ke SQL aur Java marks insert ho gaye kyunki combination unique hai. Mapping tables ke liye ye ekdum chill solution hai, sach mein!",
+   "say": "Demo dekho! Rahul ke SQL aur Java marks insert ho gaye kyunki combination unique hai. Mapping tables ke liye ye ekdum chill solution hai, sach mein!",
+   "cues": [
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "unique",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "✅"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Duplicate **Blocked**",
+   "visual": {
+    "type": "demo",
+    "name": "scores",
+    "columns": [
+     "STU_ID",
+     "SUB_ID",
+     "MARKS"
+    ],
+    "rows": [
+     [
+      "101",
+      "SQL",
+      "90"
+     ],
+     [
+      "101",
+      "Java",
+      "85"
+     ]
+    ],
+    "link": "🚫 BLOCKED",
+    "steps": [
+     {
+      "op": "insert",
+      "row": [
+       "101",
+       "SQL",
+       "95"
+      ],
+      "table": 1,
+      "sql": "INSERT INTO scores VALUES (101, 'SQL', 95);",
+      "note": "Duplicate combo blocked!",
+      "at": "error"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ki"
+     }
+    ]
+   },
+   "cap": "Par agar hum phir se 101 SQL dalein, toh database error dega. Combo duplicate block ho gaya! Extra ID ki bachat aur data clean, literally zero stress, no cap!",
+   "say": "Par agar hum phir se 101 SQL dalein, toh database error dega. Combo duplicate block ho gaya! Extra ID ki bachat aur data clean, literally zero stress, no cap!",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "block",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap!",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "thopo",
+     "points": [
+      {
+       "text": "stu_id INT PK",
+       "at": "thopo"
+      },
+      {
+       "text": "sub_id INT PK",
+       "at": "primary"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "combo",
+     "points": [
+      {
+       "text": "PK(stu_id, sub_id)",
+       "at": "combo"
+      }
+     ]
+    }
+   },
+   "cap": "Har column pe primary key mat thopo. Table mein sirf ek PK hoti hai, hamesha combo hi sahi tareeka hai!",
+   "say": "Har column pe primary key mat thopo. Table mein sirf ek PK hoti hai, hamesha combo hi sahi tareeka hai!",
+   "cues": [
+    {
+     "word": "thopo.",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "ek",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "tareeka",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "2+ columns combo = PK",
+      "at": "Composite"
+     },
+     {
+      "text": "Unique without extra ID",
+      "at": "solid"
+     },
+     {
+      "text": "Syntax: PK (c1, c2)",
+      "at": "solid"
+     },
+     {
+      "text": "Duplicate jodis blocked",
+      "at": "solid"
+     }
+    ]
+   },
+   "cap": "Combo columns matlab Composite Key. Duplicates blocked aur integrity maintained. Ekdum solid logic!",
+   "say": "Combo columns matlab Composite Key. Duplicates blocked aur integrity maintained. Ekdum solid logic!",
+   "cues": [
+    {
+     "word": "Composite",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "maintained.",
+     "do": "flash"
+    },
+    {
+     "word": "logic!",
+     "do": "kinetic",
+     "target": "SORTED! 🚀"
+    }
+   ]
+  }
+ ],
+ "caption": "Meri query galat rows de rahi thi, phir maine Composite Key seekha! 🆔\n\n✅ 2+ columns ka combo = PK\n✅ Unique rows without extra ID\n✅ Syntax: PRIMARY KEY (c1, c2)\n✅ Duplicate combos blocked\n\nSQL Series · Part 109\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #databases #compositekey #backend #programming #coding #learnsql #mysql #postgresql #sqlqueries #softwareengineering #datacleaning #dbms #techtips #codinglife #techindia #developer #dataintegrity #primarykey #webdevelopment #computerscience #100daysofcode #interviewtips #sqlserver #codingreels #techreels #engineers #codingbootcamp #developercommunity #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   4.22
+  ],
+  [
+   4.22,
+   16.3
+  ],
+  [
+   16.3,
+   29.57
+  ],
+  [
+   29.57,
+   37.71
+  ],
+  [
+   37.71,
+   47.17
+  ],
+  [
+   47.17,
+   52.75
+  ],
+  [
+   52.75,
+   57.79
+  ]
+ ],
+ "voice": "gemini"
+}

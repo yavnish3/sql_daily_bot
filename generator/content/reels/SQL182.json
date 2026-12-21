@@ -1,0 +1,388 @@
+{
+ "format": "BUILD-UP",
+ "plan": "I will build the query clause-by-clause using a real-world scenario of Priya and Rahul to show how GROUP BY, COUNT, and LIMIT work together. A 'demo' visual will show the data transforming in real-time to ensure it clicks.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Top customer nikaalna hai? 90% log MAX mein phaste hain 🪤",
+   "say": "Top customer nikaalna hai? 90% log MAX mein phaste hain 🪤",
+   "cues": [
+    {
+     "word": "nikaalna",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "phaste",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Sample **Orders**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "ord_id",
+     "cust_id"
+    ],
+    "rows": [
+     [
+      "1",
+      "Priya"
+     ],
+     [
+      "2",
+      "Rahul"
+     ],
+     [
+      "3",
+      "Priya"
+     ],
+     [
+      "4",
+      "Amit"
+     ]
+    ],
+    "row_at": [
+     "Priya",
+     "Rahul",
+     "Priya",
+     "Amit"
+    ]
+   },
+   "cap": "Priya ne 2 orders diye, Rahul ne ek. Is table se topper nikaalna batati hoon, scene ekdum sorted hai bro.",
+   "say": "Priya ne 2 orders diye, Rahul ne ek. Is table se topper nikaalna batati hoon, scene ekdum sorted hai bro.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "top_cust.sql",
+    "lines": [
+     {
+      "code": "SELECT cust_id, COUNT(*) AS total",
+      "at": "Pehle,",
+      "explain": "Cust ID aur total count dikhao"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Phir,",
+      "explain": "Source table se data uthao"
+     },
+     {
+      "code": "GROUP BY cust_id",
+      "at": "Uske",
+      "explain": "Customer wise bundles banao"
+     },
+     {
+      "code": "ORDER BY total DESC",
+      "at": "Phir,",
+      "explain": "Highest counts ko top pe rakho"
+     },
+     {
+      "code": "LIMIT 1;",
+      "at": "Aakhir",
+      "explain": "Sirf pehli row pick karo"
+     }
+    ]
+   },
+   "cap": "Pehle, cust ID aur total count dikhao. Phir, source table se data uthao. Uske baad, customer wise bundles banao. Phir, highest counts ko top pe rakho. Aakhir mein, sirf pehli row pick karo.",
+   "say": "Pehle, cust ID aur total count dikhao. Phir, source table se data uthao. Uske baad, customer wise bundles banao. Phir, highest counts ko top pe rakho. Aakhir mein, sirf pehli row pick karo.",
+   "cues": [
+    {
+     "word": "bundles",
+     "do": "zoom",
+     "target": 3
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "banao.",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "cust_id",
+     "total"
+    ],
+    "rows": [
+     [
+      "Priya",
+      "2"
+     ],
+     [
+      "Rahul",
+      "1"
+     ],
+     [
+      "Amit",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "ORDER BY total DESC",
+      "at": "Priya"
+     },
+     {
+      "op": "sort",
+      "order": [
+       0,
+       1,
+       2
+      ],
+      "sql": "ORDER BY total DESC",
+      "at": "Sorting"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "rakha,"
+     }
+    ]
+   },
+   "cap": "Demo dekho! Grouping ke baad COUNT ne Priya ko 2 diya. Sorting ne usey top pe rakha, literally simple logic.",
+   "say": "Demo dekho! Grouping ke baad COUNT ne Priya ko 2 diya. Sorting ne usey top pe rakha, literally simple logic.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "EASY ⚡"
+    },
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "baad",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "final",
+    "columns": [
+     "cust_id",
+     "total"
+    ],
+    "rows": [
+     [
+      "Priya",
+      "2"
+     ],
+     [
+      "Rahul",
+      "1"
+     ],
+     [
+      "Amit",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "LIMIT 1",
+      "at": "Priya"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "toh"
+     }
+    ]
+   },
+   "cap": "Result mein sirf Priya aayi. Agar multiple winners chahiye toh RANK use karo, par yahan LIMIT 1 kaafi hai.",
+   "say": "Result mein sirf Priya aayi. Agar multiple winners chahiye toh RANK use karo, par yahan LIMIT 1 kaafi hai.",
+   "cues": [
+    {
+     "word": "winners",
+     "do": "kinetic",
+     "target": "RANK()"
+    },
+    {
+     "word": "kaafi",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "aayi.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Don't **Nest**!",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "WRONG",
+     "at": "error",
+     "points": [
+      {
+       "text": "MAX(COUNT(*))",
+       "at": "error"
+      }
+     ]
+    },
+    "right": {
+     "label": "RIGHT",
+     "at": "LIMIT",
+     "points": [
+      {
+       "text": "ORDER BY + LIMIT",
+       "at": "LIMIT"
+      }
+     ]
+    }
+   },
+   "cap": "MAX(COUNT(*)) error dega. SQL aggregate pe aggregate allow nahi karta, sorting plus LIMIT best hai.",
+   "say": "MAX(COUNT(*)) error dega. SQL aggregate pe aggregate allow nahi karta, sorting plus LIMIT best hai.",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "best",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "aggregate",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Topper** Found",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "GROUP BY se bundling",
+      "at": "Bundling"
+     },
+     {
+      "text": "COUNT(*) for ginti",
+      "at": "counting"
+     },
+     {
+      "text": "ORDER BY + LIMIT for top",
+      "at": "LIMIT"
+     }
+    ]
+   },
+   "cap": "Bundling, counting, sorting aur LIMIT. Top records nikaalne ka logic full on ready hai!",
+   "say": "Bundling, counting, sorting aur LIMIT. Top records nikaalne ka logic full on ready hai!",
+   "cues": [
+    {
+     "word": "ready",
+     "do": "kinetic",
+     "target": "FULL ON 🚀"
+    },
+    {
+     "word": "sorting",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "nikaalne",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Top customer nikaalna hai? 90% log MAX mein phaste hain 🪤\n\n✅ GROUP BY se bundling\n✅ COUNT(*) se counting\n✅ ORDER BY + LIMIT 1 for winner\n✅ SQL aggregates avoid nesting\n\n💬 Comment karo: Agar top 3 customers chahiye toh query mein kya badlav karenge?\n\nSQL Series · Part 182\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #backend #coding",
+ "beat_times": [
+  [
+   0.0,
+   3.75
+  ],
+  [
+   3.75,
+   9.88
+  ],
+  [
+   9.88,
+   20.57
+  ],
+  [
+   20.57,
+   27.27
+  ],
+  [
+   27.27,
+   31.21
+  ],
+  [
+   31.21,
+   37.06
+  ],
+  [
+   37.06,
+   41.29
+  ]
+ ],
+ "voice": "gemini"
+}

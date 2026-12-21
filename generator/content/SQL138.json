@@ -1,0 +1,128 @@
+{
+ "id": "SQL138",
+ "part": 138,
+ "module": "Interview Prep",
+ "topic": "Department Budget",
+ "next": "Function vs Proc",
+ "revisit_of": null,
+ "hook": "Company ka [[budget]] khatam? SQL se dhoondo",
+ "cover_sticker": "💸",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Problem: [[Budget]] vs Kharcha",
+   "sticker": "💼",
+   "points": [
+    "Interviewer bolega: Wo depts dhoondo...",
+    "Jahan **total salary** budget se zyada hai",
+    "Matlab kharcha > pocket money 📉",
+    "Multiple tables ko **JOIN** karna padega"
+   ],
+   "note": "Bole toh: Kaunsa manager zyada udha raha hai? 🕵️‍♂️",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Ye raha hamara [[data]]",
+   "sticker": "📊",
+   "columns": [
+    "D_NAME",
+    "BUDGET",
+    "E_NAME",
+    "SALARY"
+   ],
+   "rows": [
+    [
+     "IT",
+     "200000",
+     "Amit",
+     "120000"
+    ],
+    [
+     "IT",
+     "200000",
+     "Sumit",
+     "90000"
+    ],
+    [
+     "HR",
+     "100000",
+     "Rahul",
+     "80000"
+    ]
+   ],
+   "note": "IT ka total 2.1L hai, par budget sirf 2L 💸",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Query]] ye rahi",
+   "sticker": "💻",
+   "file": "budget_check.sql",
+   "code": "SELECT d.name, \n  SUM(e.salary) AS spent,\n  d.budget\nFROM departments d\nJOIN employees e \n  ON d.id = e.dept_id\nGROUP BY d.id, d.name, d.budget\nHAVING SUM(e.salary) > d.budget;",
+   "note": "GROUP BY mein budget zaroori hai SELECT ke liye",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**JOIN**: Dept aur Emp tables ko joda",
+    "**GROUP BY**: Dept-wise data ik इकट्ठा kiya",
+    "**SUM**: Har dept ki total salary nikali",
+    "**HAVING**: Aggragate results par filter lagaya"
+   ],
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "[[HAVING]] hi kyun?",
+   "sticker": "🤔",
+   "points": [
+    "WHERE sirf **rows** ko filter karta hai",
+    "HAVING **groups** aur SUM() ko check karta",
+    "Yahan humein SUM check karna tha",
+    "Isliye HAVING hero hai! 🦸‍♂️"
+   ],
+   "note": "Execution Order: WHERE -> GROUP BY -> HAVING",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "NAME",
+    "SPENT",
+    "BUDGET"
+   ],
+   "rows": [
+    [
+     "IT",
+     "210000",
+     "200000"
+    ]
+   ],
+   "note": "HR ka kharcha (80k) budget (100k) se kam tha",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT ... FROM ... WHERE SUM(salary) > budget GROUP BY ...",
+   "right": "SELECT ... FROM ... GROUP BY ... HAVING SUM(salary) > budget",
+   "why": "WHERE clause aggregate functions (SUM, AVG) ko handle nahi kar sakta. ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "JOIN se data ko connect karo",
+    "GROUP BY se department groups banao",
+    "SUM(salary) se total kharcha nikal lo",
+    "HAVING se budget check filter lagao"
+   ]
+  }
+ ],
+ "caption": "Company ka budget khatam? SQL se dhoondo 💸\n\nIs post mein:\n✅ Interview query: Dept Budget vs Salary\n✅ JOIN + GROUP BY ka combo\n✅ SUM aggregate ka use\n✅ HAVING filter kyun zaroori hai\n\nSQL Series · Part 138\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #learnsql #dataanalyst #dataanalytics #database #coding #programming #datascience #mysql #postgresql #interviewprep #techhindi #sqlquestions #budgeting #businessintelligence #backenddeveloper #dbms #sqlforbeginners #dataskills #developerlife #careeradvice #sqlserver #datajobs #logic #codinginterview #the30secdev #bigquery",
+ "interview": true
+}

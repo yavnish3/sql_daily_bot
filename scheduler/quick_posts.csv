@@ -1,0 +1,31 @@
+id,topic,caption,dur,cover
+QUK001,Second Highest Salary,"Master the second highest salary query! 💰
+How to find the second highest salary in SQL.
+💬 Comment: What is the second highest salary here?
+Quick SQL #1 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #coding #interview #database #tech",14.79,3.23
+QUK002,Duplicate Emails,"Spot duplicates instantly with SQL! 🔍
+Find all duplicate emails in a table.
+💬 Comment: What is the most common SQL interview question?
+Quick SQL #2 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #database #interview #coding #data",17.4,2.98
+QUK003,Customers Who Never Order,"Find missing orders instantly 🚀
+Who never placed an order?
+💬 Comment: Who is the first customer?
+Quick SQL #3 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #interview #coding #database #tech",17.9,3.29
+QUK004,Employee Earning More Than Manager,"Earning more than your own boss? 💼
+Find employees earning more than their manager.
+💬 Comment: Which JOIN did we use here?
+Quick SQL #4 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #coding #dataanalytics #database #learnsql",22.5,3.12
+QUK005,Department Highest Salary,"Finding the top earner per department 💰
+Find the highest salary in every department.
+💬 Comment: Which SQL keyword finds the maximum value?
+Quick SQL #5 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #coding #data #interview #dbms",23.12,2.84

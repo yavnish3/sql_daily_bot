@@ -1,0 +1,115 @@
+{
+ "id": "SQL102",
+ "part": 102,
+ "module": "Sorting & Limit",
+ "topic": "OFFSET Pagination",
+ "next": "Customer 1st Order",
+ "revisit_of": null,
+ "hook": "Badi list? [[Pagination]] se handle karo bhai",
+ "cover_sticker": "📄",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Pagination kya [[hai]]?",
+   "sticker": "📄",
+   "points": [
+    "Lakhon rows ek saath load mat karo 🛑",
+    "Data ko **chote tukdon** (pages) mein mango",
+    "App fast chalegi aur **loading** kam hogi ⚡",
+    "Jaise Amazon pe 'Next' button hota hai"
+   ],
+   "note": "Bole toh: Pura menu card ek saath nahi, ek-ek page",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "concept",
+   "title": "Do magic [[keywords]]",
+   "sticker": "✨",
+   "points": [
+    "**LIMIT**: Kitni rows chahiye (Page size)",
+    "**OFFSET**: Kitni rows skip karni hain",
+    "OFFSET = (Page No - 1) * Page Size 🧮"
+   ],
+   "note": "Agar Page 2 chahiye aur size 10 hai, toh skip 10",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "[[Page 2]] ka data lao",
+   "sticker": "💻",
+   "file": "pagination.sql",
+   "code": "SELECT * FROM products\nORDER BY product_id\nLIMIT 10 OFFSET 10;",
+   "note": "Pehli 10 rows skip (Page 1), agli 10 select (Page 2)",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Skip aur [[Select]] logic",
+   "sticker": "📊",
+   "columns": [
+    "Row ID",
+    "Action",
+    "Result"
+   ],
+   "rows": [
+    [
+     "1 - 10",
+     "OFFSET 10",
+     "Skip ❌"
+    ],
+    [
+     "11 - 20",
+     "LIMIT 10",
+     "Page 2 ✅"
+    ],
+    [
+     "21 - 30",
+     "Wait",
+     "Next Page ⏭️"
+    ]
+   ],
+   "highlight": [
+    1
+   ],
+   "note": "ORDER BY zaroori hai varna results randomly aayenge",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Formula]] for Page N",
+   "sticker": "🧮",
+   "file": "dynamic_page.sql",
+   "code": "-- Page 3 (Size: 5)\nSELECT * FROM users\nORDER BY created_at\nLIMIT 5 OFFSET 10;",
+   "note": "Calculation: (3-1) * 5 = 10 rows skip karni hain",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kyun [[zaroori]] hai?",
+   "sticker": "🎯",
+   "points": [
+    "**User Experience**: Mobile app hang nahi hogi",
+    "**Bandwidth**: Kam data transfer, kam kharcha",
+    "**Server Load**: DB par faltu bojh nahi padega"
+   ],
+   "note": "Big data systems mein OFFSET slow ho sakta hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM users LIMIT 10; -- Bina ORDER BY ke",
+   "right": "SELECT * FROM users ORDER BY id LIMIT 10;",
+   "why": "Bina ORDER BY ke SQL decide karega kaunsi rows dikhani hain, page change pe data repeat ho sakta hai 🔄"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Pagination = Data in **pages**",
+    "**LIMIT** = Rows per page (size)",
+    "**OFFSET** = Rows to skip",
+    "Hamesha **ORDER BY** ke saath use karein"
+   ]
+  }
+ ],
+ "caption": "Badi list? Pagination se handle karo bhai 📄\n\nIs post mein:\n✅ Pagination kya hota hai\n✅ LIMIT vs OFFSET ka fark\n✅ Page calculation formula\n✅ ORDER BY kyun zaroori hai\n\nSQL Series · Part 102\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlpagination #sqllimit #sqloffset #learnsql #sqlinhindi #dataanalytics #database #coding #mysql #postgresql #sqlqueries #backend #developer #datascientist #interviewtips #sqlforbeginners #webdevelopment #programminghindi #techindia #the30secdev #sqlmastery #dataengineering #bigdata #dbms #sqlserver #softwareengineering #fullstack #dataskills #queries"
+}

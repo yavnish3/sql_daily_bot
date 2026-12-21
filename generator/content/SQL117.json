@@ -1,0 +1,118 @@
+{
+ "id": "SQL117",
+ "part": 117,
+ "module": "Database Design",
+ "topic": "DDL DML DCL TCL",
+ "next": "Pass All Subjects",
+ "hook": "SQL ke [[4 pillars]]! Interview ka favorite",
+ "cover_sticker": "🏛️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "SQL ke [[4 types]]",
+   "sticker": "🧩",
+   "points": [
+    "Kaam ke hisaab se **categories**",
+    "Har command ka alag **mission**",
+    "Interviewers ka **favourite** topic"
+   ],
+   "note": "Bole toh: Restaurant ka menu - Starters, Main Course, Drinks aur Bill! 🍔",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "1. DDL: [[Structure]] banao",
+   "sticker": "🏗️",
+   "file": "ddl_demo.sql",
+   "code": "CREATE TABLE users (\n  id INT,\n  name VARCHAR(50)\n);\n\nALTER TABLE users ADD age INT;\nDROP TABLE users;",
+   "note": "Data nahi, **ghar ki deewarein** (tables) sambhalta hai. Auto-commit!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "DDL ka [[cheat sheet]]",
+   "sticker": "📋",
+   "columns": [
+    "COMMAND",
+    "KAAM"
+   ],
+   "rows": [
+    [
+     "CREATE",
+     "Nayi table"
+    ],
+    [
+     "DROP",
+     "Table uda do"
+    ],
+    [
+     "ALTER",
+     "Badlav karo"
+    ],
+    [
+     "TRUNCATE",
+     "Data saaf"
+    ]
+   ],
+   "note": "DDL changes permanent hote hain. **Rollback nahi hota!**",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "code",
+   "title": "2. DML: [[Data]] ke sath khelo",
+   "sticker": "✍️",
+   "file": "dml_demo.sql",
+   "code": "INSERT INTO users VALUES (1, 'Rahul');\n\nUPDATE users SET name = 'Amit'\nWHERE id = 1;\n\nDELETE FROM users WHERE id = 1;",
+   "note": "Asli **maal** (rows) insert, update aur delete karna DML ka kaam hai 📊",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "3 & 4. DCL & [[TCL]]",
+   "sticker": "🔒",
+   "file": "dcl_tcl.sql",
+   "code": "-- DCL (Permissions)\nGRANT SELECT ON users TO rohan;\n\n-- TCL (Transactions)\nBEGIN;\nUPDATE users SET age = 25;\nROLLBACK;",
+   "note": "DCL = **Chabhi** dena. TCL = **Save/Undo** (Transactions)",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "compare",
+   "title": "DDL vs [[DML]]",
+   "left": {
+    "label": "DDL 🏗️",
+    "points": [
+     "Structure par",
+     "Auto-commit",
+     "No rollback"
+    ]
+   },
+   "right": {
+    "label": "DML ✍️",
+    "points": [
+     "Data rows par",
+     "Manual commit",
+     "Rollback possible"
+    ]
+   },
+   "note": "TRUNCATE ek DDL hai (fast), jabki DELETE ek DML hai (slow)",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "DROP table aur TRUNCATE table dono DML commands hain",
+   "right": "DROP aur TRUNCATE dono **DDL** commands hain",
+   "why": "Ye table ke structure ya existence ko affect karte hain, isliye DDL hain! ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**DDL**: CREATE, DROP, ALTER",
+    "**DML**: INSERT, UPDATE, DELETE",
+    "**DCL**: GRANT, REVOKE",
+    "**TCL**: COMMIT, ROLLBACK"
+   ]
+  }
+ ],
+ "caption": "SQL ke 4 pillars! DDL, DML, DCL aur TCL interview mein pakka aate hain 🏛️\n\nIs post mein:\n✅ DDL (Structure commands)\n✅ DML (Data manipulation)\n✅ DCL & TCL (Security & Transactions)\n✅ DDL vs DML ka fark\n\nSQL Series · Part 117\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #ddldmldcltcl #learnsql #sqlinhindi #dataanalyst #database #coding #datascience #sqlqueries #interviewprep #sqlcommands #techreels #mysql #postgresql #sqlbasics #codinghindi #softwareengineer #databasemanagement #backend #analytics #query #techcommunity #code #programming #sqldeveloper #devlife #dataengineering #computerscience #techhacks #sqlinterview",
+ "revisit_of": null
+}

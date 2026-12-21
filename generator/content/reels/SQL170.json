@@ -1,0 +1,335 @@
+{
+ "format": "BUILD-UP",
+ "plan": "I will use a BUILD-UP format to show how a Cursor is declared and then executed row-by-row. A 'query' walkthrough and a live 'demo' will visually prove how it moves through rows unlike set-based SQL.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SQL mein loop? Haan, Cursor ka scene samajhte hain bro!",
+   "say": "SQL mein loop? Haan, Cursor ka scene samajhte hain bro!",
+   "cues": [
+    {
+     "word": "Haan,",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Cursor **Definition**",
+   "visual": {
+    "type": "define",
+    "term": "Cursor",
+    "meaning": "SQL ka row-by-row pointer, literally Excel mein arrow key dabane jaisa logic",
+    "at": "Cursor",
+    "meaning_at": "SQL"
+   },
+   "cap": "Cursor matlab SQL ka row-by-row pointer, literally Excel ki arrow key jaisa logic, main samjhati hoon.",
+   "say": "Cursor matlab SQL ka row-by-row pointer, literally Excel ki arrow key jaisa logic, main samjhati hoon.",
+   "cues": [
+    {
+     "word": "pointer",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🖱️"
+    },
+    {
+     "word": "jaisa",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Step 1: **Setup**",
+   "visual": {
+    "type": "query",
+    "file": "cursor.sql",
+    "lines": [
+     {
+      "code": "DECLARE cur CURSOR FOR",
+      "at": "Pehle,",
+      "explain": "Cursor ko SELECT query se jodo"
+     },
+     {
+      "code": "SELECT salary FROM emp;",
+      "at": "Phir,",
+      "explain": "Ye rows process honi hain"
+     },
+     {
+      "code": "OPEN cur;",
+      "at": "Aakhir",
+      "explain": "Memory mein rows ready karo"
+     }
+    ],
+    "output": "Cursor Ready 🚀",
+    "output_at": "memory"
+   },
+   "cap": "Pehle, cursor ko SELECT query se jodo. Phir, ye rows process honi hain. Aakhir mein, memory mein rows ready karo.",
+   "say": "Pehle, cursor ko SELECT query se jodo. Phir, ye rows process honi hain. Aakhir mein, memory mein rows ready karo.",
+   "cues": [
+    {
+     "word": "Phir,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Aakhir",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "rows",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Step 2: **Process**",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "id",
+     "name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "1",
+      "Aarav",
+      "50k"
+     ],
+     [
+      "2",
+      "Meera",
+      "90k"
+     ]
+    ],
+    "link": "🔄 FETCH",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "FETCH NEXT FROM cur",
+      "note": "Pehli row fetch hui",
+      "at": "FETCH"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "FETCH NEXT FROM cur",
+      "note": "Agli row fetch hui",
+      "at": "loop"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "karke"
+     }
+    ]
+   },
+   "cap": "FETCH se ek-ek row variable mein uthao; loop ke baad CLOSE karke memory free karna zaruri hai, scene sorted!",
+   "say": "FETCH se ek-ek row variable mein uthao; loop ke baad CLOSE karke memory free karna zaruri hai, scene sorted!",
+   "cues": [
+    {
+     "word": "FETCH",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "uthao;",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Types & **Speed**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Forward-only",
+     "at": "forward",
+     "points": [
+      {
+       "text": "Sirf aage jayega",
+       "at": "aage"
+      },
+      {
+       "text": "Faster speed",
+       "at": "speed"
+      }
+     ]
+    },
+    "right": {
+     "label": "Scrollable",
+     "at": "Scrollable",
+     "points": [
+      {
+       "text": "Aage-peeche move",
+       "at": "peeche"
+      },
+      {
+       "text": "Slow speed",
+       "at": "slow"
+      }
+     ]
+    }
+   },
+   "cap": "Forward-only sirf aage jaata hai, Scrollable aage-peeche dono; par ye full on slow hai isliye normal SQL hamesha better hai.",
+   "say": "Forward-only sirf aage jaata hai, Scrollable aage-peeche dono; par ye full on slow hai isliye normal SQL hamesha better hai.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "better",
+     "do": "kinetic",
+     "target": "SQL > CURSOR"
+    },
+    {
+     "word": "jaata",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Cursor **Trap**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "DON'T LOOP",
+      "at": "ghusao"
+     },
+     {
+      "text": "USE SET-BASED",
+      "at": "functions"
+     }
+    ]
+   },
+   "cap": "Har jagah cursor mat ghusao; ye slow hai, window functions hamesha better kaam karte hain, sach mein!",
+   "say": "Har jagah cursor mat ghusao; ye slow hai, window functions hamesha better kaam karte hain, sach mein!",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "better",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "sach",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Row-by-row pointer",
+      "at": "pointer"
+     },
+     {
+      "text": "DECLARE-OPEN-FETCH-CLOSE",
+      "at": "cycle"
+     },
+     {
+      "text": "Use as last option",
+      "at": "option"
+     }
+    ]
+   },
+   "cap": "Cursor row-by-row pointer hai. DECLARE-OPEN-FETCH-CLOSE cycle yaad rakho aur isse hamesha last option ki tarah hi use karna.",
+   "say": "Cursor row-by-row pointer hai. DECLARE-OPEN-FETCH-CLOSE cycle yaad rakho aur isse hamesha last option ki tarah hi use karna.",
+   "cues": [
+    {
+     "word": "cycle",
+     "do": "flash"
+    },
+    {
+     "word": "DECLARE-OPEN-FETCH-CLOSE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "isse",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SQL mein loop? Haan, Cursor ka scene samajhte hain bro! 🔄\n\n✅ Cursor = Row-by-row pointer\n✅ Process: Declare → Open → Fetch → Close\n✅ Types: Forward-only & Scrollable\n✅ Performance: Slow (use only when necessary)\n\n💬 Comment karo: Cursor fast hota hai ya slow?\n\nSQL Series · Part 170\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.7
+  ],
+  [
+   3.7,
+   8.86
+  ],
+  [
+   8.86,
+   16.19
+  ],
+  [
+   16.19,
+   22.23
+  ],
+  [
+   22.23,
+   29.0
+  ],
+  [
+   29.0,
+   34.17
+  ],
+  [
+   34.17,
+   40.5
+  ]
+ ],
+ "voice": "gemini"
+}

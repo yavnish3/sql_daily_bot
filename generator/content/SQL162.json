@@ -1,0 +1,140 @@
+{
+ "id": "SQL162",
+ "part": 162,
+ "module": "Interview Prep",
+ "topic": "Repeat Customers",
+ "next": "CTE vs Temp Table",
+ "hook": "Loyal [[Customers]] dhundo 🛍️",
+ "cover_sticker": "🔄",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]] kya hai?",
+   "sticker": "🤔",
+   "points": [
+    "Kaunse users 2 alag din aaye?",
+    "[[Socho]]: Pehle orders bundle karo",
+    "Har bundle ki unique dates count karo",
+    "Jinka count >= 2, wahi loyal hai! 🏆"
+   ],
+   "note": "Bhai, loyal wahi jo baar baar aaye, ek din 10 order nahi",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Hamara [[orders]] table",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "c_id",
+    "dt"
+   ],
+   "rows": [
+    [
+     "1",
+     "101",
+     "2024-10-01"
+    ],
+    [
+     "2",
+     "102",
+     "2024-10-01"
+    ],
+    [
+     "3",
+     "101",
+     "2024-10-01"
+    ],
+    [
+     "4",
+     "101",
+     "2024-10-02"
+    ]
+   ],
+   "note": "101 1-Oct ko 2 baar aaya, 2-Oct ko 1 baar",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Query]] likhte hain",
+   "sticker": "💻",
+   "file": "repeat_cust.sql",
+   "code": "SELECT c_id\nFROM orders\nGROUP BY c_id\nHAVING \n  COUNT(DISTINCT dt) >= 2;",
+   "note": "DISTINCT zaroori hai taaki 1 din 1 hi gina jaye 💡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query का [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**GROUP BY**: 101 ka bundle ban gaya",
+    "**COUNT(DISTINCT)**: 1-Oct aur 2-Oct (2 dates)",
+    "**HAVING**: Sirf 2 ya zyada wale rakho"
+   ],
+   "note": "101 ki 2 unique dates thi, isliye condition pass ✅",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Logic ka [[Dry Run]]",
+   "sticker": "⚙️",
+   "columns": [
+    "c_id",
+    "uniq_dt",
+    "Result"
+   ],
+   "rows": [
+    [
+     "101",
+     "2",
+     "Pass ✅"
+    ],
+    [
+     "102",
+     "1",
+     "Fail ❌"
+    ]
+   ],
+   "note": "101 ke 3 orders the, par dates 2 hi (10-01, 10-02)",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Answer]]",
+   "sticker": "🎯",
+   "columns": [
+    "c_id"
+   ],
+   "rows": [
+    [
+     "101"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "note": "101 repeat customer hai kyunki wo 2 alag dates pe aaya",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "mistake",
+   "wrong": "HAVING COUNT(id) >= 2",
+   "right": "HAVING COUNT(DISTINCT dt) >= 2",
+   "why": "COUNT(id) unhe bhi pakad lega jo ek hi din 10 order karke chale gaye 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "GROUP BY customer groups",
+    "DISTINCT dates dhoondo",
+    "HAVING count >= 2 lagao",
+    "Interview mein dry run zaroori"
+   ]
+  }
+ ],
+ "caption": "Loyal customers dhoondo SQL mein! 🛍️\n\nIs post mein:\n✅ Repeat customer dhoondne ka logic\n✅ COUNT(DISTINCT) ka importance\n✅ GROUP BY + HAVING ka magic\n✅ Interview dry run aur mistake alert\n\nSQL Series · Part 162\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #repeatcustomers #sqlqueries #learnsql #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #sqlforbeginners #programming #mysql #postgresql #sqlserver #database #sqltricks #interviewprep #dbms #sqlchallenge #techhindi #codinglife #datavisualization #backend #softwareengineering #sqlgrouping #sqlhaving #analytics #businessintelligence #the30secdev",
+ "interview": true,
+ "qtype": "query"
+}

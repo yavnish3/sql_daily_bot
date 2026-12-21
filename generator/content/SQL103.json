@@ -1,0 +1,141 @@
+{
+ "id": "SQL103",
+ "part": 103,
+ "module": "Interview Prep",
+ "topic": "Customer 1st Order",
+ "next": "INSERT INTO SELECT",
+ "hook": "Har customer ka [[pehla order]]? 🛍️",
+ "cover_sticker": "🛍️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Problem: [[First Order]]",
+   "sticker": "❓",
+   "points": [
+    "Interviewer poochega: **First buy** dikhao",
+    "Har user ke liye sirf **ek row** chahiye",
+    "Sorting date ke basis pe hogi 📅",
+    "Window function se kaam easy hai"
+   ],
+   "note": "Bole toh: Amazon pe aapne **sabse pehle** kya liya tha?",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "`orders` ki [[sample table]]",
+   "sticker": "📋",
+   "columns": [
+    "oid",
+    "cid",
+    "o_date",
+    "amt"
+   ],
+   "rows": [
+    [
+     "1",
+     "101",
+     "2023-01-05",
+     "500"
+    ],
+    [
+     "2",
+     "102",
+     "2023-01-07",
+     "300"
+    ],
+    [
+     "3",
+     "101",
+     "2023-01-10",
+     "800"
+    ],
+    [
+     "4",
+     "102",
+     "2023-01-02",
+     "150"
+    ]
+   ],
+   "note": "Customer 101 aur 102 ke **multiple** orders hain 🧐",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[interview query]]",
+   "sticker": "💻",
+   "file": "first_order.sql",
+   "code": "WITH cte AS (\n SELECT *, ROW_NUMBER() OVER(\n  PARTITION BY cid\n  ORDER BY o_date\n ) as rn FROM orders\n)\nSELECT * FROM cte\nWHERE rn = 1;",
+   "note": "ROW_NUMBER() har customer ke liye **1, 2, 3...** ginega",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**PARTITION BY cid**: Customer wise groups",
+    "**ORDER BY o_date**: Purani date ko 1 number",
+    "**rn = 1**: Humein sirf winner row chahiye 🏆"
+   ],
+   "note": "Agar ek hi din 2 order hain, toh **RANK()** bhi soch sakte ho",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[result set]]",
+   "sticker": "✅",
+   "columns": [
+    "oid",
+    "cid",
+    "o_date",
+    "rn"
+   ],
+   "rows": [
+    [
+     "1",
+     "101",
+     "2023-01-05",
+     "1"
+    ],
+    [
+     "4",
+     "102",
+     "2023-01-02",
+     "1"
+    ]
+   ],
+   "note": "Customer 102 ka order id 4 pehle tha, isliye wo aaya ✨",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Kyun [[ROW_NUMBER]] hi?",
+   "sticker": "💡",
+   "points": [
+    "**GROUP BY** se sirf date milti",
+    "Amt ya OID ke liye **JOIN** lagana padta",
+    "Window function bina JOIN ke kaam karta ⚡"
+   ],
+   "note": "Window functions se code **clean** aur **readable** rehta hai",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT cid, MIN(o_date), amt FROM orders GROUP BY cid",
+   "right": "Use ROW_NUMBER() with a CTE to filter for rn = 1",
+   "why": "GROUP BY mein non-aggregate columns (amt) galat result de sakte hain ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Window function is best for **First/Last**",
+    "**PARTITION BY** se groups banaye",
+    "**ORDER BY** se sequence set kiya",
+    "**WHERE rn = 1** se result filter kiya"
+   ]
+  }
+ ],
+ "caption": "Har customer ka pehla order nikal ke dikhao! 🛍️\n\nIs post mein:\n✅ Customer 1st order query\n✅ ROW_NUMBER() logic\n✅ Partitioning ka jaadu\n✅ Interview tip: Window vs Group By\n\nSQL Series · Part 103\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #learnsql #sqlinhindi #dataanalyst #database #mysql #postgresql #coding #programming #datascience #softwareengineer #the30secdev #backend #sqlforbeginners #interviewprep #techindia #dbms #sqlquestions #windowfunctions #analytics #datavisualization #sqlquery #btech #jobs2024 #codinglife #hiring #placementprep #careeradvice",
+ "interview": true
+}

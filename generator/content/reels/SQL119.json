@@ -1,0 +1,358 @@
+{
+ "format": "BUILD UP",
+ "plan": "I will use the BUILD-UP format to show how a 3-table join is constructed step-by-step as a 'chain reaction'. Visuals will transition from a static table setup to a live demo to make the 'bridge' concept physically visible.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "SELECT * se shuru, ek clause at a time... 3 tables join karna full on jadoo hai bro!",
+   "say": "SELECT * se shuru, ek clause at a time... 3 tables join karna full on jadoo hai bro!",
+   "cues": [
+    {
+     "word": "clause",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "join",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Chain **Reaction**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Users (Rahul)",
+      "at": "Rahul"
+     },
+     {
+      "text": "Orders (Bridge)",
+      "at": "Orders"
+     },
+     {
+      "text": "Items (Pizza)",
+      "at": "Items"
+     }
+    ]
+   },
+   "cap": "Imagine karo Rahul ne pizza mangwaya. Hamare paas teen tables hain: Users, Orders, aur Items. Rahul aur Pizza ke beech direct koi link nahi hai, toh Orders table hamara bridge banega, literally! Scene ekdum simple hai bro.",
+   "say": "Imagine karo Rahul ne pizza mangwaya. Hamare paas teen tables hain: Users, Orders, aur Items. Rahul aur Pizza ke beech direct koi link nahi hai, toh Orders table hamara bridge banega, literally! Scene ekdum simple hai bro.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "BRIDGE 🌉"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simple",
+     "do": "emoji",
+     "target": "✨"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Full **Query** jadoo",
+   "visual": {
+    "type": "query",
+    "file": "triple_join.sql",
+    "lines": [
+     {
+      "code": "SELECT u.name, i.dish",
+      "at": "SELECT",
+      "explain": "Final columns jo humein chahiye"
+     },
+     {
+      "code": "FROM users u",
+      "at": "FROM",
+      "explain": "Base table se start kiya"
+     },
+     {
+      "code": "JOIN orders o ON u.id = o.u_id",
+      "at": "orders",
+      "explain": "Rahul ko uske order se joda"
+     },
+     {
+      "code": "JOIN items i ON o.id = i.o_id;",
+      "at": "dedicated",
+      "explain": "Order ko dish se joda"
+     }
+    ],
+    "output": "name: Rahul | dish: Pizza"
+   },
+   "cap": "Query dekho! Pehle Users table lo, phir JOIN se Orders table jodo using user ID. Ab is result ko Items se jodo using order ID. Har table ke liye ek dedicated ON clause chahiye, no cap!",
+   "say": "Query dekho! Pehle Users table lo, phir JOIN se Orders table jodo using user ID. Ab is result ko Items se jodo using order ID. Har table ke liye ek dedicated ON clause chahiye, no cap!",
+   "cues": [
+    {
+     "word": "Query",
+     "do": "flash"
+    },
+    {
+     "word": "dedicated",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "ID",
+     "NAME"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul"
+     ],
+     [
+      "2",
+      "Priya"
+     ]
+    ],
+    "link": "🔗 BRIDGE",
+    "table2": {
+     "name": "orders",
+     "columns": [
+      "ID",
+      "U_ID"
+     ],
+     "rows": [
+      [
+       "101",
+       "1"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Rahul",
+      "sql": "FROM users u",
+      "note": "Rahul picked"
+     },
+     {
+      "op": "insert",
+      "table": 2,
+      "row": [
+       "101",
+       "1"
+      ],
+      "at": "mili",
+      "sql": "JOIN orders ON u.id = o.u_id",
+      "note": "Order found"
+     },
+     {
+      "op": "highlight",
+      "table": 2,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "se"
+     }
+    ]
+   },
+   "cap": "Process samjhati hoon: Pehle Rahul apni ID se Order table mein gaya, wahan se Order ID 101 mili. Phir wahi 101 ID Items table mein Pizza se connect ho gayi. Ye chain reaction full on logic hai!",
+   "say": "Process samjhati hoon: Pehle Rahul apni ID se Order table mein gaya, wahan se Order ID 101 mili. Phir wahi 101 ID Items table mein Pizza se connect ho gayi. Ye chain reaction full on logic hai!",
+   "cues": [
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Pizza",
+     "do": "emoji",
+     "target": "🍕"
+    },
+    {
+     "word": "logic",
+     "do": "kinetic",
+     "target": "A -> B -> C"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "N-1 **Joins** Rule",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "2 Tables",
+     "at": "hamesha",
+     "points": [
+      {
+       "text": "1 JOIN",
+       "at": "JOINS"
+      },
+      {
+       "text": "1 ON",
+       "at": "lagenge"
+      }
+     ]
+    },
+    "right": {
+     "label": "3 Tables",
+     "at": "hamesha",
+     "points": [
+      {
+       "text": "2 JOINS",
+       "at": "JOINS"
+      },
+      {
+       "text": "2 ON",
+       "at": "lagenge"
+      }
+     ]
+    }
+   },
+   "cap": "Yaad rakho, N tables ke liye hamesha N-1 JOINS lagenge. Teen tables matlab do JOINS aur do ON conditions. Sequence matter nahi karta, bus logic sahi ho toh output ekdum chill aayega, sach mein!",
+   "say": "Yaad rakho, N tables ke liye hamesha N-1 JOINS lagenge. Teen tables matlab do JOINS aur do ON conditions. Sequence matter nahi karta, bus logic sahi ho toh output ekdum chill aayega, sach mein!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "flash"
+    },
+    {
+     "word": "Teen",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Mistake** alert",
+   "visual": {
+    "type": "code",
+    "file": "error.sql",
+    "lines": [
+     {
+      "code": "SELECT * FROM u JOIN o JOIN i",
+      "at": "JOIN"
+     }
+    ],
+    "output": "ERROR / JUNK DATA",
+    "output_at": "disaster"
+   },
+   "cap": "Sirf JOIN likh ke ON miss mat karna, bro! Bina ON conditions ke cross join ban jayega aur junk data milega. Sach mein disaster hai!",
+   "say": "Sirf JOIN likh ke ON miss mat karna, bro! Bina ON conditions ke cross join ban jayega aur junk data milega. Sach mein disaster hai!",
+   "cues": [
+    {
+     "word": "miss",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "disaster",
+     "do": "kinetic",
+     "target": "JUNK DATA 💀"
+    },
+    {
+     "word": "karna,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Quick** Recap",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "3 Tables = Chain link ⛓️",
+      "at": "connection"
+     },
+     {
+      "text": "N-1 Join keywords",
+      "at": "JOIN"
+     },
+     {
+      "text": "Bridge table dhoondna 🌉",
+      "at": "pehchano"
+     }
+    ]
+   },
+   "cap": "3 tables matlab chain connection. Bridge table pehchano aur har JOIN ke liye ON lagao. Logic sorted, query hit!",
+   "say": "3 tables matlab chain connection. Bridge table pehchano aur har JOIN ke liye ON lagao. Logic sorted, query hit!",
+   "cues": [
+    {
+     "word": "connection",
+     "do": "flash"
+    },
+    {
+     "word": "hit",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "JOIN",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SELECT * se shuru, 3 tables join kaise? ⛓️\n\nJoins don't have to be confusing! Think of them as a chain reaction using a bridge table. 🔗\n\n✅ 3 tables = chain connection\n✅ Har JOIN ke liye ek ON condition\n✅ N tables = N-1 JOIN keywords\n✅ Logic: User -> Order -> Item\n\nSQL Series · Part 119\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #coding #interviewprep #softwareengineer #datanalyst #sqlqueries #joins #3tablejoin #swiggy #techindia #hinglish #developer #webdev #mysql #postgresql #internship #placement #the30secdev #genztech #learncoding #codingtips #dbms #fullstack #dataengineering #queries #relationaldatabase #engineering",
+ "beat_times": [
+  [
+   0.0,
+   5.47
+  ],
+  [
+   5.47,
+   15.98
+  ],
+  [
+   15.98,
+   26.21
+  ],
+  [
+   26.21,
+   36.81
+  ],
+  [
+   36.81,
+   47.23
+  ],
+  [
+   47.23,
+   54.14
+  ],
+  [
+   54.14,
+   59.51
+  ]
+ ],
+ "voice": "gemini"
+}

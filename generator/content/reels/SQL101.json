@@ -1,0 +1,361 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I will use the INTERVIEWER ASKS format to simulate a real workplace task from Priya to Rahul. I'll use a 'query' walkthrough for the code and a 'demo' to show how COUNT(col) handles the NULL values created by the LEFT JOIN to ensure the 0 count is correct.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Interviewer ne poocha: Aise Departments dikhao jisme zero employees hain, scene kya hai? 👀",
+   "cap": "Interviewer ne poocha: Aise Departments dikhao jisme zero employees hain, scene kya hai? 👀",
+   "cues": [
+    {
+     "word": "zero",
+     "do": "emoji",
+     "target": "0️⃣"
+    },
+    {
+     "word": "scene",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Story**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "d_name",
+     "e_name"
+    ],
+    "rows": [
+     [
+      "IT",
+      "Amit"
+     ],
+     [
+      "HR",
+      "Rahul"
+     ],
+     [
+      "Sales",
+      "NULL"
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Rahul",
+     "Sales"
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "say": "Priya ne Rahul se report maangi, iska scene main samjhati hoon. IT mein Amit hai, HR mein Rahul, par Sales literally khaali hai bro. Normal join kiya toh Sales gayab ho jayega, jo interviewer ka trap hai.",
+   "cap": "Priya ne Rahul se report maangi, iska scene main samjhati hoon. IT mein Amit hai, HR mein Rahul, par Sales literally khaali hai bro. Normal join kiya toh Sales gayab ho jayega, jo interviewer ka trap hai.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "trap",
+     "do": "kinetic",
+     "target": "TRAP 🪤"
+    },
+    {
+     "word": "Sales",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "solve.sql",
+    "lines": [
+     {
+      "code": "SELECT d.name, COUNT(e.e_id)",
+      "at": "Pehle",
+      "explain": "Count IDs to handle NULLs properly"
+     },
+     {
+      "code": "FROM depts d",
+      "at": "Phir",
+      "explain": "Start with the full department list"
+     },
+     {
+      "code": "LEFT JOIN emps e ON d.id = e.d_id",
+      "at": "Uske",
+      "explain": "Keep departments that have no employees"
+     },
+     {
+      "code": "GROUP BY d.name;",
+      "at": "Finally",
+      "explain": "Aggregate count for each department"
+     }
+    ],
+    "output": "IT: 1 | HR: 1 | Sales: 0"
+   },
+   "say": "Pehle SELECT mein name aur COUNT(e_id) lo NULLs handle karne ke liye. Phir FROM depts lo jo master list hai. Uske baad LEFT JOIN lagao taaki empty depts bach jaayein. Finally GROUP BY name karo, ye query main batati hoon.",
+   "cap": "Pehle SELECT mein name aur COUNT(e_id) lo NULLs handle karne ke liye. Phir FROM depts lo jo master list hai. Uske baad LEFT JOIN lagao taaki empty depts bach jaayein. Finally GROUP BY name karo, ye query main batati hoon.",
+   "cues": [
+    {
+     "word": "SELECT",
+     "do": "flash"
+    },
+    {
+     "word": "batati",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "LEFT",
+     "do": "emoji",
+     "target": "🔗"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "The **Logic**",
+   "visual": {
+    "type": "demo",
+    "name": "joined_data",
+    "columns": [
+     "dept",
+     "e_id"
+    ],
+    "rows": [
+     [
+      "IT",
+      "101"
+     ],
+     [
+      "Sales",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "COUNT(101) -> 1",
+      "at": "karta"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "sql": "COUNT(NULL) -> 0",
+      "at": "zero"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ka,"
+     }
+    ]
+   },
+   "say": "LEFT JOIN se Sales ke aage NULL aayega. SQL ka rule hai: COUNT(column) hamesha NULL ko skip karta hai. Isliye Sales ka count zero aayega, lowkey yahi secret sauce hai query ka, no cap.",
+   "cap": "LEFT JOIN se Sales ke aage NULL aayega. SQL ka rule hai: COUNT(column) hamesha NULL ko skip karta hai. Isliye Sales ka count zero aayega, lowkey yahi secret sauce hai query ka, no cap.",
+   "cues": [
+    {
+     "word": "skip",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "sauce",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "bars",
+    "unit": "count",
+    "bars": [
+     {
+      "label": "IT",
+      "value": 1,
+      "at": "IT"
+     },
+     {
+      "label": "HR",
+      "value": 1,
+      "at": "HR"
+     },
+     {
+      "label": "Sales",
+      "value": 0,
+      "at": "Sales"
+     }
+    ]
+   },
+   "say": "Ab result dekho: IT-HR 1 hain, aur Sales zero dikhega. Sales row output mein hai kyunki humne parent table se grouping ki. Ye output full on solid hai aur logic ekdum clear!",
+   "cap": "Ab result dekho: IT-HR 1 hain, aur Sales zero dikhega. Sales row output mein hai kyunki humne parent table se grouping ki. Ye output full on solid hai aur logic ekdum clear!",
+   "cues": [
+    {
+     "word": "Sales",
+     "do": "flash"
+    },
+    {
+     "word": "solid",
+     "do": "kinetic",
+     "target": "SOLID ✅"
+    },
+    {
+     "word": "clear",
+     "do": "emoji",
+     "target": "✨"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Star** Trap",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "COUNT(id)",
+     "at": "COUNT",
+     "points": [
+      {
+       "text": "Skips NULL",
+       "at": "Skips"
+      },
+      {
+       "text": "Sales = 0 ✅",
+       "at": "zero"
+      }
+     ]
+    },
+    "right": {
+     "label": "COUNT(*)",
+     "at": "star",
+     "points": [
+      {
+       "text": "Counts Rows",
+       "at": "Counts"
+      },
+      {
+       "text": "Sales = 1 ❌",
+       "at": "one"
+      }
+     ]
+    }
+   },
+   "say": "COUNT(*) mat likhna bro. Ye star NULL row ko bhi one gin lega, toh Sales zero ki jagah 1 dikhega, sach mein.",
+   "cap": "COUNT(*) mat likhna bro. Ye star NULL row ko bhi one gin lega, toh Sales zero ki jagah 1 dikhega, sach mein.",
+   "cues": [
+    {
+     "word": "star",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "one",
+     "do": "emoji",
+     "target": "🚫"
+    },
+    {
+     "word": "NULL",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Pro** Recap",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LEFT JOIN keeps all depts",
+      "at": "LEFT"
+     },
+     {
+      "text": "COUNT(col) skips NULL",
+      "at": "skips"
+     },
+     {
+      "text": "GROUP BY parent table",
+      "at": "parent"
+     }
+    ]
+   },
+   "say": "LEFT JOIN se saare groups rakho aur COUNT(column) se NULL skip karo. SQL logic ekdum chill hai!",
+   "cap": "LEFT JOIN se saare groups rakho aur COUNT(column) se NULL skip karo. SQL logic ekdum chill hai!",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "CHILL 🔥"
+    },
+    {
+     "word": "skip",
+     "do": "flash"
+    },
+    {
+     "word": "groups",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Depts with 0 employees? Phansoge! 🪤\n\nSQL interview me ye count logic aksar galat hota hai. \n\n✅ LEFT JOIN saare records rakhta hai\n✅ COUNT(column) NULL ko ignore karta hai\n✅ COUNT(*) star row ginta hai (Sales 1 dikhayega!)\n✅ Parent table se GROUP BY karo\n\nSQL Series · Part 101\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #sqlqueries #datascience #dataanalytics #backend #coding #interviewtips #sqlinterview #dbms #mysql #postgresql #sqlserver #techindia #hinglish #30secdev #programming #codinglife #softwareengineer #dataengineer #datavisualization #sqlcourse #learnsql #codingtips #techlife #development #joins #sqljoins #aggregation #grouping",
+ "beat_times": [
+  [
+   0.0,
+   3.21
+  ],
+  [
+   3.21,
+   13.87
+  ],
+  [
+   13.87,
+   25.25
+  ],
+  [
+   25.25,
+   35.01
+  ],
+  [
+   35.01,
+   44.27
+  ],
+  [
+   44.27,
+   50.13
+  ],
+  [
+   50.13,
+   55.09
+  ]
+ ],
+ "voice": "gemini"
+}

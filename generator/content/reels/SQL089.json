@@ -1,0 +1,356 @@
+{
+ "theme": "matrix",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Manual entry se thaka? DB trigger se audit log automatic banao, no cap!",
+   "say": "Manual entry se thaka? DB trigger se audit log automatic banao, no cap!",
+   "cues": [
+    {
+     "word": "Manual",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "automatic",
+     "do": "kinetic",
+     "target": "AUTO ✨"
+    },
+    {
+     "word": "no",
+     "do": "flash",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Trigger = **auto-pilot**",
+   "visual": {
+    "type": "define",
+    "term": "Database Trigger",
+    "meaning": "DML (Insert/Update) par khud chalne wala code, bina CALL ke.",
+    "at": "Trigger",
+    "meaning_at": "khud"
+   },
+   "cap": "Rahul ko samjhao, Trigger matlab automatic code jo table pe update hone par khud chalta hai, koi CALL nahi chahiye! Literally!",
+   "say": "Rahul ko samjhao, Trigger matlab automatic code jo table pe update hone par khud chalta hai, koi CALL nahi chahiye! Literally!",
+   "cues": [
+    {
+     "word": "matlab",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "automatic",
+     "do": "kinetic",
+     "target": "AUTO 🤖"
+    },
+    {
+     "word": "khud",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Live **demo**",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "ID",
+     "Name",
+     "Sal"
+    ],
+    "rows": [
+     [
+      "101",
+      "Rahul",
+      "50k"
+     ],
+     [
+      "102",
+      "Priya",
+      "40k"
+     ]
+    ],
+    "table2": {
+     "name": "audit",
+     "columns": [
+      "id",
+      "old",
+      "new"
+     ],
+     "rows": []
+    },
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "65k",
+      "sql": "UPDATE emp SET sal=65k",
+      "at": "badalte",
+      "note": "Rahul ki salary 50k → 65k"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Rahul",
+      "note": "Isi UPDATE pe trigger jaga 👀"
+     },
+     {
+      "op": "insert",
+      "row": [
+       "101",
+       "50k",
+       "65k"
+      ],
+      "table": 2,
+      "sql": "INSERT INTO audit",
+      "at": "audit",
+      "note": "⚡ Trigger ne audit me row daali"
+     }
+    ],
+    "link": "⚡ TRIGGER"
+   },
+   "cap": "Dekho, emp table me Rahul ki salary 65k badalte hi, trigger ne audit table me purani aur nayi value insert kar di! Full on, scene kya hai.",
+   "say": "Dekho, emp table me Rahul ki salary 65k badalte hi, trigger ne audit table me purani aur nayi value insert kar di! Full on, scene kya hai.",
+   "cues": [
+    {
+     "word": "badalte",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "insert",
+     "do": "flash",
+     "target": 2
+    },
+    {
+     "word": "scene",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Predict **quiz**",
+   "visual": {
+    "type": "quiz",
+    "question": "Audit table me kitni rows hongi?",
+    "q_at": "kitni",
+    "wrong": "2 rows",
+    "wrong_at": "2",
+    "right": "1 row",
+    "right_at": "1"
+   },
+   "cap": "Toh batao, audit table me kitni rows aayengi? Zyadatar log bolenge 2 rows... Galat! Sirf 1 row aayi kyunki sirf ek employee update hua.",
+   "say": "Toh batao, audit table me kitni rows aayengi? Zyadatar log bolenge 2 rows... Galat! Sirf 1 row aayi kyunki sirf ek employee update hua.",
+   "cues": [
+    {
+     "word": "Galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "1",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "update",
+     "do": "kinetic",
+     "target": "1 ROW ✅"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Trigger **code**",
+   "visual": {
+    "type": "query",
+    "file": "audit.sql",
+    "lines": [
+     {
+      "code": "CREATE TRIGGER log_sal",
+      "at": "Pehle,",
+      "explain": "Trigger ka unique naam set karo"
+     },
+     {
+      "code": "AFTER UPDATE ON emp",
+      "at": "Phir,",
+      "explain": "emp update hone ke baad chale"
+     },
+     {
+      "code": "FOR EACH ROW",
+      "at": "Uske",
+      "explain": "Har affected row pe execute hoga"
+     },
+     {
+      "code": "BEGIN",
+      "at": "Logic",
+      "explain": "Yahan se trigger ka body shuru"
+     },
+     {
+      "code": "INSERT INTO audit",
+      "at": "Audit",
+      "explain": "Audit log table me data daalo"
+     },
+     {
+      "code": "(OLD.id, OLD.sal, NEW.sal)",
+      "at": "values",
+      "explain": "Purani aur nayi salary capture karo"
+     }
+    ],
+    "output": "1 row inserted: (101, 50k, 65k)",
+    "output_at": "capture"
+   },
+   "cap": "Pehle, trigger ka naam lo. Phir, UPDATE ke baad run hona set karo. Uske liye, FOR EACH ROW lagao. Logic shuru karo. Audit table me INSERT do. Finally, OLD aur NEW values se difference store karo.",
+   "say": "Pehle, trigger ka naam lo. Phir, UPDATE ke baad run hona set karo. Uske liye, FOR EACH ROW lagao. Logic shuru karo. Audit table me INSERT do. Finally, OLD aur NEW values se difference store karo.",
+   "cues": [
+    {
+     "word": "naam",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "INSERT",
+     "do": "flash",
+     "target": 1
+    },
+    {
+     "word": "store",
+     "do": "emoji",
+     "target": "📝"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ⚠️",
+     "at": "GALAT",
+     "points": [
+      {
+       "text": "Same table update karo",
+       "at": "same"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "SAHI",
+     "points": [
+      {
+       "text": "Sirf OLD/NEW use karo",
+       "at": "Sirf"
+      }
+     ]
+    }
+   },
+   "cap": "GALAT: Trigger ke andar same table update mat karo, warna infinite loop ban jayega. SAHI: Sirf OLD aur NEW values use karo.",
+   "say": "GALAT: Trigger ke andar same table update mat karo, warna infinite loop ban jayega. SAHI: Sirf OLD aur NEW values use karo.",
+   "cues": [
+    {
+     "word": "GALAT",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "loop",
+     "do": "kinetic",
+     "target": "LOOP ♾️"
+    },
+    {
+     "word": "SAHI",
+     "do": "flash",
+     "target": 2
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Key **takeaways**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Trigger = Auto-run on DML",
+      "at": "be"
+     },
+     {
+      "text": "BEFORE/AFTER timing",
+      "at": "AFTER"
+     },
+     {
+      "text": "OLD/NEW values",
+      "at": "NEW"
+     },
+     {
+      "text": "Audit logs ke liye best",
+      "at": "logs"
+     }
+    ]
+   },
+   "cap": "Toh yaad rakho: Trigger auto-run hota hai, BEFORE ya AFTER, OLD/NEW values, aur audit logs ke liye ekdum best hai!",
+   "say": "Toh yaad rakho: Trigger auto-run hota hai, BEFORE ya AFTER, OLD/NEW values, aur audit logs ke liye ekdum best hai!",
+   "cues": [
+    {
+     "word": "yaad",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "best",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "Trigger",
+     "do": "kinetic",
+     "target": "TRIGGER 🤖"
+    }
+   ]
+  }
+ ],
+ "caption": "Database Triggers: Auto-pilot for your DB! 🤖✨\n\n✅ Trigger = auto-run on DML (Insert/Update)\n✅ BEFORE vs AFTER timing samjho\n✅ OLD aur NEW values ka use\n✅ Audit logs ke liye best use case\n\nSQL Series · Part 89\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #triggers #coding #programming #techreels #devlife #webdev #mysql #postgres #learncoding #softwareengineer #backend #codinglife #dbms #developers #code #hinglish #tech #computerscience #engineering #automation #audit #data #query #tips #tricks #student #career #codingtips #sqlquery",
+ "beat_times": [
+  [
+   0.0,
+   3.48
+  ],
+  [
+   3.48,
+   10.18
+  ],
+  [
+   10.18,
+   18.41
+  ],
+  [
+   18.41,
+   25.14
+  ],
+  [
+   25.14,
+   35.25
+  ],
+  [
+   35.25,
+   41.59
+  ],
+  [
+   41.59,
+   48.04
+  ]
+ ]
+}

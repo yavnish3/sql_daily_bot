@@ -1,0 +1,118 @@
+{
+ "id": "SQL107",
+ "part": 107,
+ "module": "Database Design",
+ "topic": "CHECK Constraint",
+ "next": "Find Missing IDs",
+ "hook": "Galat data se [[bacho]], CHECK lagao!",
+ "cover_sticker": "🛡️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "CHECK: Data ka [[gatekeeper]]",
+   "sticker": "🚧",
+   "points": [
+    "Condition set karo column par",
+    "**Insert** se pehle check hoga",
+    "Rule fail toh value **block** ❌",
+    "Data integrity bani rehti hai"
+   ],
+   "note": "Bole toh: ATM mein Withdrawal tabhi hoga jab 'Amount <= Balance' ho.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "code",
+   "title": "Table banate [[waqt]]",
+   "sticker": "🛠️",
+   "file": "create_check.sql",
+   "code": "CREATE TABLE products (\n  id INT,\n  price INT CHECK (price > 0),\n  age INT CHECK (age >= 18)\n);",
+   "note": "Price negative nahi ho sakti aur age hamesha 18+ honi chahiye.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Validation ka [[Asar]]",
+   "sticker": "📋",
+   "columns": [
+    "ID",
+    "PRICE",
+    "RESULT"
+   ],
+   "rows": [
+    [
+     "1",
+     "500",
+     "PASS ✅"
+    ],
+    [
+     "2",
+     "-10",
+     "FAIL ❌"
+    ]
+   ],
+   "note": "Negative value aate hi SQL ne request **reject** kar di!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "concept",
+   "title": "Kyun [[zaroori]] hai?",
+   "sticker": "🎯",
+   "points": [
+    "**Clean data** maintain karein",
+    "App logic ke sath extra safety",
+    "**Garbage** values ko rokein",
+    "Database level par pakka rule"
+   ],
+   "note": "App ka code bypass ho sakta hai, par DB ka rule nahi! 🛡️",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "code",
+   "title": "Existing table [[par]]",
+   "sticker": "🔧",
+   "file": "alter_check.sql",
+   "code": "ALTER TABLE users\nADD CONSTRAINT chk_age\nCHECK (age >= 18);",
+   "note": "Constraint ko **naam** dena best practice hai (chk_age).",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "WHERE vs [[CHECK]]",
+   "left": {
+    "label": "WHERE 🔍",
+    "points": [
+     "Query filter",
+     "SELECT mein use",
+     "Output control"
+    ]
+   },
+   "right": {
+    "label": "CHECK 🛡️",
+    "points": [
+     "Data validation",
+     "INSERT/UPDATE mein",
+     "Input control"
+    ]
+   },
+   "note": "WHERE data dhoondta hai, CHECK galat data rokta hai.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "mistake",
+   "wrong": "App code mein check hai, DB mein zaroorat nahi.",
+   "right": "Hamesha DB mein lagao, kyunki bypass ho sakta hai.",
+   "why": "Direct DB entry ya scripts logic bypass kar sakti hain, DB rule hamesha rahega 🛡️."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "CHECK = Data validation rule",
+    "Insert/Update par auto-run",
+    "Multiple columns par laga sakte",
+    "Data integrity ka best weapon"
+   ]
+  }
+ ],
+ "caption": "Galat data se bacho, CHECK lagao! 🛡️\n\nIs post mein:\n✅ CHECK constraint kya hai\n✅ Rules kaise set karein\n✅ Table banate waqt vs Existing table\n✅ WHERE vs CHECK ka difference\n✅ Real-life examples (Age/Price)\n\nSQL Series · Part 107\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sqlcheckconstraint #sqlconstraints #database #sqlqueries #backend #codinglife #learncoding #datacleaning #sqlinterview #sqltips #sqltutorial #mysql #postgresql #sqlserver #dataanalytics #programming #hindi #techtips #the30secdev #dbms #fullstack #softwareengineer #datagovernance #dataintegrity #codingbootcamp #techhindi #sqlcourse #sqlforbeginners #dataskills #developer",
+ "revisit_of": null
+}

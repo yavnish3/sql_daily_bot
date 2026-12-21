@@ -1,0 +1,130 @@
+{
+ "id": "SQL183",
+ "part": 183,
+ "module": "Interview Prep",
+ "topic": "GROUP BY vs DISTINCT",
+ "next": "Customer Retention",
+ "hook": "[[DISTINCT]] vs [[GROUP BY]] confusion?",
+ "cover_sticker": "⚔️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[DISTINCT]] vs [[GROUP BY]]",
+   "sticker": "⚔️",
+   "points": [
+    "Sawaal: Dono mein kya farq hai?",
+    "**DISTINCT**: Duplicates hatao 🧹",
+    "**GROUP BY**: Bundles banao 📦"
+   ],
+   "note": "Bhai, dono dikhne mein same lag sakte hain, par kaam alag hai.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Ye [[orders]] table dekho",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "dept",
+    "sale"
+   ],
+   "rows": [
+    [
+     "1",
+     "IT",
+     "500"
+    ],
+    [
+     "2",
+     "IT",
+     "500"
+    ],
+    [
+     "3",
+     "HR",
+     "300"
+    ],
+    [
+     "4",
+     "HR",
+     "400"
+    ]
+   ],
+   "note": "Dhyan se dekho: IT ki rows identical hain, HR ki sales alag hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Query A: [[DISTINCT]]",
+   "sticker": "🧼",
+   "file": "unique_depts.sql",
+   "code": "SELECT DISTINCT dept\nFROM orders;",
+   "note": "Result: IT, HR. Isne duplicate 'IT' ko list se saaf kar diya. 🧹",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "code",
+   "title": "Query B: [[GROUP BY]]",
+   "sticker": "📊",
+   "file": "dept_total.sql",
+   "code": "SELECT dept, SUM(sale)\nFROM orders\nGROUP BY dept;",
+   "note": "Result: IT (1000), HR (700). Isne groups bana kar calculation ki! 📦",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "compare",
+   "title": "Key [[Differences]]",
+   "left": {
+    "label": "DISTINCT 🧼",
+    "points": [
+     "Unique rows filter",
+     "No aggregation logic",
+     "Simple unique list"
+    ]
+   },
+   "right": {
+    "label": "GROUP BY 📊",
+    "points": [
+     "Row bundling logic",
+     "SUM, AVG support",
+     "Data summary/reports"
+    ]
+   },
+   "note": "Bole toh: DISTINCT cleaning ke liye, GROUP BY calculation ke liye.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Kab [[kya]] use karein?",
+   "sticker": "💡",
+   "points": [
+    "Unique values chahiye? **DISTINCT**",
+    "Aggregation/Maths? **GROUP BY**",
+    "Interview answer neeche hai 👇"
+   ],
+   "followup": {
+    "q": "Kya dono ka output same ho sakta hai?",
+    "a": "Haan, bina aggregate function ke dono same unique list dete hain, par **DISTINCT** zyada readable hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT DISTINCT dept, SUM(sale) FROM orders;",
+   "right": "SELECT dept, SUM(sale) FROM orders GROUP BY dept;",
+   "why": "DISTINCT aggregate functions ke saath groupings nahi karta. Grouping ke liye **GROUP BY** zaroori hai. ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "DISTINCT: Unique values dhoondna",
+    "GROUP BY: Data bundle + math",
+    "DISTINCT aggregates ke saath nahi",
+    "Performance mostly dono ki same"
+   ]
+  }
+ ],
+ "caption": "DISTINCT vs GROUP BY: Interview mein confuse mat hona! ⚔️\n\nIs post mein:\n✅ DISTINCT ka use (Unique values)\n✅ GROUP BY ka use (Calculations)\n✅ Query examples + Table results\n✅ Interview follow-up questions\n\n💬 Comment karo: Agar table mein 10 rows hain aur sab 'IT' hain, toh DISTINCT kitni rows dega?\n\nSQL Series · Part 183\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalytics #database #coding #programming #dataanalyst #backend",
+ "revisit_of": "SQL011",
+ "interview": true,
+ "qtype": "difference"
+}

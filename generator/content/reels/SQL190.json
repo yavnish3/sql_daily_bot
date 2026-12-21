@@ -1,0 +1,342 @@
+{
+ "format": "DEFINITION",
+ "plan": "I used the DEFINITION format to establish the concept of an artificial ID immediately. Then, I used a query walkthrough with precise Hinglish explanations for each clause to show implementation, followed by a demo of an email update to prove why surrogate keys are 'literally' foolproof for stability.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Database ki secret identity? Surrogate Key ka scene samjhati hoon.",
+   "say": "Database ki secret identity? Surrogate Key ka scene samjhati hoon.",
+   "cues": [
+    {
+     "word": "secret",
+     "do": "emoji",
+     "target": "🎭"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Surrogate **Key**",
+   "visual": {
+    "type": "define",
+    "term": "Surrogate Key",
+    "meaning": "Ek artificial ID jiska business data se lena-dena nahi hota, bas identity hai",
+    "at": "Key",
+    "meaning_at": "artificial"
+   },
+   "cap": "Surrogate Key matlab artificial ID jiska business data se lena-dena nahi hota. Rahul ki identity fix karne ke liye ye best hai.",
+   "say": "Surrogate Key matlab artificial ID jiska business data se lena-dena nahi hota. Rahul ki identity fix karne ke liye ye best hai.",
+   "cues": [
+    {
+     "word": "artificial",
+     "do": "flash"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "business",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "SQL mein **Setup**",
+   "visual": {
+    "type": "query",
+    "file": "surrogate.sql",
+    "lines": [
+     {
+      "code": "CREATE TABLE users (",
+      "at": "Pehle,",
+      "explain": "Nayi table setup karne ke liye"
+     },
+     {
+      "code": "id INT AUTO_INCREMENT,",
+      "at": "Phir,",
+      "explain": "Unique ID automatically milne ke liye"
+     },
+     {
+      "code": "name VARCHAR(50),",
+      "at": "Uske",
+      "explain": "User details save karne ke liye"
+     },
+     {
+      "code": "PRIMARY KEY (id)",
+      "at": "Phir,",
+      "explain": "ID ko permanent pehchan banane ke liye"
+     },
+     {
+      "code": ");",
+      "at": "Aakhir",
+      "explain": "Poora logic complete karne ke liye"
+     }
+    ]
+   },
+   "cap": "Pehle, nayi table setup karne ke liye. Phir, unique ID automatically milne ke liye. Uske baad, user details save karne ke liye. Phir, ID ko permanent pehchan banane ke liye. Aakhir mein, poora logic complete karne ke liye.",
+   "say": "Pehle, nayi table setup karne ke liye. Phir, unique ID automatically milne ke liye. Uske baad, user details save karne ke liye. Phir, ID ko permanent pehchan banane ke liye. Aakhir mein, poora logic complete karne ke liye.",
+   "cues": [
+    {
+     "word": "milne",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "poora",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Stable **Joins**",
+   "visual": {
+    "type": "demo",
+    "name": "users",
+    "columns": [
+     "id",
+     "name",
+     "email"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "rahul@x.com"
+     ],
+     [
+      "2",
+      "Priya",
+      "priya@y.com"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "rahul_new@z.com",
+      "sql": "UPDATE users SET email = 'rahul_new@z.com' WHERE id = 1;",
+      "note": "Email badla, par ID wahi hai",
+      "at": "badle"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "tootenge"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai,"
+     }
+    ]
+   },
+   "cap": "Rahul email badle ya phone, ID same rahegi. Database joins kabhi nahi tootenge, literally foolproof scene hai, sach mein!",
+   "say": "Rahul email badle ya phone, ID same rahegi. Database joins kabhi nahi tootenge, literally foolproof scene hai, sach mein!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "FOOLPROOF 🔒"
+    },
+    {
+     "word": "tootenge",
+     "do": "emoji",
+     "target": "🛡️"
+    },
+    {
+     "word": "same",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Performance **Boost**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Email ID",
+     "at": "slow",
+     "points": [
+      {
+       "text": "String search",
+       "at": "slow"
+      },
+      {
+       "text": "Bada size",
+       "at": "slow"
+      }
+     ]
+    },
+    "right": {
+     "label": "Surrogate",
+     "at": "fast",
+     "points": [
+      {
+       "text": "Int search",
+       "at": "fast"
+      },
+      {
+       "text": "Small size",
+       "at": "fast"
+      }
+     ]
+    }
+   },
+   "cap": "Email search slow hota hai, par surrogate key integer hai, toh joins full on fast ho jaate hain.",
+   "say": "Email search slow hota hai, par surrogate key integer hai, toh joins full on fast ho jaate hain.",
+   "cues": [
+    {
+     "word": "fast",
+     "do": "flash"
+    },
+    {
+     "word": "slow",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "hota",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "chat",
+    "name": "Amit",
+    "messages": [
+     {
+      "side": "r",
+      "text": "URL mein user ki ID dikhau?",
+      "at": "dikhao"
+     },
+     {
+      "side": "l",
+      "text": "Nahi bro, sirf backend ke liye hai!",
+      "at": "backend"
+     }
+    ]
+   },
+   "cap": "Surrogate ID front-end URLs mein mat dikhao, ise sirf internal backend logic ke liye rakho.",
+   "say": "Surrogate ID front-end URLs mein mat dikhao, ise sirf internal backend logic ke liye rakho.",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "internal",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Artificial ID",
+      "at": "artificial"
+     },
+     {
+      "text": "Permanent Identity",
+      "at": "permanent"
+     },
+     {
+      "text": "Fast Indexing",
+      "at": "fast"
+     }
+    ]
+   },
+   "cap": "Surrogate key artificial, permanent aur fast hoti hai. Backend solid rakho, no cap!",
+   "say": "Surrogate key artificial, permanent aur fast hoti hai. Backend solid rakho, no cap!",
+   "cues": [
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "permanent",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "hoti",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Database ki secret identity? Surrogate Key 🎭\n\n✅ Artificial ID jo kabhi nahi badalti\n✅ Joins aur performance mein super fast\n✅ Backend logic ko stable rakhti hai\n\n💬 Comment karo: Surrogate key use karte ho?\n\nSQL Series · Part 190\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #developer #coding",
+ "beat_times": [
+  [
+   0.0,
+   4.11
+  ],
+  [
+   4.11,
+   12.12
+  ],
+  [
+   12.12,
+   24.46
+  ],
+  [
+   24.46,
+   31.7
+  ],
+  [
+   31.7,
+   37.06
+  ],
+  [
+   37.06,
+   42.45
+  ],
+  [
+   42.45,
+   47.36
+  ]
+ ],
+ "voice": "gemini"
+}

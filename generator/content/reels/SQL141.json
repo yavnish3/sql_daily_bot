@@ -1,0 +1,382 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "plan": "I used the Interviewer Asks format because finding unmatched rows is a high-frequency interview question. The visuals combine a live query walkthrough with a demo of the NULL-filling behavior to make the 'why' of LEFT JOIN clear.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ne poocha: In employees ki list nikalo jinhone bonus nahi liya? 👀",
+   "say": "Interviewer ne poocha: In employees ki list nikalo jinhone bonus nahi liya? 👀",
+   "cues": [
+    {
+     "word": "employees",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "jinhone",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Scenario**",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "1",
+      "Amit"
+     ],
+     [
+      "2",
+      "Priya"
+     ],
+     [
+      "3",
+      "Rahul"
+     ],
+     [
+      "4",
+      "Sonia"
+     ]
+    ],
+    "link": "🔗 JOIN",
+    "table2": {
+     "name": "bonus",
+     "columns": [
+      "emp_id",
+      "amt"
+     ],
+     "rows": [
+      [
+       "1",
+       "5000"
+      ],
+      [
+       "3",
+       "2000"
+      ]
+     ]
+    },
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       3
+      ],
+      "at": "gayab"
+     }
+    ]
+   },
+   "cap": "Scene ye hai bro, Amit, Priya, Rahul aur Sonia hamare rockstars hain. Bonus table mein sirf Amit aur Rahul hain. Humein unhe dhoondna hai jinka bonus literally gayab hai. Let's solve this, no cap!",
+   "say": "Scene ye hai bro, Amit, Priya, Rahul aur Sonia hamare rockstars hain. Bonus table mein sirf Amit aur Rahul hain. Humein unhe dhoondna hai jinka bonus literally gayab hai. Let's solve this, no cap!",
+   "cues": [
+    {
+     "word": "rockstars",
+     "do": "emoji",
+     "target": "🎸"
+    },
+    {
+     "word": "gayab",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "unmatched.sql",
+    "lines": [
+     {
+      "code": "SELECT e.name",
+      "at": "Pehle",
+      "explain": "Employee ka naam select karo"
+     },
+     {
+      "code": "FROM emp e",
+      "at": "main",
+      "explain": "Main table employee ko rakho"
+     },
+     {
+      "code": "LEFT JOIN bonus b",
+      "at": "saare",
+      "explain": "Baaki data jodne ke liye"
+     },
+     {
+      "code": "ON e.id = b.emp_id",
+      "at": "match",
+      "explain": "ID match karke data jodo"
+     },
+     {
+      "code": "WHERE b.amt IS NULL;",
+      "at": "missing",
+      "explain": "Jahan entry nahi mili"
+     }
+    ],
+    "output": "Priya | Sonia"
+   },
+   "cap": "Pehle employees table lo, phir LEFT JOIN se bonus table ko match karo. LEFT JOIN ka magic ye hai ki ye saare employees rakhta hai, chahe bonus record mile ya na mile. Missing matching rows mein NULL aa jata hai.",
+   "say": "Pehle employees table lo, phir LEFT JOIN se bonus table ko match karo. LEFT JOIN ka magic ye hai ki ye saare employees rakhta hai, chahe bonus record mile ya na mile. Missing matching rows mein NULL aa jata hai.",
+   "cues": [
+    {
+     "word": "magic",
+     "do": "flash"
+    },
+    {
+     "word": "saare",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "kinetic",
+     "target": "NULL 🚫"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Step-by-Step **Demo**",
+   "visual": {
+    "type": "demo",
+    "name": "joined_data",
+    "columns": [
+     "name",
+     "amt"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "5000"
+     ],
+     [
+      "Rahul",
+      "2000"
+     ],
+     [
+      "Priya",
+      "NULL"
+     ],
+     [
+      "Sonia",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       2,
+       3
+      ],
+      "at": "NULL"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       2,
+       3
+      ],
+      "sql": "WHERE b.amt IS NULL",
+      "at": "filter"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "simple!"
+     }
+    ]
+   },
+   "cap": "Ab dekho, Priya aur Sonia ke aage NULL dikhega kyunki unka koi match nahi mila. SQL humein batata hai ki ye rows unmatched hain. Hum bas isi NULL ko filter karke unhe dhoond nikaalte hain, full on simple!",
+   "say": "Ab dekho, Priya aur Sonia ke aage NULL dikhega kyunki unka koi match nahi mila. SQL humein batata hai ki ye rows unmatched hain. Hum bas isi NULL ko filter karke unhe dhoond nikaalte hain, full on simple!",
+   "cues": [
+    {
+     "word": "match",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "simple",
+     "do": "emoji",
+     "target": "✅"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "The **Result**",
+   "visual": {
+    "type": "venn",
+    "left": "Employees",
+    "right": "Bonus",
+    "highlight": "left_only",
+    "label": "Unmatched Employees",
+    "left_at": "baayein",
+    "right_at": "daayein",
+    "at": "chahiye"
+   },
+   "cap": "Visualize karo: humein sirf baayein side ke wo employees chahiye jinke liye daayein side ka koi match nahi hai. Ye pattern real world projects mein har jagah use hota hai. Priya aur Sonia sorted hain, sach mein!",
+   "say": "Visualize karo: humein sirf baayein side ke wo employees chahiye jinke liye daayein side ka koi match nahi hai. Ye pattern real world projects mein har jagah use hota hai. Priya aur Sonia sorted hain, sach mein!",
+   "cues": [
+    {
+     "word": "baayein",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "sach",
+     "do": "kinetic",
+     "target": "FACTS 💯"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong",
+     "at": "equals",
+     "points": [
+      {
+       "text": "WHERE amt = NULL",
+       "at": "likhte"
+      }
+     ]
+    },
+    "right": {
+     "label": "Correct",
+     "at": "hamesha",
+     "points": [
+      {
+       "text": "WHERE amt IS NULL",
+       "at": "use"
+      }
+     ]
+    }
+   },
+   "cap": "Log hamesha WHERE amount equals NULL likhte hain, but bro, SQL mein NULL ke liye hamesha IS NULL use hota hai!",
+   "say": "Log hamesha WHERE amount equals NULL likhte hain, but bro, SQL mein NULL ke liye hamesha IS NULL use hota hai!",
+   "cues": [
+    {
+     "word": "equals",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "❌"
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Key **Takeaways**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LEFT JOIN unmatched rakhta hai",
+      "at": "unmatched"
+     },
+     {
+      "text": "Missing data NULL hota hai",
+      "at": "Missing"
+     },
+     {
+      "text": "Filter using IS NULL",
+      "at": "lagao"
+     }
+    ]
+   },
+   "cap": "LEFT JOIN unmatched rows deta hai, NULLs filter karne ke liye IS NULL lagao. Interview sorted hai!",
+   "say": "LEFT JOIN unmatched rows deta hai, NULLs filter karne ke liye IS NULL lagao. Interview sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE! 🚀"
+    },
+    {
+     "word": "rows",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karne",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Bonus nahi mila? LEFT JOIN hai na! 💰\n\nInterview ka sabse common question: find records that don't exist in another table. Iska secret LEFT JOIN aur NULL handling mein hai! 🕵️‍♀️\n\n✅ LEFT JOIN unmatched rows deta hai\n✅ Match na hone pe NULL bharta hai\n✅ Filter ke liye IS NULL use karein\n✅ Interview ka classic pattern hai 🏆\n\nSQL Series · Part 141\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #leftjoin #sqlqueries #datascience #dataanalytics #backend #coding #interviewprep #dbms #sqlserver #postgresql #mysql #hinglish #the30secdev #softwareengineer #techreels #engineering #programming #null #codinglife #learnsql #developer #dataviz #datacleaning #techinterview #careeradvice #sqlshortcuts #tipsandtricks",
+ "beat_times": [
+  [
+   0.0,
+   4.22
+  ],
+  [
+   4.22,
+   13.8
+  ],
+  [
+   13.8,
+   24.5
+  ],
+  [
+   24.5,
+   35.63
+  ],
+  [
+   35.63,
+   46.08
+  ],
+  [
+   46.08,
+   52.12
+  ],
+  [
+   52.12,
+   56.84
+  ]
+ ],
+ "voice": "gemini"
+}

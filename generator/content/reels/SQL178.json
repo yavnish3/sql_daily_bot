@@ -1,0 +1,341 @@
+{
+ "format": "BEFORE / AFTER",
+ "plan": "I will use a define card for clarity, then a query walkthrough to show that views store logic, followed by a demo proving zero storage and a dependency check. This structure highlights the virtual vs physical nature of the topic.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "View disk space nahi leta, par Table ki jaan hai 💀",
+   "say": "View disk space nahi leta, par Table ki jaan hai 💀",
+   "cues": [
+    {
+     "word": "jaan",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "space",
+     "do": "kinetic",
+     "target": "0 BYTES 💾"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Virtual** Window",
+   "visual": {
+    "type": "define",
+    "term": "View",
+    "meaning": "Table asli ghar hai, View bas ek khidki (window) query dekhne ke liye",
+    "at": "Table",
+    "meaning_at": "permanent"
+   },
+   "cap": "Table matlab permanent storage, par View ek virtual window hai jo sirf query save karti hai, data nahi, literally.",
+   "say": "Table matlab permanent storage, par View ek virtual window hai jo sirf query save karti hai, data nahi, literally.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "storage,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "View",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Store **Logic**",
+   "visual": {
+    "type": "query",
+    "file": "create_view.sql",
+    "lines": [
+     {
+      "code": "CREATE VIEW high_pay AS",
+      "at": "Pehle,",
+      "explain": "Naya virtual result set banao"
+     },
+     {
+      "code": "SELECT name, salary",
+      "at": "Phir,",
+      "explain": "Zaroori columns pick karo"
+     },
+     {
+      "code": "FROM emp",
+      "at": "Uske",
+      "explain": "Base table select karo"
+     },
+     {
+      "code": "WHERE salary > 55000;",
+      "at": "Aakhir",
+      "explain": "Filter condition define karo"
+     }
+    ],
+    "output": "View 'high_pay' created",
+    "output_at": "logic"
+   },
+   "cap": "Pehle, naya virtual result set banao. Phir, zaroori columns pick karo. Uske baad, base table select karo. Aakhir mein, filter condition define karo.",
+   "say": "Pehle, naya virtual result set banao. Phir, zaroori columns pick karo. Uske baad, base table select karo. Aakhir mein, filter condition define karo.",
+   "cues": [
+    {
+     "word": "zaroori",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "filter",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**Zero** Storage",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "id",
+     "name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "50000"
+     ],
+     [
+      "2",
+      "Simran",
+      "60000"
+     ]
+    ],
+    "link": "🔗 RUN VIEW",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       1
+      ],
+      "sql": "SELECT * FROM high_pay;",
+      "note": "Logic runs on the fly",
+      "at": "query"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "zero"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "Ekdum"
+     }
+    ]
+   },
+   "cap": "Rahul 50k, Simran 60k; View query run karke sirf Simran dikhayega, zero extra space liye. Ekdum chill scene hai.",
+   "say": "Rahul 50k, Simran 60k; View query run karke sirf Simran dikhayega, zero extra space liye. Ekdum chill scene hai.",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "zero",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karke",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Dependency **Khel**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Table 🏠",
+     "at": "table",
+     "points": [
+      {
+       "text": "Physical Data",
+       "at": "safe"
+      },
+      {
+       "text": "Independent",
+       "at": "safe"
+      }
+     ]
+    },
+    "right": {
+     "label": "View 🪟",
+     "at": "View",
+     "points": [
+      {
+       "text": "Only Logic",
+       "at": "dead"
+      },
+      {
+       "text": "Dependent",
+       "at": "dead"
+      }
+     ]
+    }
+   },
+   "cap": "Base table delete hui toh View dead, par View hatane se table safe hai. Independent vs dependent, simple logic bro.",
+   "say": "Base table delete hui toh View dead, par View hatane se table safe hai. Independent vs dependent, simple logic bro.",
+   "cues": [
+    {
+     "word": "dead",
+     "do": "shake",
+     "target": 2
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🤝"
+    },
+    {
+     "word": "View",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Danger **Update**",
+   "visual": {
+    "type": "chat",
+    "name": "Interview",
+    "messages": [
+     {
+      "side": "l",
+      "text": "View update se table safe hai?",
+      "at": "safe"
+     },
+     {
+      "side": "r",
+      "text": "Nahi, asli table data badal jayega! 💀",
+      "at": "data"
+     }
+    ]
+   },
+   "cap": "Log sochte hain View update se table safe hai; sach mein asli data badal jayega, lowkey risky hai!",
+   "say": "Log sochte hain View update se table safe hai; sach mein asli data badal jayega, lowkey risky hai!",
+   "cues": [
+    {
+     "word": "risky",
+     "do": "flash"
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Master **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Table = Storage 💾",
+      "at": "storage"
+     },
+     {
+      "text": "View = Virtual Window 🪟",
+      "at": "window"
+     },
+     {
+      "text": "View update changes Table ⚠️",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "Table storage, View window. Space bachaao, complexity ghataao. Interview crack, scene sorted!",
+   "say": "Table storage, View window. Space bachaao, complexity ghataao. Interview crack, scene sorted!",
+   "cues": [
+    {
+     "word": "sorted!",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "crack,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "window.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "View disk space nahi leta, par Table ki jaan hai 💀\n\n✅ Table is physical storage, View is logical window.\n✅ Views save disk space by storing only the query.\n✅ Base table delete = View becomes broken/dead.\n✅ Caution: Updating a View changes the underlying table data!\n\nSQL Series · Part 178\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #programming #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   4.3
+  ],
+  [
+   4.3,
+   10.28
+  ],
+  [
+   10.28,
+   19.39
+  ],
+  [
+   19.39,
+   26.05
+  ],
+  [
+   26.05,
+   33.04
+  ],
+  [
+   33.04,
+   40.95
+  ],
+  [
+   40.95,
+   44.88
+  ]
+ ],
+ "voice": "gemini"
+}
