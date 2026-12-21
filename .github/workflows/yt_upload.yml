@@ -1,7 +1,7 @@
 name: YouTube upload
 
-# One Short per run, then exit (full and quick reels take turns, YouTube allows ~6 uploads a day).
-# Started by cron-job.org at IST 01, 05, 09, 13, 17, 21; a run within 3.5 h of the last upload does nothing.
+# One Short per run, then exit (full and quick reels take turns). user 2026-12-22: 5 a day.
+# Started by cron-job.org at IST 01, 06, 11, 16, 21; a run within 3.5 h of the last upload does nothing.
 # Moved here from yavnish3/test_y_30sec on 2026-12-22. No sleeping, no self-restart (that got test_in_up blocked).
 on:
   workflow_dispatch:
