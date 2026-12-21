@@ -1,7 +1,7 @@
 """One posting slot, then exit (started by an outside timer, e.g. cron-job.org; no sleeping or self-restarting runs).
 
-Slots (IST): 08:00 quick, 13:00 full reel + its carousel, 18:00 quick, 21:30 full reel + its carousel
-(user 2026-12-20). A quick slot with no quick reel ready posts a full reel. Safe to trigger twice: a reel slot is
+Slots (IST): 08:00 quick, 13:00 full reel + its carousel, 18:00 quick, 21:00 full reel + its carousel
+(user 2026-12-20; 21:30 moved to 21:00 on 2026-12-22). A quick slot with no quick reel ready posts a full reel. Safe to trigger twice: a reel slot is
 skipped when a reel (full or quick) went up in the last 2.5 h, and a carousel only follows its own posted reel.
 
     python post_slot.py            # the slot of the current time (from 15 min before to 3 h after it)
@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SLOTS = {(2, 30): "quick", (7, 30): "reel", (12, 30): "quick", (16, 0): "reel"}  # UTC = IST 08:00 13:00 18:00 21:30
+SLOTS = {(2, 30): "quick", (7, 30): "reel", (12, 30): "quick", (15, 30): "reel"}  # UTC = IST 08:00 13:00 18:00 21:00
 EARLY, LATE = timedelta(minutes=15), timedelta(hours=3)
 MIN_GAP = timedelta(hours=2, minutes=30)
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv", "quick": "posted_quick.csv"}
@@ -37,12 +37,17 @@ def posted(kind):
 
 
 def slot_kind(now):
+    """The latest slot that has started (15 min early allowed) and is at most 3 h old."""
+    found = []
     for day in (now.date(), now.date() - timedelta(days=1)):
         for (h, m), kind in SLOTS.items():
             at = datetime(day.year, day.month, day.day, h, m, tzinfo=timezone.utc)
             if at - EARLY <= now <= at + LATE:
-                return kind, at
-    return None, None
+                found.append((at, kind))
+    if not found:
+        return None, None
+    at, kind = max(found)
+    return kind, at
 
 
 def waiting(kind):
