@@ -5437,3 +5437,43 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 Emp without Bonus in SQL in Hindi, SQL interview question, LEFT JOIN ka use, NULL check kaise kare, short SQL tutorial for beginners
 
 #shorts #sql #sqlinhindi #empwithoutbonus #sqlinterview #sqltutorial #databases #coding #techshorts #indiancoders #sqljoin #leftjoin #nullcheck #interviewprep #the30secdev","emp without bonus sql, sql left join tutorial, sql interview questions, sql join hindi, sql null check, sql interview prep, sql basics hindi, sql for beginners, sql query example, left join null, bonus not given sql, emp bonus sql, sql interview india, sql short tutorial, sql in hindi, sql tips, sql tricks, sql interview classic, sql join examples, sql where null, sql query hindi, sql practice, sql coding interview, sql data analyst, sql backend job, sql, mysql"
+SQL142,SAVEPOINT se SQL Transaction ka checkpoint? 🤔💾 #shorts,"Transaction mein checkpoint chahiye? 📍
+SAVEPOINT in SQL se partial undo possible!
+SQL interview ke liye ye tip zaroor yaad rakhna!
+
+📌 SQL Series Part 142: SAVEPOINT  (Transactions)
+
+Is Short mein seekho:
+✅ SAVEPOINT = transaction ka temporary checkpoint
+✅ ROLLBACK TO se sirf us point tak changes undo
+✅ RELEASE se checkpoint hata dete hai, space free
+✅ COMMIT ke baad ROLLBACK TO kaam nahi karta
+✅ Multiple savepoints se granular control milta hai
+
+💻 Example query:
+BEGIN;
+UPDATE accounts SET bal = 500;
+SAVEPOINT s1;
+UPDATE accounts SET bal = 400;
+-- Oh no, error!
+ROLLBACK TO s1;
+COMMIT;
+
+❌ Common mistake: COMMIT ke baad ROLLBACK TO my_sp chala kar undo kar dunga
+✔️ Sahi tareeka: COMMIT ke baad SAVEPOINT gayab ho jaata hai
+💡 Kyun: COMMIT hote hi transaction khatam! Uske baad checkpoints kaam nahi karte 💀
+
+➡️ Next video: Top 3 Products
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 SAVEPOINT in SQL, SQL interview tip, SQL in Hindi, transaction checkpoint ka use, rollback to savepoint example
+
+#shorts #sql #sqlinhindi #savepoint #sqltutorial #databases #coding #tech #interviewprep #sqlinterview #transactions #backendjobs #datascience #learnsql #sqlforbeginners","savepoint sql, sql transaction, sql rollback to savepoint, sql commit rollback, sql interview question, sql tutorial hindi, sql in hindi, sql basics, transaction checkpoint, sql savepoint example, sql savepoint usage, sql rollback tutorial, sql commit tutorial, sql release savepoint, sql beginner guide, sql for fresher, data analyst sql, backend job sql, sql interview prep, sql cheat sheet, sql short tutorial, sql tips, sql tricks, sql hindi tutorial, savepoint"

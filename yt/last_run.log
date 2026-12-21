@@ -1,15 +1,53 @@
-run at 2026-12-21 17:49 UTC
+run at 2026-12-21 18:41 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
-exit code: 1
+exit code: 0
 
-Traceback (most recent call last):
-  File "/home/runner/work/test_y_30sec/test_y_30sec/yt/upload_next.py", line 337, in <module>
-    main()
-  File "/home/runner/work/test_y_30sec/test_y_30sec/yt/upload_next.py", line 297, in main
-    reels = [r for r in queue() if r["id"] not in posted]
-                        ^^^^^^^
-  File "/home/runner/work/test_y_30sec/test_y_30sec/yt/upload_next.py", line 40, in queue
-    resp.raise_for_status()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://raw.githubusercontent.com/yavnish3/test_in_up/main/scheduler/sql_reel_posts.csv
+SQL142: AI text
+SQL142: added to yt_videos.csv
+Next: SQL142
+{
+ "snippet": {
+  "title": "SAVEPOINT se SQL Transaction ka checkpoint? 🤔💾 #shorts",
+  "tags": [
+   "savepoint sql",
+   "sql transaction",
+   "sql rollback to savepoint",
+   "sql commit rollback",
+   "sql interview question",
+   "sql tutorial hindi",
+   "sql in hindi",
+   "sql basics",
+   "transaction checkpoint",
+   "sql savepoint example",
+   "sql savepoint usage",
+   "sql rollback tutorial",
+   "sql commit tutorial",
+   "sql release savepoint",
+   "sql beginner guide",
+   "sql for fresher",
+   "data analyst sql",
+   "backend job sql",
+   "sql interview prep",
+   "sql cheat sheet",
+   "sql short tutorial",
+   "sql tips",
+   "sql tricks",
+   "sql hindi tutorial",
+   "savepoint"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
+ },
+ "status": {
+  "privacyStatus": "public",
+  "selfDeclaredMadeForKids": false,
+  "embeddable": true
+ }
+}
+Cover intro added (1s)
+Downloaded 15.7 MB, uploading to YouTube…
+Thumbnail: set
+Uploaded SQL142: https://youtube.com/shorts/8ihnbxycWB4  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL142']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL142']
