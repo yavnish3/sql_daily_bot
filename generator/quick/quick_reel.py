@@ -219,7 +219,14 @@ def random_plan(plan, seed):
                     v = int(n) + rnd.choice([-1, 1, 2]) if float(n).is_integer() else round(n + rnd.choice([-1, 1]), 2)
                 row.append(v)
             rows.append(row)
-        out["tables"].append({**t, "rows": rows + [list(r) for r in t["rows"]]})
+        rows = rows + [list(r) for r in t["rows"]]
+        # an "id" key stays unique and gap-free (1, 2, 3, ...): random repeats/gaps made correct answers disagree
+        # (Consecutive Numbers, 2026-12-22: LAG vs self-join on id-1 differ only on such broken data)
+        for ci, c in enumerate(t["columns"]):
+            if str(c).lower() == "id" and len(set(map(str, cols[ci]))) == len(cols[ci]):
+                for i, r in enumerate(rows):
+                    r[ci] = i + 1
+        out["tables"].append({**t, "rows": rows})
     return out
 
 
@@ -651,14 +658,14 @@ def render(spec, wd, name):
     return out
 
 
-def reference_sql(plan, db):
+def reference_sql(plan, db, attempts=(3, 4, 1)):
     """An independent solution from a DIFFERENT AI writer (Groq first), for the random-data answer check."""
     from generate import ask_writer
     cols = [d[0] for d in db.execute("\n".join(plan["lines"])).description]
     tables = [{"name": t["name"], "columns": t["columns"], "rows": t["rows"]} for t in plan["tables"]]
     prompt = (REF_PROMPT.replace("__COLS__", ", ".join(cols)).replace("__Q__", plan.get("question", plan.get("title", "")))
               .replace("__T__", json.dumps(tables, ensure_ascii=False)))
-    for attempt in (3, 4, 1):  # Groq, GitHub Models, then Gemini
+    for attempt in attempts:  # default: Groq, GitHub Models, then Gemini
         try:
             ans = ask_writer(prompt, attempt)
             if ans and ans.get("sql"):
@@ -682,6 +689,27 @@ def check_trick(plan):
         raise ValueError(f'the trick names {bad}, but the query does not use it - the trick must describe THIS query')
 
 
+def tie_break(plan, db, ref, err):
+    """user 2026-12-22: when the plan and the reference disagree, a 3rd solution from Gemini (both keys, as
+    ask_writer rotates them) decides - 2 of 3 agreeing wins. The reference itself is sometimes wrong (e.g. Groq
+    dropping Consecutive Numbers' 3-in-a-row condition), which used to reject correct plans."""
+    try:
+        gem = reference_sql(plan, db, attempts=(1, 2))
+    except ValueError:
+        raise err
+    print(f"  tie-break solution (Gemini): {gem.strip()[:160]!r}", flush=True)
+    try:
+        same_answer(plan, gem)
+    except ValueError:
+        raise err  # Gemini agrees with neither or with the reference: the plan is wrong
+    try:
+        same_answer({**plan, "lines": [re.sub(r";\s*$", "", ref.strip())]}, gem)
+        raise err  # cannot happen (plan = gem != ref = gem); keep it safe
+    except ValueError:
+        pass
+    print("  plan agrees with Gemini (2 of 3): the reference solution was wrong - accepted", flush=True)
+
+
 def ask_plan(item, tries=3):
     """item = {"qid": "QUK001", "n": 1, "topic": "Consecutive Numbers"}"""
     from generate import ask_writer
@@ -698,7 +726,10 @@ def ask_plan(item, tries=3):
             db = check_plan(plan)
             ref = reference_sql(plan, db)
             print(f"  reference solution: {ref.strip()[:160]!r}", flush=True)
-            same_answer(plan, ref)
+            try:
+                same_answer(plan, ref)
+            except ValueError as e:
+                tie_break(plan, db, ref, e)
             try:
                 spec = build_events(plan, db)
             except Exception as e:  # noqa: BLE001 - a DuckDB error in a step query: let the AI simplify
@@ -733,7 +764,7 @@ def make_quick(item, out_root):
     plan["cover_at"] = round(spec["intro"] - 0.5, 2)  # cover = the topic card (question typed, no answer) - user 2026-12-20
     os.makedirs(wd, exist_ok=True)
     json.dump(plan, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"  quick reel {qid}: {len(plan['tables'])} table(s), mode {spec['mode']}, {spec['dur']} s", flush=True)
+    print(f"  quick reel {qid}: {len(plan['tables'])} table(s), {spec['dur']} s", flush=True)
     video = render(spec, wd, qid)
     try:
         plan["cover_jpg"] = quick_cover(plan, os.path.join(wd, f"{qid}.jpg"))
