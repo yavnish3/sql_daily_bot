@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GEN = os.path.join(ROOT, "generator")
 REPO = os.environ.get("GITHUB_REPOSITORY", "yavnish3/sql_daily_bot")
-YT_REPO = "yavnish3/test_y_30sec"
+YT_REPO = "yavnish3/sql_daily_bot"  # YouTube moved into this repo on 2026-12-22
 GH = "https://api.github.com"
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(timezone.utc)

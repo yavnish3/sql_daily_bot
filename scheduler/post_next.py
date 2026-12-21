@@ -206,7 +206,7 @@ def main():
     delete_from_cloudinary(kind, post_id, item, media)
 
 
-YT_POSTED_URL = "https://raw.githubusercontent.com/yavnish3/test_y_30sec/main/yt/yt_posted.csv"
+YT_POSTED_URL = "https://raw.githubusercontent.com/yavnish3/sql_daily_bot/main/yt/yt_posted.csv"
 
 
 def posted_on_both(kind="reel"):

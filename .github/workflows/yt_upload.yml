@@ -1,0 +1,60 @@
+name: YouTube upload
+
+# One Short per run, then exit (full and quick reels take turns, YouTube allows ~6 uploads a day).
+# Started by cron-job.org at IST 01, 05, 09, 13, 17, 21; a run within 3.5 h of the last upload does nothing.
+# Moved here from yavnish3/test_y_30sec on 2026-12-22. No sleeping, no self-restart (that got test_in_up blocked).
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "yes = upload now even if the last Short was less than 3.5 h ago"
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: yt-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r yt/requirements.txt
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Upload one Short
+        working-directory: yt
+        env:
+          YT_CLIENT_JSON: ${{ secrets.YT_CLIENT_JSON }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          YT_PRIVACY: ${{ secrets.YT_PRIVACY || 'public' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          f=""; [ "${{ inputs.force }}" = "yes" ] && f="--force"
+          python -u run_once.py $f
+
+      - name: Save
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yt/yt_posted.csv yt/yt_videos.csv yt/last_run.log
+          git diff --cached --quiet && exit 0
+          git commit -m "YouTube: update yt_posted.csv / yt_videos.csv"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1

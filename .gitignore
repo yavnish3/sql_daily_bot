@@ -2,3 +2,5 @@
 __pycache__/
 .DS_Store
 generator/out/
+*.mp4
+client_secret*.json
