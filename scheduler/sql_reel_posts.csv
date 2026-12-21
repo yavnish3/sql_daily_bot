@@ -2040,3 +2040,16 @@ SQL Series · Part 197
 Save karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #tripsandusers #leetcode #sqlinhindi #dataanalytics #dataanalyst #coding #datascience #database #learnsql",
+SQL198,Interview Prep,Scan vs Seek,,Part 198 | Scan vs Seek,"Unpopular opinion: Index matlab hamesha fast query nahi hota 🤯
+
+✅ Seek = Direct row access (Fastest) 🎯
+✅ Scan = Full index reading (Bulk data) 📖
+✅ Selective filter = Index Seek enabled
+
+💬 Comment karo: Agar query slow hai toh EXPLAIN mein kya check karoge?
+
+SQL Series · Part 198
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #performance #backend #softwareengineering",

@@ -2953,5 +2953,20 @@
    "09.jpg",
    "10.jpg"
   ]
+ },
+ "SQL198": {
+  "caption": "Index hai toh query super fast chalegi? Jaruri nahi! 🧠\n\nIs post mein:\n✅ Index Scan vs Seek ka farq\n✅ DB kaise data dhoondta hai\n✅ Performance pe asar\n✅ Interview ka pro answer\n\n💬 Comment karo: Agar table mein sirf 2 rows hain, toh DB Scan karega ya Seek?\n\nSQL Series · Part 198\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlperformance #database #sqlinhindi #learnsql #dataengineering #sqlinterview #indexing #mysql #postgresql",
+  "slides": [
+   "01.jpg",
+   "02.jpg",
+   "03.jpg",
+   "04.jpg",
+   "05.jpg",
+   "06.jpg",
+   "07.jpg",
+   "08.jpg",
+   "09.jpg",
+   "10.jpg"
+  ]
  }
 }

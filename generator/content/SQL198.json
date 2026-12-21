@@ -1,0 +1,130 @@
+{
+ "id": "SQL198",
+ "part": 198,
+ "module": "Interview Prep",
+ "topic": "Scan vs Seek",
+ "next": "Capital Gain/Loss",
+ "hook": "Index hai toh query [[fast]]? Not always!",
+ "cover_sticker": "🎯",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Index Scan vs [[Seek]]",
+   "sticker": "🔍",
+   "points": [
+    "**Scan**: Pura index read karna 📖",
+    "**Seek**: Seedha target row pakadna 🎯",
+    "Dono index use karte hain style alag hai"
+   ],
+   "note": "Jaise Dictionary mein 'A' se 'Z' padhna vs seedha 'S' kholna.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "id (PK)",
+    "name",
+    "salary"
+   ],
+   "rows": [
+    [
+     "101",
+     "Aman",
+     "50000"
+    ],
+    [
+     "102",
+     "Bina",
+     "60000"
+    ],
+    [
+     "103",
+     "Dev",
+     "45000"
+    ],
+    [
+     "104",
+     "Esha",
+     "70000"
+    ]
+   ],
+   "note": "Maano 'id' par index bana hai (Primary Key).",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Index [[Scan]] Example",
+   "sticker": "📄",
+   "file": "scan.sql",
+   "code": "SELECT * FROM employees;",
+   "note": "Saari rows chahiye toh DB pura index **Scan** karega.",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "code",
+   "title": "Index [[Seek]] Example",
+   "sticker": "🎯",
+   "file": "seek.sql",
+   "code": "SELECT * \nFROM employees \nWHERE id = 103;",
+   "note": "DB ko exact pata hai kahan jana hai, ye **Seek** hai ⚡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "compare",
+   "title": "Scan vs [[Seek]]",
+   "left": {
+    "label": "Index Scan 📖",
+    "points": [
+     "Pura index padhna",
+     "Bada data = Slow",
+     "O(N) Complexity"
+    ]
+   },
+   "right": {
+    "label": "Index Seek 🎯",
+    "points": [
+     "Sirf zaruri rows",
+     "Super Fast ⚡",
+     "O(log N) Speed"
+    ]
+   },
+   "note": "Seek hamesha **selective** queries ke liye best hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Interview [[Answer]]",
+   "sticker": "🎙️",
+   "points": [
+    "**Seek** B-Tree use karke result laata hai",
+    "**Scan** saare index pages read karta hai",
+    "High selectivity = Index Seek 🎯"
+   ],
+   "followup": {
+    "q": "Index hone par bhi Scan kab hota hai?",
+    "a": "Jab indexed column par **Function** (e.g. YEAR()) use ho, toh DB Seek nahi kar paata."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Index bana diya toh performance hamesha **top-notch** hogi.",
+   "right": "Query agar **Index Scan** kar rahi hai, toh woh slow ho sakti hai.",
+   "why": "Scan matlab pura index padhna, Seek matlab target pe jump maarna 🎯."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Seek = Direct row access (Fastest) 🎯",
+    "Scan = Full index reading (Bulk data) 📖",
+    "Selective filter = Index Seek ✅",
+    "No filter / SELECT * = Index Scan ⚠️"
+   ]
+  }
+ ],
+ "caption": "Index hai toh query super fast chalegi? Jaruri nahi! 🧠\n\nIs post mein:\n✅ Index Scan vs Seek ka farq\n✅ DB kaise data dhoondta hai\n✅ Performance pe asar\n✅ Interview ka pro answer\n\n💬 Comment karo: Agar table mein sirf 2 rows hain, toh DB Scan karega ya Seek?\n\nSQL Series · Part 198\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlperformance #database #sqlinhindi #learnsql #dataengineering #sqlinterview #indexing #mysql #postgresql",
+ "interview": true,
+ "qtype": "difference"
+}

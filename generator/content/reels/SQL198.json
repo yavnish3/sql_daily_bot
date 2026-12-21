@@ -1,0 +1,373 @@
+{
+ "format": "MYTH VS FACT",
+ "hook_formula": "[contrarian] \"Unpopular opinion: <bold but TRUE claim>\"",
+ "plan": "I will show Rahul's slow query on a table with Priya and Amit to explain how Index Scan reads everything like a book, while Index Seek jumps like a GPS. Visuals shift from a full-table query walkthrough to a live-row-jump demo to make the performance difference obvious.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Unpopular opinion: Index matlab hamesha fast nahi hota.",
+   "say": "Unpopular opinion: Index matlab hamesha fast nahi hota.",
+   "teaser": {
+    "lines": [
+     "SELECT * FROM employees;",
+     "WHERE id = 103;"
+    ],
+    "result": "Scan 📖 vs Seek 🎯",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Index",
+     "do": "emoji",
+     "target": "⚡"
+    },
+    {
+     "word": "fast",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Rahul ka **Trap**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id (PK)",
+     "name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "101",
+      "Priya",
+      "50k"
+     ],
+     [
+      "102",
+      "Amit",
+      "60k"
+     ],
+     [
+      "103",
+      "Rahul",
+      "70k"
+     ]
+    ],
+    "row_at": [
+     "Priya",
+     "Amit",
+     "Rahul"
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "cap": "Rahul bro ne index banaya par query slow hai. Priya aur Amit ka table dekho, scene samjhati hoon.",
+   "say": "Rahul bro ne index banaya par query slow hai. Priya aur Amit ka table dekho, scene samjhati hoon.",
+   "cues": [
+    {
+     "word": "slow",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "query",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Index **Scan** 📖",
+   "visual": {
+    "type": "query",
+    "file": "scan.sql",
+    "lines": [
+     {
+      "code": "SELECT",
+      "at": "Pehle,",
+      "explain": "Saara data mangne ke liye"
+     },
+     {
+      "code": "  *",
+      "at": "Phir,",
+      "explain": "Har column select karo"
+     },
+     {
+      "code": "FROM",
+      "at": "Uske",
+      "explain": "Target table mention karo"
+     },
+     {
+      "code": "  employees;",
+      "at": "Aakhir",
+      "explain": "Bina filter Scan shuru"
+     }
+    ],
+    "output": "3 rows (Scan)",
+    "output_at": "padh"
+   },
+   "cap": "Pehle, saara data mangne ke liye. Phir, har column select karo. Uske baad, target table mention karo. Aakhir mein, bina filter Scan shuru.",
+   "say": "Pehle, saara data mangne ke liye. Phir, har column select karo. Uske baad, target table mention karo. Aakhir mein, bina filter Scan shuru.",
+   "cues": [
+    {
+     "word": "Scan",
+     "do": "kinetic",
+     "target": "FULL SCAN 📖"
+    },
+    {
+     "word": "column",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Index **Seek** 🎯",
+   "visual": {
+    "type": "demo",
+    "name": "emp",
+    "columns": [
+     "id",
+     "name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "101",
+      "Priya",
+      "50k"
+     ],
+     [
+      "102",
+      "Amit",
+      "60k"
+     ],
+     [
+      "103",
+      "Rahul",
+      "70k"
+     ]
+    ],
+    "link": "⚡ SEEK",
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       2
+      ],
+      "sql": "WHERE id = 103",
+      "note": "Selective filter",
+      "at": "filter"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "sql": "Direct access",
+      "at": "jump"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ye"
+     }
+    ]
+   },
+   "cap": "Specific filter lagate hi SQL Seek karta hai. Seedha target row pe jump maarta hai. No cap, ye method ekdum fast hai!",
+   "say": "Specific filter lagate hi SQL Seek karta hai. Seedha target row pe jump maarta hai. No cap, ye method ekdum fast hai!",
+   "cues": [
+    {
+     "word": "jump",
+     "do": "flash"
+    },
+    {
+     "word": "Seek",
+     "do": "kinetic",
+     "target": "SEEK 🎯"
+    },
+    {
+     "word": "ekdum",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Scan vs **Seek**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Scan 📖",
+     "at": "Scan",
+     "points": [
+      {
+       "text": "Bulk Reading",
+       "at": "read"
+      },
+      {
+       "text": "O(N) Complexity",
+       "at": "Scan"
+      }
+     ]
+    },
+    "right": {
+     "label": "Seek 🎯",
+     "at": "Seek",
+     "points": [
+      {
+       "text": "Direct Jump",
+       "at": "access"
+      },
+      {
+       "text": "O(log N) Speed",
+       "at": "Seek"
+      }
+     ]
+    }
+   },
+   "cap": "Seek direct row access hai, jabki Scan saare pages read karta hai. High selectivity matlab Index Seek, jo lowkey life saver hai.",
+   "say": "Seek direct row access hai, jabki Scan saare pages read karta hai. High selectivity matlab Index Seek, jo lowkey life saver hai.",
+   "cues": [
+    {
+     "word": "life",
+     "do": "emoji",
+     "target": "🧬"
+    },
+    {
+     "word": "access",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "saare",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galti** mat karna",
+   "visual": {
+    "type": "stat",
+    "value": 100,
+    "prefix": "",
+    "suffix": " Rows",
+    "label": "Full Index Scanned",
+    "at": "slow"
+   },
+   "cap": "Log sochte hain index matlab top-notch speed, par Scan query hamesha slow rahegi.",
+   "say": "Log sochte hain index matlab top-notch speed, par Scan query hamesha slow rahegi.",
+   "cues": [
+    {
+     "word": "speed",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "slow",
+     "do": "emoji",
+     "target": "🐢"
+    },
+    {
+     "word": "matlab",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Seek = Direct Access 🎯",
+      "at": "access"
+     },
+     {
+      "text": "Scan = Bulk Reading 📖",
+      "at": "reading"
+     },
+     {
+      "text": "Use Selective Filters ✅",
+      "at": "Selective"
+     }
+    ]
+   },
+   "cap": "Seek matlab direct access, Scan matlab bulk reading. Selective filters use karo, chill scene hai.",
+   "say": "Seek matlab direct access, Scan matlab bulk reading. Selective filters use karo, chill scene hai.",
+   "cues": [
+    {
+     "word": "chill",
+     "do": "flash"
+    },
+    {
+     "word": "access",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "reading.",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "Unpopular opinion: Index matlab hamesha fast query nahi hota 🤯\n\n✅ Seek = Direct row access (Fastest) 🎯\n✅ Scan = Full index reading (Bulk data) 📖\n✅ Selective filter = Index Seek enabled\n\n💬 Comment karo: Agar query slow hai toh EXPLAIN mein kya check karoge?\n\nSQL Series · Part 198\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #performance #backend #softwareengineering",
+ "beat_times": [
+  [
+   0.0,
+   3.59
+  ],
+  [
+   3.59,
+   9.0
+  ],
+  [
+   9.0,
+   16.61
+  ],
+  [
+   16.61,
+   23.65
+  ],
+  [
+   23.65,
+   30.66
+  ],
+  [
+   30.66,
+   35.27
+  ],
+  [
+   35.27,
+   40.15
+  ]
+ ],
+ "voice": "gemini"
+}
