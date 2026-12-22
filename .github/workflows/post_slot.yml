@@ -1,7 +1,7 @@
 name: Post slot
 
 # One short run per posting slot (IST 08:00 quick, 13:00 full + carousel, 18:00 quick, 21:00 full + carousel).
-# Started by cron-job.org at the slot time; the schedule below is only a late backup. No sleeping, no self-restart:
+# Started only by cron-job.org at the slot time (user 2026-12-22: no GitHub schedule backup). No sleeping, no self-restart:
 # test_in_up was blocked by GitHub (ToS) on 2026-12-21 for its self-restarting loops.
 on:
   workflow_dispatch:
@@ -10,8 +10,6 @@ on:
         description: "auto = the current slot; quick / reel = post that kind now"
         required: false
         default: "auto"
-  schedule:
-    - cron: "45 2,7,12,15 * * *"   # IST 08:15, 13:15, 18:15, 21:15 (backup; a done slot is skipped)
 
 permissions:
   contents: write

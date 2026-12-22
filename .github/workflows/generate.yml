@@ -1,7 +1,7 @@
 name: Generate
 
 # user 2026-12-20: every 5 h, taking turns: a quick-reel run, then a full run (carousel + reel).
-# Started by cron-job.org every 5 h (IST 00, 05, 10, 15, 20); the schedule below is only a backup.
+# Started only by cron-job.org every 5 h (IST 00, 05, 10, 15, 20); user 2026-12-22: no GitHub schedule backup.
 # A run within 3.5 h of the last one does nothing, so two triggers never make two posts.
 # No sleeping, no self-restart: test_in_up was blocked by GitHub (ToS) on 2026-12-21 for its self-restarting loops.
 on:
@@ -11,8 +11,6 @@ on:
         description: "yes = make it now even if the last run was less than 3.5 h ago"
         required: false
         default: "no"
-  schedule:
-    - cron: "40 */5 * * *"
 
 permissions:
   contents: write
