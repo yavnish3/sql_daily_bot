@@ -5477,3 +5477,46 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 SAVEPOINT in SQL, SQL interview tip, SQL in Hindi, transaction checkpoint ka use, rollback to savepoint example
 
 #shorts #sql #sqlinhindi #savepoint #sqltutorial #databases #coding #tech #interviewprep #sqlinterview #transactions #backendjobs #datascience #learnsql #sqlforbeginners","savepoint sql, sql transaction, sql rollback to savepoint, sql commit rollback, sql interview question, sql tutorial hindi, sql in hindi, sql basics, transaction checkpoint, sql savepoint example, sql savepoint usage, sql rollback tutorial, sql commit tutorial, sql release savepoint, sql beginner guide, sql for fresher, data analyst sql, backend job sql, sql interview prep, sql cheat sheet, sql short tutorial, sql tips, sql tricks, sql hindi tutorial, savepoint"
+SQL143,Top 3 Products SQL interview ka secret solution! 🚀 #shorts,"Top 3 Products in SQL ka interview question solve karo!
+DENSE_RANK aur PARTITION BY se groups banao, ab top N aasan.
+CTE se filter lagao, rnk ‹= 3 se best products milenge.
+
+📌 SQL Series Part 143: Top 3 Products  (Interview Prep)
+
+Is Short mein seekho:
+✅ DENSE_RANK ties ko correctly handle karta hai
+✅ PARTITION BY se har category ka alag ranking banta hai
+✅ CTE use karke query ko readable banaye
+✅ Top N ke liye rnk ‹= N condition lagao
+✅ Galat syntax: DENSE_RANK directly WHERE me use mat karo
+
+💻 Example query:
+WITH ranked AS (
+  SELECT *,
+  DENSE_RANK() OVER(
+    PARTITION BY cat
+    ORDER BY rev DESC
+  ) as rnk
+  FROM sales
+)
+SELECT * FROM ranked
+WHERE rnk ‹= 3;
+
+❌ Common mistake: SELECT * FROM sales WHERE DENSE_RANK() OVER(...) ‹= 3
+✔️ Sahi tareeka: CTE ya Subquery mein rank lo, phir bahar filter karo
+💡 Kyun: Window functions WHERE clause mein seedha use nahi ho sakte 🛑
+
+➡️ Next video: SQL vs NoSQL
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Top 3 Products SQL interview question Hindi tutorial, DENSE_RANK with PARTITION BY, CTE se top N kaise nikaale
+
+#shorts #sql #sqlinhindi #top3products #sqlinterview #sqltutorial #datascience #datapreparation #interviewquestions #dense_rank #ctewithsql #partitionby #codingtips #techshorts #learnsql","top 3 products sql, sql interview question, dense_rank sql, partition by sql, sql cte example, sql top n query, sql interview tips hindi, sql tutorial hindi, sql interview preparation, sql ranking functions, sql query optimization, sql beginners tutorial, sql for data analyst, sql interview desi, top n per category sql, how to use dense_rank, sql interview hacks, sql interview questions hindi, sql short tutorial, sql coding interview, sql practice problems, sql"

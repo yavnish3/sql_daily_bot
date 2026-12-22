@@ -1,39 +1,36 @@
-run at 2026-12-21 18:41 UTC
+run at 2026-12-22 00:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL142: AI text
-SQL142: added to yt_videos.csv
-Next: SQL142
+SQL143: AI text
+SQL143: added to yt_videos.csv
+Next: SQL143
 {
  "snippet": {
-  "title": "SAVEPOINT se SQL Transaction ka checkpoint? 🤔💾 #shorts",
+  "title": "Top 3 Products SQL interview ka secret solution! 🚀 #shorts",
   "tags": [
-   "savepoint sql",
-   "sql transaction",
-   "sql rollback to savepoint",
-   "sql commit rollback",
+   "top 3 products sql",
    "sql interview question",
+   "dense_rank sql",
+   "partition by sql",
+   "sql cte example",
+   "sql top n query",
+   "sql interview tips hindi",
    "sql tutorial hindi",
-   "sql in hindi",
-   "sql basics",
-   "transaction checkpoint",
-   "sql savepoint example",
-   "sql savepoint usage",
-   "sql rollback tutorial",
-   "sql commit tutorial",
-   "sql release savepoint",
-   "sql beginner guide",
-   "sql for fresher",
-   "data analyst sql",
-   "backend job sql",
-   "sql interview prep",
-   "sql cheat sheet",
+   "sql interview preparation",
+   "sql ranking functions",
+   "sql query optimization",
+   "sql beginners tutorial",
+   "sql for data analyst",
+   "sql interview desi",
+   "top n per category sql",
+   "how to use dense_rank",
+   "sql interview hacks",
+   "sql interview questions hindi",
    "sql short tutorial",
-   "sql tips",
-   "sql tricks",
-   "sql hindi tutorial",
-   "savepoint"
+   "sql coding interview",
+   "sql practice problems",
+   "sql"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -46,8 +43,8 @@ Next: SQL142
  }
 }
 Cover intro added (1s)
-Downloaded 15.7 MB, uploading to YouTube…
+Downloaded 15.3 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL142: https://youtube.com/shorts/8ihnbxycWB4  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL142']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL142']
+Uploaded SQL143: https://youtube.com/shorts/Gq_Xl0klSgk  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL143']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL143']
