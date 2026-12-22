@@ -1,0 +1,57 @@
+{
+ "title": "[[2nd]] Highest Salary",
+ "sub": "Find the runner-up salary",
+ "ask": "Find the 2nd highest salary",
+ "question": "Write a SQL query to find the second highest salary from the employees table. If no second highest salary exists, return null.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "salary"
+   ],
+   "rows": [
+    [
+     "John",
+     95000
+    ],
+    [
+     "Sara",
+     95000
+    ],
+    [
+     "Aarav",
+     88000
+    ],
+    [
+     "Priya",
+     82000
+    ],
+    [
+     "Rohan",
+     75000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT MAX(salary)",
+  "FROM employees",
+  "WHERE salary < (SELECT MAX(salary) FROM employees)"
+ ],
+ "notes": [
+  "Find the highest salary remaining",
+  "Use the employees table",
+  "Filter out the top salary 95000"
+ ],
+ "level": "Medium",
+ "trick": "WHERE salary < (MAX) finds 2nd",
+ "caption": "Finding the 2nd highest is tricky! 💰\nFind the 2nd highest salary\n💬 Comment: What is the 3rd highest?\nQuick SQL #8 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #tech",
+ "qid": "QUK008",
+ "n": 8,
+ "topic": "Nth Highest Salary",
+ "cover_at": 2.43,
+ "has_cover": true,
+ "dur": 24.73,
+ "uploaded": true
+}
