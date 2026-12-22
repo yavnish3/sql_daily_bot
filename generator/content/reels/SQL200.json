@@ -1,0 +1,356 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "Interviewer ka favourite trap: <X>",
+ "plan": "I used the definition and interviewer ask format to define denormalization immediately with a define visual in b1, walked through the single-table query in b2, demonstrated redundant rows in b3, highlighted Data Warehousing in b4, and warned about update anomalies in galti.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ka favourite trap: Denormalization! Fast reads ka scene, no cap.",
+   "say": "Interviewer ka favourite trap: Denormalization! Fast reads ka scene, no cap.",
+   "teaser": {
+    "lines": [
+     "SELECT c_name, amt",
+     "FROM orders",
+     "WHERE oid = 1;"
+    ],
+    "result": "Rahul | 500 ✅ (NO JOIN)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "favourite",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "Denormalization!",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene,",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Definition** Check",
+   "visual": {
+    "type": "define",
+    "term": "Denormalization",
+    "meaning": "Read speed badhane ke liye jaan-boojhkar duplicate data add karna",
+    "at": "Denormalization",
+    "meaning_at": "read"
+   },
+   "cap": "Denormalization matlab read speed badhane ke liye duplicate data add karna; bina JOINs scene samjhati hoon!",
+   "say": "Denormalization matlab read speed badhane ke liye duplicate data add karna; bina JOINs scene samjhati hoon!",
+   "cues": [
+    {
+     "word": "matlab",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "duplicate",
+     "do": "kinetic",
+     "target": "DUPLICATE 📋"
+    },
+    {
+     "word": "samjhati",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query hui **simple**",
+   "visual": {
+    "type": "query",
+    "file": "fast_read.sql",
+    "lines": [
+     {
+      "code": "SELECT c_name, amt",
+      "at": "Pehle,",
+      "explain": "Direct column bina JOIN"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Phir,",
+      "explain": "Sirf ek table scan"
+     },
+     {
+      "code": "WHERE oid = 1;",
+      "at": "Aakhir",
+      "explain": "Order instantly fetch hua"
+     }
+    ],
+    "output": "Rahul | 500",
+    "output_at": "fast"
+   },
+   "cap": "Pehle, direct column bina JOIN. Phir, sirf ek table scan. Aakhir mein, order instantly fetch hua.",
+   "say": "Pehle, direct column bina JOIN. Phir, sirf ek table scan. Aakhir mein, order instantly fetch hua.",
+   "cues": [
+    {
+     "word": "JOIN.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scan.",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "order",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Redundant **Data**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "oid",
+     "c_id",
+     "c_name",
+     "amt"
+    ],
+    "rows": [
+     [
+      "1",
+      "101",
+      "Rahul",
+      "500"
+     ],
+     [
+      "2",
+      "102",
+      "Sneha",
+      "1200"
+     ],
+     [
+      "3",
+      "101",
+      "Rahul",
+      "300"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "sql": "SELECT c_name...",
+      "note": "Rahul duplicated",
+      "at": "redundant"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "WHERE oid = 1",
+      "note": "Instant result",
+      "at": "chill"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "scene!"
+     }
+    ]
+   },
+   "cap": "Dekho, Rahul ka naam redundant hai par table merge hone se query bina JOIN chalegi; full on chill scene!",
+   "say": "Dekho, Rahul ka naam redundant hai par table merge hone se query bina JOIN chalegi; full on chill scene!",
+   "cues": [
+    {
+     "word": "redundant",
+     "do": "kinetic",
+     "target": "REDUNDANT 🗂️"
+    },
+    {
+     "word": "merge",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Data** Warehousing",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "OLTP Apps",
+     "at": "Warehousing",
+     "points": [
+      {
+       "text": "Normalized design",
+       "at": "common"
+      },
+      {
+       "text": "Write heavy",
+       "at": "speed"
+      }
+     ]
+    },
+    "right": {
+     "label": "OLAP / DWH",
+     "at": "bro;",
+     "points": [
+      {
+       "text": "Denormalized",
+       "at": "complex"
+      },
+      {
+       "text": "Fast analytics",
+       "at": "gayab!"
+      }
+     ]
+    }
+   },
+   "cap": "Data Warehousing mein bahut common hai bro; read speed badhti hai aur complex JOINs lowkey gayab!",
+   "say": "Data Warehousing mein bahut common hai bro; read speed badhti hai aur complex JOINs lowkey gayab!",
+   "cues": [
+    {
+     "word": "common",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "badhti",
+     "do": "emoji",
+     "target": "🚀"
+    },
+    {
+     "word": "lowkey",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Update **Trap**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "UPDATE ANOMALY ⚠️",
+      "at": "anomalies"
+     },
+     {
+      "text": "WRONG DATA! ❌",
+      "at": "zaroori"
+     }
+    ]
+   },
+   "cap": "Har jagah denormalize mat karo bro; update anomalies ka dhyan rakhna zaroori hai!",
+   "say": "Har jagah denormalize mat karo bro; update anomalies ka dhyan rakhna zaroori hai!",
+   "cues": [
+    {
+     "word": "denormalize",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "anomalies",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "zaroori",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Interview** Prep",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Avoids heavy JOINs",
+      "at": "Fast"
+     },
+     {
+      "text": "DWH Analytics friendly",
+      "at": "redundant"
+     },
+     {
+      "text": "Watch update anomalies",
+      "at": "sorted!"
+     }
+    ]
+   },
+   "cap": "Fast reads ke liye redundant data, interview mein scene ekdum sorted!",
+   "say": "Fast reads ke liye redundant data, interview mein scene ekdum sorted!",
+   "cues": [
+    {
+     "word": "Fast",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "redundant",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "sorted!",
+     "do": "flash"
+    }
+   ]
+  }
+ ],
+ "caption": "Interviewer ka favourite trap: Denormalization 🏗️\n\nDenormalization ka matlab hai intentionally redundant data dalna taaki read queries superfast ho sakein!\n\n✅ Read speed badhti hai\n✅ JOINs ka jhanjhat khatam\n✅ Data Warehousing mein common\n✅ Update anomalies ka dhyan rakho\n\n💬 Comment karo: REDUNDANT\n\nSQL Series · Part 200\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #backend #coding #denormalization",
+ "beat_times": [
+  [
+   0.0,
+   4.5
+  ],
+  [
+   4.5,
+   8.53
+  ],
+  [
+   8.53,
+   15.37
+  ],
+  [
+   15.37,
+   20.78
+  ],
+  [
+   20.78,
+   25.68
+  ],
+  [
+   25.68,
+   29.94
+  ],
+  [
+   29.94,
+   33.06
+  ]
+ ],
+ "voice": "gemini"
+}
