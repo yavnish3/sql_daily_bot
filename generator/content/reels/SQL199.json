@@ -1,0 +1,392 @@
+{
+ "format": "STORYTIME",
+ "hook_formula": "[story] \"POV: interviewer ne <X> pooch liya 💀\"",
+ "plan": "Using Rahul's stock trades to explain Capital Gain/Loss logic. This format works best because the math (Buy=-, Sell=+) is easier to grasp when shown as a transformation on real rows before aggregation.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "POV: interviewer ne stock profit loss query pooch liya 💀",
+   "say": "POV: interviewer ne stock profit loss query pooch liya 💀",
+   "teaser": {
+    "lines": [
+     "SUM(CASE WHEN op='Sell'",
+     "THEN price ELSE -price END)",
+     "GROUP BY stock_name"
+    ],
+    "result": "Leetcode | 8000 ✅",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "profit",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "query",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Trading **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "stock",
+     "op",
+     "price"
+    ],
+    "rows": [
+     [
+      "Leetcode",
+      "Buy",
+      "1000"
+     ],
+     [
+      "Corona",
+      "Buy",
+      "10"
+     ],
+     [
+      "Leetcode",
+      "Sell",
+      "9000"
+     ],
+     [
+      "Corona",
+      "Sell",
+      "5"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "stocks",
+     "liye",
+     "profit"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Rahul bro ne stocks liye. Leetcode 1000 ka liya aur 9000 mein becha, full on profit scene hai, literally!",
+   "say": "Rahul bro ne stocks liye. Leetcode 1000 ka liya aur 9000 mein becha, full on profit scene hai, literally!",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🤑"
+    },
+    {
+     "word": "Leetcode",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Logic**",
+   "visual": {
+    "type": "query",
+    "file": "gain.sql",
+    "lines": [
+     {
+      "code": "SELECT stock_name,",
+      "at": "Pehle,",
+      "explain": "Stock wise list nikalne ke liye"
+     },
+     {
+      "code": "SUM(CASE WHEN op = 'Sell'",
+      "at": "Phir,",
+      "explain": "Condition lagao aggregation ke andar"
+     },
+     {
+      "code": "THEN price ELSE -price END)",
+      "at": "Uske",
+      "explain": "Buy ko negative aur Sell ko plus"
+     },
+     {
+      "code": "AS gain FROM Stocks",
+      "at": "Phir,",
+      "explain": "Is math ko gain naam do"
+     },
+     {
+      "code": "GROUP BY stock_name;",
+      "at": "Aakhir",
+      "explain": "Har stock ka total sum"
+     }
+    ],
+    "output": "Leetcode: 8000 | Corona: -5",
+    "output_at": "profit"
+   },
+   "cap": "Pehle, stock wise list nikalne ke liye. Phir, condition lagao aggregation ke andar. Uske baad, buy ko negative aur Sell ko plus. Phir, is math ko gain naam do. Aakhir mein, har stock ka total sum.",
+   "say": "Pehle, stock wise list nikalne ke liye. Phir, condition lagao aggregation ke andar. Uske baad, buy ko negative aur Sell ko plus. Phir, is math ko gain naam do. Aakhir mein, har stock ka total sum.",
+   "cues": [
+    {
+     "word": "condition",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Sell",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "Aakhir",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Internal **Working**",
+   "visual": {
+    "type": "demo",
+    "name": "stocks",
+    "columns": [
+     "stock",
+     "op",
+     "price"
+    ],
+    "rows": [
+     [
+      "Leetcode",
+      "Buy",
+      "1000"
+     ],
+     [
+      "Leetcode",
+      "Sell",
+      "9000"
+     ]
+    ],
+    "link": "⚡ SUM(CASE)",
+    "steps": [
+     {
+      "op": "update",
+      "row_index": 0,
+      "col": 2,
+      "value": "-1000",
+      "sql": "ELSE -price",
+      "note": "Buy price negative ho gayi",
+      "at": "Buy"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "SUM(...)",
+      "note": "Donon add huye",
+      "at": "add"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "chill!"
+     }
+    ]
+   },
+   "cap": "Asli scene dekho: internal table mein Buy wala 1000 ab -1000 ban gaya aur Sell wala 9000 positive raha. Dono add huye toh 8000 gain dikha, ekdum chill!",
+   "say": "Asli scene dekho: internal table mein Buy wala 1000 ab -1000 ban gaya aur Sell wala 9000 positive raha. Dono add huye toh 8000 gain dikha, ekdum chill!",
+   "cues": [
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "😎"
+    },
+    {
+     "word": "wala",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "stock",
+     "gain_loss"
+    ],
+    "rows": [
+     [
+      "Leetcode",
+      "8000"
+     ],
+     [
+      "Corona",
+      "-5"
+     ]
+    ],
+    "row_at": [
+     "Corona",
+     "output"
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "cap": "Corona stock 10 ka liya aur 5 ka becha, toh output -5 loss dikhayega. Ye query multiple buy-sell transactions bhi easily handle kar leta hai, no cap!",
+   "say": "Corona stock 10 ka liya aur 5 ka becha, toh output -5 loss dikhayega. Ye query multiple buy-sell transactions bhi easily handle kar leta hai, no cap!",
+   "cues": [
+    {
+     "word": "output",
+     "do": "kinetic",
+     "target": "LOSS 🔻"
+    },
+    {
+     "word": "cap",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "multiple",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong Logic",
+     "at": "filters",
+     "points": [
+      {
+       "text": "Multiple SUM filters",
+       "at": "filters"
+      }
+     ]
+    },
+    "right": {
+     "label": "Best Way",
+     "at": "clean",
+     "points": [
+      {
+       "text": "CASE Aggregation",
+       "at": "clean"
+      }
+     ]
+    }
+   },
+   "cap": "Log alag SUM filters try karte hain, par CASE aggregation literally clean tarika hai.",
+   "say": "Log alag SUM filters try karte hain, par CASE aggregation literally clean tarika hai.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "karte",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "aggregation",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Buy (-), Sell (+)",
+      "at": "Buy"
+     },
+     {
+      "text": "CASE Aggregation logic",
+      "at": "CASE"
+     },
+     {
+      "text": "GROUP BY stock name",
+      "at": "SQL"
+     }
+    ]
+   },
+   "cap": "Buy minus, Sell plus. CASE aggregation se math logic lagao. SQL sorted!",
+   "say": "Buy minus, Sell plus. CASE aggregation se math logic lagao. SQL sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "DONE ✅"
+    },
+    {
+     "word": "plus.",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "math",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "POV: interviewer ne stock profit loss query pooch liya 💀\n\n✅ Buy ko negative (-) aur Sell ko plus (+) karo\n✅ CASE aggregation se math logic lagao\n✅ GROUP BY stock-wise calculation ke liye\n\n💬 Comment karo: AGGREGATE\n\nSQL Series · Part 199\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #dataengineering #stocks #leetcode #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   4.06
+  ],
+  [
+   4.06,
+   8.16
+  ],
+  [
+   8.16,
+   20.68
+  ],
+  [
+   20.68,
+   25.88
+  ],
+  [
+   25.88,
+   36.17
+  ],
+  [
+   36.17,
+   40.23
+  ],
+  [
+   40.23,
+   43.14
+  ]
+ ],
+ "voice": "gemini"
+}

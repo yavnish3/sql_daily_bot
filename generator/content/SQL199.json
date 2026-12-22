@@ -1,0 +1,159 @@
+{
+ "id": "SQL199",
+ "part": 199,
+ "module": "Interview Prep",
+ "topic": "Capital Gain/Loss",
+ "revisit_of": null,
+ "next": "Denormalization",
+ "hook": "Kitna [[Profit ya Loss]] hua?",
+ "cover_sticker": "📉",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Stock ka [[Profit/Loss]]",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Har stock ka total gain/loss nikalo",
+    "Socho: Buy matlab jeb se paisa gaya (-)",
+    "Sell matlab paisa wapas aaya (+)",
+    "Bas stock-wise grouping karke jod (SUM) do"
+   ],
+   "note": "Profit = Sell - Buy. Simple maths hai bhai!",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Stocks]] table",
+   "sticker": "📊",
+   "columns": [
+    "stock_name",
+    "operation",
+    "price"
+   ],
+   "rows": [
+    [
+     "Leetcode",
+     "Buy",
+     "1000"
+    ],
+    [
+     "Corona",
+     "Buy",
+     "10"
+    ],
+    [
+     "Leetcode",
+     "Sell",
+     "9000"
+    ],
+    [
+     "Corona",
+     "Sell",
+     "5"
+    ]
+   ],
+   "note": "1000 mein liya, 9000 mein becha... fayda hi fayda",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Query]] logic",
+   "sticker": "💻",
+   "file": "gain_loss.sql",
+   "code": "SELECT stock_name,\nSUM(CASE\n  WHEN operation = 'Sell' \n  THEN price\n  ELSE -price\nEND) AS gain_loss\nFROM Stocks\nGROUP BY stock_name;",
+   "note": "CASE aggregation ka sabse tagda use case hai",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**CASE**: 'Sell' par price, 'Buy' par -price",
+    "**SUM**: In values ko add kiya (9000 - 1000)",
+    "**GROUP BY**: Har stock ka alag total mila"
+   ],
+   "note": "Leetcode: 9000 (Sell) + (-1000) (Buy) = 8000 gain",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Parde ke peeche [[Working]]",
+   "sticker": "⚙️",
+   "columns": [
+    "stock_name",
+    "op",
+    "adj_price"
+   ],
+   "rows": [
+    [
+     "Leetcode",
+     "Buy",
+     "-1000"
+    ],
+    [
+     "Corona",
+     "Buy",
+     "-10"
+    ],
+    [
+     "Leetcode",
+     "Sell",
+     "9000"
+    ],
+    [
+     "Corona",
+     "Sell",
+     "5"
+    ]
+   ],
+   "note": "Ye table memory mein banti hai grouping se pehle",
+   "who": "FUN FACT"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "stock_name",
+    "gain_loss"
+   ],
+   "rows": [
+    [
+     "Leetcode",
+     "8000"
+    ],
+    [
+     "Corona",
+     "-5"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Agar multiple buy/sell ho toh?",
+    "a": "**SUM** function saare + aur - values ko handle kar lega, logic **CASE** wala hi rahega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SUM(price) WHERE operation = 'Sell' - SUM(price)...",
+   "right": "SUM(CASE WHEN operation = 'Sell' THEN price ELSE -price END)",
+   "why": "Aggregates ke andar filter lagane ke liye CASE sabse clean aur fast tarika hai 🎯"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Buy ko negative (-) aur Sell ko plus (+)",
+    "**CASE WHEN** se custom math logic lagao",
+    "**SUM()** se final calculation karo",
+    "**GROUP BY** zaroori hai stock-wise ke liye"
+   ]
+  }
+ ],
+ "caption": "Kitna profit ya loss hua? 📉📈\n\nIs post mein:\n✅ Capital Gain/Loss problem\n✅ CASE aggregation logic\n✅ Step-by-step query breakdown\n✅ Dry run with real values\n✅ Interview follow-up tips\n\n💬 Comment karo: Is example mein Corona stock par kitna loss hua?\n\nSQL Series · Part 199\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #sqlinterview #sqlinhindi #dataanalyst #learnsql #database #programming #coding #datascience #mysql #postgresql",
+ "interview": true,
+ "qtype": "query"
+}

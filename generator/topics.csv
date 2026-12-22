@@ -197,3 +197,4 @@ SQL195,Interview Prep,Data Integrity,"Accuracy + Reliability = Integrity, PK, FK
 SQL196,Interview Prep,Confirmation Rate,"Rate = Confirmed / Total requests, LEFT JOIN se inactive users bachate hain, AVG(CASE) calculation ka shortcut hai, ROUND se output clean (0.00) dikhta hai",
 SQL197,Interview Prep,Trips and Users,"Banned users ko kaise filter karein, SUM(CASE) se rate calculation shortcut, Har din ka cancellation percentage nikaalna, Double JOIN ka sahi use case",
 SQL198,Interview Prep,Scan vs Seek,"Seek = Direct row access (Fastest) 🎯, Scan = Full index reading (Bulk data) 📖, Selective filter = Index Seek ✅, No filter / SELECT * = Index Scan ⚠️",
+SQL199,Interview Prep,Capital Gain/Loss,"Buy ko negative (-) aur Sell ko plus (+), CASE WHEN se custom math logic lagao, SUM() se final calculation karo, GROUP BY zaroori hai stock-wise ke liye",
