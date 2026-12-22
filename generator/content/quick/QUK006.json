@@ -1,0 +1,115 @@
+{
+ "title": "[[Consecutive]] Numbers",
+ "sub": "Find rows repeating 3 times",
+ "ask": "Find numbers appearing at least 3 times consecutively",
+ "question": "Find all numbers that appear at least three times consecutively. Return the result table in any order.",
+ "tables": [
+  {
+   "name": "logs",
+   "columns": [
+    "id",
+    "num"
+   ],
+   "rows": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "label": "logs l1"
+  },
+  {
+   "name": "logs",
+   "columns": [
+    "id",
+    "num"
+   ],
+   "rows": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "label": "logs l2"
+  },
+  {
+   "name": "logs",
+   "columns": [
+    "id",
+    "num"
+   ],
+   "rows": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "label": "logs l3"
+  }
+ ],
+ "lines": [
+  "SELECT DISTINCT l1.num",
+  "FROM logs l1",
+  "JOIN logs l2 ON l2.id = l1.id + 1",
+  "JOIN logs l3 ON l3.id = l2.id + 1",
+  "WHERE l1.num = l2.num",
+  "AND l2.num = l3.num"
+ ],
+ "trick": "Self-join on id + 1 to check sequences",
+ "caption": "Spot patterns with self-joins! 🔍\nFind numbers appearing 3x in a row.\n💬 Comment: Which keyword removes duplicates?\nQuick SQL #6 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #coding #data #interview #dbms",
+ "qid": "QUK006",
+ "n": 6,
+ "topic": "Consecutive Numbers",
+ "cover_at": 3.16,
+ "has_cover": true,
+ "dur": 29.47,
+ "uploaded": true
+}
