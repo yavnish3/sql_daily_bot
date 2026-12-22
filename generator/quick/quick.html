@@ -19,6 +19,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 #rb{position:absolute;left:0;right:0;top:100px}
 .rr{position:absolute;left:0;right:0;display:flex;align-items:center;border-radius:14px;background:rgba(21,14,39,.95);border:2px solid rgba(255,200,87,.3);font-weight:700}
 .rr .x{position:absolute;left:18px;right:18px;top:50%;height:6px;border-radius:6px;background:var(--red);transform:scaleX(0);transform-origin:left}
+.rr .mk{position:absolute;right:-14px;top:50%;transform:translate(100%,-50%);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 28px var(--text);color:#0B0716;opacity:0}
 /* source tables (smaller, at the bottom) */
 .t{position:absolute;top:0}
 .t .nm{font:600 24px var(--mono);color:var(--muted);margin-bottom:8px;text-align:center}
@@ -57,15 +58,32 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 #ans .aqy{margin:30px auto 0;text-align:left;background:#120C22;border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:24px 28px;font:500 34px/1.5 var(--mono);white-space:pre;overflow:hidden}
 #ans .atr{margin-top:28px;display:inline-block;font:700 36px/1.3 var(--text);color:#0B0716;background:var(--gold);padding:14px 26px;border-radius:18px}
 #handle{position:absolute;bottom:80px;width:100%;text-align:center;font:500 30px var(--mono);color:var(--muted)}
+/* user 2026-12-22: SQL's real execution order, the step running now lights up */
+#steps{position:absolute;top:330px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;transform-origin:540px 50%}
+#steps .sc{font:700 24px var(--mono);color:var(--muted);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 12px;white-space:nowrap;background:rgba(18,12,34,.85)}
+#steps .ar{font:600 22px var(--mono);color:rgba(255,255,255,.25)}
+/* one plain-English line under the editor: what this line does */
+#note{position:absolute;left:60px;right:60px;text-align:center;font:600 34px/1.25 var(--text);color:#fff;opacity:0}
+#note span{display:inline-block;background:rgba(92,255,176,.14);border:2px solid rgba(92,255,176,.5);border-radius:16px;padding:10px 22px}
+#res .nm b{color:#fff}
+.t .nm b{color:var(--ink);font-weight:700}.t .nm i{font-style:normal;color:var(--pink);font-size:.85em}
+.t .r.z{background:rgba(34,26,58,.95)}
+.t span.n{text-align:right;padding-right:16px;font-family:var(--mono);color:var(--cyan)}
+.t span.nl,.rr span.nl{color:#8A8399 !important;font-style:italic;font-weight:500}
+.fly{position:absolute;display:flex;align-items:center;border-radius:12px;background:rgba(255,200,87,.22);border:2px solid var(--gold);font-weight:700;opacity:0;z-index:5}
+.fly span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+#intro .lv{display:inline-block;margin-bottom:26px;font:700 30px var(--mono);padding:8px 18px;border-radius:14px;border:2px solid}
+#cd .cm{display:inline-block;margin-top:30px;font:700 38px var(--text);color:#0B0716;background:#fff;padding:12px 26px;border-radius:18px}
 </style></head><body>
 <div id="grid"></div><div id="glow"></div>
 <div id="tag"></div><div id="title"></div><div id="sub"></div>
+<div id="steps"></div><div id="note"><span id="nt"></span></div>
 <div id="area"><svg id="links" width="1080" height="1700"></svg></div>
 <div id="ed"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;query.sql</div><div id="hl"></div><div id="cur"></div></div>
-<div id="cd"><div class="cl">⏸ PAUSE &amp; GUESS</div><div class="cn" id="cn">3</div></div>
+<div id="cd"><div class="cl">⏸ PAUSE &amp; GUESS</div><div class="cn" id="cn">3</div><div class="cm">💬 Comment your answer 👇</div></div>
 <div id="dim"></div>
 <div id="ans"><div class="al">✅ ANSWER</div><div class="av" id="av"></div><div class="aqy" id="aqy"></div><div class="atr" id="atr"></div></div>
-<div id="intro"><div class="it" id="it"></div><div class="ih" id="ih"></div><div class="iq" id="iq"></div><div class="ib" id="ib">Think first… then watch 👇</div></div>
+<div id="intro"><div id="lvw"></div><div class="it" id="it"></div><div class="ih" id="ih"></div><div class="iq" id="iq"></div><div class="ib" id="ib">Think first… then watch 👇</div></div>
 <div id="handle">@the30secdev</div>
 <script src="gsap.min.js"></script>
 <script>
@@ -79,6 +97,11 @@ $('#tag').textContent = tagText; $('#it').textContent = tagText;
 $('#title').innerHTML = esc(S.title).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
 $('#ih').innerHTML = $('#title').innerHTML;
 $('#sub').textContent = S.sub || 'Watch the result change';
+const LVC = { Easy: '#5CFFB0', Medium: '#FFC857', Hard: '#FF5C7A' }, LVE = { Easy: '🟢', Medium: '🟡', Hard: '🔴' };
+if (S.level || S.lc) $('#lvw').innerHTML = `<div class="lv" style="color:${LVC[S.level] || '#fff'};border-color:${LVC[S.level] || '#fff'}">` +
+  [S.level ? `${LVE[S.level]} ${S.level.toUpperCase()}` : '', S.lc ? `LeetCode #${S.lc}` : ''].filter(Boolean).join(' · ') + '</div>';
+(S.steps || []).forEach((n, i) => $('#steps').insertAdjacentHTML('beforeend', (i ? '<span class="ar">→</span>' : '') + `<span class="sc" id="st_${n.replace(' ', '_')}">${n}</span>`));
+{ const w = $('#steps').scrollWidth; if (w > 1020) $('#steps').style.transform = `scale(${1020 / w})`; }
 $('#iq').innerHTML = [...(S.question || '')].map((c, i) => `<span class="qc" id="qc${i}">${esc(c)}</span>`).join('');
 const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>`)
   .replace(/\b(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|AS|IS|NULL|IN|DESC|ASC)\b/g, '<span class="kw">$1</span>')
@@ -86,30 +109,44 @@ const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>
   .replace(/(^|[^\w.#])(\d+)\b/g, '$1<span class="nu">$2</span>');
 
 // ---- editor on top
-const LH = 58, edH = 86 + S.lines.length * LH + 20, edTop = 350;
+const LH = 56, edH = 86 + S.lines.length * LH + 20, edTop = (S.steps || []).length ? 400 : 350;
 $('#ed').style.top = edTop + 'px'; $('#ed').style.height = edH + 'px';
 const EFS = Math.min(36, Math.floor(880 / (Math.max(...S.lines.map(l => l.length)) * 0.6)));
 S.lines.forEach((l, i) => $('#ed').insertAdjacentHTML('beforeend', `<div class="ln" id="l${i}" style="top:${86 + i * LH}px;font-size:${EFS}px">${hlsql(l)}</div>`));
 
+$('#note').style.top = (edTop + edH + 22) + 'px';
 // ---- live RESULT (middle) + source tables (bottom)
 const RR = 60, shapes = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do));
 const RMAX = Math.max(1, ...shapes.map(e => e.rows.length));
 const resH = 100 + RMAX * (RR + 8) + 8;
-area.insertAdjacentHTML('beforeend', `<div id="res"><div class="nm">RESULT</div><div id="rb" style="height:${RMAX * (RR + 8) + 8}px"></div></div>`);
+area.insertAdjacentHTML('beforeend', `<div id="res"><div class="nm">RESULT · <b id="rc">0 rows</b></div><div id="rb" style="height:${RMAX * (RR + 8) + 8}px"></div></div>`);
 const n = S.tables.length;
 const W = n === 1 ? 760 : n === 2 ? 480 : 316, GAP = n === 1 ? 0 : n === 2 ? 40 : 36;
 const RH = n === 1 ? 54 : n === 2 ? 50 : 46, FS = n === 1 ? 28 : n === 2 ? 26 : 24;
 const left0 = (1080 - (n * W + (n - 1) * GAP)) / 2, tTop = resH + 60;
+const isNum = v => /^-?\d+(\.\d+)?$/.test(v), isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+const tIcon = nm => { const n = nm.toLowerCase();
+  return /cust|user|people|person|friend|member/.test(n) ? '👥' : /order|sale|transact|purchase|payment|invoice/.test(n) ? '🧾' :
+    /emp|staff|manager|worker/.test(n) ? '👔' : /dept|depart|team|compan/.test(n) ? '🏢' : /weather|temp|climate/.test(n) ? '🌡️' :
+    /product|item|stock|inventor/.test(n) ? '📦' : /log|event|activit/.test(n) ? '📜' : /movie|cinema|film/.test(n) ? '🎬' :
+    /student|class|course|exam|school/.test(n) ? '🎓' : /trip|ride|bus|travel/.test(n) ? '🚕' : /country|city/.test(n) ? '🌍' : '🗂️'; };
+const cIcon = (c, vals) => /(^id$|_id$|^id_)/i.test(c) ? '🔑 ' : (vals.some(isDate) || /date|day|time/i.test(c)) ? '📅 ' :
+  (vals.length && vals.every(v => isNum(v) || v === 'NULL')) ? '# ' : '';
 S.order.forEach((ti, k) => {
-  const t = S.tables[ti], x = left0 + k * (W + GAP);
-  area.insertAdjacentHTML('beforeend', `<div class="t" id="t${ti}" style="left:${x}px;top:${tTop}px;width:${W}px"><div class="nm">${esc(t.name)}</div>` +
-    `<div class="hd">${t.cols.map(c => `<span>${esc(c)}</span>`).join('')}</div><div class="body" style="height:${t.rows.length * (RH + 6) + 6}px">` +
-    t.rows.map((r, i) => `<div class="r" id="t${ti}r${i}" style="top:${6 + i * (RH + 6)}px;height:${RH}px;font-size:${FS}px">` +
-      r.map(v => `<span style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}">${esc(v)}</span>`).join('') +
+  const t = S.tables[ti], x = left0 + k * (W + GAP), nc = t.cols.length;
+  const heads = t.cols.map((c, j) => cIcon(c, t.rows.map(r => r[j])) + c);
+  const longest = Math.max(...heads.map((h, j) => Math.max(h.length + 1, ...t.rows.map(r => String(r[j]).length))));
+  const fs = Math.max(16, Math.min(FS, Math.floor((W / nc - 18) / (longest * 0.62))));
+  const al = (S.aliases || {})[ti], tag = al ? ` <i>as ${al.map(esc).join(' · ')}</i>` : '';
+  area.insertAdjacentHTML('beforeend', `<div class="t" id="t${ti}" style="left:${x}px;top:${tTop}px;width:${W}px">` +
+    `<div class="nm">${tIcon(t.name)} <b>${esc(t.name)}</b> · ${t.rows.length} rows${tag}</div>` +
+    `<div class="hd" style="font-size:${Math.min(22, fs)}px">${heads.map(h => `<span>${esc(h)}</span>`).join('')}</div><div class="body" style="height:${t.rows.length * (RH + 6) + 6}px">` +
+    t.rows.map((r, i) => `<div class="r${i % 2 ? ' z' : ''}" id="t${ti}r${i}" style="top:${6 + i * (RH + 6)}px;height:${RH}px;font-size:${fs}px">` +
+      r.map(v => `<span class="${v === 'NULL' ? 'nl' : isNum(v) ? 'n' : ''}">${esc(v)}</span>`).join('') +
       `<b class="nul">NULL</b></div>`).join('') + `</div></div>`);
 });
 const tH = Math.max(...S.tables.map(t => 34 + 42 + t.rows.length * (RH + 6) + 6));
-const areaTop = edTop + edH + 40, areaH = tTop + tH, avail = 1920 - 140 - areaTop;
+const areaTop = edTop + edH + ((S.notes || []).length ? 110 : 40), areaH = tTop + tH, avail = 1920 - 310 - areaTop;
 const scale = Math.min(1.1, avail / areaH);
 area.style.top = areaTop + 'px'; area.style.transform = `scale(${scale})`;
 
@@ -119,13 +156,14 @@ const rfs = c => c <= 2 ? 40 : c === 3 ? 36 : c === 4 ? 32 : c === 5 ? 28 : 25;
 const ypos = i => 8 + i * (RR + 8);
 function mkShape(e, colorOf) {
   gen += 1;
-  const fs = rfs(e.cols.length);
+  const longest = Math.max(...e.cols.map(c => String(c).length), ...e.rows.map(r => Math.max(...r.v.map(v => String(v).length))));
+  const fs = Math.max(18, Math.min(rfs(e.cols.length), Math.floor((940 / e.cols.length - 18) / (longest * 0.62))));
   $('#res').insertAdjacentHTML('beforeend', `<div class="rh" id="h${gen}">${e.cols.map((c, j) => `<span class="hc${j}">${esc(c)}</span>`).join('')}</div>`);
   const ids = [];
   e.rows.forEach((r, i) => {
     const id = `g${gen}r${i}`, c = colorOf ? colorOf(r) : null;
     $('#rb').insertAdjacentHTML('beforeend', `<div class="rr" id="${id}" style="top:${ypos(i)}px;height:${RR}px;font-size:${fs}px;${c ? `border-color:${c};background:${c}22` : ''}">` +
-      r.v.map((v, j) => `<span class="c${j}" style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}${v === 'NULL' ? ';color:var(--red)' : ''}">${esc(v)}</span>`).join('') + `<i class="x"></i></div>`);
+      r.v.map((v, j) => `<span class="c${j}${v === 'NULL' ? ' nl' : ''}" style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}">${esc(v)}</span>`).join('') + `<i class="x"></i><b class="mk"></b></div>`);
     el[r.id] = '#' + id; ids.push(r.id);
   });
   gsap.set([`#h${gen}`, ...e.rows.map(r => el[r.id])], { opacity: 0 });
@@ -138,7 +176,14 @@ const tl = gsap.timeline({ paused: true });
 const svg = $('#links');
 const pos = node => { let x = 0, y = 0; for (let e = node; e && e !== area; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: node.offsetWidth, h: node.offsetHeight }; };
 function link(a, b, color, id) {
-  const A = pos(a), B = pos(b), lr = A.x < B.x;
+  const A = pos(a), B = pos(b);
+  if (Math.abs(A.x - B.x) < 2) {   // self join: both rows in the same table
+    const x = A.x + A.w, ay = A.y + A.h / 2, by = B.y + B.h / 2, bend = 46 + Math.abs(by - ay) * .25;
+    svg.insertAdjacentHTML('beforeend', `<path id="${id}" d="M${x},${ay} C${x + bend},${ay} ${x + bend},${by} ${x},${by}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+    const p = document.getElementById(id), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+    return;
+  }
+  const lr = A.x < B.x;
   const ax = lr ? A.x + A.w : A.x, bx = lr ? B.x : B.x + B.w, ay = A.y + A.h / 2, by = B.y + B.h / 2, m = (ax + bx) / 2;
   svg.insertAdjacentHTML('beforeend', `<path id="${id}" d="M${ax},${ay} C${m},${ay} ${m},${by} ${bx},${by}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
   const p = document.getElementById(id), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
@@ -148,7 +193,7 @@ function build() {
   const I = S.intro || 0, Q0 = S.q0 || .6, QC = S.qchar || .035, qlen = (S.question || '').length;
   // frame 0 = the topic card (title only) - the reel ends on the same frame, so it loops cleanly
   gsap.set('#iq .qc', { opacity: 0 });
-  gsap.set(['#tag', '#title', '#sub', '#ed', '#area'], { opacity: 0 });
+  gsap.set(['#tag', '#title', '#sub', '#ed', '#area', '#steps', '#note'], { opacity: 0 });
   [...(S.question || '')].forEach((_, i) => tl.set(`#qc${i}`, { opacity: 1 }, Q0 + i * QC));
   tl.fromTo('#ib', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, immediateRender: false }, Q0 + qlen * QC + .15);
   tl.to('#intro', { opacity: 0, scale: 1.08, y: -120, duration: .4, ease: 'power2.in' }, I - .35);
@@ -156,12 +201,18 @@ function build() {
   tl.to('#sub', { opacity: 1, duration: .3 }, I + .2);
   tl.fromTo('#ed', { y: 60 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out', immediateRender: false }, I + .15);
   tl.to('#area', { opacity: 1, duration: .35 }, I + .3);
+  tl.to('#steps', { opacity: 1, duration: .35 }, I + .25);
   S.lines.forEach((l, i) => {
     const t = S.t_line[i], len = l.length, d = S.d_line[i], cw = EFS * 0.6;
     tl.set('#cur', { opacity: 1, top: 86 + i * LH - 4, left: 40 }, t);
     tl.to('#cur', { left: 40 + len * cw, duration: d, ease: `steps(${len})` }, t);
     tl.to('#l' + i, { clipPath: 'inset(0 0% 0 0)', duration: d, ease: `steps(${len})` }, t);
     tl.to('#hl', { opacity: 1, top: 86 + i * LH - 10, duration: .2 }, t);
+    if ((S.notes || [])[i]) {
+      tl.to('#note', { opacity: 0, duration: .12 }, t - .12);
+      tl.set('#nt', { textContent: '💡 ' + S.notes[i] }, t);
+      tl.fromTo('#note', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .25, immediateRender: false }, t);
+    }
   });
   const T0 = tl;
   const scaled = t0 => {
@@ -171,20 +222,44 @@ function build() {
   };
   const place = (L, ids, t, d) => ids.forEach((id, i) => L.to(el[id], { top: ypos(i), duration: d, ease: 'power3.inOut' }, t));
   const fadeShape = (L, t) => { if (headSel) L.to(headSel, { opacity: 0, duration: .3 }, t); curIds.forEach(id => L.to(el[id], { opacity: 0, duration: .3 }, t)); };
-  const showShape = (L, e, t, colorOf) => {
+  const count = (L, n, t) => {
+    L.set('#rc', { textContent: n === 1 ? '1 row' : `${n} rows` }, t);
+    L.fromTo('#rc', { scale: 1.5, color: '#FFC857' }, { scale: 1, color: '#ffffff', duration: .35, ease: 'back.out(2)' }, t);
+  };
+  let flyN = 0, lastStep = null;
+  const showShape = (L, e, t, colorOf, fly) => {
     const s = mkShape(e, colorOf); headSel = s.head; curIds = s.ids;
     L.to(s.head, { opacity: 1, duration: .3 }, t);
-    s.ids.forEach((id, i) => L.fromTo(el[id], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(1.8)' }, t + .12 * i));
+    const R0 = pos($('#rb'));
+    s.ids.forEach((id, i) => {
+      const m = fly && S.base != null && /^k(\d+)/.exec(id), src = m && document.getElementById(`t${S.base}r${m[1]}`);
+      if (src) {   // the source row flies up into its place in the RESULT (user 2026-12-22)
+        const A = pos(src), fid = `fly${flyN++}`;
+        area.insertAdjacentHTML('beforeend', `<div class="fly" id="${fid}" style="left:${A.x}px;top:${A.y}px;width:${A.w}px;height:${A.h}px;font-size:${src.style.fontSize}">${src.querySelectorAll('span').length ? [...src.querySelectorAll('span')].map(x => `<span>${x.innerHTML}</span>`).join('') : ''}</div>`);
+        const at = t + .12 * i;
+        L.to('#' + fid, { opacity: 1, duration: .12 }, at);
+        L.to('#' + fid, { left: R0.x, top: R0.y + ypos(i), width: R0.w, height: RR, duration: .5, ease: 'power2.inOut' }, at + .05);
+        L.to('#' + fid, { opacity: 0, duration: .2 }, at + .55);
+        L.fromTo(el[id], { opacity: 0 }, { opacity: 1, duration: .25 }, at + .5);
+      } else L.fromTo(el[id], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(1.8)' }, t + .12 * i);
+    });
+    count(L, e.rows.length, t + .4);
   };
   S.events.forEach((e, k) => {
     const t = e.t, L = scaled(t);
     const pulse = (sel, at) => L.fromTo(sel, { scale: 1 }, { scale: 1.05, duration: .18, yoyo: true, repeat: 1, ease: 'power1.inOut' }, at);
     if (e.do === 'focus') {
       L.to(`#t${e.table} .r`, { borderColor: 'rgba(255,200,87,.85)', duration: .35, stagger: .08 }, t);
+    } else if (e.do === 'step') {     // light the running step of SQL's execution order
+      const id = '#st_' + e.name.replace(' ', '_');
+      if (lastStep && lastStep !== id) L.to(lastStep, { borderColor: 'rgba(92,255,176,.6)', color: '#5CFFB0', background: 'rgba(92,255,176,.1)', duration: .2 }, t);
+      L.to(id, { borderColor: '#FFC857', color: '#0B0716', background: '#FFC857', duration: .2 }, t);
+      L.fromTo(id, { scale: 1 }, { scale: 1.15, duration: .18, yoyo: true, repeat: 1 }, t);
+      lastStep = id;
     } else if (e.do === 'r_init') {
-      showShape(L, e, t);
+      showShape(L, e, t, null, true);
     } else if (e.do === 'r_reshape') {
-      fadeShape(L, t); showShape(L, e, t + .35);
+      fadeShape(L, t); showShape(L, e, t + .35, null, /^k/.test((e.rows[0] || {}).id || ''));
     } else if (e.do === 'links') {
       const st = Math.min(.38, 2.2 / Math.max(1, e.pairs.length));
       e.pairs.forEach(([a, b], i) => {
@@ -203,16 +278,26 @@ function build() {
     } else if (e.do === 'flash' || e.do === 'cross') {
       const tabs = e.do === 'flash' ? [e.table] : [e.a, e.b];
       tabs.forEach(ti => L.fromTo(`#t${ti} .r`, { borderColor: 'rgba(61,245,255,.16)' }, { borderColor: '#B18CFF', duration: .3, stagger: .08 }, t));
-    } else if (e.do === 'r_filter') {   // rows leave the RESULT: mark red -> strike -> out, the rest close up
-      e.gone.forEach((id, i) => {
-        const s = el[id], at = t + i * .15;
-        L.to(s, { borderColor: 'rgba(255,92,122,.9)', background: 'rgba(255,92,122,.18)', duration: .3 }, at);
-        L.fromTo(s, { x: 0 }, { x: 8, duration: .06, yoyo: true, repeat: 5 }, at + .05);
-        L.to(`${s} .x`, { scaleX: 1, duration: .45, ease: 'power2.out' }, at + .5);
-        L.to(s, { opacity: 0, x: -220, duration: .5, ease: 'power2.in' }, at + 1.3);
+    } else if (e.do === 'r_filter') {   // user 2026-12-22: first every row gets ✓ (stays) or ✗ (leaves), then the ✗ rows go
+      curIds.forEach((id, i) => {        // 1) check each row, one by one
+        const s = el[id], bad = e.gone.includes(id), at = t + i * .22;
+        L.set(`${s} .mk`, { textContent: bad ? '✗' : '✓', background: bad ? '#FF5C7A' : '#5CFFB0' }, at);
+        L.fromTo(`${s} .mk`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.5)' }, at);
+        L.to(s, bad ? { borderColor: 'rgba(255,92,122,.9)', background: 'rgba(255,92,122,.18)', duration: .25 }
+                    : { borderColor: 'rgba(92,255,176,.8)', background: 'rgba(92,255,176,.12)', duration: .25 }, at);
+      });
+      const t2 = t + curIds.length * .22 + .5;
+      e.gone.forEach((id, i) => {        // 2) the ✗ rows: strike through, then out
+        const s = el[id], at = t2 + i * .15;
+        L.fromTo(s, { x: 0 }, { x: 8, duration: .06, yoyo: true, repeat: 5 }, at);
+        L.to(`${s} .x`, { scaleX: 1, duration: .45, ease: 'power2.out' }, at + .1);
+        L.to(s, { opacity: 0, x: -220, duration: .5, ease: 'power2.in' }, at + .8);
       });
       curIds = curIds.filter(id => !e.gone.includes(id));
-      place(L, curIds, t + 1.95, .55);
+      const t3 = t2 + e.gone.length * .15 + 1.35;   // 3) the rest close up, marks fade
+      place(L, curIds, t3, .55);
+      curIds.forEach(id => L.to(`${el[id]} .mk`, { opacity: 0, duration: .3 }, t3 + .4));
+      if (e.gone.length) count(L, curIds.length, t3);
     } else if (e.do === 'r_group') {
       const byG = {};
       Object.entries(e.groups).forEach(([id, g]) => { if (el[id]) (byG[g] = byG[g] || []).push(el[id]); });
@@ -246,6 +331,7 @@ function build() {
       });
       curIds = e.keep;
       place(L, curIds, t + 1.25, .5);   // the rows that stay move up
+      count(L, curIds.length, t + 1.25);
     } else if (e.do === 'countdown') {   // Pause & guess 3 2 1, the RESULT blurred
       T0.to('#rb', { filter: 'blur(9px)', duration: .3 }, t);
       T0.fromTo('#cd', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)', immediateRender: false }, t);
@@ -275,7 +361,7 @@ function build() {
   });
   // loop: back to frame 0 (the topic card with the title only)
   const LP = S.loop || .7, tE = S.dur - LP;
-  tl.to(['#ans', '#dim', '#tag', '#title', '#sub', '#ed', '#area'], { opacity: 0, duration: LP * .6 }, tE);
+  tl.to(['#ans', '#dim', '#tag', '#title', '#sub', '#ed', '#area', '#steps', '#note'], { opacity: 0, duration: LP * .6 }, tE);
   tl.set('#iq .qc', { opacity: 0 }, tE);
   tl.set('#ib', { opacity: 0 }, tE);
   tl.fromTo('#intro', { opacity: 0, scale: 1, y: 0 }, { opacity: 1, scale: 1, y: 0, duration: LP * .6, immediateRender: false }, tE + LP * .35);

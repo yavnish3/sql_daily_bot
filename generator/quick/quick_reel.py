@@ -24,39 +24,47 @@ sys.path.insert(0, os.path.join(GEN, "reel"))
 FPS = 30
 JOINISH = ("FROM", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "CROSS JOIN")
 STEP = 2.2       # seconds between two typed lines
-CHAR = 0.045     # typing speed: seconds per character (user 2026-12-20: the first speed was right)
+CHAR = 0.065     # typing speed: seconds per character (user 2026-12-22: slower, so viewers can follow)
 INTRO = 2.2      # minimum time of the topic card alone on screen first (user 2026-12-20)
-QCHAR, Q0 = 0.035, 0.6   # the intro question is typed too: seconds per character, start
+QCHAR, Q0 = 0.042, 0.6   # the intro question is typed too: seconds per character, start
 # time to watch each clause's table change before the next line types (the change animations run slower, step by step)
 WATCH = {"SELECT": 0.6, "FROM": 1.4, "JOIN": 3.0, "LEFT JOIN": 3.2, "INNER JOIN": 3.0, "RIGHT JOIN": 3.0, "CROSS JOIN": 2.2,
-         "WHERE": 2.9, "GROUP BY": 2.7, "HAVING": 2.9, "ORDER BY": 2.3, "LIMIT": 2.1}
+         "WHERE": 4.2, "GROUP BY": 2.7, "HAVING": 4.2, "ORDER BY": 2.3, "LIMIT": 2.1}  # WHERE/HAVING: ✓/✗ marks first
 RESULT_AFTER = 1.7  # the RESULT table comes in this long after the last FROM / JOIN / WHERE / GROUP BY change
-K = 0.78         # table-change animation speed: 1 = the slow version, 0.78 = a bit faster (user 2026-12-20)
+K = 1.25         # table-change animation speed (user 2026-12-22: calmer, "aaram se" - 0.78 was too fast to follow)
 WATCH = {k: round(v * K, 2) for k, v in WATCH.items()}
 RESULT_AFTER = round(RESULT_AFTER * K, 2)
 KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|AND|OR)\b"
 
-PROMPT = """You plan a QUICK REEL (10-30 s, NO voice, only music) for the Instagram series "Quick SQL" by @the30secdev:
+PROMPT = """You plan a QUICK REEL (15-40 s, NO voice, only music) for the Instagram series "Quick SQL" by @the30secdev:
 every day one FAMOUS SQL interview question, solved on screen. EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
 bottom; the tables above change at every line, so the viewer SEES what each clause does. Return ONLY JSON:
 {"title": "<= 24 letters (the [[ ]] brackets do not count; never cut a word): the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
  "sub": "<= 30 chars English teaser, no emoji, e.g. 'Watch the table change'",
  "ask": "<= 70 chars: the question in simple English, shown big at the start, e.g. 'Who earns the 2nd highest salary in each dept?'",
  "question": "the exact interview question in English, <= 200 chars, unambiguous (what to return, ties, order)",
- "tables": [{"name": "emp", "columns": ["name", "dept", "salary"], "rows": [["Aman", "IT", 90], ...]}],
+ "tables": [{"name": "employees", "columns": ["name", "dept", "salary"], "rows": [["Aarav", "IT", 92000], ...]}],
  "lines": ["SELECT ...", "FROM ...", "WHERE ...", ...],
+ "notes": ["<= 40 chars, plain English: what THIS line does to the data", ...one per line, e.g. "Start with every weather row", "Keep days warmer than the day before"],
+ "level": "Easy | Medium | Hard (its usual interview / LeetCode difficulty)",
  "trick": "<= 40 chars: the one-line trick to remember, using the query's own keywords, e.g. 'LEFT JOIN + IS NULL = no match'",
  "caption": "..."}
 Rules:
-- The FEWEST tables the question needs (1, 2 or at most 3). Real table names, lowercase, 3-10 chars (emp, orders).
-  1 table: <= 3 columns, 4-5 rows. 2 tables: <= 3 columns each, 3-5 rows. 3 tables: <= 2 columns each, 3-4 rows.
-  Cell values <= 8 characters; numbers as plain numbers (90, 75000); NULL as null.
-- The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 34 characters, starting with exactly one of
+- The FEWEST tables the question needs (1, 2 or at most 3).
+- REALISTIC data, like a real company database (user 2026-12-22), never toy data:
+  full table names in lowercase snake_case, 4-12 chars (customers, orders, employees, departments, weather, products);
+  full column names in snake_case, 2-12 chars (customer_id, order_date, salary, email, city) - never cut names like cid, sal, did;
+  real first names (a mix of Indian and international: Aarav, Priya, Rohan, Meera, Sara, John), realistic numbers
+  (salaries like 65000 or 92000, prices like 499 or 1299, order ids like 101, 102), real dates as 'YYYY-MM-DD' whenever
+  the question has days or dates (never day = 1, 2, 3), real cities / products / short emails. No placeholders (A, B, x1, Ana, Bob).
+  1 table: <= 3 columns, 4-6 rows. 2 tables: <= 3 columns each, 3-6 rows. 3 tables: <= 2 columns each, 3-5 rows.
+  Cell values <= 12 characters; numbers as plain numbers (92000, 1299); NULL as null.
+- The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 40 characters, starting with exactly one of
   SELECT / FROM / JOIN / LEFT JOIN / CROSS JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first),
   or AND / OR to continue the WHERE / HAVING / ON condition of the line above (one condition per line).
   NEVER drop a condition of the real answer (e.g. Consecutive Numbers needs BOTH l1.num = l2.num AND l2.num = l3.num).
   A JOIN line holds its ON condition, a HAVING / WHERE line holds its whole subquery on the SAME line
-  (e.g. "HAVING COUNT(DISTINCT pid) = (SELECT COUNT(*) FROM products)", such a line may be up to 50 characters).
+  (e.g. "HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products)", such a line may be up to 56 characters).
   Short table aliases (o, c, p). Standard SQL that runs in DuckDB.
 - No CTE, no window functions, no subquery - unless the question cannot be solved without one (then one short line).
 - Use the classic interview answer. Never hard-code a number the answer must compute (e.g. "= 2" instead of
@@ -67,7 +75,7 @@ Rules:
 - caption, in simple ENGLISH (no Hinglish): line 1 = hook (a statement, <= 8 words) + emoji;
   line 2 = the question in one short line; "💬 Comment: <short question with a one-word answer>";
   "Quick SQL #N · one famous interview question every day"; "Follow @the30secdev for daily SQL!"; exactly 5 hashtags.
-- The reel may run up to 30 s, so do not cut the logic short.
+- The reel may run up to 40 s, so do not cut the logic short.
 """
 
 REF_PROMPT = """Write the correct SQL (DuckDB dialect) for this interview question on exactly these tables.
@@ -85,6 +93,18 @@ FAMOUS = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Orde
           "Count Salary Categories", "Friend With Most Friends", "Last Person In The Bus", "Product Price On A Date",
           "Exchange Seats", "Repeat Customers", "Top Category Per Month", "Running Total", "Median Salary",
           "Department Top 3 Salaries", "Trips And Users", "Gaps And Islands", "Year Over Year Growth", "Pivot Rows To Columns"]
+
+
+# LeetCode problem numbers of the classics (shown on the topic card only when known for sure)
+LEETCODE = {"second highest salary": 176, "duplicate emails": 182, "customers who never order": 183,
+            "employee earning more than manager": 181, "department highest salary": 184, "consecutive numbers": 180,
+            "rising temperature": 197, "nth highest salary": 177, "managers with 5+ reports": 570,
+            "customers who bought all": 1045, "classes with 5+ students": 596, "biggest single number": 619,
+            "not boring movies": 620, "big countries": 595, "game play: first login": 511, "confirmation rate": 1934,
+            "average selling price": 1251, "project employees avg exp": 1075, "immediate food delivery": 1174,
+            "monthly transactions": 1193, "students and exams": 1280, "count salary categories": 1907,
+            "friend with most friends": 602, "last person in the bus": 1204, "product price on a date": 1164,
+            "exchange seats": 626, "median salary": 569, "department top 3 salaries": 185, "trips and users": 262}
 
 
 def pick_topic(covered, failed):
@@ -159,20 +179,20 @@ def check_plan(plan):
     if not 1 <= len(plan.get("tables", [])) <= 3:
         raise ValueError("use 1 to 3 tables")
     for t in plan["tables"]:
-        if not t.get("rows") or len(t["rows"]) > 5 or len(t["columns"]) > (2 if len(plan["tables"]) == 3 else 3):
+        if not t.get("rows") or len(t["rows"]) > 6 or len(t["columns"]) > (2 if len(plan["tables"]) == 3 else 3):
             raise ValueError(f'table {t.get("name")}: too many rows / columns for the screen')
         if len(t["name"]) < 3 or any(len(c) < 2 for c in t["columns"]):
             raise ValueError(f'table "{t["name"]}": use real names (table >= 3 letters like products, columns >= 2 letters)')
-        if any(len(show(v)) > 9 for r in t["rows"] for v in r):
-            raise ValueError(f'table {t["name"]}: a value is longer than 8 characters')
+        if any(len(show(v)) > 12 for r in t["rows"] for v in r) or any(len(c) > 14 for c in t["columns"]):
+            raise ValueError(f'table {t["name"]}: a value is longer than 12 characters (or a column name than 14)')
     lines = [l.rstrip().rstrip(";") for l in plan.get("lines", []) if l.strip()]
     if not 3 <= len(lines) <= 8:
         raise ValueError("the query needs 3-8 lines")
     for l in lines:
         if not kind(l):
             raise ValueError(f'line "{l}" must start with SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT')
-        if len(l) > (52 if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else 36):
-            raise ValueError(f'line "{l}" is too long (34 characters, 50 with a subquery)')
+        if len(l) > (58 if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else 42):
+            raise ValueError(f'line "{l}" is too long (40 characters, 56 with a subquery)')
         if l.count("(") != l.count(")"):
             raise ValueError(f'line "{l}": keep a subquery / function call on ONE line (brackets must close on the same line)')
     for a, b in zip(lines, lines[1:]):
@@ -267,12 +287,7 @@ def aliases(plan, lines):
         m = re.match(r"\s*(?:FROM|(?:LEFT |RIGHT |INNER |CROSS )?JOIN)\s+(\w+)(?:\s+(?:AS\s+)?(\w+))?", l, re.I)
         if m and m.group(1).lower() in names:
             al = m.group(2) if m.group(2) and m.group(2).upper() not in ("ON", "WHERE", "USING") else m.group(1)
-            ti = names[m.group(1).lower()]
-            if ti in out.values():  # self join: show a second copy of the table on screen (display only)
-                src = plan["tables"][ti]
-                plan["tables"].append({**src, "rows": [list(r) for r in src["rows"]], "label": f'{src["name"]} {al}'})
-                src.setdefault("label", f'{src["name"]} {next(a for a, i in out.items() if i == ti)}')
-                ti = len(plan["tables"]) - 1
+            ti = names[m.group(1).lower()]  # a self join shows the table ONCE, tagged with its aliases (user 2026-12-22)
             out[al.lower()] = ti
             first = first or al.lower()
     return out, first
@@ -341,13 +356,15 @@ def build_events(plan, db):
     for i, (l, k) in enumerate(zip(lines, kinds)):
         if k == "FROM":
             heads, rows = state([base], [])
-            acts[i] += [(0, {"do": "focus", "table": base_t}), (0.15, {"do": "r_init", "cols": heads, "rows": rows})]
+            acts[i] += [(0, {"do": "step", "name": "FROM"}), (0, {"do": "focus", "table": base_t}),
+                        (0.15, {"do": "r_init", "cols": heads, "rows": rows})]
             cur = rows
         elif k in JOINISH and k != "FROM" and not cont[i]:
             new = next((a for a, j in alias_line.items() if j == i), None)
             if new is None:
                 continue
             present.append(new)
+            acts[i].append((0, {"do": "step", "name": "JOIN"}))
             if k == "CROSS JOIN":
                 acts[i].append((0, {"do": "cross", "a": base_t, "b": al[new]}))
             else:
@@ -362,10 +379,13 @@ def build_events(plan, db):
             acts[i].append((1.6 * K, {"do": "r_reshape", "cols": heads, "rows": rows}))
             cur = rows
         elif k == "WHERE":
+            if not cont[i]:
+                acts[i].append((0, {"do": "step", "name": "WHERE"}))
             heads, rows = state(present, where_lines(i))
             if len(present) > 0:
                 keep = {r["id"] for r in rows}
-                acts[i].append((0, {"do": "r_filter", "gone": [r["id"] for r in cur if r["id"] not in keep]}))
+                acts[i].append((0, {"do": "r_filter", "gone": [r["id"] for r in cur if r["id"] not in keep],
+                                     "marks": [r["id"] not in keep for r in cur]}))
                 cur = [r for r in cur if r["id"] in keep]
             for ti, tt in enumerate(tabs):  # a subquery on this line reads another table
                 if ti != base_t and "label" not in tt and re.search(rf"\(\s*SELECT\b.*\bFROM\s+{re.escape(tt['name'])}\b", l, re.I):
@@ -388,7 +408,7 @@ def build_events(plan, db):
             prows = [{"id": f"p{j}", "v": [show(v) for v in r],
                       "g": next((g for g, key in enumerate(gk) if all(v in [show(x) for x in r] for v in key)), -1)}
                      for j, r in enumerate(pre)]
-            acts[i] += [(0, {"do": "r_group", "groups": gmap}),
+            acts[i] += [(0, {"do": "step", "name": "GROUP BY"}), (0, {"do": "r_group", "groups": gmap}),
                         (1.3 * K, {"do": "r_collapse", "cols": res_cols, "rows": prows, "groups": gmap})]
             cur = prows
         elif k == "HAVING":
@@ -399,7 +419,10 @@ def build_events(plan, db):
                 if hit:
                     keep.append(hit["id"])
                     left_rows.remove(hit)
-            acts[i].append((0, {"do": "r_filter", "gone": [r["id"] for r in cur if r["id"] not in keep]}))
+            if not cont[i]:
+                acts[i].append((0, {"do": "step", "name": "HAVING"}))
+            acts[i].append((0, {"do": "r_filter", "gone": [r["id"] for r in cur if r["id"] not in keep],
+                                "marks": [r["id"] not in keep for r in cur]}))
             cur = [r for r in cur if r["id"] in keep]
 
     # ---- the SELECT step (columns), after the last FROM / JOIN / WHERE / GROUP BY / HAVING line
@@ -441,7 +464,7 @@ def build_events(plan, db):
                 hit = next((x for x in left_rows if x["v"] == [show(v) for v in r]), None)
                 order.append(hit["id"])
                 left_rows.remove(hit)
-            acts[i].append((0, {"do": "r_sort", "order": order}))
+            acts[i] += [(0, {"do": "step", "name": "ORDER BY"}), (0, {"do": "r_sort", "order": order})]
             cur = [next(x for x in cur if x["id"] == o) for o in order]
         elif k == "LIMIT":  # which rows stay is decided by the real answer (LIMIT n OFFSET m skips rows too)
             left_rows, keep = list(cur), []
@@ -450,7 +473,7 @@ def build_events(plan, db):
                 if hit:
                     keep.append(hit["id"])
                     left_rows.remove(hit)
-            acts[i].append((0, {"do": "r_limit", "keep": keep}))
+            acts[i] += [(0, {"do": "step", "name": "LIMIT"}), (0, {"do": "r_limit", "keep": keep})]
             cur = [x for x in cur if x["id"] in keep]
     # safety net: what stays on screen must be exactly the real answer, or the plan is rejected
     want = sorted([show(v) for v in r] for r in final)
@@ -464,7 +487,7 @@ def build_events(plan, db):
     ev, t_line, d_line, t = [], [], [], intro + 0.5
     last = len(lines) - 1
     for i, (l, k) in enumerate(zip(lines, kinds)):
-        d = min(1.6, len(l) * CHAR)
+        d = min(2.6, len(l) * CHAR)
         t_line.append(round(t, 2))
         d_line.append(d)
         at = t + d + 0.25
@@ -476,9 +499,17 @@ def build_events(plan, db):
             ev.append({**e, "t": round(at + off, 2)})
         t = t + d + (WATCH.get(k, 2.4) if acts[i] else 0.45) + (1.3 * K if any(e["do"] == "r_collapse" for _, e in acts[i]) else 0)
         if i == sel_at and select_ev is not None:
+            ev.append({"t": round(t, 2), "do": "step", "name": "SELECT"})
             ev.append({"t": round(t, 2), "do": "hl_select"})
             ev.append({**select_ev, "t": round(t + 0.35, 2)})
             t += SELECT_STEP
+    if not any(e["do"] == "step" and e["name"] == "SELECT" for e in ev):
+        col = next((e for e in ev if e["do"] == "r_collapse"), None)
+        if col:
+            ev.append({"t": round(col["t"] + 0.55 * K, 2), "do": "step", "name": "SELECT"})
+    ORDER_X = ["FROM", "JOIN", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT"]  # how SQL really runs
+    steps = [n for n in ORDER_X if any(e["do"] == "step" and e["name"] == n for e in ev)]
+    ev.sort(key=lambda e: e["t"])
     if len(cur) > 7:
         raise ValueError(f"the result shows {len(cur)} rows at one step; keep it <= 7 so it fits")
     for e in ev:
@@ -491,8 +522,8 @@ def build_events(plan, db):
     end = round(t + 0.3, 2)
     ev.append({"t": end, "do": "chip", "text": chip, "cols": res_cols, "rows": [[show(v) for v in r] for r in final]})
     dur = round(end + ANSWER_HOLD + LOOP, 2)
-    if dur > 32:
-        raise ValueError(f"the reel would be {dur:.0f} s; keep it <= 30 s (fewer / shorter lines)")
+    if dur > 42:
+        raise ValueError(f"the reel would be {dur:.0f} s; keep it <= 40 s (fewer / shorter lines)")
     order = list(range(len(tabs)))
     links = [e for e in ev if e["do"] in ("links", "cross")]
     if len(order) == 3 and links and all(e["a"] == base_t for e in links):
@@ -501,7 +532,16 @@ def build_events(plan, db):
     elif len(order) >= 2:
         chain = [base_t] + [e["b"] for e in links if e["b"] != base_t]
         order = chain + [x for x in order if x not in chain]
+    notes = [clean(x)[:46] for x in plan.get("notes") or []]
+    level = str(plan.get("level", "")).strip().title()
+    names_of = {}
+    for a, ti in al.items():
+        names_of.setdefault(ti, []).append(a)
     return {"order": order, "lines": lines, "t_line": t_line, "d_line": d_line, "intro": intro, "k": K,
+            "steps": steps, "notes": notes if len(notes) == len(lines) else [], "base": base_t,
+            "level": level if level in ("Easy", "Medium", "Hard") else "",
+            "lc": LEETCODE.get(str(plan.get("topic", "")).lower()),
+            "aliases": {str(ti): v for ti, v in names_of.items() if len(v) > 1},
             "question": question, "q0": Q0, "qchar": QCHAR, "events": ev, "dur": dur, "loop": LOOP,
             "title": plan.get("title", ""), "sub": plan.get("sub", ""), "n": plan.get("n"), "trick": plan.get("trick", ""),
             "tables": [{"name": t.get("label", t["name"]), "cols": t["columns"],
@@ -587,9 +627,12 @@ def sound_events(spec):
             out += [(t + .12 * i, P["result"], 0.45) for i in range(len(e["rows"]))]
         elif do == "r_reshape":
             out += [(t, P["sort"], 0.6)] + [(t + .35 + .1 * i, P["result"], 0.4) for i in range(len(e["rows"]))]
-        elif do == "r_filter":
+        elif do == "r_filter":   # a tick per checked row (✓ click, ✗ error), then strike + leave for the ✗ rows
+            marks = e.get("marks") or [True] * len(e["gone"])
+            out += [(t + i * .22 * k, P["err"] if bad else P["click"], 0.55 if bad else 0.45) for i, bad in enumerate(marks)]
+            t2 = t + (len(marks) * .22 + .5) * k
             for i in range(len(e["gone"])):
-                out += [(t + i * .15 * k, P["err"], 0.55), (t + (.5 + i * .15) * k, P["strike"], 0.55), (t + (1.3 + i * .15) * k, P["leave"], 0.6)]
+                out += [(t2 + i * .15 * k, P["strike"], 0.55), (t2 + (.8 + i * .15) * k, P["leave"], 0.6)]
         elif do == "r_group":
             out += [(t + .45 * g * k, P["group"], 0.7) for g in sorted(set(e["groups"].values()))]
         elif do == "r_collapse":
@@ -724,6 +767,10 @@ def ask_plan(item, tries=3):
                 raise ValueError('add "question": the exact interview question')
             check_trick(plan)
             db = check_plan(plan)
+            notes = plan.get("notes") or []
+            if len(notes) != len(plan["lines"]) or any(not str(x).strip() or len(clean(x)) > 46 for x in notes):
+                raise ValueError(f'"notes" needs exactly one short English note (<= 40 chars) per query line '
+                                 f'({len(plan["lines"])} lines, you gave {len(notes)})')
             ref = reference_sql(plan, db)
             print(f"  reference solution: {ref.strip()[:160]!r}", flush=True)
             try:
