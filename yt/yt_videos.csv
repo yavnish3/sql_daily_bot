@@ -5588,3 +5588,44 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #7 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL145,OLTP vs OLAP SQL: Kaun Sa Hai Interview Ka Secret? ⚡📈 #shorts,"Database ke do chehre: OLTP vs OLAP in SQL, suno jaldi!
+SQL interview ke liye must know difference, Hindi me.
+SQL in Hindi ka short tutorial, abhi dekho!
+
+📌 SQL Series Part 145: OLTP vs OLAP  (Database Design)
+
+Is Short mein seekho:
+✅ OLTP = live data, fast writes, simple queries
+✅ OLAP = historical data, fast reads, complex aggregations
+✅ ETL process OLTP se OLAP tak data ko transform karta hai
+✅ Common mistake: OLTP server pe heavy 5-year report chalana
+✅ Example: INSERT vs SELECT with GROUP BY
+
+💻 Example query:
+-- OLTP (Simple Write)
+INSERT INTO orders (id, amt)
+VALUES (101, 500);
+
+-- OLAP (Heavy Read)
+SELECT region, SUM(amt)
+FROM sales_history
+GROUP BY region;
+
+❌ Common mistake: OLTP server pe hi 5 saal ki heavy report chalana
+✔️ Sahi tareeka: OLAP (Data Warehouse) use karo analytics ke liye
+💡 Kyun: Heavy queries live app (OLTP) ko slow kar dengi 🐌
+
+➡️ Next video: Recent Order
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 OLTP vs OLAP in SQL tutorial Hindi, SQL interview question, data warehouse vs transactional, fast write vs fast read, ETL process explained
+
+#shorts #sql #sqlinhindi #oltpvsolap #sqltutorial #sqlinterview #databases #oltp #olap #etl #datascience #coding #techshorts #indiancode #learnsql","sql tutorial hindi, oltp vs olap sql, sql interview questions, data warehouse basics, transactional database, analytical database, fast write sql, fast read sql, etl process explained, sql for beginners, sql short video, hindi sql tutorial, sql difference oltp olap, oltp example insert, olap example select, sql performance tips, sql schema design, sql data modeling, sql query optimization, sql interview preparation, sql cheat sheet hindi, database design basics"
