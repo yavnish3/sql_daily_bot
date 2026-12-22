@@ -1,0 +1,85 @@
+{
+ "title": "Rising [[Temperature]]",
+ "sub": "Watch the self-join filter",
+ "ask": "Which IDs have higher temp than yesterday?",
+ "question": "Find the IDs of all dates with higher temperatures compared to their previous dates (yesterday).",
+ "tables": [
+  {
+   "name": "weather",
+   "columns": [
+    "id",
+    "day",
+    "temp"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     10
+    ],
+    [
+     2,
+     2,
+     25
+    ],
+    [
+     3,
+     3,
+     20
+    ],
+    [
+     4,
+     4,
+     30
+    ]
+   ],
+   "label": "weather a"
+  },
+  {
+   "name": "weather",
+   "columns": [
+    "id",
+    "day",
+    "temp"
+   ],
+   "rows": [
+    [
+     1,
+     1,
+     10
+    ],
+    [
+     2,
+     2,
+     25
+    ],
+    [
+     3,
+     3,
+     20
+    ],
+    [
+     4,
+     4,
+     30
+    ]
+   ],
+   "label": "weather b"
+  }
+ ],
+ "lines": [
+  "SELECT a.id",
+  "FROM weather a",
+  "JOIN weather b ON a.day = b.day + 1",
+  "WHERE a.temp > b.temp"
+ ],
+ "trick": "JOIN + ON + 1 = previous day",
+ "caption": "Find the hotter days! 🌡️\nIdentify days warmer than yesterday.\n💬 Comment: Which JOIN is used here?\nQuick SQL #7 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #dbms",
+ "qid": "QUK007",
+ "n": 7,
+ "topic": "Rising Temperature",
+ "cover_at": 2.77,
+ "has_cover": true,
+ "dur": 21.83,
+ "uploaded": true
+}
