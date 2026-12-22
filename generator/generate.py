@@ -586,8 +586,19 @@ def check_query_runs(c):
                          "column names as the query), the query and the result slide match exactly")
 
 
+NO_CAROUSEL_FROM = 200  # user 2026-12-22: no new carousels (SQL163-199 already made still post); content is still made for the reel
+
+
+def last_part():
+    """The newest SQLxxx made: carousels.json stops growing at SQL199, so also count the content files."""
+    ids = set(carousels()) | {n[:-5] for n in os.listdir(CONTENT) if re.fullmatch(r"SQL\d{3}\.json", n)}
+    return max(ids)
+
+
 def make_post(pid, part, topic):
     from render import render
+    if part >= NO_CAROUSEL_FROM:
+        render = lambda c, out: None  # noqa: E731 - no slides any more, only the content for the reel
     feedback = previous = best = None
     for attempt in range(1, 5):
         print(f"{pid}: asking AI (attempt {attempt}) topic={topic or 'auto'}", flush=True)
@@ -638,7 +649,7 @@ def main():
 
     for _ in range(need):
         data = carousels()
-        last = max(data)
+        last = last_part()
         part = int(last[3:]) + 1
         pid = f"SQL{part:03d}"
         prev_file = os.path.join(CONTENT, f"{last}.json")
@@ -654,11 +665,13 @@ def main():
             print(f"Preview only: see {os.path.join(OUT, pid)}")
             return
         folder = os.path.join(OUT, pid)
-        slides = sorted(f for f in os.listdir(folder) if f.endswith(".png"))
-        for s in slides:
-            upload_slide(os.path.join(folder, s), pid)
-        upload(os.path.join(folder, "caption.txt"), f"insta/post/{pid}/caption.txt",
-               f"insta/post/{pid}", "raw")
+        slides = []
+        if part < NO_CAROUSEL_FROM:
+            slides = sorted(f for f in os.listdir(folder) if f.endswith(".png"))
+            for s in slides:
+                upload_slide(os.path.join(folder, s), pid)
+            upload(os.path.join(folder, "caption.txt"), f"insta/post/{pid}/caption.txt",
+                   f"insta/post/{pid}", "raw")
 
         with open(os.path.join(CONTENT, f"{pid}.json"), "w", encoding="utf-8") as f:
             json.dump(c, f, ensure_ascii=False, indent=1)
@@ -666,9 +679,10 @@ def main():
             recap = next((x.get("points", []) for x in c["slides"] if x.get("type") == "recap"), [])
             desc = ", ".join(re.sub(r"\*\*|\[\[|\]\]", "", p) for p in recap)
             csv.writer(f).writerow([pid, c["module"], c["topic"], desc, c.get("revisit_of") or ""])
-        data[pid] = {"caption": c["caption"].strip(), "slides": [s[:-4] + ".jpg" for s in slides]}
-        with open(CAROUSELS, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=1)
+        if part < NO_CAROUSEL_FROM:
+            data[pid] = {"caption": c["caption"].strip(), "slides": [s[:-4] + ".jpg" for s in slides]}
+            with open(CAROUSELS, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=1)
         print(f"{pid}: ready ({c['topic']}), next: {c.get('next')}", flush=True)
         if "--no-reel" not in args:
             make_reel_for(c)

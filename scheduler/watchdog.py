@@ -137,6 +137,11 @@ def check_posting():
         t = last_time(rows)
         if dup:
             bad(f"{name}s posted more than once: {dup}")
+        if name == "Carousel":  # user 2026-12-22: no new carousels from SQL200; when SQL163-199 are all up, that is normal
+            car = json.load(open(os.path.join(HERE, "carousels.json"), encoding="utf-8"))
+            if not [p for p in car if p not in {r["id"] for r in rows}]:
+                ok("all carousels posted (no new carousels since SQL200, by design)")
+                continue
         if not t:
             bad(f"no {name.lower()} posted yet")
         elif NOW - t > timedelta(hours=limit):
@@ -148,8 +153,8 @@ def check_posting():
                            params={"t": int(time.time())}, timeout=30).text
         rows = list(csv.DictReader(io.StringIO(txt)))
         t = last_time(rows)
-        if t and NOW - t > timedelta(hours=5.5):
-            bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected every 4 h)")
+        if t and NOW - t > timedelta(hours=6.5):
+            bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected every ~5 h)")
         elif t:
             ok(f"last YouTube Short {(NOW - t).total_seconds() / 3600:.1f} h ago ({len(rows)} uploaded)")
         log = requests.get(f"https://raw.githubusercontent.com/{YT_REPO}/main/yt/last_run.log",
@@ -196,8 +201,7 @@ def check_queues():
         bad(f"next carousels have no slides on Cloudinary: {cmiss}")
     else:
         ok(f"next carousels have slides ({len(ctodo)} queued)")
-    if len(ctodo) < 3:
-        bad(f"only {len(ctodo)} carousels left in the queue")
+    # no "few carousels left" alarm: since 2026-12-22 the carousel queue is meant to run out (no new ones from SQL200)
     qpath = os.path.join(HERE, "quick_posts.csv")  # quick reels (10-15 s): next ones need their video
     if os.path.exists(qpath):
         qposted = {r["id"] for r in read_csv(os.path.join(HERE, "posted_quick.csv"))}
@@ -415,7 +419,7 @@ def check_visuals(base, pid, n_slides, reel_len, carousel_posted, reel_posted):
     """Carousel slides + reel frames: layout defects confirmed by two looks -> queue a re-render / rebuild."""
     slides = [small_jpg(fetch(f"{base}/image/upload/insta/post/{pid}/{k:02d}.jpg")) for k in range(1, n_slides + 1)]
     slides = [s for s in slides if s]
-    if len(slides) == n_slides:
+    if n_slides and len(slides) == n_slides:
         first = vision_bad(slides, "the 10 slides of an Instagram carousel post")
         if first:
             idx = sorted(first)
@@ -549,7 +553,8 @@ def qa_posts(state):
             issues.append("more than 30 hashtags")
         if c.get("next") and c["next"].strip().lower() == c.get("topic", "").strip().lower():
             issues.append("next topic equals this topic")
-        slides_ok = head(f"{base}/image/upload/insta/post/{pid}/01.jpg") and head(f"{base}/image/upload/insta/post/{pid}/10.jpg")
+        slides_ok = int(pid[3:]) >= 200 or (head(f"{base}/image/upload/insta/post/{pid}/01.jpg") and
+                                            head(f"{base}/image/upload/insta/post/{pid}/10.jpg"))
         if not slides_ok:
             issues.append("carousel slides missing on Cloudinary")
         if pid not in queued:
@@ -599,7 +604,7 @@ def qa_posts(state):
                 issues.append("reel cover missing")
         cposted = pid in {r["id"] for r in read_csv(os.path.join(HERE, "posted_posts.csv"))}
         if not reel_bad and slides_ok:
-            if not check_visuals(base, pid, 10, dur if pid in queued else 0, cposted, pid in posted):
+            if not check_visuals(base, pid, 10 if int(pid[3:]) < 200 else 0, dur if pid in queued else 0, cposted, pid in posted):
                 issues.append("layout problem queued for a fix")
         if reel_bad:
             if pid in posted:
