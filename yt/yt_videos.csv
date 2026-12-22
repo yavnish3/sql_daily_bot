@@ -5532,3 +5532,47 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #6 #sql #coding #data #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL144,SQL vs NoSQL: Kaun sa database interview me jeetega? 🤔📊 #shorts,"SQL architecture pehle rigid thi, ab NoSQL flexible kaise? Dekho 🧐
+SQL vs NoSQL in SQL ke interview ke liye essential differences.
+Samjho tables vs JSON, vertical vs horizontal scaling.
+
+📌 SQL Series Part 144: SQL vs NoSQL  (Database Design)
+
+Is Short mein seekho:
+✅ SQL structured tables, NoSQL JSON documents
+✅ SQL vertical scaling, NoSQL horizontal scaling
+✅ SQL ACID compliance, NoSQL BASE model
+✅ SQL schema rigid, NoSQL schema flexible
+✅ NoSQL ka matlab No SQL nahi, isme query chalti hai
+
+💻 Example query:
+-- SQL (Table)
+| id | name | city |
+| 1  | Dev  | Delhi |
+
+-- NoSQL (JSON Document)
+{
+  ""id"": 1,
+  ""name"": ""Dev"",
+  ""city"": ""Delhi"",
+  ""tags"": [""SQL"", ""Dev""]
+}
+
+❌ Common mistake: NoSQL ka matlab hai 'No SQL' - isme query nahi chalti
+✔️ Sahi tareeka: NoSQL = Not Only SQL. Iska apna query style hota hai
+💡 Kyun: Modern NoSQL (jaise MongoDB) ke apne powerful query drivers hote hain 🛠️
+
+➡️ Next video: OLTP vs OLAP
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 SQL vs NoSQL in Hindi, SQL interview question, NoSQL tutorial in Hindi, SQL vs NoSQL difference explained
+
+#shorts #sql #sqlinhindi #sqlvsnosql #nosql #database #coding #tech #programming #datascience #interviewprep #sqltutorial #indiacoders #datadesign #learnsql","sql vs nosql, sql interview, nosql tutorial hindi, sql tutorial hindi, sql vs nosql difference, sql interview questions, nosql interview questions, sql vs nosql scaling, sql acid vs base, nosql json example, sql table example, nosql document example, sql vs nosql for beginners, sql basics hindi, nosql basics hindi, sql schema design, nosql schema flexible, sql vertical scaling, nosql horizontal scaling, sql vs nosql job interview, sql vs nosql cheat sheet, sql"
