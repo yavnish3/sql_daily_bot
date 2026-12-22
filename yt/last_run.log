@@ -1,40 +1,36 @@
-run at 2026-12-22 00:31 UTC
+run at 2026-12-22 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL143: AI text
-SQL143: added to yt_videos.csv
-Next: SQL143
+Next: QUK006-quick
 {
  "snippet": {
-  "title": "Top 3 Products SQL interview ka secret solution! 🚀 #shorts",
+  "title": "Consecutive Numbers - SQL Interview Question in 30 sec #shorts",
   "tags": [
-   "top 3 products sql",
-   "sql interview question",
-   "dense_rank sql",
-   "partition by sql",
-   "sql cte example",
-   "sql top n query",
-   "sql interview tips hindi",
-   "sql tutorial hindi",
-   "sql interview preparation",
-   "sql ranking functions",
-   "sql query optimization",
-   "sql beginners tutorial",
-   "sql for data analyst",
-   "sql interview desi",
-   "top n per category sql",
-   "how to use dense_rank",
-   "sql interview hacks",
-   "sql interview questions hindi",
-   "sql short tutorial",
-   "sql coding interview",
-   "sql practice problems",
-   "sql"
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -43,8 +39,8 @@ Next: SQL143
  }
 }
 Cover intro added (1s)
-Downloaded 15.3 MB, uploading to YouTube…
+Downloaded 2.4 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL143: https://youtube.com/shorts/Gq_Xl0klSgk  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL143']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL143']
+Uploaded QUK006-quick: https://youtube.com/shorts/82trg47EGOA  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
