@@ -1,40 +1,36 @@
-run at 2026-12-22 10:31 UTC
+run at 2026-12-22 15:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL144: AI text
-SQL144: added to yt_videos.csv
-Next: SQL144
+Next: QUK007-quick
 {
  "snippet": {
-  "title": "SQL vs NoSQL: Kaun sa database interview me jeetega? 🤔📊 #shorts",
+  "title": "Rising Temperature - SQL Interview Question in 30 sec #shorts",
   "tags": [
-   "sql vs nosql",
-   "sql interview",
-   "nosql tutorial hindi",
-   "sql tutorial hindi",
-   "sql vs nosql difference",
-   "sql interview questions",
-   "nosql interview questions",
-   "sql vs nosql scaling",
-   "sql acid vs base",
-   "nosql json example",
-   "sql table example",
-   "nosql document example",
-   "sql vs nosql for beginners",
-   "sql basics hindi",
-   "nosql basics hindi",
-   "sql schema design",
-   "nosql schema flexible",
-   "sql vertical scaling",
-   "nosql horizontal scaling",
-   "sql vs nosql job interview",
-   "sql vs nosql cheat sheet",
-   "sql"
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -43,8 +39,8 @@ Next: SQL144
  }
 }
 Cover intro added (1s)
-Downloaded 11.8 MB, uploading to YouTube…
+Downloaded 1.8 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL144: https://youtube.com/shorts/d15T9EKOgQo  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL144']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL144']
+Uploaded QUK007-quick: https://youtube.com/shorts/blEeJsMkUGw  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
