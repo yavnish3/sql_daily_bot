@@ -5696,3 +5696,42 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #9 #sql #data #coding #dbms #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL147,SQL CASE statement se grade assign? Interview me aapko pooch sakte hain! 🧠 #shorts,"SELECT * se shuru, ek clause at a time - CASE statement ka full logic samjhati hoon! 🧠
+SQL interview ke liye CASE statement in Hindi must know!
+
+📌 SQL Series Part 147: CASE statement  (Advanced Basics)
+
+Is Short mein seekho:
+✅ CASE = SQL ka IF‑ELSE logic
+✅ WHEN, THEN, ELSE, END ka sahi syntax
+✅ New column banane ke liye CASE ka use
+✅ ELSE na ho toh result NULL milta hai
+✅ Common mistake: END miss karna
+
+💻 Example query:
+SELECT name, marks,
+CASE
+  WHEN marks ›= 90 THEN 'A'
+  WHEN marks ›= 70 THEN 'B'
+  ELSE 'C'
+END AS grade
+FROM students;
+
+❌ Common mistake: CASE WHEN marks › 90 THEN 'A' -- END missing
+✔️ Sahi tareeka: CASE WHEN marks › 90 THEN 'A' END
+💡 Kyun: END likhna mat bhoolna, warna SQL error dega 🛑
+
+➡️ Next video: Salary Hikes
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 CASE statement in SQL in Hindi, SQL interview question, advanced basics, aur quick tutorial for beginners
+
+#shorts #sql #sqlinhindi #casestatement #sqlcase #sqltutorial #sqlinterview #datascience #coding #tech #indiancode #learnsql #sqltips #databases #jobpreparation","sql case statement, case statement sql hindi, sql interview questions, sql tutorial hindi, sql basics advanced, sql if else, sql case when example, sql grade calculation, sql new column case, sql end missing error, sql case statement syntax, sql for beginners, sql short tutorial, sql data analyst prep, sql backend job interview, sql hindi tutorial, sql case when then else, sql learning short, sql practice problems, sql case statement interview, sql short video"
