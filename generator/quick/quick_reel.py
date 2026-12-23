@@ -118,15 +118,6 @@ def topic_key(t):
     return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words if w not in STOP}
 
 
-def sql_series_topics():
-    """Topics of the main SQL series (user 2026-12-23: quick reels must not repeat them)."""
-    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "topics.csv")
-    try:
-        return [r["topic"] for r in csv.DictReader(open(p, encoding="utf-8-sig"))]
-    except OSError:
-        return []
-
-
 def is_repeat(topic, done):
     k = topic_key(topic)
     for d in done:
@@ -139,8 +130,9 @@ def is_repeat(topic, done):
 
 def pick_topic(covered, failed):
     """Next famous question not done yet (and not failed twice); after the list, ask the AI for one.
-    Never a question the quick series OR the main SQL series already did (user 2026-12-23)."""
-    done = [c for c in covered] + [k for k, v in failed.items() if v >= 2] + sql_series_topics()
+    Never a question the quick series already did, even renamed (user 2026-12-23: the main SQL series may
+    have the same questions, only the quick series itself must not repeat)."""
+    done = [c for c in covered] + [k for k, v in failed.items() if v >= 2]
     nxt = next((t for t in FAMOUS if not is_repeat(t, done)), None)
     if nxt:
         return nxt
