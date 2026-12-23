@@ -1,36 +1,41 @@
-run at 2026-12-23 00:31 UTC
+run at 2026-12-23 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK008-quick
+SQL146: AI text
+SQL146: added to yt_videos.csv
+Next: SQL146
 {
  "snippet": {
-  "title": "Nth Highest Salary - SQL Interview Question in 30 sec #shorts",
+  "title": "Recent Order in SQL ka secret? Interview ready ho? 🎯 #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL query",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
+   "recent order sql",
+   "sql recent order query",
+   "sql interview questions",
+   "sql tutorial hindi",
+   "row_number sql",
+   "partition by example",
+   "order by date desc",
+   "latest order sql",
+   "sql tips hindi",
+   "sql for beginners",
    "data analyst interview",
-   "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "backend job sql",
+   "sql rank function",
+   "sql window functions",
+   "sql group by mistake",
+   "max date sql error",
+   "sql hindi short",
+   "sql short tutorial",
+   "sql interview prep",
+   "sql query optimization",
+   "sql cheat sheet",
+   "sql practice problems",
+   "sql coding interview"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -39,8 +44,8 @@ Next: QUK008-quick
  }
 }
 Cover intro added (1s)
-Downloaded 2.5 MB, uploading to YouTube…
+Downloaded 16.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK008-quick: https://youtube.com/shorts/Y8XaNiNbx70  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded SQL146: https://youtube.com/shorts/HnRKVuChmos  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL146']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL146']

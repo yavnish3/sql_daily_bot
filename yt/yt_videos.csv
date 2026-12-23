@@ -5641,3 +5641,46 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #8 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL146,Recent Order in SQL ka secret? Interview ready ho? 🎯 #shorts,"Sabse latest order chahiye? Recent Order in SQL se turant milta hai!
+SQL interview ke liye perfect solution, Hindi mein samjha!
+SQL in Hindi tutorial, bas 30 seconds!
+
+📌 SQL Series Part 146: Recent Order  (Interview Prep)
+
+Is Short mein seekho:
+✅ ROW_NUMBER() se har customer ka rank assign karo
+✅ PARTITION BY se customer groups bana lo
+✅ ORDER BY date DESC se latest order sabse pehle
+✅ WHERE rn = 1 se sirf latest order filter karo
+✅ MAX(date) + GROUP BY ka galat use avoid karo
+
+💻 Example query:
+WITH Ranked AS (
+  SELECT *, 
+  ROW_NUMBER() OVER(
+    PARTITION BY cust 
+    ORDER BY date DESC
+  ) as rn
+  FROM Orders
+)
+SELECT * FROM Ranked 
+WHERE rn = 1;
+
+❌ Common mistake: SELECT cust, MAX(date) FROM Orders GROUP BY cust
+✔️ Sahi tareeka: Use ROW_NUMBER() as shown above
+💡 Kyun: GROUP BY se sirf Date milegi, order ki id nahi mil payegi ❌
+
+➡️ Next video: CASE statement
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Recent Order in SQL Hindi tutorial, SQL interview ke liye latest order query, ROW_NUMBER se rank kaise lagaye
+
+#shorts #sql #sqlinhindi #recentorder #sqltutorial #sqlinterview #databases #coding #techshorts #programming #datascience #sqltips #sqlhindi #rownumber #learnsql","recent order sql, sql recent order query, sql interview questions, sql tutorial hindi, row_number sql, partition by example, order by date desc, latest order sql, sql tips hindi, sql for beginners, data analyst interview, backend job sql, sql rank function, sql window functions, sql group by mistake, max date sql error, sql hindi short, sql short tutorial, sql interview prep, sql query optimization, sql cheat sheet, sql practice problems, sql coding interview"
