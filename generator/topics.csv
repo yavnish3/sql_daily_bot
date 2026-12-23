@@ -201,3 +201,4 @@ SQL199,Interview Prep,Capital Gain/Loss,"Buy ko negative (-) aur Sell ko plus (+
 SQL200,Interview Prep,Denormalization,"Redundant data use karke JOINs kam karna, Read speed badhti hai, complexity ghatti hai, Data Warehousing mein bahut common hai, Update anomalies ka dhyan rakhna zaroori hai",
 SQL201,Interview Prep,Gaps and Islands,"Continuous data = Islands., Gap in data = Gaps., Date - ROW_NUMBER trick use karo., Group by constant difference.",
 SQL202,Interview Prep,Consecutive Numbers,"LEAD() function se aage ki rows dekho, ORDER BY id karna zaroori hai, num = next1 AND num = next2 logic, DISTINCT se duplicate answers hatao",
+SQL203,Interview Prep,Swiggy Top per City,"Pehle GROUP BY se MAX nikalo, Subquery ko IN clause mein daalo, Multiple columns match karna safe hai, Result mein sirf winners aayenge",

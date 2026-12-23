@@ -1,0 +1,150 @@
+{
+ "id": "SQL203",
+ "part": 203,
+ "module": "Interview Prep",
+ "topic": "Swiggy Top per City",
+ "next": "Flipkart No Orders",
+ "revisit_of": null,
+ "hook": "Swiggy ko har city ka [[top]] customer chahiye",
+ "cover_sticker": "🍔",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal aur [[Socho]]",
+   "sticker": "💡",
+   "points": [
+    "Har city ka **top spending** user nikalo",
+    "**Socho:** Bina window function kaise?",
+    "1. Har city ka **MAX(amount)** dhoondo",
+    "2. Use main table se **match** karo"
+   ],
+   "note": "Bole toh: Pehle har sheher ka topper score pakdo, phir topper ka naam 🏆",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[orders]] table",
+   "sticker": "📋",
+   "columns": [
+    "name",
+    "city",
+    "amount"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "Mumbai",
+     "1200"
+    ],
+    [
+     "Anjali",
+     "Mumbai",
+     "1500"
+    ],
+    [
+     "Vikram",
+     "Delhi",
+     "800"
+    ],
+    [
+     "Sanya",
+     "Delhi",
+     "2000"
+    ]
+   ],
+   "note": "Mumbai ka winner 1500 wala hona chahiye aur Delhi ka 2000 wala.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]]",
+   "sticker": "💻",
+   "file": "top_spender.sql",
+   "code": "SELECT name, city, amount\nFROM orders\nWHERE (city, amount) IN (\n  SELECT city, MAX(amount)\n  FROM orders\n  GROUP BY city\n);",
+   "note": "Multi-column **IN** use karke humne pair match kiya hai.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Logic [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**Subquery**: Delhi ka max **2000** laya",
+    "**WHERE IN**: Check kiya 'Delhi, 2000'",
+    "Match milte hi Sanya ki row **select** hui",
+    "Mumbai ke liye **1500** match hua"
+   ],
+   "note": "Bhai, ye query har city ka highest bill filter karti hai.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Dry run: [[Subquery]]",
+   "sticker": "🔍",
+   "columns": [
+    "city",
+    "MAX(amount)"
+   ],
+   "rows": [
+    [
+     "Mumbai",
+     "1500"
+    ],
+    [
+     "Delhi",
+     "2000"
+    ]
+   ],
+   "note": "Ye intermediate result hai jo main query ko filter karne mein help karega.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "name",
+    "city",
+    "amount"
+   ],
+   "rows": [
+    [
+     "Anjali",
+     "Mumbai",
+     "1500"
+    ],
+    [
+     "Sanya",
+     "Delhi",
+     "2000"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Agar do log ka max amount same ho?",
+    "a": "**IN** dono ko dikhayega. Ties handle karne ke liye window functions behtar hain."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT name, city, MAX(amount) FROM orders GROUP BY city",
+   "right": "WHERE (city, amount) IN (SELECT city, MAX(amount)...)",
+   "why": "Bina subquery ke 'name' column galat ya random aa sakta hai. Aggregate ke saath non-grouped columns dangerous hain! ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Pehle GROUP BY se **MAX** nikalo",
+    "Subquery ko **IN** clause mein daalo",
+    "Multiple columns match karna safe hai",
+    "Result mein sirf **winners** aayenge"
+   ]
+  }
+ ],
+ "caption": "Swiggy ka top customer dhoondna hai? 🍔\n\nIs post mein:\n✅ Problem: Top spender per city\n✅ Logic: GROUP BY + Subquery match\n✅ Multi-column IN clause ka kamaal\n✅ Interview follow-up logic\n\n💬 Comment karo: Is query mein total kitni rows return hongi agar table mein 5 distinct cities hain?\n\nSQL Series · Part 203\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #swiggy #sqlinhindi #learnsql #dataanalyst #coding #datascience #mysql #postgresql #database",
+ "interview": true,
+ "qtype": "query"
+}
