@@ -203,7 +203,24 @@ Each beat (except hook) has:
     {"type":"code","file":"x.sql","lines":[{"code":"<= 40 chars","at":"word"}, ... max 7],
        "output":"<= 60 chars result shown after RUN (optional)","output_at":"word"}
     {"type":"query","file":"x.sql","lines":[{"code":"<= 40 chars, one clause","at":"word","explain":"4-7 Hinglish words: what it does + why"}, ... 3-7],
-       "output":"real result rows, <= 60 chars","output_at":"word"}   (WALKTHROUGH: full query shown, each clause lit + explained as you say it)
+       "tables":[{"name":"snake_case table","columns":["full_snake_case", ... 2-3],"rows":[[...], ... 3-6 realistic rows]}, ... 1-2]}
+       (WALKTHROUGH with a LIVE TABLE: the query runs on these sample rows and the screen shows each line changing them -
+        FROM brings the rows, JOIN widens them, WHERE / HAVING drop rows, GROUP BY squeezes groups, ORDER BY / LIMIT - all
+        computed by really running the query (DuckDB), so the query MUST run on exactly these tables. Rules for a SELECT query:
+        every line starts with SELECT / FROM / JOIN / LEFT JOIN / WHERE / AND / OR / GROUP BY / HAVING / ORDER BY / LIMIT;
+        ON stays on its JOIN line; SELECT only on line 1 (a subquery stays on its clause's line, brackets closed on it);
+        each table 2-4 columns (2 if 3 tables), <= 6 rows, values <= 12 chars;
+        REALISTIC data like a real company database (user 2026-12-23), never toy data: table names like orders, customers,
+        rides, payments; full snake_case column names (customer_id, order_date, amount, city, status) - never cid, x, a;
+        real first names (Aarav, Priya, Rohan, Meera, Sara, John), real Indian cities, dates 'YYYY-MM-DD', realistic
+        amounts in Rs (349, 1299, 2450), ids like 101, 102, statuses like 'delivered' / 'failed'; no A, B, x1, item1, user1;
+        if the topic names a company (Swiggy, Uber, ...) the tables look like that company's data;
+        every live query shows at least one real-world column: an id (order_id, customer_id), a date (order_date) or a
+        status ('delivered'); 1-2 tables may have 4 columns;
+        the final result 1-4 rows and <= 3 columns; dates as 'YYYY-MM' via STRFTIME(col, '%Y-%m'). DDL/DML statements need no tables.
+        NO WITH / CTE and no window functions (the live table cannot show them): top-N / max per group -> a WHERE
+        subquery on one line, e.g. "WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)",
+        or GROUP BY + HAVING; "above average" -> "WHERE amount > (SELECT AVG(amount) FROM orders)".)
     {"type":"table","columns":["<= 10 chars", ... max 4],"rows":[[...], ... max 4],
        "row_at":["word for row 1", ...],"highlight":[row indexes]}
     {"type":"flow","steps":[{"text":"<= 16 chars","at":"word"}, ... 3-5]}   (how it works, step by step)
@@ -646,7 +663,136 @@ def check_hook(sc, hook):
     sc["format"] = fmt
 
 
+LIVE_STRICT = True  # make_reel turns it off for the last attempts: a reel is never lost over its live table
+LIVE_K = 1.0  # live table speed inside a main reel (the voice explains each line; Quick SQL itself uses 1.25)
+
+
+def toy_data(tables):
+    """user 2026-12-23: the live table must look like real company data. Returns what looks fake, or ''."""
+    bad = []
+    for t in tables:
+        if re.fullmatch(r"t\d*|tbl\d*|table\d*|[a-z]", t["name"].lower()):
+            bad.append(f'table name "{t["name"]}"')
+        for c in t["columns"]:
+            if re.fullmatch(r"[a-z]\d*|col\d*|c\d+|val\d*", str(c).lower()):
+                bad.append(f'column "{c}"')
+        for r in t["rows"]:
+            for v in r:
+                if isinstance(v, str) and re.fullmatch(r"[A-Za-z]\d*|(item|user|name|emp|cust|prod|x|test)_?\d+|foo|bar|bob|alice|ana",
+                                                       v.strip(), re.I):
+                    bad.append(f'value "{v}"')
+    cols = [str(c).lower() for t in tables for c in t["columns"]]
+    if not any(re.search(r"(_id$|^id$|date|_at$|time|status|month|year)", c) for c in cols):
+        bad.append("no real-world column: add one like order_id / customer_id / order_date / status")
+    return ", ".join(dict.fromkeys(bad))[:200]
+
+
+def merge_open_lines(v):
+    """A subquery the AI split over lines ("WHERE amount = (" / "SELECT MAX(amount)" / ... / ")") goes back on ONE line:
+    the live table runs one line at a time."""
+    out, buf = [], None
+    for l in v.get("lines", []):
+        code = str(l.get("code", "")).strip().rstrip(";")
+        if buf is None and out and (code.startswith("(") or re.search(r"(=|<|>|\bIN|\bAND|\bOR|\bNOT)\s*$", out[-1]["code"], re.I)):
+            buf = out.pop()  # "WHERE amount =" + "(SELECT ...)" -> one line
+        if buf is not None and "FROM" in buf["code"].upper().rsplit("(", 1)[-1] \
+                and re.match(r"(ORDER BY|LIMIT|(LEFT |INNER |RIGHT )?JOIN)\b", code, re.I):
+            buf["code"] += ")" * (buf["code"].count("(") - buf["code"].count(")"))  # forgot to close the subquery
+            out.append(buf); buf = None
+        if buf is None:
+            buf = {**l, "code": code}
+        else:
+            buf["code"] = re.sub(r"\(\s+", "(", re.sub(r"\s+\)", ")", buf["code"] + " " + code))
+            if l.get("explain") and len(str(buf.get("explain", ""))) < 30:
+                buf["explain"] = (str(buf.get("explain", "")) + " - " + str(l["explain"])).strip(" -")
+        if buf["code"].count("(") <= buf["code"].count(")"):
+            out.append(buf); buf = None
+    if buf is not None:
+        out.append(buf)
+    for l in out[-1:]:  # the last line's subquery was never closed
+        if l["code"].count("(") > l["code"].count(")"):
+            l["code"] += ")" * (l["code"].count("(") - l["code"].count(")"))
+    for l in out:  # "(SELECT MAX(amount) FROM orders o2 WHERE o2.city = o1.city)" -> "... FROM orders WHERE city = o1.city"
+        m = re.search(r"\(SELECT\b[^()]*(?:\([^()]*\)[^()]*)*\)", l["code"], re.I)
+        if m:
+            sub = m.group(0)
+            a = re.search(r"\bFROM\s+(\w+)\s+(?:AS\s+)?(\w+)\b", sub, re.I)
+            if a and a.group(2).upper() not in ("WHERE", "GROUP", "ORDER", "LIMIT", "JOIN", "HAVING"):
+                new = sub[:a.start()] + "FROM " + a.group(1) + sub[a.end():]
+                l["code"] = l["code"].replace(sub, re.sub(rf"\b{a.group(2)}\.", "", new))
+    v["lines"] = [l for l in out if l["code"]]
+
+
+def live_spec(v):
+    """user 2026-12-23: the main reel's query walkthrough gets the Quick SQL LIVE table - the rows change as each
+    line is explained; every state comes from DuckDB. Raises ValueError with a reason the AI can fix."""
+    sys.path.insert(0, os.path.join(GEN, "quick"))
+    import quick_reel as Q
+    if Q.K != LIVE_K:
+        Q.WATCH = {k: round(x / Q.K * LIVE_K, 2) for k, x in Q.WATCH.items()}
+        Q.SELECT_STEP, Q.K = round(1.9 * LIVE_K, 2), LIVE_K
+    tabs = v.get("tables")
+    if not isinstance(tabs, list) or not tabs:
+        raise ValueError('the "query" visual needs "tables": the sample rows the query runs on (a live table shows them changing)')
+    merge_open_lines(v)
+    Q.MAX_COLS = 4
+    Q.SUBQ_MAX = 72  # the main reel allows a one-line subquery (smaller code font)
+    plan = {"tables": [{"name": str(t.get("name", "")), "columns": [str(c) for c in t.get("columns", [])],
+                        "rows": [list(r) for r in t.get("rows", [])]} for t in tabs if isinstance(t, dict)],
+            "lines": [str(l.get("code", "")) for l in v["lines"]], "notes": [str(l.get("explain", "")) for l in v["lines"]]}
+    toy = toy_data(plan["tables"])
+    if toy:
+        raise ValueError(f"query visual (live table): use realistic data like a real company database, not toy data ({toy})")
+    try:
+        db = Q.check_plan(plan)
+        if len(plan["lines"]) != len(v["lines"]):
+            raise ValueError("every query line must hold code (no empty lines)")
+        spec = Q.build_events(plan, db, intro_at=0, countdown=False, max_dur=999)
+    except ValueError as e:
+        hint = (" - no WITH / CTE or window functions here: for top / max per group use a one-line WHERE subquery like"
+                " \"WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)\"") \
+            if re.search(r"\b(WITH|OVER|ROW_NUMBER|RANK|DENSE_RANK)\b", " ".join(plan["lines"]), re.I) else ""
+        raise ValueError(f"query visual (live table): {e}{hint}")
+    except Exception as e:  # noqa: BLE001  (DuckDB errors)
+        raise ValueError(f"query visual (live table): the query does not run on its tables: {str(e).splitlines()[0][:160]}")
+    for e in spec["events"]:  # which query line each change belongs to (the page re-times it to the voice)
+        e["li"] = max([i for i, t in enumerate(spec["t_line"]) if t <= e["t"] + 0.01] or [0])
+    # bottom: the tables may reach into the caption area (user 2026-12-23)
+    spec.update(wrap=36, dur=9999, intro=0, bottom=1900, question="", title="", sub="", tag=" ", n=None, trick="", level="", lc=None)
+    return spec
+
+
+def live_pages(beats):
+    """beat id -> the Quick SQL page (quick.html) for its live table, shown inside the reel in an iframe."""
+    base = open(os.path.join(GEN, "quick", "quick.html"), encoding="utf-8").read()
+    css = ('<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@500;600;800'
+           '&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><style>html,body{background:transparent!important}'
+           '#grid,#glow,#tag,#title,#sub,#intro,#cd,#ans,#dim,#handle{display:none!important}'
+           '#ed{left:20px!important;width:1040px!important}#hl{width:1004px!important}'
+           '#res{left:90px!important;width:880px!important}</style>')  # room for the ✓/✗ marks  # user: query box full width
+    retime = """window.retime = (jt, start) => {  // line i starts when the voice says it, never sooner than its animation allows
+  const n = S.lines.length, nt = [];
+  for (let i = 0; i < n; i++) nt[i] = i ? Math.max(jt[i] ?? 0, nt[i - 1] + (S.t_line[i] - S.t_line[i - 1])) : Math.max(jt[0] ?? start, start + 0.3);
+  const sh = nt.map((x, i) => x - S.t_line[i]);
+  S.events.forEach(e => { e.t += sh[e.li ?? n - 1]; });
+  S.t_line = nt; S.intro = Math.max(start + 0.05, nt[0] - 0.45);
+};
+"""
+    out = {}
+    for b in beats:
+        v = b.get("visual") or {}
+        if v.get("type") == "query" and v.get("live"):
+            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 66, "efs": 42, "edw": 1040, "maxScale": 1.0}, ensure_ascii=False))
+            html = html.replace("window.renderFrame = t =>", retime + "window.renderFrame = t =>", 1)
+            out[b["id"]] = html
+    return out
+
+
 def check_script(sc, post):
+    if isinstance(sc, list) and len(sc) == 1 and isinstance(sc[0], dict):  # the AI wrapped the script in a list
+        sc = sc[0]
+    if not isinstance(sc, dict):
+        raise ValueError('return ONE JSON object {"format": ..., "plan": ..., "beats": [...]}, not a list')
     beats = sc.get("beats") or []
     if len(beats) != 7:
         raise ValueError(f"need 7 beats, got {len(beats)}")
@@ -671,6 +817,14 @@ def check_script(sc, post):
                 if not (is_select or is_other) or len(v["lines"]) < (1 if is_other else 3):
                     raise ValueError(f"beat {b['id']}: a query visual must hold the FULL statement, 3-7 lines "
                                      f"(SELECT ... FROM ..., or CREATE/ALTER/INSERT/UPDATE/DELETE ... for DDL/DML topics)")
+                if is_select and not is_other:
+                    try:
+                        v["live"] = live_spec(v)  # the live table (user 2026-12-23)
+                        v.pop("output", None)     # the RESULT table shows the answer
+                    except ValueError as e:
+                        if LIVE_STRICT:
+                            raise
+                        print(f"  {b['id']}: live table still failing ({e}); using the plain query walkthrough", flush=True)
                 if not all(len(str(l.get("explain", "")).split()) >= 4 for l in v["lines"]):
                     raise ValueError(f"beat {b['id']}: every query line needs an 'explain' of 4-7 Hinglish words "
                                      f"saying what the clause does and why (e.g. 'Har user rakho, order ho ya na ho')")
@@ -694,7 +848,7 @@ def check_script(sc, post):
                         parts.append(sentence)
                     b["cap"] = b["say"] = " ".join(parts)
                     print(f"  {b['id']}: voice now explains each query line ({len(b['cap'].split())} words)", flush=True)
-            if v["type"] in ("code", "query") and any(len(str(l.get("code", ""))) > 44 for l in v["lines"]):
+            if v["type"] in ("code", "query") and not v.get("live") and any(len(str(l.get("code", ""))) > 44 for l in v["lines"]):
                 raise ValueError(f"beat {b['id']}: code lines must be <= 40 chars (split long clauses over two lines)")
             if v["type"] == "table" and (len(v["columns"]) > 4 or len(v.get("rows", [])) > 5):
                 raise ValueError(f"beat {b['id']}: table max 4 columns, 4 rows")
@@ -1008,7 +1162,7 @@ def build_timeline(sc, wd, rate=RATE):
             lens = [gemini_tts(tagged(b, tags=not leak), os.path.join(wd, "voice", f"beat_{i}.wav"))
                     for i, b in enumerate(sc["beats"])]
         gaps = HOOK_GAP + GAP * (len(lens) - 1)
-        tempo = min(MAX_TEMPO, max(1.1, sum(lens) / (80 - gaps)))  # >= 1.1x: snappier reels
+        tempo = min(MAX_TEMPO, max(1.0, sum(lens) / (80 - gaps)))  # user 2026-12-23: 1.1x felt too fast, normal speed
         beats, t = [], 0.0
         for i, b in enumerate(sc["beats"]):
             wav, mp3 = os.path.join(wd, "voice", f"beat_{i}.wav"), os.path.join(wd, "voice", f"beat_{i}.mp3")
@@ -1095,6 +1249,8 @@ async def capture(scene, out_mp4, cover_jpg, dur):
         pg = await b.new_page(viewport={"width": 1080, "height": 1920})
         await pg.goto("file://" + scene)
         await pg.evaluate("document.fonts.ready.then(() => true)")
+        await pg.wait_for_function("[...document.querySelectorAll('iframe.lvf')].every(f => f.contentWindow && f.contentWindow.ready && f.contentDocument.fonts.status === 'loaded')",
+                                   timeout=60000)  # live tables (user 2026-12-23)
         await pg.wait_for_timeout(800)
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe",
                                "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264",
@@ -1127,6 +1283,78 @@ OUTRO = 2.2
 TAIL = 0.6
 
 
+def stretch_live(tl, beats):
+    """user 2026-12-23 (option A): a live-table beat lasts until its last change (e.g. LIMIT) has landed and is
+    readable; the voice waits, later beats move back. Mirrors scene.html's word matching + the page's retime()."""
+    norm = lambda w: re.sub(r"[^a-z0-9_]", "", str(w).lower())
+    for b in beats:
+        v = b.get("visual") or {}
+        if v.get("type") != "query" or not v.get("live"):
+            continue
+        bt = next(x for x in tl["beats"] if x["id"] == b["id"])
+        words, frm, jt = bt["words"], 0, []
+        for l in v["lines"]:  # the word each line lands on (same rule as scene.html find())
+            k, hit = norm(l.get("at", "")), None
+            if len(k) >= 2:
+                for w in range(frm, len(words)):
+                    x = norm(words[w]["w"])
+                    if x == k or (len(k) >= 4 and x.startswith(k[:4]) and k.startswith(x[:4])):
+                        frm, hit = w + 1, words[w]["t"] - 0.1
+                        break
+            jt.append(hit)
+        first, last = bt["start"] + 0.25, max(bt["start"] + 0.65, bt["end"] - 0.55)
+        for i, x in enumerate(jt):  # unmatched -> between neighbours
+            if x is None:
+                a = max([j for j in range(i) if jt[j] is not None] or [-1])
+                z = min([j for j in range(i + 1, len(jt)) if jt[j] is not None] or [len(jt)])
+                ta = jt[a] if a >= 0 else first
+                tz = jt[z] if z < len(jt) else last
+                jt[i] = ta + (tz - ta) * (i - a) / (z - a)
+        sp, nt = v["live"], []
+        for i, x in enumerate(jt):
+            nt.append(max(x, nt[-1] + sp["t_line"][i] - sp["t_line"][i - 1]) if i else max(x, bt["start"] + 0.3))
+        bt["live_nt"] = [round(x, 3) for x in nt]   # when each query line starts (for the live sounds)
+        chip = next((e for e in sp["events"] if e["do"] == "chip"), None)
+        if not chip:
+            continue
+        need = chip["t"] + nt[chip.get("li", len(nt) - 1)] - sp["t_line"][chip.get("li", len(nt) - 1)] + 1.6
+        extra = round(need - bt["end"], 3)
+        if extra <= 0.05:
+            continue
+        print(f"  {b['id']}: live table needs {extra:.1f}s more, the beat waits for it", flush=True)
+        bt["end"] = round(bt["end"] + extra, 3)
+        for x in tl["beats"][tl["beats"].index(bt) + 1:]:
+            x["start"], x["end"], x["voice_start"] = (round(x[k] + extra, 3) for k in ("start", "end", "voice_start"))
+            for w in x["words"]:
+                w["t"] = round(w["t"] + extra, 3)
+        tl["duration"] = round(tl["duration"] + extra, 3)
+        for k in ("outro",):
+            if k in tl:
+                tl[k] = round(tl[k] + extra, 3)
+    return tl
+
+
+def live_sfx(tl, beats, part):
+    """user 2026-12-23: the live table gets the Quick SQL sounds (keystrokes, ✓/✗ clicks, whooshes, success stinger),
+    timed like the page's retime(), so the reel is not silent while the table is still changing."""
+    sys.path.insert(0, os.path.join(GEN, "quick"))
+    import quick_reel as Q
+    out = []
+    for b in beats:
+        v = b.get("visual") or {}
+        bt = next((x for x in tl["beats"] if x["id"] == b["id"]), None)
+        if v.get("type") != "query" or not v.get("live") or not bt or not bt.get("live_nt"):
+            continue
+        sp, nt = v["live"], bt["live_nt"]
+        sh = [x - t for x, t in zip(nt, sp["t_line"])]
+        ev = [{**e, "t": e["t"] + sh[min(e.get("li", len(sh) - 1), len(sh) - 1)]} for e in sp["events"]]
+        spec = {"n": part, "question": "", "q0": 0, "qchar": 0, "intro": 0.4, "lines": sp["lines"], "t_line": nt,
+                "d_line": sp["d_line"], "events": ev, "k": sp.get("k", 1)}
+        snd = Q.sound_events(spec)[2:]   # no intro pop / page swoosh: the reel has its own beat whoosh
+        out += [(round(t, 3), name, round(g * 0.8, 3)) for t, name, g in snd if bt["start"] - 0.2 <= t <= bt["end"] + 0.5]
+    return sorted(out)
+
+
 def add_outro(tl):
     """No outro any more (user 2026-12-10: no 'screenshot le lo' sheet, no cut back to the hook frame).
     The reel ends on the recap with a short tail after the last word; an old outro is removed on --rerender."""
@@ -1156,7 +1384,7 @@ def sfx_times(sc, tl):
                 t = next((w["t"] for w in tb["words"] if norm(w["w"]) == norm(st.get("at"))), None)
                 if t is not None:
                     out.append({"t": round(t + 0.15, 3), "s": "pop"})
-        if v.get("type") in ("code", "query"):
+        if v.get("type") in ("code", "query") and not v.get("live"):  # live table: its own keystrokes
             for ln in v.get("lines") or []:
                 t = next((w["t"] for w in tb["words"] if norm(w["w"]) == norm(ln.get("at"))), None)
                 if t is not None:
@@ -1221,6 +1449,14 @@ def mix(wd, tl, silent, final):
             src = "aevalsrc=exprs='0.30*sin(2*PI*1320*t)*exp(-9*t)+0.18*sin(2*PI*1980*t)*exp(-12*t)':s=44100:d=0.5"
         filters.append(f"{src},adelay={ms}|{ms}[fx{k}]")
         fx.append(f"[fx{k}]")
+    if tl.get("live_sfx"):  # the live table's sounds, pre-mixed into one track
+        sys.path.insert(0, os.path.join(GEN, "quick"))
+        import quick_reel as Q
+        lw = os.path.join(wd, "live_sfx.wav")
+        Q.mix_sfx([tuple(x) for x in tl["live_sfx"]], tl["duration"] + 0.5, lw)
+        inputs += ["-i", lw]
+        filters.append(f"[{len(tl['beats']) + 1}:a]volume=1.0[lsx]")
+        fx.append("[lsx]")
     filters.append(f"[vo][mu]{''.join(fx)}amix=inputs={2 + len(fx)}:normalize=0:duration=first,"
                    f"alimiter=limit=0.89:level=disabled[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters),
@@ -1240,6 +1476,8 @@ def make_reel(post, out_root):
     fb_hist = []
     for attempt in range(1, 9):
         print(f"{pid} reel: asking AI for the script (attempt {attempt})", flush=True)
+        global LIVE_STRICT
+        LIVE_STRICT = attempt < 6
         raw = None
         try:
             raw = ask_script(post, feedback, previous, attempt)
@@ -1292,8 +1530,10 @@ def make_reel(post, out_root):
         if not MIN_SECONDS <= tl["duration"] <= MAX_SECONDS:
             raise RuntimeError(f"{pid}: reel is {tl['duration']:.0f}s, outside 20-90 s")
 
+    stretch_live(tl, sc["beats"])
     add_outro(tl)
     tl["sfx"] = sfx_times(sc, tl)
+    tl["live_sfx"] = live_sfx(tl, sc["beats"], post.get("part") or 0)
     for f in ("reel_lib.js", "reel_base.css", "gsap.min.js"):
         shutil.copy(os.path.join(HERE, f), wd)
     html = open(os.path.join(HERE, "scene.html"), encoding="utf-8").read()
@@ -1301,7 +1541,8 @@ def make_reel(post, out_root):
     html = (html.replace("__TL__", json.dumps(tl, ensure_ascii=False))
                 .replace("__CAPS__", json.dumps(caps, ensure_ascii=False))
                 .replace("__REEL__", json.dumps({"post": {**post, "hook": screen_hook(sc, post)}, "beats": sc["beats"],
-                                              "theme": sc.get("theme"), "format": sc.get("format")}, ensure_ascii=False)))
+                                              "theme": sc.get("theme"), "format": sc.get("format")}, ensure_ascii=False))
+                .replace("__LIVE__", json.dumps(live_pages(sc["beats"]), ensure_ascii=False).replace("</", "<\\/")))
     scene = os.path.join(wd, "scene.html")
     open(scene, "w", encoding="utf-8").write(html)
 
@@ -1323,7 +1564,7 @@ def rerender(wd):
     old = open(os.path.join(wd, "scene.html"), encoding="utf-8").read()
     tl = add_outro(json.loads(re.search(r"const TL = (\{.*?\}); const CAPS", old, re.S).group(1)))
     caps = re.search(r"const CAPS = (\[.*?\]); const R =", old, re.S).group(1)
-    reel = re.search(r"const R = (\{.*\});</script>", old, re.S).group(1)
+    reel = re.search(r"const R = (\{.*\});</script>", old.split("; const LIVE = ")[0] + ";</script>", re.S).group(1)
     r = json.loads(reel)
     r["post"]["hook"] = screen_hook({"beats": r["beats"]}, r["post"])  # hook text = the spoken hook
     for b in r["beats"]:
@@ -1333,16 +1574,19 @@ def rerender(wd):
         r.setdefault("format", json.load(open(os.path.join(wd, "reel.json"), encoding="utf-8"))["script"].get("format"))
     except (OSError, ValueError, KeyError):
         pass
+    stretch_live(tl, r["beats"])
     reel = json.dumps(r, ensure_ascii=False)
     for f in ("reel_lib.js", "reel_base.css", "gsap.min.js"):
         shutil.copy(os.path.join(HERE, f), wd)
     html = (open(os.path.join(HERE, "scene.html"), encoding="utf-8").read()
-            .replace("__TL__", json.dumps(tl, ensure_ascii=False)).replace("__CAPS__", caps).replace("__REEL__", reel))
+            .replace("__TL__", json.dumps(tl, ensure_ascii=False)).replace("__CAPS__", caps).replace("__REEL__", reel)
+            .replace("__LIVE__", json.dumps(live_pages(r["beats"]), ensure_ascii=False).replace("</", "<\\/")))
     scene = os.path.join(wd, "scene.html")
     open(scene, "w", encoding="utf-8").write(html)
     pid = os.path.basename(wd).replace("reel_", "")
     try:
         tl["sfx"] = sfx_times({"beats": json.loads(reel)["beats"]}, tl)
+        tl["live_sfx"] = live_sfx(tl, r["beats"], r["post"].get("part") or 0)
     except (ValueError, KeyError):
         pass
     frame = os.path.join(wd, "frame.jpg")

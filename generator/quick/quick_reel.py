@@ -198,6 +198,10 @@ def kind(line):
     return m.group(1).upper() if m else None
 
 
+MAX_COLS = 3    # columns per table (1-2 tables); the main reel's live table allows 4
+SUBQ_MAX = 58   # a line with a subquery may be this long (the main reel's live table allows a bit more)
+
+
 def check_plan(plan):
     """Raise ValueError with a reason the AI can fix; returns the DuckDB connection."""
     seen = set()  # drop self-join display copies left in a saved plan
@@ -207,7 +211,7 @@ def check_plan(plan):
     if not 1 <= len(plan.get("tables", [])) <= 3:
         raise ValueError("use 1 to 3 tables")
     for t in plan["tables"]:
-        if not t.get("rows") or len(t["rows"]) > 6 or len(t["columns"]) > (2 if len(plan["tables"]) == 3 else 3):
+        if not t.get("rows") or len(t["rows"]) > 6 or len(t["columns"]) > (2 if len(plan["tables"]) == 3 else MAX_COLS):
             raise ValueError(f'table {t.get("name")}: too many rows / columns for the screen')
         if len(t["name"]) < 3 or any(len(c) < 2 for c in t["columns"]):
             raise ValueError(f'table "{t["name"]}": use real names (table >= 3 letters like products, columns >= 2 letters)')
@@ -219,8 +223,8 @@ def check_plan(plan):
     for l in lines:
         if not kind(l):
             raise ValueError(f'line "{l}" must start with SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT')
-        if len(l) > (58 if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else 42):
-            raise ValueError(f'line "{l}" is too long (40 characters, 56 with a subquery)')
+        if len(l) > (SUBQ_MAX if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else 42):
+            raise ValueError(f'line "{l}" is too long (40 characters, {SUBQ_MAX - 2} with a subquery)')
         if l.count("(") != l.count(")"):
             raise ValueError(f'line "{l}": keep a subquery / function call on ONE line (brackets must close on the same line)')
     for a, b in zip(lines, lines[1:]):
@@ -327,7 +331,7 @@ ANSWER_HOLD = 3.4                 # the ANSWER card (answer + query + trick), th
 LOOP = 0.7
 
 
-def build_events(plan, db):
+def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur=42):
     """Every state of the live RESULT table, computed by DuckDB (user 2026-12-20: the result filters live while the
     query is typed - rows and columns leave as the clauses run)."""
     lines = plan["lines"]
@@ -511,7 +515,7 @@ def build_events(plan, db):
 
     # ---- times: each line is typed, its change lands right after; the countdown comes before the last change
     question = plan.get("ask") or plan.get("sub", "")
-    intro = round(max(INTRO, Q0 + len(question) * QCHAR + 1.2), 2)
+    intro = round(max(INTRO, Q0 + len(question) * QCHAR + 1.2), 2) if intro_at is None else intro_at
     ev, t_line, d_line, t = [], [], [], intro + 0.5
     last = len(lines) - 1
     for i, (l, k) in enumerate(zip(lines, kinds)):
@@ -519,13 +523,16 @@ def build_events(plan, db):
         t_line.append(round(t, 2))
         d_line.append(d)
         at = t + d + 0.25
-        if i == last:
+        t_start = t
+        if i == last and countdown:
             ev.append({"t": round(t + d + 0.2, 2), "do": "countdown"})
             at += COUNTDOWN
             t += COUNTDOWN
         for off, e in acts[i]:
             ev.append({**e, "t": round(at + off, 2)})
         t = t + d + (WATCH.get(k, 2.4) if acts[i] else 0.45) + (1.3 * K if any(e["do"] == "r_collapse" for _, e in acts[i]) else 0)
+        if line_min:  # scenario reels: a line stays until its voice line is spoken
+            t = max(t, t_start + line_min[i])
         if i == sel_at and select_ev is not None:
             ev.append({"t": round(t, 2), "do": "step", "name": "SELECT"})
             ev.append({"t": round(t, 2), "do": "hl_select"})
@@ -550,8 +557,8 @@ def build_events(plan, db):
     end = round(t + 0.3, 2)
     ev.append({"t": end, "do": "chip", "text": chip, "cols": res_cols, "rows": [[show(v) for v in r] for r in final]})
     dur = round(end + ANSWER_HOLD + LOOP, 2)
-    if dur > 42:
-        raise ValueError(f"the reel would be {dur:.0f} s; keep it <= 40 s (fewer / shorter lines)")
+    if dur > max_dur:
+        raise ValueError(f"the reel would be {dur:.0f} s; keep it <= {max_dur - 2} s (fewer / shorter lines)")
     order = list(range(len(tabs)))
     links = [e for e in ev if e["do"] in ("links", "cross")]
     if len(order) == 3 and links and all(e["a"] == base_t for e in links):

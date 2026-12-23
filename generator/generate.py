@@ -300,7 +300,18 @@ PLANNED_QUESTIONS = [
     ("difference", "ISNULL vs COALESCE"), ("query", "Biggest Single Number"), ("definition", "Dirty Read"),
     ("query", "Tree Node Type"), ("query", "Employee Hierarchy"), ("difference", "View vs Table"),
     ("query", "Exchange Seats"), ("definition", "Types of Constraints")]
-PLANNED_NAMES = [n for _, n in PLANNED_QUESTIONS]
+# user 2026-12-23: from SQL203 (200-202 were made the old way) EVERY post is a real-life SCENARIO "write a query"
+# question set at a REAL, well-known company (a different one each time) with realistic sample data; never claims the
+# company asked it in an interview. The full reel shows the query on a LIVE table. Taken in order, then the AI picks.
+SCENARIO_FROM = 203
+COMPANIES = ("Swiggy, Zomato (food delivery), Flipkart, Amazon, Myntra, Blinkit (shopping), PhonePe, Google Pay, CRED, "
+             "Paytm (payments), Uber, Ola, Rapido (rides), Netflix, Spotify, YouTube, Hotstar (streaming), "
+             "LinkedIn, Naukri (jobs), Instagram, WhatsApp (social), Google, Microsoft (tech), IRCTC, MakeMyTrip (travel)")
+PLANNED_SCENARIOS = ["Swiggy Top per City", "Flipkart No Orders", "PhonePe Failed Txns", "Uber Busiest Driver",
+                     "Netflix Binge Users", "LinkedIn Offer Rate", "Instagram Ghost Users", "Amazon Month Sales",
+                     "CRED Big Spenders", "Ola Repeat Riders", "Zomato Late Orders", "Spotify Top Genre",
+                     "Google 2nd Top Salary", "YouTube Active Days", "Google Pay Duplicate Txns"]
+PLANNED_NAMES = [n for _, n in PLANNED_QUESTIONS] + PLANNED_SCENARIOS
 QTYPE_TEXT = {
     "query": ('an INTERVIEW QUERY QUESTION ("write a query"): one real SQL interview problem - the sample table(s),'
               ' what we must find, the FULL query, a clause-by-clause breakdown and the exact result rows.'),
@@ -330,6 +341,8 @@ def planned_next(part, current_topic=""):
                 done.add(base(json.load(open(os.path.join(CONTENT, name), encoding="utf-8")).get("next")))
             except (OSError, ValueError):
                 pass
+    if part + 1 >= SCENARIO_FROM:
+        return next((n for n in PLANNED_SCENARIOS if base(n) not in done), None)
     if part + 1 >= ALL_INTERVIEW_FROM:  # a skipped (already covered) planned question is simply passed over
         want = qtype(part + 1)
         return next((n for t, n in PLANNED_QUESTIONS if t == want and base(n) not in done), None)
@@ -343,6 +356,8 @@ def is_interview(part):
 
 def qtype(part):
     """query / difference / definition for an interview post (always "query" before SQL152)."""
+    if part >= SCENARIO_FROM:
+        return "query"
     return QTYPE_CYCLE[(part - 151) % 5] if part >= ALL_INTERVIEW_FROM else "query"
 
 
@@ -360,9 +375,26 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
     if is_interview(part):
         want += f' This is {QTYPE_TEXT[qtype(part)]} (module "Interview Prep").'
         want += " Follow the SLIDE PLAN for this question type exactly."
+    if part >= SCENARIO_FROM:
+        want += (" It is a REAL-LIFE SCENARIO question: a data analyst at the real company in the topic name needs"
+                 " this data. The hook tells the business problem (e.g. \"Swiggy ko har city ka top customer chahiye\");"
+                 " NEVER claim the company asked this in an interview and never say the data is real: it is SAMPLE data"
+                 " shaped like that company's database. The sample tables look like that company's real tables: full"
+                 " snake_case names (orders, customers, drivers, rides, payments, order_date, amount, city), realistic"
+                 " Indian + international first names, real Indian cities, real dates YYYY-MM-DD, realistic amounts in"
+                 " Rs (349, 1299, 2450), statuses like 'delivered' / 'failed' - never toy data (A, B, x1, 1, 2, 3)."
+                 " The query answers it and the result answers the business question. The query uses no WITH / CTE and no window"
+                 " functions (the reel shows it on a live table): top / max per group with a WHERE subquery, or"
+                 " GROUP BY + HAVING.")
     planned = planned_next(part, topic or "")
     if planned:
         want += f' "next" MUST be exactly "{planned}".'
+    elif part + 1 >= SCENARIO_FROM:
+        want += (' "next" MUST be a new real-life SCENARIO "write a query" question, <= 22 chars, named'
+                 f' "<Company> <task>" with a REAL well-known company that fits the task: {COMPANIES}'
+                 ' (e.g. "Swiggy Top per City", "CRED Big Spenders"); not a company used in the last 10 posts, solving a common interview pattern'
+                 ' (top-N per group, never ordered, HAVING counts, monthly totals, above average, duplicates,'
+                 ' consecutive days, rates / percentages) that is not covered yet.')
     elif part + 1 >= ALL_INTERVIEW_FROM:
         want += (f' "next" MUST be {QTYPE_NEXT[qtype(part + 1)]}, <= 22 chars, one of the FAMOUS, most-asked SQL'
                  ' interview questions (the classics from LeetCode SQL 50 / top-50 interview lists / product-company'
@@ -817,6 +849,9 @@ def fix_promised_next(last, part, topic):
             r[5] = r[5].replace(topic, want)
     with open(REELS_CSV, "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(rows)
+    if int(re.sub(r"\D", "", last) or 0) >= NO_CAROUSEL_FROM:  # no carousel since SQL200: nothing to re-render
+        print(f"{last}: 'Next' changed from {topic!r} to {want!r}", flush=True)
+        return want
     try:
         q = json.load(open(FIX_QUEUE, encoding="utf-8"))
     except (OSError, ValueError):

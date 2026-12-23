@@ -14,7 +14,8 @@
 .step .tag{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:2px 14px;margin-right:12px;transform:rotate(-2deg)}
 .kw.t{font:800 92px/1.02 var(--head);letter-spacing:-.02em}
 .mk,.kw b{color:var(--gold)}
-.vz{position:absolute;inset:0}                         /* one visual per beat */
+.vz{position:absolute;inset:0}
+.vz.nohd{top:-150px;bottom:150px}                     /* no heading: everything 150px higher */                         /* one visual per beat */
 b{color:var(--gold);font-weight:800}
 .hk{position:absolute;left:80px;top:300px;width:900px;font:800 124px/1 var(--head);letter-spacing:-.03em}
 .hk .w{display:inline-block;margin-right:22px}
@@ -38,6 +39,7 @@ b{color:var(--gold);font-weight:800}
 .cl .k{color:var(--pink)} .cl .s{color:var(--gold)} .cl .c{color:var(--muted)} .cl .nm{color:var(--cyan)}
 .lhl{position:absolute;left:14px;right:14px;height:62px;border-radius:12px;background:rgba(198,255,61,.10);border-left:6px solid var(--gold);opacity:0}
 .out{margin-top:20px;border-top:2px dashed rgba(198,255,61,.35);padding-top:18px;font:500 34px/48px var(--mono);color:var(--green);white-space:pre-wrap;opacity:0}
+.lvf{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;background:transparent;transform-origin:540px 0;transform:translateY(30px)}
 .qpanel{position:absolute;left:50px;top:560px;width:980px;border-radius:30px;background:#120C22;border:3px solid rgba(61,245,255,.5);padding:84px 30px 30px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .qpanel .bar{position:absolute;left:30px;top:30px;display:flex;gap:12px;align-items:center;font:500 26px var(--mono);color:var(--muted)}
 .qpanel .bar i{width:18px;height:18px;border-radius:50%;display:inline-block}
@@ -155,6 +157,9 @@ b{color:var(--gold);font-weight:800}
 #cap{top:1545px}
 #capbox span{margin:0 16px}
 #capbox{background:none;border:none;font:900 88px/1.08 var(--head);letter-spacing:-.02em;text-shadow:0 6px 0 #000,0 0 18px rgba(0,0,0,.85),4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000,-4px -4px 0 #000}
+body.lvcap #cap{top:1735px}
+body.lvcap #capbox{font:800 48px/1.15 var(--text);letter-spacing:0;text-shadow:0 3px 0 #000,0 0 12px rgba(0,0,0,.9)}
+body.lvcap #capbox span{margin:0 7px}
 #handle{position:absolute;left:0;right:0;top:1820px;text-align:center;font:600 30px var(--mono);color:rgba(232,238,248,.55)}
 </style></head>
 <body>
@@ -166,7 +171,7 @@ b{color:var(--gold);font-weight:800}
 <div id="handle">@the30secdev</div>
 
 <script src="gsap.min.js"></script>
-<script>const TL = __TL__; const CAPS = __CAPS__; const R = __REEL__;</script>
+<script>const TL = __TL__; const CAPS = __CAPS__; const R = __REEL__; const LIVE = __LIVE__;</script>
 <script src="reel_lib.js"></script>
 <script>
 /* Every beat has its own reel-native visual (R.beats[i].visual), animated on the spoken words.
@@ -221,9 +226,11 @@ R.beats.forEach((b, bi) => {
   const tag = bi === 0 ? FTAG : id === 'galti' ? 'RED FLAG 🚩' : id === 'recap' ? 'TL;DR' : String(bi);
   const step = bi === 0 ? (IV ? `🚨 INTERVIEW QUESTION · PART ${P.part}` : `SQL SERIES · PART ${P.part}`)
     : id === 'galti' ? 'GALTI MAT KARNA' : id === 'recap' ? 'YAAD RAKHO' : (IV ? '🎯 INTERVIEW Q · ' : '') + esc(P.topic).toUpperCase();
-  add(`<div class="hdr" id="h-${id}"><div class="step"><span class="tag">${tag}</span>${step}</div>` +
+  // user 2026-12-23: the LIVE query beat has no heading - the live table gets that space (other beats keep theirs)
+  const nohd = bi > 0 && t === 'query' && !!LIVE[id];
+  add(`<div class="hdr" id="h-${id}"${nohd ? ' style="display:none"' : ''}><div class="step"><span class="tag">${tag}</span>${step}</div>` +
       (b.title && bi > 0 ? `<div class="kw t"><span class="ln"><span>${md(b.title)}</span></span></div>` : '') + `</div>`);
-  let h = `<div class="vz" id="v-${id}">`;
+  let h = `<div class="vz${nohd ? ' nohd' : ''}" id="v-${id}">`;
   if (bi === 0) {
     const words = String(P.hook).replace(/\[\[|\]\]/g, '').split(/\s+/);
     const hot = (String(P.hook).match(/\[\[(.+?)\]\]/) || [])[1] || '';
@@ -288,6 +295,10 @@ R.beats.forEach((b, bi) => {
     ev.forEach((x, k) => { h += `<div class="tev" id="${id}-t${k}" style="top:${600 + k * gap - 50}px"><span class="nd" id="${id}-n${k}">${k + 1}</span><span>${md(x.text)}${x.note ? `<small>${md(x.note)}</small>` : ''}</span></div>`; });
     els.push({ sel: `#${id}-tl`, kind: 'box' });
     ev.forEach((x, k) => els.push({ sel: `#${id}-t${k}`, at: x.at, kind: 'tev', k, y: k * gap }));
+  } else if (t === 'query' && LIVE[id]) {  // user 2026-12-23: the Quick SQL live table, each line changes the rows as it is explained
+    h += `<iframe class="lvf" id="${id}-lf" scrolling="no"></iframe>`;
+    (v.lines || []).forEach((l, k) => { h += `<i id="${id}-lv${k}" style="display:none"></i>`; els.push({ sel: `#${id}-lv${k}`, at: l.at, kind: 'lvline', k }); });
+    V[id].lv = true;
   } else if (t === 'query') {
     const lines = (v.lines || []).slice(0, 9), LH = lines.length > 6 ? 52 : 64, top0 = lines.length > 6 ? 470 : 560;
     const ph = 84 + lines.length * LH + 30, fs = fitFont(lines).replace('style="', `style="line-height:${LH}px;`) || ` style="line-height:${LH}px"`;
@@ -423,6 +434,9 @@ R.beats.forEach((b, bi) => {
   });
 });
 
+Object.keys(LIVE).forEach(id => { const f = document.getElementById(`${id}-lf`); if (f) f.srcdoc = LIVE[id]; });
+
+const LVR = [];
 Reel.build(R2 => {
   const { master, B, P: lead } = R2;
   gsap.set(['#wipe', '#wipe2'], { xPercent: -120, skewX: -12 });
@@ -457,6 +471,13 @@ Reel.build(R2 => {
       }
     }
 
+    if (info.lv) {  // the live table's lines land on the voice's words
+      const fw = document.getElementById(`${b.id}-lf`).contentWindow;
+      fw.retime(els.filter(e => e.kind === 'lvline').sort((a, z) => a.k - z.k).map(e => e.t), start);
+      R2.everyFrame(t => fw.renderFrame(Math.max(0, lead(t))));
+      LVR.push([start, end]);  // user 2026-12-23: no big captions over the live table, small subtitles under it
+      R2.everyFrame(t => document.body.classList.toggle('lvcap', LVR.some(([a, z]) => lead(t) >= a && lead(t) < z)));
+    }
     if (b.id === 'galti' && info.type === 'compare') {  // strike the wrong way out as the right way lands
       const rb = els.find(e => e.sel === `#${b.id}-b`);
       if (rb && rb.t != null) {
@@ -504,6 +525,7 @@ Reel.build(R2 => {
         master.to(`#${b.id}-n${e.k}`, { borderColor: ACC, backgroundColor: ACC, color: '#0B0716', duration: 0.25 }, at + 0.1);
         master.to(`#${b.id}-tf`, { height: e.y + 10, duration: 0.35, ease: 'power2.out' }, at);
       }
+      else if (e.kind === 'lvline') { /* timing only: the live table page animates itself */ }
       else if (e.kind === 'qline') {
         gsap.set(e.sel, { clipPath: 'inset(0 100% 0 0)' });
         master.to(e.sel, { clipPath: 'inset(0 0% 0 0)', duration: 0.6, ease: 'steps(18)' }, at - 0.05);
