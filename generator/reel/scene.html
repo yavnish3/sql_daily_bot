@@ -26,6 +26,11 @@ b{color:var(--gold);font-weight:800}
 .tz .cl{font:600 40px/58px var(--mono);clip-path:none}
 .tz .tr{margin-top:14px;border-top:2px dashed rgba(255,255,255,.25);padding-top:14px;font:800 38px var(--mono);color:var(--green)}
 .tz.bad .tr{color:#FF6B6B}
+.tz.pz{border-color:var(--gold);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 60px rgba(255,200,87,.3);width:880px;left:100px}
+.pz .pg{display:grid;gap:8px 14px;font:600 34px/1.25 var(--mono);text-align:left}
+.pz .pg b{font:700 24px var(--mono);color:var(--muted);text-transform:none;border-bottom:2px solid rgba(255,255,255,.15);padding-bottom:6px}
+.pz .pg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz .tr{color:var(--gold)}
 .emo{position:absolute;font-size:170px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
 .topic{position:absolute;left:80px;top:1060px;font:800 54px var(--head);color:#0B0716;background:var(--gold);padding:16px 34px;border-radius:24px;transform:rotate(-2deg);white-space:nowrap;box-shadow:8px 8px 0 var(--pink)}
 .topic small{display:block;font:600 26px var(--mono);letter-spacing:.08em;color:#2a1f40}
@@ -239,7 +244,18 @@ R.beats.forEach((b, bi) => {
     h += `<div class="emo" id="${id}-e" style="right:70px;top:820px">${esc(P.cover_sticker || '🔥')}</div>`;
     if (IV) { h += `<div class="ivs" id="${id}-iv">INTERVIEW<br>QUESTION 🎯</div>`; els.unshift({ sel: `#${id}-iv`, at: words[0], kind: 'stamp' }); }
     const tz = b.teaser && (b.teaser.lines || []).length ? b.teaser : null;
-    if (tz) {  // payoff on screen from 0.3 s: the answer (or the trap) before anyone can scroll away
+    // user 2026-12-24: live-table reels open on the PROBLEM - the sample table + "answer in N sec" (viewers left at ~5 s)
+    const lb = R.beats.find(x => (x.visual || {}).type === 'query' && LIVE[x.id] && ((x.visual || {}).tables || []).length);
+    if (lb) {
+      const tb = lb.visual.tables[0], cols = (tb.columns || []).slice(0, 4), rows = (tb.rows || []).slice(0, 4);
+      const tlb = (TL.beats || []).find(x => x.id === lb.id), secs = tlb ? Math.max(5, Math.round(tlb.end - 1)) : 15;
+      h += `<div class="tz pz" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${esc(tb.name || 'table')}</div>` +
+        `<div class="pg" style="grid-template-columns:repeat(${cols.length},1fr)">` + cols.map(c => `<b>${esc(c)}</b>`).join('') +
+        rows.map(r => cols.map((_, k) => `<span>${esc(r[k] == null ? 'NULL' : r[k])}</span>`).join('')).join('') + `</div>` +
+        `<div class="tr" id="${id}-tr">⏱ Answer ${secs} sec mein 👇</div></div>`;
+      els.push({ sel: `#${id}-tz`, kind: 'teaser' }, { sel: `#${id}-e` });
+      h = h.replace('class="ivs"', 'class="ivs" style="top:1120px"');
+    } else if (tz) {  // payoff on screen from 0.3 s: the answer (or the trap) before anyone can scroll away
       h += `<div class="tz${tz.bad ? ' bad' : ''}" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${tz.bad ? 'galat.sql' : 'answer.sql'}</div>` +
         tz.lines.slice(0, 3).map(l => `<span class="cl">${hl(l)}</span>`).join('') +
         (tz.result ? `<div class="tr" id="${id}-tr">${tz.bad ? '❌' : '▶'} ${esc(tz.result)}</div>` : '') + `</div>`;
@@ -418,7 +434,7 @@ R.beats.forEach((b, bi) => {
     const hk = document.querySelector(`#v-${id} .hk`), tz = document.getElementById(`${id}-tz`);
     const bottom = hk.offsetTop + hk.offsetHeight;
     tz.style.top = Math.max(600, bottom + 40) + 'px';
-    const longest = Math.max(...[...tz.querySelectorAll('.cl')].map(l => l.textContent.length));  // long SQL line -> smaller font
+    const longest = Math.max(1, ...[...tz.querySelectorAll('.cl')].map(l => l.textContent.length));  // long SQL line -> smaller font
     const fs = Math.max(26, Math.min(40, Math.floor(730 / (Math.max(1, longest) * 0.62))));
     tz.querySelectorAll('.cl').forEach(l => { l.style.fontSize = fs + 'px'; l.style.lineHeight = Math.round(fs * 1.45) + 'px'; });
     const ivs = document.getElementById(`${id}-iv`);

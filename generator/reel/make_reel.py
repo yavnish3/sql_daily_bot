@@ -215,9 +215,9 @@ Each beat (except hook) has:
         real first names (Aarav, Priya, Rohan, Meera, Sara, John), real Indian cities, dates 'YYYY-MM-DD', realistic
         amounts in Rs (349, 1299, 2450), ids like 101, 102, statuses like 'delivered' / 'failed'; no A, B, x1, item1, user1;
         if the topic names a company (Swiggy, Uber, ...) the tables look like that company's data;
-        every live query shows at least one real-world column: an id (order_id, customer_id), a date (order_date) or a
-        status ('delivered'); 1-2 tables may have 4 columns;
-        the final result 1-4 rows and <= 3 columns; dates as 'YYYY-MM' via STRFTIME(col, '%Y-%m'). DDL/DML statements need no tables.
+        column names fit the topic's story (e.g. Swiggy: customer_name, city, order_amount; Uber: driver_name, trips);
+        1-2 tables may have 4 columns;
+        the final result 1-4 rows and <= 4 columns; dates as 'YYYY-MM' via STRFTIME(col, '%Y-%m'). DDL/DML statements need no tables.
         NO WITH / CTE and no window functions (the live table cannot show them): top-N / max per group -> a WHERE
         subquery on one line, e.g. "WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)",
         or GROUP BY + HAVING; "above average" -> "WHERE amount > (SELECT AVG(amount) FROM orders)".)
@@ -318,8 +318,28 @@ def hook_formulas(k=4):
     return "\n".join(f'  - [{cat}] "{f}"' for cat, f in pick)
 
 
-def style():
+SCENARIO_WORDS = ("6-9", "12-18", "8-10", "6-8", "70-85")  # user 2026-12-24: faster reels (viewers left at ~5 s)
+SCENARIO_RULES = """
+SCENARIO REEL (this post): the hook screen ALREADY shows the sample table and "Answer in N sec" from 0.3 s, so:
+- the hook is ONE short line naming the company + the task ("Swiggy ko har city ka top customer chahiye"); no teaser needed;
+- b1 = ONE short sentence of what we must find (no definition card, no long setup), then b2 = the live "query" at once;
+- b3 / b4 short (one idea each), galti + recap one punchy line each. Fast pace: the answer must land by ~15-20 s.
+"""
+
+
+def is_scenario(post):
+    try:
+        from generate import SCENARIO_FROM
+        return (post or {}).get("part", 0) >= SCENARIO_FROM
+    except ImportError:
+        return False
+
+
+def style(post=None):
     w = WORDS[ENGINE]
+    scen = is_scenario(post)
+    if scen:
+        w = SCENARIO_WORDS
     tone = os.environ.get("REEL_TONE", "").strip()
     base = STYLE
     if tone:
@@ -332,6 +352,7 @@ def style():
     return (base.replace("__SAYCAP__", SAYCAP[SCRIPT].replace("__TOTAL__", w[4]))
             .replace("__W_HOOK__", w[0]).replace("__W_BEAT__", w[1])
             .replace("__W_GALTI__", w[2]).replace("__W_RECAP__", w[3])
+            + (SCENARIO_RULES if scen else "")
             + (f"\nTONE (overrides the tone rules above, the teaching rules still apply): {tone}\n" if tone else ""))
 
 
@@ -472,7 +493,7 @@ def earlier_reels(post):
 def ask_script(post, feedback=None, previous=None, attempt=1):
     from generate import ask_writer
     slides = [{"index": i, **s, "targets": targets(s)} for i, s in enumerate(post["slides"][:6])]
-    prompt = (style() + "\nThe post (carousel content) this reel is about:\n"
+    prompt = (style(post) + "\nThe post (carousel content) this reel is about:\n"
               + json.dumps({"part": post["part"], "topic": post["topic"], "hook": post["hook"],
                             "next": post.get("next"), "interview": bool(post.get("interview")),
                             "qtype": post.get("qtype") or ("query" if post.get("interview") else None),
@@ -681,13 +702,10 @@ def toy_data(tables):
                 if isinstance(v, str) and re.fullmatch(r"[A-Za-z]\d*|(item|user|name|emp|cust|prod|x|test)_?\d+|foo|bar|bob|alice|ana",
                                                        v.strip(), re.I):
                     bad.append(f'value "{v}"')
-    cols = [str(c).lower() for t in tables for c in t["columns"]]
-    if not any(re.search(r"(_id$|^id$|date|_at$|time|status|month|year)", c) for c in cols):
-        bad.append("no real-world column: add one like order_id / customer_id / order_date / status")
     return ", ".join(dict.fromkeys(bad))[:200]
 
 
-def merge_open_lines(v):
+def merge_open_lines(v, drop_alias=True):
     """A subquery the AI split over lines ("WHERE amount = (" / "SELECT MAX(amount)" / ... / ")") goes back on ONE line:
     the live table runs one line at a time."""
     out, buf = [], None
@@ -712,7 +730,7 @@ def merge_open_lines(v):
     for l in out[-1:]:  # the last line's subquery was never closed
         if l["code"].count("(") > l["code"].count(")"):
             l["code"] += ")" * (l["code"].count("(") - l["code"].count(")"))
-    for l in out:  # "(SELECT MAX(amount) FROM orders o2 WHERE o2.city = o1.city)" -> "... FROM orders WHERE city = o1.city"
+    for l in (out if drop_alias else []):  # "(SELECT MAX(amount) FROM orders o2 WHERE o2.city = o1.city)" -> "... FROM orders WHERE city = o1.city"
         m = re.search(r"\(SELECT\b[^()]*(?:\([^()]*\)[^()]*)*\)", l["code"], re.I)
         if m:
             sub = m.group(0)
@@ -734,27 +752,38 @@ def live_spec(v):
     tabs = v.get("tables")
     if not isinstance(tabs, list) or not tabs:
         raise ValueError('the "query" visual needs "tables": the sample rows the query runs on (a live table shows them changing)')
-    merge_open_lines(v)
     Q.MAX_COLS = 4
+    Q.MAX_RES_COLS = 4
     Q.SUBQ_MAX = 72  # the main reel allows a one-line subquery (smaller code font)
-    plan = {"tables": [{"name": str(t.get("name", "")), "columns": [str(c) for c in t.get("columns", [])],
-                        "rows": [list(r) for r in t.get("rows", [])]} for t in tabs if isinstance(t, dict)],
-            "lines": [str(l.get("code", "")) for l in v["lines"]], "notes": [str(l.get("explain", "")) for l in v["lines"]]}
-    toy = toy_data(plan["tables"])
-    if toy:
-        raise ValueError(f"query visual (live table): use realistic data like a real company database, not toy data ({toy})")
-    try:
-        db = Q.check_plan(plan)
-        if len(plan["lines"]) != len(v["lines"]):
-            raise ValueError("every query line must hold code (no empty lines)")
-        spec = Q.build_events(plan, db, intro_at=0, countdown=False, max_dur=999)
-    except ValueError as e:
-        hint = (" - no WITH / CTE or window functions here: for top / max per group use a one-line WHERE subquery like"
-                " \"WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)\"") \
-            if re.search(r"\b(WITH|OVER|ROW_NUMBER|RANK|DENSE_RANK)\b", " ".join(plan["lines"]), re.I) else ""
-        raise ValueError(f"query visual (live table): {e}{hint}")
-    except Exception as e:  # noqa: BLE001  (DuckDB errors)
-        raise ValueError(f"query visual (live table): the query does not run on its tables: {str(e).splitlines()[0][:160]}")
+    import copy
+    orig = copy.deepcopy(v["lines"])
+    for drop in (True, False):  # first with the subquery alias dropped (shorter line); if that breaks the query, as written
+        v["lines"] = copy.deepcopy(orig)
+        merge_open_lines(v, drop)
+        plan = {"tables": [{"name": str(t.get("name", "")), "columns": [str(c) for c in t.get("columns", [])],
+                            "rows": [list(r) for r in t.get("rows", [])]} for t in tabs if isinstance(t, dict)],
+                "lines": [str(l.get("code", "")) for l in v["lines"]], "notes": [str(l.get("explain", "")) for l in v["lines"]]}
+        toy = toy_data(plan["tables"])
+        if toy:
+            raise ValueError(f"query visual (live table): use realistic data like a real company database, not toy data ({toy})")
+        changed = drop and any(re.search(r"\(SELECT", l["code"], re.I) for l in v["lines"])
+        try:
+            db = Q.check_plan(plan)
+            if len(plan["lines"]) != len(v["lines"]):
+                raise ValueError("every query line must hold code (no empty lines)")
+            spec = Q.build_events(plan, db, intro_at=0, countdown=False, max_dur=999)
+            break
+        except ValueError as e:
+            if changed and re.search(r"not found|does not run|Binder|Catalog", str(e)):
+                continue
+            hint = (" - no WITH / CTE or window functions here: for top / max per group use a one-line WHERE subquery like"
+                    " \"WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)\"") \
+                if re.search(r"\b(WITH|OVER|ROW_NUMBER|RANK|DENSE_RANK)\b", " ".join(plan["lines"]), re.I) else ""
+            raise ValueError(f"query visual (live table): {e}{hint}")
+        except Exception as e:  # noqa: BLE001  (DuckDB errors)
+            if changed:
+                continue
+            raise ValueError(f"query visual (live table): the query does not run on its tables: {str(e).splitlines()[0][:160]}")
     for e in spec["events"]:  # which query line each change belongs to (the page re-times it to the voice)
         e["li"] = max([i for i, t in enumerate(spec["t_line"]) if t <= e["t"] + 0.01] or [0])
     # bottom: the tables may reach into the caption area (user 2026-12-23)
@@ -775,14 +804,14 @@ def live_pages(beats):
   for (let i = 0; i < n; i++) nt[i] = i ? Math.max(jt[i] ?? 0, nt[i - 1] + (S.t_line[i] - S.t_line[i - 1])) : Math.max(jt[0] ?? start, start + 0.3);
   const sh = nt.map((x, i) => x - S.t_line[i]);
   S.events.forEach(e => { e.t += sh[e.li ?? n - 1]; });
-  S.t_line = nt; S.intro = Math.max(start + 0.05, nt[0] - 0.45);
+  S.t_line = nt; S.intro = start + 0.05;  // the editor is on screen as soon as the beat starts (no blank gap)
 };
 """
     out = {}
     for b in beats:
         v = b.get("visual") or {}
         if v.get("type") == "query" and v.get("live"):
-            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 66, "efs": 42, "edw": 1040, "maxScale": 1.0}, ensure_ascii=False))
+            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "edw": 1040, "maxScale": 1.0}, ensure_ascii=False))
             html = html.replace("window.renderFrame = t =>", retime + "window.renderFrame = t =>", 1)
             out[b["id"]] = html
     return out
@@ -830,7 +859,8 @@ def check_script(sc, post):
                                      f"saying what the clause does and why (e.g. 'Har user rakho, order ho ya na ho')")
                 code_words = set(re.findall(r"[a-z_]+", full.lower()))
                 said = re.findall(r"[a-z_]+", str(b.get("cap", "")).lower())
-                need = max(40 if post.get("interview") else 28, 6 * len(v["lines"]))
+                need = (max(20, 6 * len(v["lines"])) if is_scenario(post)
+                        else max(40 if post.get("interview") else 28, 6 * len(v["lines"])))
                 reads_code = said and sum(w in code_words for w in said) / len(said) > 0.5
                 if reads_code or len(str(b.get("cap", "")).split()) < need:
                     lead = ["Pehle,", "Phir,", "Uske baad,", "Phir,", "Uske baad,", "Phir,", "Aur"]
@@ -893,8 +923,10 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
-    if ENGINE == "gemini" and total > 165:  # target 30-45 s; user allows ~10-15 s more (<= ~60 s)
-        raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to 90-110 words - shorter lines, "
+    lo, hi = (60, 115) if is_scenario(post) else (80, 165)  # scenario reels: ~30-35 s (user 2026-12-24)
+    aim = "70-85" if is_scenario(post) else "90-110"
+    if ENGINE == "gemini" and total > hi:  # target 30-45 s; user allows ~10-15 s more (<= ~60 s)
+        raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to {aim} words - shorter lines, "
                          "keep only what teaches the topic")
     parts = re.split(r"(?<=[.!?])\s", beats[0]["cap"].strip())
     first = parts[0]
@@ -905,8 +937,8 @@ def check_script(sc, post):
     if ENGINE == "gemini" and len(first.split()) > 13:  # target 8 words; user allows 4-5 more
         raise ValueError(f'hook first sentence "{first}" is {len(first.split())} words; make it <= 8 words that stop '
                          'the scroll (a challenge / bold claim, e.g. "90% log ye query galat likhte hain")')
-    if ENGINE == "gemini" and total < 80:
-        raise ValueError(f"the script is only {total} words (~{total // 3} s); write 90-110 words - give the practical "
+    if ENGINE == "gemini" and total < lo:
+        raise ValueError(f"the script is only {total} words (~{total // 3} s); write {aim} words - give the practical "
                          "beats (demo / query / code) more explanation of what happens and why")
     practical = [k for k in kinds[1:4] if k in ("demo", "query", "code")]
     if not practical:
@@ -1016,11 +1048,23 @@ def gemini_tts(text, wav, trim=True):
         if not TTS_LOCK:
             TTS_LOCK.append((model, key))
         raw = wav + ".raw.wav"
-        if styled:  # already a WAV file
-            out = next(c for st in r.json().get("steps", []) for c in st.get("content", []) if c.get("type") == "audio")
-            open(raw, "wb").write(base64.b64decode(out["data"]))
+        try:  # a 200 answer can still hold no audio (e.g. finishReason OTHER): try the next model / key
+            if styled:  # already a WAV file
+                out = next(c for st in r.json().get("steps", []) for c in st.get("content", []) if c.get("type") == "audio")
+                audio = base64.b64decode(out["data"])
+            else:
+                pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        except (KeyError, IndexError, StopIteration, ValueError):
+            why = "no audio"
+            try:
+                why = str(r.json()["candidates"][0].get("finishReason", why))[:40]
+            except (KeyError, IndexError, ValueError):
+                pass
+            print(f"  {model}: answered without audio ({why}), trying again", flush=True)
+            continue
+        if styled:
+            open(raw, "wb").write(audio)
         else:
-            pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             with wave.open(raw, "wb") as w:
                 w.setnchannels(1)
                 w.setsampwidth(2)
@@ -1334,6 +1378,42 @@ def stretch_live(tl, beats):
     return tl
 
 
+def read_hold(tl, beats):
+    """user 2026-12-24: the last beats went by too fast to read. A beat stays on screen at least as long as its
+    on-screen text needs (~22 chars/s + 1.2 s, 3.5-7 s); the voice of the next beat waits."""
+    def text(x):
+        if isinstance(x, str):
+            return "" if x.startswith(("#", "http")) else x
+        if isinstance(x, dict):
+            return " ".join(text(v) for k, v in x.items() if k not in ("type", "at", "row_at", "file", "op", "live", "highlight"))
+        if isinstance(x, list):
+            return " ".join(text(v) for v in x)
+        return str(x) if isinstance(x, (int, float)) else ""
+    has_live = any((b.get("visual") or {}).get("live") for b in beats)
+    for b in beats:
+        v = b.get("visual") or {}
+        if b["id"] == "hook" or v.get("live") or (has_live and b["id"] == "b1"):  # b1's table is already on the hook
+            continue
+        bt = next((x for x in tl["beats"] if x["id"] == b["id"]), None)
+        if not bt:
+            continue
+        chars = len(re.sub(r"\s+", " ", text(v) + " " + str(b.get("title", ""))).strip())
+        need = min(7.0, max(3.5, 1.2 + chars / 22))
+        extra = round(need - (bt["end"] - bt["start"]), 3)
+        if extra <= 0.1:
+            continue
+        print(f"  {b['id']}: holds {extra:.1f}s longer so its text can be read", flush=True)
+        bt["end"] = round(bt["end"] + extra, 3)
+        for x in tl["beats"][tl["beats"].index(bt) + 1:]:
+            x["start"], x["end"], x["voice_start"] = (round(x[k] + extra, 3) for k in ("start", "end", "voice_start"))
+            for w in x["words"]:
+                w["t"] = round(w["t"] + extra, 3)
+        tl["duration"] = round(tl["duration"] + extra, 3)
+        if "outro" in tl:
+            tl["outro"] = round(tl["outro"] + extra, 3)
+    return tl
+
+
 def live_sfx(tl, beats, part):
     """user 2026-12-23: the live table gets the Quick SQL sounds (keystrokes, ✓/✗ clicks, whooshes, success stinger),
     timed like the page's retime(), so the reel is not silent while the table is still changing."""
@@ -1531,6 +1611,7 @@ def make_reel(post, out_root):
             raise RuntimeError(f"{pid}: reel is {tl['duration']:.0f}s, outside 20-90 s")
 
     stretch_live(tl, sc["beats"])
+    read_hold(tl, sc["beats"])
     add_outro(tl)
     tl["sfx"] = sfx_times(sc, tl)
     tl["live_sfx"] = live_sfx(tl, sc["beats"], post.get("part") or 0)
@@ -1575,6 +1656,8 @@ def rerender(wd):
     except (OSError, ValueError, KeyError):
         pass
     stretch_live(tl, r["beats"])
+    read_hold(tl, r["beats"])
+    add_outro(tl)  # the short tail after the last beat (again, if the recap was cut)
     reel = json.dumps(r, ensure_ascii=False)
     for f in ("reel_lib.js", "reel_base.css", "gsap.min.js"):
         shutil.copy(os.path.join(HERE, f), wd)
@@ -1583,6 +1666,9 @@ def rerender(wd):
             .replace("__LIVE__", json.dumps(live_pages(r["beats"]), ensure_ascii=False).replace("</", "<\\/")))
     scene = os.path.join(wd, "scene.html")
     open(scene, "w", encoding="utf-8").write(html)
+    if os.environ.get("SCENE_ONLY"):  # quick design preview: write the scene, no video (frames via a screenshot tool)
+        print(f"  scene written: {scene}", flush=True)
+        return
     pid = os.path.basename(wd).replace("reel_", "")
     try:
         tl["sfx"] = sfx_times({"beats": json.loads(reel)["beats"]}, tl)

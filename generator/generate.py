@@ -243,7 +243,7 @@ def ask_writer(prompt, attempt):
 
 def ask_gemini(prompt):
     import requests
-    combos = [(m, k) for k in gemini_keys() for m in MODELS]
+    combos = [(m, k) for m in MODELS for k in gemini_keys()]  # best model on every key first, then the next model (user 2026-12-24)
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}}
     for attempt in range(3 * len(combos)):

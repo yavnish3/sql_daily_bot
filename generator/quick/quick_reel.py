@@ -198,6 +198,7 @@ def kind(line):
     return m.group(1).upper() if m else None
 
 
+MAX_RES_COLS = 3  # result columns (the main reel's live table allows 4)
 MAX_COLS = 3    # columns per table (1-2 tables); the main reel's live table allows 4
 SUBQ_MAX = 58   # a line with a subquery may be this long (the main reel's live table allows a bit more)
 
@@ -243,8 +244,8 @@ def check_plan(plan):
     except Exception as e:  # noqa: BLE001
         raise ValueError(f"the query does not run: {str(e).splitlines()[0][:160]}")
     rows = cur.fetchall()
-    if not 1 <= len(rows) <= 4 or len(cur.description) > 3:
-        raise ValueError(f"the result must be 1-4 rows and <= 3 columns, it is {len(rows)} rows x {len(cur.description)} columns")
+    if not 1 <= len(rows) <= 4 or len(cur.description) > MAX_RES_COLS:
+        raise ValueError(f"the result must be 1-4 rows and <= {MAX_RES_COLS} columns, it is {len(rows)} rows x {len(cur.description)} columns")
     return db
 
 
