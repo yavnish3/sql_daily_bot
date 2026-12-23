@@ -2082,3 +2082,17 @@ SQL Series · Part 200
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #backend #coding #denormalization",
+SQL201,Interview Prep,Gaps and Islands,,Part 201 | Gaps and Islands,"LAG() nahi. ROW_NUMBER se streak nikalo! 🏝️
+
+✅ Continuous data = Islands
+✅ Gap in data = Gaps
+✅ Date - ROW_NUMBER trick use karo
+✅ Group by constant difference
+
+💬 Comment karo: Agar multiple users ka streak nikalna ho toh query mein kya add karenge?
+
+SQL Series · Part 201
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #gapsandislands #sqlqueries #tech #datascience",

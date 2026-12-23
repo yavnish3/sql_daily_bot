@@ -1,0 +1,403 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[negation] \"<X> nahi. <Y>.\"",
+ "plan": "I will use the negation hook to debunk the common LAG() mistake and use a query walkthrough combined with a live demo to show how subtracting a sequence from a date creates a constant identifier for islands.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "title": "Streak Logic **Trap**",
+   "cap": "LAG() nahi. ROW_NUMBER se streak nikalo. No cap!",
+   "say": "LAG() nahi. ROW_NUMBER se streak nikalo. No cap!",
+   "teaser": {
+    "lines": [
+     "GROUP BY",
+     "DATE_SUB(date, INTERVAL rn DAY)"
+    ],
+    "result": "Island ID: 2023-12-31 ✅",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "LAG()",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "nikalo",
+     "do": "flash",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Islands**",
+   "cap": "Priya ke logs dekho bro. Jan 03 gayab hai, toh do islands banengi. Continuous data islands hain, gap matlab gaps.",
+   "say": "Priya ke logs dekho bro. Jan 03 gayab hai, toh do islands banengi. Continuous data islands hain, gap matlab gaps.",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "log_date"
+    ],
+    "rows": [
+     [
+      "1",
+      "2024-01-01"
+     ],
+     [
+      "2",
+      "2024-01-02"
+     ],
+     [
+      "3",
+      "2024-01-04"
+     ],
+     [
+      "4",
+      "2024-01-05"
+     ]
+    ],
+    "row_at": [
+     "logs",
+     "dekho",
+     "missing",
+     "banengi"
+    ],
+    "highlight": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "cues": [
+    {
+     "word": "gaps",
+     "do": "kinetic",
+     "target": "GAP 🔍"
+    },
+    {
+     "word": "bro",
+     "do": "emoji",
+     "target": "🤯"
+    },
+    {
+     "word": "gayab",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "cap": "Pehle, log_date select karo. Phir, har row ko unique number do. Uske baad, log_date ke sequence mein. Phir, start aur end dates nikalenge. Uske baad, CTE ko final select mein jodo. Phir, difference se grouping karo. Aakhir mein, date minus rank logic.",
+   "say": "Pehle, log_date select karo. Phir, har row ko unique number do. Uske baad, log_date ke sequence mein. Phir, start aur end dates nikalenge. Uske baad, CTE ko final select mein jodo. Phir, difference se grouping karo. Aakhir mein, date minus rank logic.",
+   "visual": {
+    "type": "query",
+    "file": "islands.sql",
+    "lines": [
+     {
+      "code": "WITH cte AS (SELECT log_date,",
+      "at": "Pehle,",
+      "explain": "Pehle log_date select karo"
+     },
+     {
+      "code": "ROW_NUMBER() OVER(",
+      "at": "Phir,",
+      "explain": "Har row ko unique number do"
+     },
+     {
+      "code": "ORDER BY log_date) as rn",
+      "at": "Uske",
+      "explain": "Log_date ke sequence mein"
+     },
+     {
+      "code": "FROM logs) SELECT MIN(log_date),",
+      "at": "Phir,",
+      "explain": "Start aur end dates nikalenge"
+     },
+     {
+      "code": "MAX(log_date) FROM cte",
+      "at": "Uske",
+      "explain": "CTE ko final select mein jodo"
+     },
+     {
+      "code": "GROUP BY DATE_SUB(log_date,",
+      "at": "Phir,",
+      "explain": "Difference se grouping karo"
+     },
+     {
+      "code": "INTERVAL rn DAY);",
+      "at": "Aakhir",
+      "explain": "Date minus rank logic"
+     }
+    ],
+    "output": "2024-01-01 | 2024-01-02",
+    "output_at": "mil"
+   },
+   "cues": [
+    {
+     "word": "minus",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "log_date",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "select",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Demo**",
+   "cap": "Jan 01 minus 1 aur Jan 02 minus 2, dono same Dec 31 dete hain. Literal magic! Same group mil gaya.",
+   "say": "Jan 01 minus 1 aur Jan 02 minus 2, dono same Dec 31 dete hain. Literal magic! Same group mil gaya.",
+   "visual": {
+    "type": "demo",
+    "name": "calc",
+    "columns": [
+     "date",
+     "rn",
+     "grp_id"
+    ],
+    "rows": [
+     [
+      "01-01",
+      "1",
+      "12-31"
+     ],
+     [
+      "01-02",
+      "2",
+      "12-31"
+     ],
+     [
+      "01-04",
+      "3",
+      "01-01"
+     ],
+     [
+      "01-05",
+      "4",
+      "01-01"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "at": "same",
+      "note": "Island 1",
+      "sql": "DATE_SUB('2024-01-02', 2)"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       2,
+       3
+      ],
+      "at": "mil",
+      "note": "Island 2",
+      "sql": "DATE_SUB('2024-01-04', 3)"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "gaya."
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "same",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "magic",
+     "do": "emoji",
+     "target": "✨"
+    },
+    {
+     "word": "Literal",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "cap": "Constant difference matlab same island. MIN aur MAX se range dhoondo. Scene ekdum sorted hai!",
+   "say": "Constant difference matlab same island. MIN aur MAX se range dhoondo. Scene ekdum sorted hai!",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "START",
+     "END"
+    ],
+    "rows": [
+     [
+      "2024-01-01",
+      "2024-01-02"
+     ],
+     [
+      "2024-01-04",
+      "2024-01-05"
+     ]
+    ],
+    "row_at": [
+     "island",
+     "sorted"
+    ]
+   },
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "same",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "dhoondo.",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "The **Trap**",
+   "cap": "LAG() sirf pichli row dekhta hai, subtraction logic poore sequence ko ID de deta hai.",
+   "say": "LAG() sirf pichli row dekhta hai, subtraction logic poore sequence ko ID de deta hai.",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "LAG() ❌",
+     "at": "LAG",
+     "points": [
+      {
+       "text": "Only 2 rows check",
+       "at": "LAG"
+      }
+     ]
+    },
+    "right": {
+     "label": "RN Trick ✅",
+     "at": "subtraction",
+     "points": [
+      {
+       "text": "Full sequence ID",
+       "at": "subtraction"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "word": "LAG",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "dekhta",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "cap": "Date minus Rank trick best hai. Islands dhoondho. No cap!",
+   "say": "Date minus Rank trick best hai. Islands dhoondho. No cap!",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Islands = Streaks",
+      "at": "islands"
+     },
+     {
+      "text": "Date - RN = ID",
+      "at": "logic"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "islands",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "Rank",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "LAG() nahi. ROW_NUMBER se streak nikalo! 🏝️\n\n✅ Continuous data = Islands\n✅ Gap in data = Gaps\n✅ Date - ROW_NUMBER trick use karo\n✅ Group by constant difference\n\n💬 Comment karo: Agar multiple users ka streak nikalna ho toh query mein kya add karenge?\n\nSQL Series · Part 201\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #gapsandislands #sqlqueries #tech #datascience",
+ "beat_times": [
+  [
+   0.0,
+   2.76
+  ],
+  [
+   2.76,
+   9.83
+  ],
+  [
+   9.83,
+   24.47
+  ],
+  [
+   24.47,
+   31.88
+  ],
+  [
+   31.88,
+   36.87
+  ],
+  [
+   36.87,
+   41.54
+  ],
+  [
+   41.54,
+   45.05
+  ]
+ ],
+ "voice": "gemini"
+}

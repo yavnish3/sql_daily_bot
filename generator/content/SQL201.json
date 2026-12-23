@@ -1,0 +1,155 @@
+{
+ "id": "SQL201",
+ "part": 201,
+ "module": "Interview Prep",
+ "topic": "Gaps and Islands",
+ "next": "Consecutive Numbers",
+ "hook": "Continuous [[streaks]] kaise nikale?",
+ "cover_sticker": "🏝️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Gaps & Islands [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Continuous date **streaks** ke start aur end dhoondo.",
+    "Socho: 1. Har date ko **ROW_NUMBER** do.",
+    "2. Date se rank **minus** karo.",
+    "3. Same result = Same **Island** (streak)."
+   ],
+   "note": "Bhai, ye logic streaks (islands) aur gaps pehchanne ka standard trick hai.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[logs]] Table",
+   "sticker": "📊",
+   "columns": [
+    "id",
+    "log_date"
+   ],
+   "rows": [
+    [
+     "1",
+     "2024-01-01"
+    ],
+    [
+     "2",
+     "2024-01-02"
+    ],
+    [
+     "3",
+     "2024-01-04"
+    ],
+    [
+     "4",
+     "2024-01-05"
+    ]
+   ],
+   "note": "Dhyan se dekho: Jan 03 gayab hai, toh do alag streaks banengi.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "The Island [[Query]]",
+   "sticker": "💻",
+   "file": "streaks.sql",
+   "code": "WITH cte AS (\n  SELECT log_date,\n  ROW_NUMBER() OVER(\n    ORDER BY log_date) as rn\n  FROM logs\n)\nSELECT MIN(log_date) as st,\nMAX(log_date) as en\nFROM cte\nGROUP BY DATE_SUB(log_date,\n  INTERVAL rn DAY);",
+   "note": "MySQL mein **DATE_SUB** use hota hai date math ke liye.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Logic [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**ROW_NUMBER**: 1, 2, 3, 4 numbering di.",
+    "**DATE_SUB**: Date - Rank kiya.",
+    "Jan 02 - 2 = **Dec 31**.",
+    "Jan 04 - 3 = **Jan 01**."
+   ],
+   "note": "Jan 01 aur 02 ka difference constant (Dec 31) hai, isliye wo ek group hain.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Dry Run: [[Groups]]",
+   "sticker": "🔄",
+   "columns": [
+    "log_date",
+    "rn",
+    "island_id"
+   ],
+   "rows": [
+    [
+     "01-01",
+     "1",
+     "2023-12-31"
+    ],
+    [
+     "01-02",
+     "2",
+     "2023-12-31"
+    ],
+    [
+     "01-04",
+     "3",
+     "2024-01-01"
+    ],
+    [
+     "01-05",
+     "4",
+     "2024-01-01"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "Same **island_id** wali rows ek group (streak) banati hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "ST",
+    "EN"
+   ],
+   "rows": [
+    [
+     "2024-01-01",
+     "2024-01-02"
+    ],
+    [
+     "2024-01-04",
+     "2024-01-05"
+    ]
+   ],
+   "followup": {
+    "q": "Agar multiple users ho toh?",
+    "a": "**PARTITION BY user_id** lagao numbering ke liye, taaki har user ki streak alag nikal sake."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Sirf LAG() se pichli date check karke group banana.",
+   "right": "ROW_NUMBER subtract karke groups identify karna.",
+   "why": "LAG sirf 2 rows dekhta hai, par subtraction trick pure sequence ko ek ID de deti hai. 🏝️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Continuous data = **Islands**.",
+    "Gap in data = **Gaps**.",
+    "**Date - ROW_NUMBER** trick use karo.",
+    "Group by constant difference."
+   ]
+  }
+ ],
+ "caption": "Continuous streaks kaise nikale? Gaps and Islands logic seekho! 🏝️\n\nIs post mein:\n✅ Sawaal ka logic breakdown\n✅ ROW_NUMBER + Date Math trick\n✅ Step-by-step Dry Run\n✅ Interview Follow-up\n\n💬 Comment karo: Is example mein island_id ka format kya hai? (Date / Number)\n\nSQL Series · Part 201\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #dataanalysis #sqlinhindi #gapsandislands #learnsql #coding #dbms #mysql #postgresql",
+ "interview": true,
+ "qtype": "query"
+}
