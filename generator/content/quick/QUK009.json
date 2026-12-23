@@ -1,0 +1,72 @@
+{
+ "title": "[[Managers]] with 5 Reports",
+ "sub": "Watch the table group",
+ "ask": "Who manages at least 5 people?",
+ "question": "Find the names of managers who have at least five direct reports. Return the result in any order.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "id",
+    "name",
+    "manager_id"
+   ],
+   "rows": [
+    [
+     101,
+     "Aarav",
+     null
+    ],
+    [
+     102,
+     "Priya",
+     101
+    ],
+    [
+     103,
+     "Rohan",
+     101
+    ],
+    [
+     104,
+     "Meera",
+     101
+    ],
+    [
+     105,
+     "John",
+     101
+    ],
+    [
+     106,
+     "Sara",
+     101
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT m.name",
+  "FROM employees e",
+  "JOIN employees m ON e.manager_id = m.id",
+  "GROUP BY m.id, m.name",
+  "HAVING COUNT(*) >= 5"
+ ],
+ "notes": [
+  "Target the manager names",
+  "Start with the employees table",
+  "Join to match staff with managers",
+  "Group the results by manager",
+  "Keep those with 5+ reports"
+ ],
+ "level": "Medium",
+ "trick": "GROUP BY manager + HAVING COUNT",
+ "caption": "Finding the big bosses in SQL 🏢\nIdentify managers with 5+ reports.\n💬 Comment: Does Aarav have a manager?\nQuick SQL #9 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #dbms #interview",
+ "qid": "QUK009",
+ "n": 9,
+ "topic": "Managers With 5+ Reports",
+ "cover_at": 2.56,
+ "has_cover": true,
+ "dur": 33.65,
+ "uploaded": true
+}
