@@ -9,6 +9,7 @@ the result, its order) is computed by DuckDB, so the reel cannot show a wrong re
 """
 
 import asyncio
+import csv
 import json
 import os
 import re
@@ -107,17 +108,52 @@ LEETCODE = {"second highest salary": 176, "duplicate emails": 182, "customers wh
             "exchange seats": 626, "median salary": 569, "department top 3 salaries": 185, "trips and users": 262}
 
 
+STOP = {"find", "get", "the", "a", "an", "of", "in", "who", "with", "and", "sql", "query", "using", "per", "by", "all"}
+
+
+def topic_key(t):
+    """Words of a topic name without filler words / plurals, so "Find Duplicate Emails" == "Duplicate Emails"."""
+    t = re.sub(r"\(.*?\)", " ", str(t).lower())
+    words = re.findall(r"[a-z0-9]+", t)
+    return {w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words if w not in STOP}
+
+
+def sql_series_topics():
+    """Topics of the main SQL series (user 2026-12-23: quick reels must not repeat them)."""
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "topics.csv")
+    try:
+        return [r["topic"] for r in csv.DictReader(open(p, encoding="utf-8-sig"))]
+    except OSError:
+        return []
+
+
+def is_repeat(topic, done):
+    k = topic_key(topic)
+    for d in done:
+        dk = topic_key(d)
+        small = min(len(k), len(dk))  # a 1-word concept (ORDER BY, COUNT()) only matches exactly
+        if k and dk and (k == dk or (small >= 2 and (k <= dk or dk <= k)) or len(k & dk) / len(k | dk) >= 0.6):
+            return True
+    return False
+
+
 def pick_topic(covered, failed):
-    """Next famous question not done yet (and not failed twice); after the list, ask the AI for one."""
-    done = {c.lower() for c in covered} | {k.lower() for k, v in failed.items() if v >= 2}
-    nxt = next((t for t in FAMOUS if t.lower() not in done), None)
+    """Next famous question not done yet (and not failed twice); after the list, ask the AI for one.
+    Never a question the quick series OR the main SQL series already did (user 2026-12-23)."""
+    done = [c for c in covered] + [k for k, v in failed.items() if v >= 2] + sql_series_topics()
+    nxt = next((t for t in FAMOUS if not is_repeat(t, done)), None)
     if nxt:
         return nxt
     from generate import ask_writer
-    ans = ask_writer("Name ONE famous, frequently asked SQL interview QUERY question (a classic from LeetCode SQL 50 / "
-                     "top interview lists) that is NOT in this list: " + json.dumps(sorted(done)) +
-                     '. Return ONLY JSON {"topic": "<= 26 chars title"}', 1)
-    return str(ans.get("topic", "")).strip()[:26] or None
+    for attempt in range(1, 4):
+        ans = ask_writer("Name ONE famous, frequently asked SQL interview QUERY question (a classic from LeetCode SQL 50 / "
+                         "top interview lists) that is NOT in this list (also not a renamed copy of one): "
+                         + json.dumps(sorted(set(done))) + '. Return ONLY JSON {"topic": "<= 26 chars title"}', attempt)
+        t = str(ans.get("topic", "")).strip()[:26]
+        if t and not is_repeat(t, done):
+            return t
+        print(f"  quick topic {t!r} repeats a covered one; asking again", flush=True)
+    return None
 
 
 def clean(v):
