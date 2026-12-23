@@ -1,0 +1,80 @@
+{
+ "title": "Bought [[All]] Products",
+ "sub": "Master the HAVING clause",
+ "ask": "Which customers bought every product?",
+ "question": "Return the names of customers from the orders table who have purchased every item listed in the products table.",
+ "tables": [
+  {
+   "name": "products",
+   "columns": [
+    "product_id",
+    "product_name"
+   ],
+   "rows": [
+    [
+     101,
+     "Laptop"
+    ],
+    [
+     102,
+     "Mouse"
+    ]
+   ]
+  },
+  {
+   "name": "orders",
+   "columns": [
+    "customer",
+    "product_id"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     101
+    ],
+    [
+     "Aarav",
+     102
+    ],
+    [
+     "Priya",
+     101
+    ],
+    [
+     "John",
+     101
+    ],
+    [
+     "John",
+     102
+    ],
+    [
+     "Meera",
+     102
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT customer",
+  "FROM orders",
+  "GROUP BY customer",
+  "HAVING COUNT(product_id) = (SELECT COUNT(*) FROM products)"
+ ],
+ "notes": [
+  "Select the customer names",
+  "Start with the orders table",
+  "Group rows by each customer",
+  "Match the total product count"
+ ],
+ "level": "Medium",
+ "trick": "HAVING COUNT = (SELECT COUNT)",
+ "caption": "Find your most loyal customers! 🛍️\nWhich customers bought every product?\n💬 Comment: How many products did John buy?\nQuick SQL #10 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #database",
+ "qid": "QUK010",
+ "n": 10,
+ "topic": "Customers Who Bought All",
+ "cover_at": 2.85,
+ "has_cover": true,
+ "dur": 28.5,
+ "uploaded": true
+}
