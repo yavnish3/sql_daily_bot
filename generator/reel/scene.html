@@ -15,7 +15,11 @@
 .kw.t{font:800 92px/1.02 var(--head);letter-spacing:-.02em}
 .mk,.kw b{color:var(--gold)}
 .vz{position:absolute;inset:0}
-.vz.nohd{top:-150px;bottom:150px}                     /* no heading: everything 150px higher */                         /* one visual per beat */
+.vz.nohd{top:-150px;bottom:150px}
+.vzi{position:absolute;inset:0}
+.pq{position:absolute;left:80px;width:920px;top:1240px;border-radius:22px;background:rgba(18,12,34,.88);border:2px solid rgba(255,200,87,.35);padding:16px 24px 18px}
+.pq .ph{font:700 26px var(--mono);color:var(--gold);margin-bottom:8px;letter-spacing:.06em}
+.pq .pl{font:500 31px/1.4 var(--mono);white-space:pre-wrap;color:#EDE9FF}                     /* no heading: everything 150px higher */                         /* one visual per beat */
 b{color:var(--gold);font-weight:800}
 .hk{position:absolute;left:80px;top:300px;width:900px;font:800 124px/1 var(--head);letter-spacing:-.03em}
 .hk .w{display:inline-block;margin-right:22px}
@@ -163,6 +167,14 @@ b{color:var(--gold);font-weight:800}
 #capbox span{margin:0 16px}
 #capbox{background:none;border:none;font:900 88px/1.08 var(--head);letter-spacing:-.02em;text-shadow:0 6px 0 #000,0 0 18px rgba(0,0,0,.85),4px 4px 0 #000,-4px 4px 0 #000,4px -4px 0 #000,-4px -4px 0 #000}
 body.lvcap #cap{top:1735px}
+body.hookcap #cap{opacity:0}
+body.noemo #hook-e{visibility:hidden!important}
+#cdt{position:absolute;right:40px;top:58px;z-index:40;font:800 40px var(--mono);color:#fff;background:rgba(18,12,34,.9);border:3px solid var(--gold);border-radius:999px;padding:8px 22px;opacity:0}
+#cdt b{color:var(--gold)}
+#cdt.hot{border-color:#FF5C7A;box-shadow:0 0 24px rgba(255,92,122,.6)}
+#cdt.hot b{color:#FF5C7A}
+#cdt.done{border-color:var(--green)}
+#cdt.done b{color:var(--green)}
 body.lvcap #capbox{font:800 48px/1.15 var(--text);letter-spacing:0;text-shadow:0 3px 0 #000,0 0 12px rgba(0,0,0,.9)}
 body.lvcap #capbox span{margin:0 7px}
 #handle{position:absolute;left:0;right:0;top:1820px;text-align:center;font:600 30px var(--mono);color:rgba(232,238,248,.55)}
@@ -223,7 +235,8 @@ const IV = !!(R.post.interview || R.post.module === 'Interview Prep');
 }
 const ACC = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim();  // theme accent
 const add = (html) => stage.insertAdjacentHTML('beforeend', html);
-const V = {};   // beat id -> { root, els: [{sel, at, kind}], fx: [] }
+const V = {};
+const FIT = [], HOOKCAP = { off: false }, CDT = { secs: 0 };   // beats whose visual is scaled up + centred   // beat id -> { root, els: [{sel, at, kind}], fx: [] }
 
 R.beats.forEach((b, bi) => {
   const id = b.id, v = b.visual || {}, t = v.type || 'kinetic';
@@ -235,7 +248,7 @@ R.beats.forEach((b, bi) => {
   const nohd = bi > 0 && t === 'query' && !!LIVE[id];
   add(`<div class="hdr" id="h-${id}"${nohd ? ' style="display:none"' : ''}><div class="step"><span class="tag">${tag}</span>${step}</div>` +
       (b.title && bi > 0 ? `<div class="kw t"><span class="ln"><span>${md(b.title)}</span></span></div>` : '') + `</div>`);
-  let h = `<div class="vz${nohd ? ' nohd' : ''}" id="v-${id}">`;
+  let h = `<div class="vz${nohd ? ' nohd' : ''}" id="v-${id}"><div class="vzi">`;
   if (bi === 0) {
     const words = String(P.hook).replace(/\[\[|\]\]/g, '').split(/\s+/);
     const hot = (String(P.hook).match(/\[\[(.+?)\]\]/) || [])[1] || '';
@@ -249,12 +262,15 @@ R.beats.forEach((b, bi) => {
     if (lb) {
       const tb = lb.visual.tables[0], cols = (tb.columns || []).slice(0, 4), rows = (tb.rows || []).slice(0, 4);
       const tlb = (TL.beats || []).find(x => x.id === lb.id), secs = tlb ? Math.max(5, Math.round(tlb.end - 1)) : 15;
+      CDT.secs = secs;  // the corner timer counts down to the same answer time
       h += `<div class="tz pz" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${esc(tb.name || 'table')}</div>` +
         `<div class="pg" style="grid-template-columns:repeat(${cols.length},1fr)">` + cols.map(c => `<b>${esc(c)}</b>`).join('') +
         rows.map(r => cols.map((_, k) => `<span>${esc(r[k] == null ? 'NULL' : r[k])}</span>`).join('')).join('') + `</div>` +
         `<div class="tr" id="${id}-tr">⏱ Answer ${secs} sec mein 👇</div></div>`;
       els.push({ sel: `#${id}-tz`, kind: 'teaser' }, { sel: `#${id}-e` });
-      h = h.replace('class="ivs"', 'class="ivs" style="top:1120px"');
+      h = h.replace('class="ivs"', 'class="ivs" style="top:1120px"').replace(`id="${id}-e" style="`, `id="${id}-e" style="display:none;`);
+      HOOKCAP.off = true;  // the hook text is already big on screen: no caption under it
+      document.body.classList.add('noemo');  // no emoji sticker on the problem card
     } else if (tz) {  // payoff on screen from 0.3 s: the answer (or the trap) before anyone can scroll away
       h += `<div class="tz${tz.bad ? ' bad' : ''}" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${tz.bad ? 'galat.sql' : 'answer.sql'}</div>` +
         tz.lines.slice(0, 3).map(l => `<span class="cl">${hl(l)}</span>`).join('') +
@@ -429,7 +445,13 @@ R.beats.forEach((b, bi) => {
       els.push({ sel: `#${id}-c${k}`, at: it.at, kind: 'check', k });
     });
   }
-  add(h + `</div>`);
+  // user 2026-12-24: the middle screens keep the full query pinned at the bottom (fills the empty space, worth a save)
+  const LQ = R.beats.find(x => (x.visual || {}).type === 'query' && LIVE[x.id]);
+  const pin = LQ && bi > R.beats.indexOf(LQ) && !['recap'].includes(id) && t !== 'query';
+  const pq = pin ? `<div class="pq" id="${id}-pq"><div class="ph">📌 Query</div>` +
+    (LQ.visual.lines || []).map(l => `<div class="pl">${hl(String(l.code || ''))}</div>`).join('') + `</div>` : '';
+  add(h + `</div>` + pq + `</div>`);
+  if (bi > 0 && !(t === 'query' && LIVE[id])) FIT.push([id, pin]);
   if (bi === 0 && document.getElementById(`${id}-tz`)) {  // teaser card sits right under the hook text (never covers it)
     const hk = document.querySelector(`#v-${id} .hk`), tz = document.getElementById(`${id}-tz`);
     const bottom = hk.offsetTop + hk.offsetHeight;
@@ -453,6 +475,26 @@ R.beats.forEach((b, bi) => {
 Object.keys(LIVE).forEach(id => { const f = document.getElementById(`${id}-lf`); if (f) f.srcdoc = LIVE[id]; });
 
 const LVR = [];
+// user 2026-12-24: the middle screens used only the top third - scale each visual up (max 1.3x) and centre it
+// between the heading and the captions. offset* sizes ignore the GSAP transforms set during the build.
+document.fonts.ready.then(() => FIT.forEach(([id, pin]) => {
+  const inner = document.querySelector(`#v-${id} > .vzi`);
+  if (!inner) return;
+  let top = 1e9, left = 1e9, bottom = -1e9, right = -1e9;
+  [...inner.children].forEach(c => {
+    if (c.offsetWidth === 0 && c.offsetHeight === 0) return;
+    top = Math.min(top, c.offsetTop); left = Math.min(left, c.offsetLeft);
+    bottom = Math.max(bottom, c.offsetTop + c.offsetHeight); right = Math.max(right, c.offsetLeft + c.offsetWidth);
+  });
+  if (bottom <= top) return;
+  const pq = pin && document.getElementById(`${id}-pq`);
+  const AT = 430, AB = pq ? 1530 - pq.offsetHeight - 40 : 1500, w = right - left, hh = bottom - top;
+  if (pq) pq.style.top = (1530 - pq.offsetHeight) + 'px';
+  const sc = Math.max(0.7, Math.min(1.3, (AB - AT) / hh, 1000 / w));  // may shrink a little to stay between heading and card
+  const cx = left + w / 2, cy = top + hh / 2;
+  inner.style.transformOrigin = `${cx}px ${cy}px`;
+  inner.style.transform = `translate(${540 - cx}px, ${Math.max(AT + hh * sc / 2, Math.min((AT + AB) / 2, AB - hh * sc / 2)) - cy}px) scale(${sc})`;
+}));
 Reel.build(R2 => {
   const { master, B, P: lead } = R2;
   gsap.set(['#wipe', '#wipe2'], { xPercent: -120, skewX: -12 });
@@ -466,6 +508,8 @@ Reel.build(R2 => {
       return null;
     };
     const els = info.els;
+    const pqe = document.getElementById(`${b.id}-pq`);  // pinned query card: in right after the beat starts
+    if (pqe) { gsap.set(pqe, { opacity: 0 }); master.fromTo(pqe, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, start + 0.35); }
     els.forEach(e => { e.t = e.kind === 'box' ? first - 0.1 : find(e.at); });
     for (let k = 0; k < els.length; k++) {          // unmatched -> evenly between neighbours
       if (els[k].t != null) continue;
@@ -493,6 +537,18 @@ Reel.build(R2 => {
       R2.everyFrame(t => fw.renderFrame(Math.max(0, lead(t))));
       LVR.push([start, end]);  // user 2026-12-23: no big captions over the live table, small subtitles under it
       R2.everyFrame(t => document.body.classList.toggle('lvcap', LVR.some(([a, z]) => lead(t) >= a && lead(t) < z)));
+      if (CDT.secs && !document.getElementById('cdt')) {  // user 2026-12-24: a live countdown to the answer keeps people watching
+        add(`<div id="cdt">⏱ <b>${CDT.secs}</b></div>`);
+        R2.everyFrame(t => {
+          const el = document.getElementById('cdt'), left = CDT.secs - t;
+          if (t < 0.4 || left < -1.4) { el.style.opacity = 0; return; }
+          el.style.opacity = 1;
+          el.classList.toggle('done', left <= 0);
+          el.innerHTML = left > 0 ? `⏱ <b>${Math.ceil(left)}</b>` : '✅ <b>Answer!</b>';
+          el.classList.toggle('hot', left > 0 && left <= 5);
+        });
+      }
+      if (HOOKCAP.off) R2.everyFrame(t => document.body.classList.toggle('hookcap', lead(t) < lead(B[R.beats[0].id].end)));
     }
     if (b.id === 'galti' && info.type === 'compare') {  // strike the wrong way out as the right way lands
       const rb = els.find(e => e.sel === `#${b.id}-b`);

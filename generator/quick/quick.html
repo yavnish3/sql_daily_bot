@@ -276,6 +276,7 @@ function build() {
       lastStep = id;
     } else if (e.do === 'r_init') {
       showShape(L, e, t, null, true);
+      if (S.dimSrc) L.to('#area .t', { opacity: .45, duration: .5 }, t + 1.6);  // main reel: eyes on the RESULT (user 2026-12-24)
     } else if (e.do === 'r_reshape') {
       fadeShape(L, t); showShape(L, e, t + .35, null, /^k/.test((e.rows[0] || {}).id || ''));
     } else if (e.do === 'links') {

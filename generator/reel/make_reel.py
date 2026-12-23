@@ -811,7 +811,7 @@ def live_pages(beats):
     for b in beats:
         v = b.get("visual") or {}
         if v.get("type") == "query" and v.get("live"):
-            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "edw": 1040, "maxScale": 1.0}, ensure_ascii=False))
+            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "edw": 1040, "maxScale": 1.0, "dimSrc": True}, ensure_ascii=False))
             html = html.replace("window.renderFrame = t =>", retime + "window.renderFrame = t =>", 1)
             out[b["id"]] = html
     return out
