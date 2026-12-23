@@ -125,7 +125,7 @@ def last_time(rows, col="posted_at"):
 
 
 def check_posting():
-    # since 2026-12-20 full reels + carousels go up at 18:00 + 21:30 only (quick reels at 08:00 + 13:00):
+    # since 2026-12-24 quick reels at 07:00 + 21:00, full reels + carousels at 09:00 + 23:00 (longest gap 12 h):
     # any reel (full or quick) <= 17 h apart, carousels <= 23 h apart
     for name, paths, limit in (("Reel", ("posted.csv", "posted_quick.csv"), 17.0), ("Carousel", ("posted_posts.csv",), 23.0)):
         rows, dup = [], []

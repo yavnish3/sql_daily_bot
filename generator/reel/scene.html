@@ -229,7 +229,7 @@ R.beats.forEach((b, bi) => {
   const id = b.id, v = b.visual || {}, t = v.type || 'kinetic';
   const els = []; V[id] = { root: `#v-${id}`, els, type: t, v };
   const tag = bi === 0 ? FTAG : id === 'galti' ? 'RED FLAG 🚩' : id === 'recap' ? 'TL;DR' : String(bi);
-  const step = bi === 0 ? (IV ? `🚨 INTERVIEW QUESTION · PART ${P.part}` : `SQL SERIES · PART ${P.part}`)
+  const step = bi === 0 ? (IV ? `🚨 INTERVIEW QUESTION` : `SQL SERIES`)  // no part number: every reel stands alone (user 2026-12-24)
     : id === 'galti' ? 'GALTI MAT KARNA' : id === 'recap' ? 'YAAD RAKHO' : (IV ? '🎯 INTERVIEW Q · ' : '') + esc(P.topic).toUpperCase();
   // user 2026-12-23: the LIVE query beat has no heading - the live table gets that space (other beats keep theirs)
   const nohd = bi > 0 && t === 'query' && !!LIVE[id];
@@ -689,7 +689,7 @@ Reel.build(R2 => {
           pts.map(p => `<div class="ci">✅ ${md(p)}</div>`).join('') + `<div class="ch">@the30secdev</div></div>`);
       const hot = (String(P.hook).match(/\[\[(.+?)\]\]/) || [])[1] || '';
       const hw = String(P.hook).replace(/\[\[|\]\]/g, '').split(/\s+/);
-      add(`<div id="loopk"><div class="hdr" style="opacity:1"><div class="step"><span class="tag">${FTAG}</span>${IV ? `🚨 INTERVIEW QUESTION · PART ${P.part}` : `SQL SERIES · PART ${P.part}`}</div></div>` +
+      add(`<div id="loopk"><div class="hdr" style="opacity:1"><div class="step"><span class="tag">${FTAG}</span>${IV ? `🚨 INTERVIEW QUESTION` : `SQL SERIES`}</div></div>` +
           `<div class="hk">${hw.map(w => `<span class="w"${hot.includes(w) ? ' style="color:var(--gold)"' : ''}>${esc(w)} </span>`).join('')}</div>` +
           `<div class="emo" style="right:70px;top:820px">${esc(P.cover_sticker || '🔥')}</div></div>`);
       const o = R2.P(TL.outro);

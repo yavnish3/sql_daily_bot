@@ -1,11 +1,11 @@
 """One posting slot, then exit (started by an outside timer, e.g. cron-job.org; no sleeping or self-restarting runs).
 
-Slots (IST): 08:00 quick, 13:00 full reel + its carousel, 18:00 quick, 21:00 full reel + its carousel
-(user 2026-12-20; 21:30 moved to 21:00 on 2026-12-22). A quick slot with no quick reel ready posts a full reel. Safe to trigger twice: a reel slot is
-skipped when a reel (full or quick) went up in the last 2.5 h, and a carousel only follows its own posted reel.
+Slots (IST): 07:00 quick, 09:00 full reel + its carousel, 21:00 quick, 23:00 full reel + its carousel
+(user 2026-12-24, from the insights: best hours 06-09 and 21-24). A quick slot with no quick reel ready posts a full reel. Safe to trigger twice: a reel slot is
+skipped when a reel (full or quick) went up in the last 1.5 h, and a carousel only follows its own posted reel.
 
     python post_slot.py            # the slot of the current time (from 15 min before to 3 h after it)
-    python post_slot.py quick|reel # force a kind (manual run), the 2.5 h guard still applies
+    python post_slot.py quick|reel # force a kind (manual run), the 1.5 h guard still applies
 """
 
 import csv
@@ -17,9 +17,9 @@ import time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SLOTS = {(2, 30): "quick", (7, 30): "reel", (12, 30): "quick", (15, 30): "reel"}  # UTC = IST 08:00 13:00 18:00 21:00
+SLOTS = {(1, 30): "quick", (3, 30): "reel", (15, 30): "quick", (17, 30): "reel"}  # UTC = IST 07:00 09:00 21:00 23:00 (user 2026-12-24: best hours 06-09 + 21-24)
 EARLY, LATE = timedelta(minutes=15), timedelta(hours=3)
-MIN_GAP = timedelta(hours=2, minutes=30)
+MIN_GAP = timedelta(hours=1, minutes=30)  # slots are 2 h apart; still blocks a double trigger of one slot
 CSV = {"reel": "posted.csv", "carousel": "posted_posts.csv", "quick": "posted_quick.csv"}
 
 

@@ -35,7 +35,7 @@ const T = __THUMB__;  // {part, hook, emoji, topic, code, theme: [accent, accent
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 document.getElementById('part').textContent = T.part;
 if (T.interview) {
-  document.getElementById('pill').innerHTML = '🎯 INTERVIEW QUESTION<i>·</i>PART ' + T.part;
+  document.getElementById('pill').innerHTML = '🎯 INTERVIEW QUESTION';  // no part number (user 2026-12-24)
   document.querySelector('.foot').innerHTML = 'Interview mein poocha jaata hai<i>·</i>🔥 Save kar lo';
 }
 if (T.pill) document.getElementById('pill').innerHTML = T.pill;   // Quick SQL series (English)

@@ -149,6 +149,32 @@ def post_carousel(base, user_id, token, media, post_id, item):
     return publish(base, user_id, token, data["id"])
 
 
+def first_comment(kind, post_id, base, token, media_id):
+    """user 2026-12-24: right after a reel goes up, our own first comment = the full query + a question
+    (comments help reach). Never breaks the post: any problem is only printed."""
+    content = os.path.join(HERE, "..", "generator", "content")
+    try:
+        if kind == "quick":
+            c = json.load(open(os.path.join(content, "quick", f"{post_id}.json"), encoding="utf-8"))
+            lines, head, ask = c.get("lines") or [], "🧠 The full query 👇", "How would you write it? Drop your answer 👇"
+        else:
+            sc = json.load(open(os.path.join(content, "reels", f"{post_id}.json"), encoding="utf-8"))
+            q = next((b["visual"] for b in sc.get("beats", []) if (b.get("visual") or {}).get("type") == "query"), {})
+            lines = [str(l.get("code", "")) for l in q.get("lines", []) if l.get("code")]
+            c = json.load(open(os.path.join(content, f"{post_id}.json"), encoding="utf-8"))
+            head, ask = "🧠 Poori query 👇", "Tum kaise likhte? Comment mein batao 👇"
+        q_line = next((l for l in c.get("caption", "").splitlines() if l.strip().startswith("💬")), "")
+        q_line = re.sub(r"^💬\s*(Comment karo|Comment)\s*:\s*", "", q_line.strip()).strip()
+        if not lines:
+            print(f"{post_id}: no query for the first comment, skipped")
+            return
+        msg = f"{head}\n\n" + "\n".join(lines) + f"\n\n💬 {q_line or ask}"
+        r = requests.post(f"{base}/{media_id}/comments", data={"message": msg[:2000], "access_token": token}, timeout=60)
+        print(f"{post_id}: first comment {'posted' if r.ok else 'failed: ' + r.text[:200]}")
+    except Exception as e:  # noqa: BLE001
+        print(f"{post_id}: first comment skipped ({type(e).__name__}: {e})")
+
+
 def main():
     load_env(os.path.join(HERE, ".env"))
     args = sys.argv[1:]
@@ -203,6 +229,8 @@ def main():
             time.sleep(wait)
     mark_posted(kind, post_id, media_id)
     print(f"Posted {kind} {post_id}")
+    if kind in ("reel", "quick"):
+        first_comment(kind, post_id, base, token, media_id)
     delete_from_cloudinary(kind, post_id, item, media)
 
 
