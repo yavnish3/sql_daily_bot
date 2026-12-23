@@ -1,0 +1,396 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[confession] \"Real talk: <X> mujhe interview mein phasa chuka hai\"",
+ "plan": "Using INTERVIEWER ASKS with a real-world scenario (Priya's logs) to solve the consecutive numbers problem. Visuals move from a raw table to query-writing, then a live demo of the 'peeking' logic with LEAD() to make it click.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Real talk: Consecutive numbers mujhe interview mein phasa chuka hai",
+   "say": "Real talk: Consecutive numbers mujhe interview mein phasa chuka hai",
+   "teaser": {
+    "lines": [
+     "LEAD(num, 1) OVER(ORDER BY id)",
+     "LEAD(num, 2) OVER(ORDER BY id)"
+    ],
+    "result": "Consecutive: 1 ✅",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Consecutive",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "interview",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**Problem** Scene Kya Hai?",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "num"
+    ],
+    "rows": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ]
+    ],
+    "row_at": [
+     "Priya",
+     "Logs",
+     "teen",
+     "consecutive"
+    ],
+    "highlight": [
+     0,
+     1,
+     2
+    ]
+   },
+   "cap": "Scene samjhati hoon, Priya ko Logs table mein wo numbers chahiye jo teen baar back-to-back aayein, jaise ye one, literally consecutive.",
+   "say": "Scene samjhati hoon, Priya ko Logs table mein wo numbers chahiye jo teen baar back-to-back aayein, jaise ye one, literally consecutive.",
+   "cues": [
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "3x IN A ROW"
+    },
+    {
+     "word": "Logs",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Asli **Interview** Query",
+   "visual": {
+    "type": "query",
+    "file": "consecutive.sql",
+    "lines": [
+     {
+      "code": "SELECT DISTINCT num FROM (",
+      "at": "Pehle,",
+      "explain": "Unique results ke liye DISTINCT"
+     },
+     {
+      "code": "SELECT num,",
+      "at": "Phir,",
+      "explain": "Current row ka number"
+     },
+     {
+      "code": "LEAD(num, 1) OVER(ORDER BY id) AS n1,",
+      "at": "Uske",
+      "explain": "Next row ki value"
+     },
+     {
+      "code": "LEAD(num, 2) OVER(ORDER BY id) AS n2",
+      "at": "Phir,",
+      "explain": "2nd next row ki value"
+     },
+     {
+      "code": "FROM Logs) t WHERE num=n1 AND num=n2;",
+      "at": "Aakhir",
+      "explain": "Check if teeno same hain"
+     }
+    ],
+    "output": "num: 1",
+    "output_at": "dekho"
+   },
+   "cap": "Pehle, unique results ke liye DISTINCT. Phir, current row ka number. Uske baad, next row ki value. Phir, 2nd next row ki value. Aakhir mein, check if teeno same hain.",
+   "say": "Pehle, unique results ke liye DISTINCT. Phir, current row ka number. Uske baad, next row ki value. Phir, 2nd next row ki value. Aakhir mein, check if teeno same hain.",
+   "cues": [
+    {
+     "word": "current",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Phir,",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "check",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "Logs",
+    "columns": [
+     "id",
+     "num"
+    ],
+    "rows": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "1"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "2"
+     ]
+    ],
+    "link": "⚡ PEEKING",
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "n1",
+      "values": [
+       "1",
+       "1",
+       "2",
+       "null"
+      ],
+      "sql": "LEAD(num, 1)",
+      "note": "Agle row ki value",
+      "at": "WHERE"
+     },
+     {
+      "op": "add_col",
+      "name": "n2",
+      "values": [
+       "1",
+       "2",
+       "null",
+       "null"
+      ],
+      "sql": "LEAD(num, 2)",
+      "note": "Do row aage",
+      "at": "match"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "jayein."
+     }
+    ]
+   },
+   "cap": "Ab scene ye hai, WHERE clause lagao jahan num, n1, aur n2 teeno full on match ho jayein.",
+   "say": "Ab scene ye hai, WHERE clause lagao jahan num, n1, aur n2 teeno full on match ho jayein.",
+   "cues": [
+    {
+     "word": "full",
+     "do": "kinetic",
+     "target": "MATCHED! ✅"
+    },
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "clause",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Check Matches",
+      "at": "DISTINCT"
+     },
+     {
+      "text": "Filter Row 1",
+      "at": "duplicate"
+     },
+     {
+      "text": "Result: 1",
+      "at": "unique"
+     }
+    ]
+   },
+   "cap": "End mein DISTINCT lagao taaki duplicate answers hat jayein aur humein sirf unique consecutive numbers milein, sach mein.",
+   "say": "End mein DISTINCT lagao taaki duplicate answers hat jayein aur humein sirf unique consecutive numbers milein, sach mein.",
+   "cues": [
+    {
+     "word": "unique",
+     "do": "flash"
+    },
+    {
+     "word": "mein",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "duplicate",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Galat** Approach",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GROUP BY",
+     "at": "total",
+     "points": [
+      {
+       "text": "Counts total",
+       "at": "count"
+      },
+      {
+       "text": "Misses order",
+       "at": "consecutive"
+      }
+     ]
+    },
+    "right": {
+     "label": "LEAD()",
+     "at": "LEAD",
+     "points": [
+      {
+       "text": "Checks order",
+       "at": "position"
+      }
+     ]
+    }
+   },
+   "cap": "GROUP BY total count batata hai, consecutive nahi. Hamesha LEAD se hi position check karo.",
+   "say": "GROUP BY total count batata hai, consecutive nahi. Hamesha LEAD se hi position check karo.",
+   "cues": [
+    {
+     "word": "GROUP",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "batata",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Hamesha",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Summary** Checklist",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LEAD(n, 1) and LEAD(n, 2)",
+      "at": "jhaanko"
+     },
+     {
+      "text": "ORDER BY is MUST",
+      "at": "bhoolna"
+     },
+     {
+      "text": "Filter num=n1=n2",
+      "at": "simple"
+     }
+    ]
+   },
+   "cap": "LEAD se jhaanko, ORDER BY id mat bhoolna aur logic simple rakho. Consecutive problem sorted!",
+   "say": "LEAD se jhaanko, ORDER BY id mat bhoolna aur logic simple rakho. Consecutive problem sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "INTERVIEW ✅"
+    },
+    {
+     "word": "bhoolna",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rakho.",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "3 baar back-to-back? Consecutive dhoondo 🕵️‍♀️\n\nInterview mein jab lagataar rows check karni hon, toh GROUP BY kaam nahi aayega kyunki wo sirf total ginti karta hai. \n\n✅ LEAD() function se aage ki rows jhaanko\n✅ ORDER BY id karna zaroori hai\n✅ num = n1 AND num = n2 logic apply karo\n✅ DISTINCT se duplicate answers hatao\n\n💬 Comment karo: AGLE (Next value ke liye kaunsa function use hota hai?)\n\nSQL Series · Part 202\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #leetcode #datascience #backend #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   3.6
+  ],
+  [
+   3.6,
+   11.42
+  ],
+  [
+   11.42,
+   21.15
+  ],
+  [
+   21.15,
+   26.95
+  ],
+  [
+   26.95,
+   33.29
+  ],
+  [
+   33.29,
+   39.62
+  ],
+  [
+   39.62,
+   45.6
+  ]
+ ],
+ "voice": "gemini"
+}

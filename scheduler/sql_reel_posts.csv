@@ -2096,3 +2096,19 @@ SQL Series · Part 201
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #gapsandislands #sqlqueries #tech #datascience",
+SQL202,Interview Prep,Consecutive Numbers,,Part 202 | Consecutive Numbers,"3 baar back-to-back? Consecutive dhoondo 🕵️‍♀️
+
+Interview mein jab lagataar rows check karni hon, toh GROUP BY kaam nahi aayega kyunki wo sirf total ginti karta hai. 
+
+✅ LEAD() function se aage ki rows jhaanko
+✅ ORDER BY id karna zaroori hai
+✅ num = n1 AND num = n2 logic apply karo
+✅ DISTINCT se duplicate answers hatao
+
+💬 Comment karo: AGLE (Next value ke liye kaunsa function use hota hai?)
+
+SQL Series · Part 202
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #leetcode #datascience #backend #interviewprep",
