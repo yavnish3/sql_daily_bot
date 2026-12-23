@@ -73,8 +73,9 @@ Rules:
 - The result: 1-4 rows, <= 3 columns, and it must answer the question.
 - Choose the data so every line visibly changes something: a WHERE removes 1-2 rows, a LEFT JOIN has 1 unmatched row,
   a GROUP BY makes 2-3 groups, an ORDER BY really reorders, a LIMIT really cuts.
-- caption, in simple ENGLISH (no Hinglish): line 1 = hook (a statement, <= 8 words) + emoji;
-  line 2 = the question in one short line; "💬 Comment: <short question with a one-word answer>";
+- caption, in simple ENGLISH (no Hinglish): line 1 = a plain SEARCH line, no emoji: "SQL Interview Question: <the
+  question's name, e.g. Second Highest Salary>" (the words people type in Instagram search);
+  line 2 = hook (a statement, <= 8 words) + emoji; line 3 = the question in one short line; "💬 Comment: <short question with a one-word answer>";
   "Quick SQL #N · one famous interview question every day"; "Follow @the30secdev for daily SQL!"; exactly 5 hashtags.
 - The reel may run up to 40 s, so do not cut the logic short.
 """
@@ -830,7 +831,7 @@ def quick_cover(plan, out_jpg):
     """Designed cover like the full reels' (reel/thumb.html), in English: series pill, title + emoji, topic, query."""
     import make_reel
     names = ["neon", "ocean", "fire", "candy", "matrix", "gold"]
-    emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", (plan.get("caption") or "").split("\n")[0])
+    emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", "\n".join((plan.get("caption") or "").split("\n")[:2]))  # line 1 is the search line (no emoji)
     data = {"part": plan.get("n"), "hook": clean(plan.get("title", "")).rstrip("?") + "?" if "?" in plan.get("title", "") else clean(plan.get("title", "")),
             "emoji": emo[0] if emo else "⚡", "topic": plan.get("topic", ""),
             "code": " ".join(plan["lines"])[:150], "theme": make_reel.THEMES[names[(plan.get("n") or 0) % len(names)]],

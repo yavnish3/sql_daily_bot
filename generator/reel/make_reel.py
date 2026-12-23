@@ -259,7 +259,9 @@ __SAYCAP__
      "flash"   -> quick white flash (big reveal)
      "zoom"    -> punch-in on visual element number <target> (1 = first element)
      "shake"   -> shake element <target> (wrong / slow / error)
-caption: reel caption like the carousel's (hook line + emoji, 3-4 "✅" lines,
+caption: line 1 = a plain SEARCH line with the words people type in Instagram search, no emoji, e.g.
+"SQL Interview Question: top customer in every city (Swiggy)" (user 2026-12-24: captions are searchable);
+then the reel caption like the carousel's (hook line + emoji, 3-4 "✅" lines,
 "💬 Comment karo: <short question with a one-word answer>", "SQL Series · Part N",
 "Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!", exactly 5 focused hashtags).
 """
