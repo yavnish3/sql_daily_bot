@@ -1,41 +1,39 @@
-run at 2026-12-24 10:30 UTC
+run at 2026-12-24 15:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-  AI answer missing or invalid (attempt 1)
-SQL149: AI text
-SQL149: added to yt_videos.csv
-Next: SQL149
+SQL150: AI text
+SQL150: added to yt_videos.csv
+Next: SQL150
 {
  "snippet": {
-  "title": "CHAR vs VARCHAR in SQL: Kaunsa Choose Kare Interview Mein? 🤔💡 #shorts",
+  "title": "DATE vs DATETIME in SQL: Swiggy order time ka secret? 👀 #shorts",
   "tags": [
-   "char vs varchar sql",
-   "sql interview question",
+   "date vs datetime sql",
+   "sql date datatype",
+   "sql datetime datatype",
+   "sql current_date",
+   "sql now function",
+   "sql interview questions",
    "sql tutorial hindi",
-   "sql basics",
-   "char datatype",
-   "varchar datatype",
-   "sql data types",
-   "sql storage",
-   "fixed length sql",
-   "variable length sql",
-   "sql performance",
+   "sql basics hindi",
    "sql for beginners",
-   "sql in hindi",
-   "sql interview prep",
-   "database design",
-   "sql tips",
+   "sql data types",
+   "sql storage size",
+   "sql date only",
+   "sql datetime usage",
+   "sql timestamp vs datetime",
+   "sql date time example",
+   "sql create table date",
+   "sql insert datetime",
+   "sql mysql date",
+   "sql server datetime",
+   "sql date functions",
+   "sql hindi short",
    "sql short tutorial",
-   "sql interview tips",
-   "sql coding",
-   "sql learning",
-   "char vs varchar difference",
-   "sql best practice",
-   "sql query example",
-   "sql table design",
-   "sql hindi tutorial",
-   "sql quick guide"
+   "sql short hindi",
+   "sql",
+   "mysql"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -48,8 +46,8 @@ Next: SQL149
  }
 }
 Cover intro added (1s)
-Downloaded 15.9 MB, uploading to YouTube…
+Downloaded 16.3 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL149: https://youtube.com/shorts/EcekUWhpahs  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL149']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL149']
+Uploaded SQL150: https://youtube.com/shorts/9Q6hA09TDc0  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL150']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL150']

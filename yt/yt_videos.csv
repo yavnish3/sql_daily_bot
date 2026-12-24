@@ -5845,3 +5845,44 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 CHAR vs VARCHAR in SQL interview tips, SQL in Hindi tutorial, fixed vs variable length ka difference, best practice for database design
 
 #shorts #sql #sqlinhindi #charvsvarchar #sqltutorial #sqlinterview #databasetips #coding #tech #indiacoders #programming #databases #sqlshorts #codingtips #learnsql","char vs varchar sql, sql interview question, sql tutorial hindi, sql basics, char datatype, varchar datatype, sql data types, sql storage, fixed length sql, variable length sql, sql performance, sql for beginners, sql in hindi, sql interview prep, database design, sql tips, sql short tutorial, sql interview tips, sql coding, sql learning, char vs varchar difference, sql best practice, sql query example, sql table design, sql hindi tutorial, sql quick guide"
+SQL150,DATE vs DATETIME in SQL: Swiggy order time ka secret? 👀 #shorts,"Swiggy tumhara order kab nikala, ye data SQL mein kaise store hota hai? 👀
+DATE vs DATETIME in SQL ka quick intro
+SQL interview mein yeh basic trap avoid karo
+
+📌 SQL Series Part 150: DATE vs DATETIME  (Introduction)
+
+Is Short mein seekho:
+✅ DATE sirf date store karta, time zero set hota
+✅ DATETIME date + time dono store karta
+✅ CURRENT_DATE se aaj ki date, NOW() se full timestamp
+✅ Storage size ka dhyan rakho, DATE kam space leta
+✅ TIMESTAMP har jagah mat use karo, kabhi kabhi galat result deta
+
+💻 Example query:
+CREATE TABLE events (
+  id INT,
+  d DATE,
+  t DATETIME
+);
+
+INSERT INTO events VALUES 
+(1, '2023-10-15', '2023-10-15 14:30');
+
+❌ Common mistake: Har jagah TIMESTAMP use karo safety ke liye
+✔️ Sahi tareeka: Zaroorat ke hisaab se DATE ya DATETIME chuno
+💡 Kyun: Bina wajah heavy data type se storage waste hota hai 🛑
+
+➡️ Next video: Monthly Revenue
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 DATE vs DATETIME in SQL in Hindi, SQL interview question, SQL tutorial for beginners, kaise store kare date aur time
+
+#shorts #sql #sqlinhindi #datevsdatetime #sqldates #sqltutorial #sqlinterview #databases #coding #programming #indiancoders #techshorts #learnsql #sqltips #sqlforbeginners","date vs datetime sql, sql date datatype, sql datetime datatype, sql current_date, sql now function, sql interview questions, sql tutorial hindi, sql basics hindi, sql for beginners, sql data types, sql storage size, sql date only, sql datetime usage, sql timestamp vs datetime, sql date time example, sql create table date, sql insert datetime, sql mysql date, sql server datetime, sql date functions, sql hindi short, sql short tutorial, sql short hindi, sql, mysql"
