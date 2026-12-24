@@ -320,6 +320,16 @@ def interview_bank():
         return []
 
 
+def next_bank_topic(prefer=None):
+    """The question for the next main reel: the promised one if it is in the bank and not done yet, else the first
+    bank question not done; None when every question is done (user 2026-12-24: then no new main reel is made)."""
+    done = {str(t["topic"]).strip().lower() for t in topics()}
+    todo = [q["topic"] for q in interview_bank() if q["topic"].strip().lower() not in done]
+    if prefer and prefer.strip().lower() in {t.lower() for t in todo}:
+        return next(t for t in todo if t.lower() == prefer.strip().lower())
+    return todo[0] if todo else None
+
+
 def bank_entry(topic):
     t = re.sub(r"\s+", " ", str(topic or "")).strip().lower()
     return next((q for q in interview_bank() if q["topic"].lower() == t), None)
@@ -411,13 +421,8 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
     planned = planned_next(part, topic or "")
     if planned:
         want += f' "next" MUST be exactly "{planned}".'
-    elif part + 1 >= SCENARIO_FROM:
-        want += (' "next" MUST be a new real-life SCENARIO "write a query" question, <= 22 chars, named'
-                 f' "<Company> <task>" with a REAL well-known company that fits the task: {COMPANIES}'
-                 ' (e.g. "Swiggy Top per City", "CRED Big Spenders"); not a company used in the last 10 posts, solving a common interview pattern'
-                 ' that needs 2-3 steps (CTEs): top-N per group with ties, month-over-month growth, share of'
-                 ' total, consecutive days / streaks, repeat within N days, rank vs average, first / last per'
-                 ' user, running totals; not covered yet.')
+    elif part + 1 >= SCENARIO_FROM:  # user 2026-12-24: main questions come only from our own list
+        want += ' "next" MUST be "" (empty): the next question is picked from our own list.'
     elif part + 1 >= ALL_INTERVIEW_FROM:
         want += (f' "next" MUST be {QTYPE_NEXT[qtype(part + 1)]}, <= 22 chars, one of the FAMOUS, most-asked SQL'
                  ' interview questions (the classics from LeetCode SQL 50 / top-50 interview lists / product-company'
@@ -539,6 +544,8 @@ def validate(c, pid, part, promised=None):
     planned = planned_next(part, c.get("topic", ""))
     if planned:
         c["next"] = planned  # the next topic comes from the planned list, not from the AI
+    elif part + 1 >= SCENARIO_FROM:
+        c["next"] = ""  # user 2026-12-24: only questions from interview_bank.json, never an AI-picked one
     elif c.get("next") and len(c["next"]) > 22:
         raise ValueError(f'"next" topic "{c["next"]}" is too long; keep it <= 18 chars')
     if c.get("next") and not planned:
@@ -716,6 +723,12 @@ def main():
             if "--preview" not in args:
                 topic = fix_promised_next(last, part, topic)
 
+        if part >= SCENARIO_FROM:  # user 2026-12-24: main reels only for questions in our list
+            topic = next_bank_topic(topic)
+            if not topic:
+                print("No new question left in generator/interview_bank.json: no new main reel this run "
+                      "(add questions to the list to make more)", flush=True)
+                break
         c = make_post(pid, part, topic)
         if "--preview" in args:
             print(json.dumps(c, ensure_ascii=False, indent=1))
