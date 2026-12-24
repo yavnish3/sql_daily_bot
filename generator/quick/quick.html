@@ -57,6 +57,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 #ans .atab td{padding:6px 22px;background:rgba(92,255,176,.1);color:#fff}
 #ans .aqy{margin:30px auto 0;text-align:left;background:#120C22;border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:24px 28px;font:500 34px/1.5 var(--mono);white-space:pre;overflow:hidden}
 #ans .atr{margin-top:28px;display:inline-block;font:700 36px/1.3 var(--text);color:#0B0716;background:var(--gold);padding:14px 26px;border-radius:18px}
+#qbar{position:absolute;left:40px;right:240px;top:40px;font:700 30px/1.25 var(--text);color:#E9E4FF;opacity:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #qt{position:absolute;right:40px;top:40px;z-index:40;font:800 40px var(--mono);color:#fff;background:rgba(18,12,34,.9);border:3px solid #FFC857;border-radius:999px;padding:8px 22px;opacity:0}
 #qt b{color:#FFC857}
 #qt.hot{border-color:#FF5C7A;box-shadow:0 0 24px rgba(255,92,122,.6)}
@@ -83,7 +84,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 </style></head><body>
 <div id="grid"></div><div id="glow"></div>
 <div id="tag"></div><div id="title"></div><div id="sub"></div>
-<div id="qt"></div><div id="steps"></div><div id="note"><span id="nt"></span></div>
+<div id="qt"></div><div id="qbar"></div><div id="steps"></div><div id="note"><span id="nt"></span></div>
 <div id="area"><svg id="links" width="1080" height="1700"></svg></div>
 <div id="ed"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;query.sql</div><div id="hl"></div><div id="cur"></div></div>
 <div id="cd"><div class="cl">⏸ PAUSE &amp; GUESS</div><div class="cn" id="cn">3</div><div class="cm">💬 Comment your answer 👇</div></div>
@@ -139,6 +140,10 @@ const QUICK = !S.dimSrc;  // a Quick SQL reel (the main reel's live table sets d
 // user 2026-12-24: quick reels drop the heading (tag / title / sub) on the query screen - the query and tables move up
 const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = QUICK ? ((S.steps || []).length ? 190 : 140) : (S.steps || []).length ? 400 : 350;
 if (QUICK) $('#steps').style.top = '120px';
+if (QUICK && (S.intro || 0) < 2) {  // the topic card sits where the editor will come; a question bar stays on top later
+  $('#intro').style.top = '150px';
+  $('#qbar').textContent = '🎯 ' + (S.question || S.title || '');
+}
 if (S.file) $('#ed .bar').innerHTML = $('#ed .bar').innerHTML.replace('query.sql', esc(S.file));  // a CTE step: "🧩 name AS ("
 const edHFull = 86 + NRFULL * LH + 20;
 $('#ed').style.top = edTop + 'px'; $('#ed').style.height = (PRE ? edHFull : edH) + 'px';
@@ -238,15 +243,22 @@ function build() {
     tl.fromTo('#t' + ti, { opacity: 0, scale: .85, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: 'back.out(2)', immediateRender: false }, I + .35 + k * .35);
     tl.fromTo('#t' + ti, { boxShadow: '0 0 0 rgba(255,200,87,0)' }, { boxShadow: '0 0 40px rgba(255,200,87,.7)', duration: .35, yoyo: true, repeat: 1, immediateRender: false }, I + .75 + k * .35);
   });
-  [...(S.question || '')].forEach((_, i) => tl.set(`#qc${i}`, { opacity: 1 }, Q0 + i * QC));
-  tl.fromTo('#ib', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, immediateRender: false }, Q0 + qlen * QC + .15);
+  const FAST = QUICK && I < 2;  // user 2026-12-24: the whole question + the tables are on screen from frame 0
+  if (FAST) {
+    gsap.set(['#iq .qc', '#ib', '#area', '#qbar'], { opacity: 1 });
+    gsap.set(['#qbar', '#res'], { opacity: 0 });   // the RESULT label would sit on the question
+    tl.to(['#qbar', '#res'], { opacity: 1, duration: .3 }, I - .1);
+  } else {
+    [...(S.question || '')].forEach((_, i) => tl.set(`#qc${i}`, { opacity: 1 }, Q0 + i * QC));
+    tl.fromTo('#ib', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, immediateRender: false }, Q0 + qlen * QC + .15);
+  }
   tl.to('#intro', { opacity: 0, scale: 1.08, y: -120, duration: .4, ease: 'power2.in' }, I - .35);
   if (!QUICK) {
     tl.to(['#tag', '#title'], { opacity: 1, duration: .35 }, I);
     tl.to('#sub', { opacity: 1, duration: .3 }, I + .2);
   }
   tl.fromTo('#ed', { y: 60 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out', immediateRender: false }, I + .15);
-  if (!PRE) tl.to('#area', { opacity: 1, duration: .35 }, I + .3);
+  if (!PRE && !(QUICK && I < 2)) tl.to('#area', { opacity: 1, duration: .35 }, I + .3);
   tl.to('#steps', { opacity: 1, duration: .35 }, I + .25);
   S.lines.forEach((l, i) => {
     const t = S.t_line[i], d = S.d_line[i], cw = EFS * 0.6, total = SEG[i].join('').length;
@@ -432,8 +444,13 @@ function build() {
   // loop: back to frame 0 (the topic card with the title only)
   const LP = S.loop || .7, tE = S.dur - LP;
   tl.to(['#ans', '#dim', '#tag', '#title', '#sub', '#ed', '#area', '#steps', '#note'], { opacity: 0, duration: LP * .6 }, tE);
-  tl.set('#iq .qc', { opacity: 0 }, tE);
-  tl.set('#ib', { opacity: 0 }, tE);
+  if (QUICK && I < 2) {  // frame 0 shows the question + tables: the reel ends on the same picture
+    tl.to(['#qbar', '#res'], { opacity: 0, duration: LP * .6 }, tE);
+    tl.to('#area', { opacity: 1, duration: LP * .6 }, tE + LP * .35);
+  } else {
+    tl.set('#iq .qc', { opacity: 0 }, tE);
+    tl.set('#ib', { opacity: 0 }, tE);
+  }
   tl.fromTo('#intro', { opacity: 0, scale: 1, y: 0 }, { opacity: 1, scale: 1, y: 0, duration: LP * .6, immediateRender: false }, tE + LP * .35);
   tl.set({}, {}, S.dur);
 }

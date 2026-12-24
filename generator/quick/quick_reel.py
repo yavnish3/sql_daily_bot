@@ -26,6 +26,7 @@ FPS = 30
 JOINISH = ("FROM", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "CROSS JOIN")
 STEP = 2.2       # seconds between two typed lines
 CHAR = 0.065     # typing speed: seconds per character (user 2026-12-22: slower, so viewers can follow)
+FAST_INTRO = 1.6  # user 2026-12-24: viewers left at ~5 s while the old 3.4 s title card was typed
 INTRO = 2.2      # minimum time of the topic card alone on screen first (user 2026-12-20)
 QCHAR, Q0 = 0.042, 0.6   # the intro question is typed too: seconds per character, start
 # time to watch each clause's table change before the next line types (the change animations run slower, step by step)
@@ -89,12 +90,14 @@ Tables (name, columns, rows): __T__
 # the classics, asked again and again (LeetCode SQL 50 / top interview lists); taken in order, then the AI picks
 FAMOUS = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
           "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
-          "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students", "Biggest Single Number",
-          "Not Boring Movies", "Big Countries", "Game Play: First Login", "Confirmation Rate", "Average Selling Price",
-          "Project Employees Avg Exp", "Immediate Food Delivery", "Monthly Transactions", "Students And Exams",
-          "Count Salary Categories", "Friend With Most Friends", "Last Person In The Bus", "Product Price On A Date",
-          "Exchange Seats", "Repeat Customers", "Top Category Per Month", "Running Total", "Median Salary",
-          "Department Top 3 Salaries", "Trips And Users", "Gaps And Islands", "Year Over Year Growth", "Pivot Rows To Columns"]
+          "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students",
+          # user 2026-12-24: the most famous / most searched first (the famous ones got the most views)
+          "Department Top 3 Salaries", "Running Total", "Game Play: First Login", "Repeat Customers", "Median Salary",
+          "Exchange Seats", "Year Over Year Growth", "Gaps And Islands", "Top Category Per Month", "Big Countries",
+          "Not Boring Movies", "Biggest Single Number", "Confirmation Rate", "Average Selling Price",
+          "Immediate Food Delivery", "Monthly Transactions", "Students And Exams", "Count Salary Categories",
+          "Friend With Most Friends", "Last Person In The Bus", "Product Price On A Date", "Project Employees Avg Exp",
+          "Trips And Users", "Pivot Rows To Columns"]
 
 
 # LeetCode problem numbers of the classics (shown on the topic card only when known for sure)
@@ -521,7 +524,8 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
 
     # ---- times: each line is typed, its change lands right after; the countdown comes before the last change
     question = plan.get("ask") or plan.get("sub", "")
-    intro = round(max(INTRO, Q0 + len(question) * QCHAR + 1.2), 2) if intro_at is None else intro_at
+    # user 2026-12-24: no slow title card - the question is on screen from frame 0, the query starts at 1.6 s
+    intro = FAST_INTRO if intro_at is None else intro_at
     ev, t_line, d_line, t = [], [], [], intro + 0.5
     last = len(lines) - 1
     for i, (l, k) in enumerate(zip(lines, kinds)):
@@ -647,7 +651,7 @@ def sound_events(spec):
     P = PACKS[(spec.get("n") or 0) % len(PACKS)]
     key = lambda i: f'{P["key"]}@{PITCH[(i * 7) % len(PITCH)]}'
     out = [(0.05, P["intro"], 0.7)]
-    for i, ch in enumerate(spec.get("question", "")):  # the intro question is typed
+    for i, ch in enumerate(spec.get("question", "") if spec.get("intro", 9) > 2 else ""):  # old reels: the question was typed
         if ch.strip():
             out.append((spec["q0"] + i * spec["qchar"], key(i), 0.28 + 0.05 * (i % 3)))
     out.append((spec["intro"] - 0.4, P["out"], 0.8))
