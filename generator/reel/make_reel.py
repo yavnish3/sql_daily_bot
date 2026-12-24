@@ -202,7 +202,7 @@ Each beat (except hook) has:
       never the same type twice in a row):
     {"type":"code","file":"x.sql","lines":[{"code":"<= 40 chars","at":"word"}, ... max 7],
        "output":"<= 60 chars result shown after RUN (optional)","output_at":"word"}
-    {"type":"query","file":"x.sql","lines":[{"code":"<= 40 chars, one clause","at":"word","explain":"4-7 Hinglish words: what it does + why"}, ... 3-7],
+    {"type":"query","file":"x.sql","lines":[{"code":"one clause per line, <= 60 chars (a one-line subquery <= 95)","at":"word","explain":"4-7 Hinglish words: what it does + why"}, ... 3-9],
        "tables":[{"name":"snake_case table","columns":["full_snake_case", ... 2-3],"rows":[[...], ... 3-6 realistic rows]}, ... 1-2]}
        (WALKTHROUGH with a LIVE TABLE: the query runs on these sample rows and the screen shows each line changing them -
         FROM brings the rows, JOIN widens them, WHERE / HAVING drop rows, GROUP BY squeezes groups, ORDER BY / LIMIT - all
@@ -707,6 +707,27 @@ def toy_data(tables):
     return ", ".join(dict.fromkeys(bad))[:200]
 
 
+def wrap_query_lines(lines, width=40):
+    """Plain query walkthrough: a line longer than the panel is split at spaces into indented continuation lines."""
+    out = []
+    for l in lines:
+        code = str(l.get("code", ""))
+        if len(code) <= width + 4:
+            out.append(l)
+            continue
+        parts, cur = [], ""
+        for w in code.split():
+            if cur and len(cur) + 1 + len(w) > width:
+                parts.append(cur)
+                cur = "  " + w
+            else:
+                cur = f"{cur} {w}" if cur else w
+        parts.append(cur)
+        out.append({**l, "code": parts[0]})
+        out += [{"code": p, "at": "", "explain": ""} for p in parts[1:]]
+    return out
+
+
 def merge_open_lines(v, drop_alias=True):
     """A subquery the AI split over lines ("WHERE amount = (" / "SELECT MAX(amount)" / ... / ")") goes back on ONE line:
     the live table runs one line at a time."""
@@ -756,7 +777,7 @@ def live_spec(v):
         raise ValueError('the "query" visual needs "tables": the sample rows the query runs on (a live table shows them changing)')
     Q.MAX_COLS = 4
     Q.MAX_RES_COLS = 4
-    Q.SUBQ_MAX = 72  # the main reel allows a one-line subquery (smaller code font)
+    Q.SUBQ_MAX, Q.LINE_MAX, Q.MAX_LINES = 100, 64, 9  # user 2026-12-24: the live box wraps long lines - complex queries fit
     import copy
     orig = copy.deepcopy(v["lines"])
     for drop in (True, False):  # first with the subquery alias dropped (shorter line); if that breaks the query, as written
@@ -813,7 +834,7 @@ def live_pages(beats):
     for b in beats:
         v = b.get("visual") or {}
         if v.get("type") == "query" and v.get("live"):
-            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "edw": 1040, "maxScale": 1.0, "dimSrc": True}, ensure_ascii=False))
+            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "dense": 7, "edw": 1040, "maxScale": 1.0, "dimSrc": True}, ensure_ascii=False))
             html = html.replace("window.renderFrame = t =>", retime + "window.renderFrame = t =>", 1)
             out[b["id"]] = html
     return out
@@ -880,6 +901,8 @@ def check_script(sc, post):
                         parts.append(sentence)
                     b["cap"] = b["say"] = " ".join(parts)
                     print(f"  {b['id']}: voice now explains each query line ({len(b['cap'].split())} words)", flush=True)
+            if v["type"] == "query" and not v.get("live"):  # live table failed (late attempts): wrap long lines, never lose the reel
+                v["lines"] = wrap_query_lines(v["lines"])
             if v["type"] in ("code", "query") and not v.get("live") and any(len(str(l.get("code", ""))) > 44 for l in v["lines"]):
                 raise ValueError(f"beat {b['id']}: code lines must be <= 40 chars (split long clauses over two lines)")
             if v["type"] == "table" and (len(v["columns"]) > 4 or len(v.get("rows", [])) > 5):

@@ -122,9 +122,10 @@ const segs = l => {
   return out.map((x, k) => k ? '  ' + x : x);
 };
 const SEG = S.lines.map(segs), ROW = []; let NR = 0; SEG.forEach(x => { ROW.push(NR); NR += x.length; });
-const LH = S.lh || 56, edH = 86 + NR * LH + 20, edTop = (S.steps || []).length ? 400 : 350;
+const DENSE = S.dense && NR > S.dense ? .86 : 1;  // a long query: slightly tighter lines + font, the tables keep room
+const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = (S.steps || []).length ? 400 : 350;
 $('#ed').style.top = edTop + 'px'; $('#ed').style.height = edH + 'px';
-const EFS = Math.min(S.efs || 36, Math.floor(((S.edw || 960) - 80) / (Math.max(...SEG.flat().map(l => l.length)) * 0.6)));
+const EFS = Math.min(Math.round((S.efs || 36) * (DENSE < 1 ? .92 : 1)), Math.floor(((S.edw || 960) - 80) / (Math.max(...SEG.flat().map(l => l.length)) * 0.6)));
 SEG.forEach((sg, i) => sg.forEach((l, k) => $('#ed').insertAdjacentHTML('beforeend', `<div class="ln" id="l${i}${k ? '_' + k : ''}" style="top:${86 + (ROW[i] + k) * LH}px;font-size:${EFS}px">${hlsql(l)}</div>`)));
 
 $('#note').style.top = (edTop + edH + 22) + 'px';

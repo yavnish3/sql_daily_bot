@@ -199,6 +199,8 @@ def kind(line):
     return m.group(1).upper() if m else None
 
 
+LINE_MAX = 42     # characters per query line (the main reel's live box wraps, allows more)
+MAX_LINES = 8     # query lines
 MAX_RES_COLS = 3  # result columns (the main reel's live table allows 4)
 MAX_COLS = 3    # columns per table (1-2 tables); the main reel's live table allows 4
 SUBQ_MAX = 58   # a line with a subquery may be this long (the main reel's live table allows a bit more)
@@ -220,13 +222,13 @@ def check_plan(plan):
         if any(len(show(v)) > 12 for r in t["rows"] for v in r) or any(len(c) > 14 for c in t["columns"]):
             raise ValueError(f'table {t["name"]}: a value is longer than 12 characters (or a column name than 14)')
     lines = [l.rstrip().rstrip(";") for l in plan.get("lines", []) if l.strip()]
-    if not 3 <= len(lines) <= 8:
-        raise ValueError("the query needs 3-8 lines")
+    if not 3 <= len(lines) <= MAX_LINES:
+        raise ValueError(f"the query needs 3-{MAX_LINES} lines")
     for l in lines:
         if not kind(l):
             raise ValueError(f'line "{l}" must start with SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT')
-        if len(l) > (SUBQ_MAX if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else 42):
-            raise ValueError(f'line "{l}" is too long (40 characters, {SUBQ_MAX - 2} with a subquery)')
+        if len(l) > (SUBQ_MAX if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else LINE_MAX):
+            raise ValueError(f'line "{l}" is too long ({LINE_MAX - 2} characters, {SUBQ_MAX - 2} with a subquery)')
         if l.count("(") != l.count(")"):
             raise ValueError(f'line "{l}": keep a subquery / function call on ONE line (brackets must close on the same line)')
     for a, b in zip(lines, lines[1:]):
