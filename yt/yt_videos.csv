@@ -5886,3 +5886,42 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 DATE vs DATETIME in SQL in Hindi, SQL interview question, SQL tutorial for beginners, kaise store kare date aur time
 
 #shorts #sql #sqlinhindi #datevsdatetime #sqldates #sqltutorial #sqlinterview #databases #coding #programming #indiancoders #techshorts #learnsql #sqltips #sqlforbeginners","date vs datetime sql, sql date datatype, sql datetime datatype, sql current_date, sql now function, sql interview questions, sql tutorial hindi, sql basics hindi, sql for beginners, sql data types, sql storage size, sql date only, sql datetime usage, sql timestamp vs datetime, sql date time example, sql create table date, sql insert datetime, sql mysql date, sql server datetime, sql date functions, sql hindi short, sql short tutorial, sql short hindi, sql, mysql"
+SQL151,Monthly Revenue SQL ka secret? Interview ke liye ready ho jao! 💰🚀 #shorts,"Monthly Revenue in SQL ka formula jaldi seekho!
+Interview prep ke liye must-know query!
+
+📌 SQL Series Part 151: Monthly Revenue  (Interview Prep)
+
+Is Short mein seekho:
+✅ DATE_FORMAT se order_date ko month (YYYY-MM) mein convert karo
+✅ SUM(amount) se har month ki total kamai nikalti hai
+✅ GROUP BY month se rows ko month wise bundle karo
+✅ ORDER BY month se report chronological order mein aati hai
+✅ Common galti: date ke bina GROUP BY se wrong result milta hai
+
+💻 Example query:
+SELECT 
+  DATE_FORMAT(order_date, '%Y-%m') 
+  AS month,
+  SUM(amount) AS total_revenue
+FROM orders
+GROUP BY month
+ORDER BY month;
+
+❌ Common mistake: SELECT order_date, SUM(amount) FROM orders GROUP BY order_date
+✔️ Sahi tareeka: SELECT DATE_FORMAT(order_date, '%Y-%m') FROM orders GROUP BY month
+💡 Kyun: Date se group karoge toh har din ki alag row ayegi, mahine ki nahi! ❌
+
+➡️ Next video: 2nd Highest per Dept
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Monthly Revenue SQL interview question Hindi me kaise solve kare, SQL tutorial for beginners, monthly revenue report in Hindi
+
+#shorts #sql #sqlinhindi #monthlyrevenue #sqlinterview #sqltutorial #datascience #datamanagement #coding #tech #indiancoders #learnsql #sqltips #sqlqueries #sqlforbeginners","monthly revenue sql, sql interview question, sql tutorial hindi, sql in hindi, monthly revenue query, sum group by sql, date_format sql, sql month wise sum, sql for beginners, sql interview prep, sql tips hindi, sql basics hindi, sql data analysis, sql revenue report, sql order by month, sql group by example, sql monthly report, sql tutorial short, sql hindi short, sql interview tips, sql practice questions, sql coding interview, sql query tutorial, sql, mysql"

@@ -1,37 +1,37 @@
-run at 2026-12-24 15:31 UTC
+run at 2026-12-24 19:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL150: AI text
-SQL150: added to yt_videos.csv
-Next: SQL150
+SQL151: AI text
+SQL151: added to yt_videos.csv
+Next: SQL151
 {
  "snippet": {
-  "title": "DATE vs DATETIME in SQL: Swiggy order time ka secret? 👀 #shorts",
+  "title": "Monthly Revenue SQL ka secret? Interview ke liye ready ho jao! 💰🚀 #shorts",
   "tags": [
-   "date vs datetime sql",
-   "sql date datatype",
-   "sql datetime datatype",
-   "sql current_date",
-   "sql now function",
-   "sql interview questions",
+   "monthly revenue sql",
+   "sql interview question",
    "sql tutorial hindi",
-   "sql basics hindi",
+   "sql in hindi",
+   "monthly revenue query",
+   "sum group by sql",
+   "date_format sql",
+   "sql month wise sum",
    "sql for beginners",
-   "sql data types",
-   "sql storage size",
-   "sql date only",
-   "sql datetime usage",
-   "sql timestamp vs datetime",
-   "sql date time example",
-   "sql create table date",
-   "sql insert datetime",
-   "sql mysql date",
-   "sql server datetime",
-   "sql date functions",
+   "sql interview prep",
+   "sql tips hindi",
+   "sql basics hindi",
+   "sql data analysis",
+   "sql revenue report",
+   "sql order by month",
+   "sql group by example",
+   "sql monthly report",
+   "sql tutorial short",
    "sql hindi short",
-   "sql short tutorial",
-   "sql short hindi",
+   "sql interview tips",
+   "sql practice questions",
+   "sql coding interview",
+   "sql query tutorial",
    "sql",
    "mysql"
   ],
@@ -46,8 +46,8 @@ Next: SQL150
  }
 }
 Cover intro added (1s)
-Downloaded 16.3 MB, uploading to YouTube…
+Downloaded 19.2 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL150: https://youtube.com/shorts/9Q6hA09TDc0  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL150']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL150']
+Uploaded SQL151: https://youtube.com/shorts/R9yEcRvmve0  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL151']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL151']
