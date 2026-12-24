@@ -1,0 +1,63 @@
+{
+ "title": "Classes with [[5]] Students",
+ "sub": "Filter groups using HAVING",
+ "ask": "Which classes have at least 5 students?",
+ "question": "Write a solution to list all the classes that have at least five students. Return the result in any order.",
+ "tables": [
+  {
+   "name": "courses",
+   "columns": [
+    "student",
+    "class"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "Math"
+    ],
+    [
+     "Priya",
+     "Math"
+    ],
+    [
+     "Rohan",
+     "Math"
+    ],
+    [
+     "Meera",
+     "Math"
+    ],
+    [
+     "John",
+     "Math"
+    ],
+    [
+     "Sara",
+     "Biology"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT class",
+  "FROM courses",
+  "GROUP BY class",
+  "HAVING COUNT(student) >= 5"
+ ],
+ "notes": [
+  "Select the class name to display",
+  "Start with the full course list",
+  "Group students into their classes",
+  "Filter for groups of 5 or more"
+ ],
+ "level": "Easy",
+ "trick": "HAVING filters groups after GROUP BY",
+ "caption": "SQL Interview Question: Classes With 5 Students\nFilter groups like a pro! 🎓\nFind classes with at least 5 students.\n💬 Comment: Does WHERE work with COUNT?\nQuick SQL #11 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #database #coding #interview #data",
+ "qid": "QUK011",
+ "n": 11,
+ "topic": "Classes With 5+ Students",
+ "cover_at": 2.94,
+ "has_cover": true,
+ "dur": 27.33,
+ "uploaded": true
+}
