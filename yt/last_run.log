@@ -1,43 +1,36 @@
-run at 2026-12-24 00:30 UTC
+run at 2026-12-24 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL148: AI text
-SQL148: added to yt_videos.csv
-Next: SQL148
+Next: QUK011-quick
 {
  "snippet": {
-  "title": "Salary Hikes ka secret formula in SQL? 🤔💸 #shorts",
+  "title": "Classes With 5+ Students - SQL Interview Question in 30 sec #shorts",
   "tags": [
-   "sql lag function",
-   "salary hike sql",
-   "sql interview question",
-   "sql tutorial hindi",
-   "salary increase calculation",
-   "sql partition by",
-   "sql window function",
-   "interview prep sql",
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
    "data analyst interview",
-   "backend job prep",
-   "sql basics hindi",
-   "sql short tutorial",
-   "30 sec sql",
-   "salary history sql",
-   "sql percent increase",
-   "lag salary sql",
-   "sql query example",
-   "sql mistake where clause",
-   "sql for beginners",
-   "sql tips india",
-   "sql coding shorts",
-   "sql learning hindi",
-   "sql interview tips",
-   "sql",
-   "mysql"
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -46,8 +39,8 @@ Next: SQL148
  }
 }
 Cover intro added (1s)
-Downloaded 16.6 MB, uploading to YouTube…
+Downloaded 2.5 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL148: https://youtube.com/shorts/S4JHHQYLlLI  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL148']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL148']
+Uploaded QUK011-quick: https://youtube.com/shorts/bbCyPBIxTqY  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
