@@ -624,6 +624,34 @@ def cover_ok(base, pid):
 
 # ---------------------------------------------------------------- 8. topic repeats
 
+def check_stock():
+    """user 2026-12-24: mail when the main reels run low - reels made but not posted yet, and new questions left in
+    generator/interview_bank.json (main reels are made only from that list)."""
+    gen = os.path.join(HERE, "..", "generator")
+    posted = {r["id"] for r in read_csv(os.path.join(HERE, "posted.csv"))}
+    left = [r["id"] for r in read_csv(os.path.join(HERE, "sql_reel_posts.csv")) if r["id"] not in posted]
+    if not left:
+        bad("Main reel stock is EMPTY: the 09:00 / 23:00 slots upload nothing until new main reels are made "
+            "(add questions to generator/interview_bank.json)")
+    elif len(left) <= 4:
+        bad(f"Main reel stock is low: only {len(left)} reels left to upload (~{max(1, len(left) // 2)} days) - "
+            "add questions to generator/interview_bank.json")
+    else:
+        ok(f"main reel stock: {len(left)} reels to upload (~{len(left) // 2} days)")
+    try:
+        bank = json.load(open(os.path.join(gen, "interview_bank.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        bank = []
+    done = {r.get("topic", "").strip().lower() for r in read_csv(os.path.join(gen, "topics.csv"))}
+    new = [q["topic"] for q in bank if q.get("topic", "").strip().lower() not in done]
+    if not new:
+        bad("interview_bank.json has NO new question left: no new main reels are being made - add questions")
+    elif len(new) <= 3:
+        bad(f"interview_bank.json: only {len(new)} new questions left ({', '.join(new)}) - add more questions")
+    else:
+        ok(f"interview bank: {len(new)} new questions left")
+
+
 def check_topics():
     rows = read_csv(os.path.join(GEN, "topics.csv"))
     names = [r["topic"].strip().lower() for r in rows]
@@ -698,7 +726,7 @@ def save():
 def main():
     state = load_state()
     for check in (restore_kept, check_loops, check_failures, check_posting, check_queues, check_models, check_accounts,
-                  lambda: qa_posts(state), check_topics):
+                  lambda: qa_posts(state), check_topics, check_stock):
         try:
             check()
         except Exception as e:  # noqa: BLE001 - one broken check must not stop the others
