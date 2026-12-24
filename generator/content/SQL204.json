@@ -1,0 +1,150 @@
+{
+ "id": "SQL204",
+ "part": 204,
+ "module": "Interview Prep",
+ "topic": "Flipkart No Orders",
+ "next": "PhonePe Failed Txns",
+ "hook": "Flipkart: [[Zero orders]] wale log?",
+ "cover_sticker": "🛍️",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Aalsi Customers]]?",
+   "sticker": "🤔",
+   "points": [
+    "Flipkart analyst ban kar socho 📊",
+    "Un logo ki list chahiye jinhone register kiya par **kuch kharida nahi** 📦",
+    "Donon tables ko connect karna padega 🔗"
+   ],
+   "note": "Socho: Customer list badi hai, par order table mein sabke naam nahi hain.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Data]]",
+   "sticker": "📋",
+   "columns": [
+    "id",
+    "name",
+    "city"
+   ],
+   "rows": [
+    [
+     "1",
+     "Rahul",
+     "Mumbai"
+    ],
+    [
+     "2",
+     "Priya",
+     "Delhi"
+    ],
+    [
+     "3",
+     "Amit",
+     "Pune"
+    ],
+    [
+     "4",
+     "Sneha",
+     "Surat"
+    ]
+   ],
+   "note": "Orders table mein sirf 1 (Rahul) aur 3 (Amit) ki entries hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Query]]",
+   "sticker": "💻",
+   "file": "no_orders.sql",
+   "code": "SELECT name\nFROM customers c\nLEFT JOIN orders o\n  ON c.id = o.cust_id\nWHERE o.id IS NULL;",
+   "note": "LEFT JOIN aur IS NULL ka combination yahan ka asli hero hai 🦸‍♂️",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**LEFT JOIN**: Customers ki saari rows rakho, order ho ya na ho ✅",
+    "**ON**: c.id ko o.cust_id se match kiya 🔍",
+    "**WHERE IS NULL**: Jinka match nahi mila, unhe filter kar liya 🎯"
+   ],
+   "note": "Priya (2) aur Sneha (4) ka match nahi mila, isliye result mein wo aayengi.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Table [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "name",
+    "order_id"
+   ],
+   "rows": [
+    [
+     "Rahul",
+     "101"
+    ],
+    [
+     "Priya",
+     "NULL"
+    ],
+    [
+     "Amit",
+     "102"
+    ],
+    [
+     "Sneha",
+     "NULL"
+    ]
+   ],
+   "highlight": [
+    1,
+    3
+   ],
+   "note": "Priya aur Sneha ke liye order_id NULL hai kyunki unka order record nahi hai.",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Priya"
+    ],
+    [
+     "Sneha"
+    ]
+   ],
+   "followup": {
+    "q": "Agar hum NOT IN use karein toh?",
+    "a": "**NOT IN** tabhi use karo jab list mein **NULL** na ho, warna result khali aayega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT name FROM customers c INNER JOIN orders o ... WHERE o.id IS NULL",
+   "right": "SELECT name FROM customers c LEFT JOIN orders o ... WHERE o.id IS NULL",
+   "why": "**INNER JOIN** sirf unhe dikhayega jinhone order kiya hai. Match na hone par row hi gayab ho jayegi! 🚫"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**LEFT JOIN** se unmatched rows safe rehti hain 🛡️",
+    "**IS NULL** filter se gaps dhoondna easy hai 🔍",
+    "Right table ka Primary Key check karo 🔑",
+    "Marketing team ke liye aalsi users dhoondna simple funda 📉"
+   ]
+  }
+ ],
+ "caption": "Flipkart: Zero orders wale log? 🛍️\n\nIs post mein:\n✅ LEFT JOIN ka sahi use case\n✅ Unmatched rows kaise filter karein\n✅ IS NULL logic ka kamaal\n✅ Dry run aur result breakdown\n\n💬 Comment karo: Is query mein 'c' aur 'o' kya hain?\n\nSQL Series · Part 204\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #learnsql #sqlinhindi #dataanalyst #flipkart #database #coding #datascience #sqlinterview #dataanalytics",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query"
+}

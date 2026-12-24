@@ -2112,3 +2112,16 @@ SQL Series · Part 202
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #leetcode #datascience #backend #interviewprep",
+SQL204,Interview Prep,Flipkart No Orders,,Part 204 | Flipkart No Orders,"SQL Interview Question: find customers with zero orders (Flipkart)
+Zero orders wale users ka asli sach. 🪤
+
+✅ LEFT JOIN se unmatched rows safe rehti hain 🛡️
+✅ IS NULL filter se gaps dhoondna easy hai 🔍
+✅ Marketing team ke liye targeting ka simple funda 📉
+
+💬 Comment karo: Kya ye query NOT IN se likh sakte hain?
+
+SQL Series · Part 204
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #flipkart #dataanalytics #codinginterview #database",

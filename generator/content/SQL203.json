@@ -146,5 +146,6 @@
  ],
  "caption": "Swiggy ka top customer dhoondna hai? 🍔\n\nIs post mein:\n✅ Problem: Top spender per city\n✅ Logic: GROUP BY + Subquery match\n✅ Multi-column IN clause ka kamaal\n✅ Interview follow-up logic\n\n💬 Comment karo: Is query mein total kitni rows return hongi agar table mein 5 distinct cities hain?\n\nSQL Series · Part 203\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #swiggy #sqlinhindi #learnsql #dataanalyst #coding #datascience #mysql #postgresql #database",
  "interview": true,
- "qtype": "query"
+ "qtype": "query",
+ "reel_tries": 2
 }

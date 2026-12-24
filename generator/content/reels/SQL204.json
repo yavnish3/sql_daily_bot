@@ -1,0 +1,711 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[curiosity] \"Zero orders wale users ka asli sach\"",
+ "plan": "I will use the INTERVIEWER ASKS format to solve a real Flipkart business problem. The query visual provides a step-by-step walkthrough of the Anti-Join pattern, while the 'demo' and 'kinetic' visuals prove why LEFT JOIN + IS NULL is the goat for finding gaps.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Zero orders wale users ka asli sach.",
+   "say": "Zero orders wale users ka asli sach.",
+   "teaser": {
+    "lines": [
+     "LEFT JOIN orders o ON c.id = o.cust_id",
+     "WHERE o.id IS NULL"
+    ],
+    "result": "Priya, Sneha ✅ (0 orders)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Zero",
+     "do": "flash"
+    },
+    {
+     "word": "sach.",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Aalsi **Users**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "city"
+    ],
+    "rows": [
+     [
+      "1",
+      "Rahul",
+      "Mumbai"
+     ],
+     [
+      "2",
+      "Priya",
+      "Delhi"
+     ],
+     [
+      "3",
+      "Amit",
+      "Pune"
+     ],
+     [
+      "4",
+      "Sneha",
+      "Surat"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "Priya",
+     "Amit",
+     "Sneha"
+    ]
+   },
+   "cap": "Flipkart scene hai! Priya aur Sneha ne sign-up kiya par zero orders. Inhe dhoondna batati hoon.",
+   "say": "Flipkart scene hai! Priya aur Sneha ne sign-up kiya par zero orders. Inhe dhoondna batati hoon.",
+   "cues": [
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "zero",
+     "do": "kinetic",
+     "target": "ZERO 📦"
+    },
+    {
+     "word": "Sneha",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Anti-Join **Query**",
+   "visual": {
+    "type": "query",
+    "file": "inactive.sql",
+    "lines": [
+     {
+      "code": "SELECT name",
+      "at": "Pehle,",
+      "explain": "Sirf customers ke naam chahiye"
+     },
+     {
+      "code": "FROM customers c",
+      "at": "Phir,",
+      "explain": "Base table jisme saare users hain"
+     },
+     {
+      "code": "LEFT JOIN orders o ON c.id = o.cust_id",
+      "at": "Uske",
+      "explain": "Unmatched users ko list mein rakho"
+     },
+     {
+      "code": "WHERE o.id IS NULL",
+      "at": "Aakhir",
+      "explain": "Jinka order match nahi mila unhe pakdo"
+     }
+    ],
+    "tables": [
+     {
+      "name": "customers",
+      "columns": [
+       "id",
+       "name"
+      ],
+      "rows": [
+       [
+        "1",
+        "Rahul"
+       ],
+       [
+        "2",
+        "Priya"
+       ],
+       [
+        "3",
+        "Amit"
+       ],
+       [
+        "4",
+        "Sneha"
+       ]
+      ]
+     },
+     {
+      "name": "orders",
+      "columns": [
+       "id",
+       "cust_id"
+      ],
+      "rows": [
+       [
+        "101",
+        "1"
+       ],
+       [
+        "102",
+        "3"
+       ]
+      ]
+     }
+    ],
+    "live": {
+     "order": [
+      0,
+      1
+     ],
+     "lines": [
+      "SELECT name",
+      "FROM customers c",
+      "LEFT JOIN orders o ON c.id = o.cust_id",
+      "WHERE o.id IS NULL"
+     ],
+     "t_line": [
+      0.5,
+      1.67,
+      4.11,
+      9.78
+     ],
+     "d_line": [
+      0.7150000000000001,
+      1.04,
+      2.47,
+      1.17
+     ],
+     "intro": 0,
+     "k": 1.0,
+     "steps": [
+      "FROM",
+      "JOIN",
+      "WHERE",
+      "SELECT"
+     ],
+     "notes": [
+      "Sirf customers ke naam chahiye",
+      "Base table jisme saare users hain",
+      "Unmatched users ko list mein rakho",
+      "Jinka order match nahi mila unhe pakdo"
+     ],
+     "base": 0,
+     "level": "",
+     "lc": null,
+     "aliases": {},
+     "question": "",
+     "q0": 0.6,
+     "qchar": 0.042,
+     "events": [
+      {
+       "do": "step",
+       "name": "FROM",
+       "t": 2.96,
+       "li": 1
+      },
+      {
+       "do": "focus",
+       "table": 0,
+       "t": 2.96,
+       "li": 1
+      },
+      {
+       "do": "r_init",
+       "cols": [
+        "c.id",
+        "name"
+       ],
+       "rows": [
+        {
+         "id": "k0",
+         "v": [
+          "1",
+          "Rahul"
+         ]
+        },
+        {
+         "id": "k1",
+         "v": [
+          "2",
+          "Priya"
+         ]
+        },
+        {
+         "id": "k2",
+         "v": [
+          "3",
+          "Amit"
+         ]
+        },
+        {
+         "id": "k3",
+         "v": [
+          "4",
+          "Sneha"
+         ]
+        }
+       ],
+       "t": 3.1,
+       "li": 1
+      },
+      {
+       "do": "step",
+       "name": "JOIN",
+       "t": 6.83,
+       "li": 2
+      },
+      {
+       "do": "links",
+       "a": 0,
+       "b": 1,
+       "pairs": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "unmatched": [
+        1,
+        3
+       ],
+       "t": 6.83,
+       "li": 2
+      },
+      {
+       "do": "r_reshape",
+       "cols": [
+        "c.id",
+        "name",
+        "o.id",
+        "cust_id"
+       ],
+       "rows": [
+        {
+         "id": "k0_0",
+         "v": [
+          "1",
+          "Rahul",
+          "101",
+          "1"
+         ]
+        },
+        {
+         "id": "k1_n",
+         "v": [
+          "2",
+          "Priya",
+          "NULL",
+          "NULL"
+         ]
+        },
+        {
+         "id": "k2_1",
+         "v": [
+          "3",
+          "Amit",
+          "102",
+          "3"
+         ]
+        },
+        {
+         "id": "k3_n",
+         "v": [
+          "4",
+          "Sneha",
+          "NULL",
+          "NULL"
+         ]
+        }
+       ],
+       "t": 8.43,
+       "li": 2
+      },
+      {
+       "do": "step",
+       "name": "WHERE",
+       "t": 11.2,
+       "li": 3
+      },
+      {
+       "do": "r_filter",
+       "gone": [
+        "k0_0",
+        "k2_1"
+       ],
+       "marks": [
+        true,
+        false,
+        true,
+        false
+       ],
+       "t": 11.2,
+       "li": 3
+      },
+      {
+       "t": 15.15,
+       "do": "step",
+       "name": "SELECT",
+       "li": 3
+      },
+      {
+       "t": 15.15,
+       "do": "hl_select",
+       "li": 3
+      },
+      {
+       "do": "r_cols",
+       "drop": [
+        0,
+        2,
+        3
+       ],
+       "order": [
+        1
+       ],
+       "remap": {
+        "k1_n": "p0",
+        "k3_n": "p1"
+       },
+       "cols": [
+        "name"
+       ],
+       "t": 15.5,
+       "li": 3
+      },
+      {
+       "t": 17.35,
+       "do": "chip",
+       "text": "Priya · Sneha",
+       "cols": [
+        "name"
+       ],
+       "rows": [
+        [
+         "Priya"
+        ],
+        [
+         "Sneha"
+        ]
+       ],
+       "li": 3
+      }
+     ],
+     "dur": 9999,
+     "loop": 0.7,
+     "title": "",
+     "sub": "",
+     "n": null,
+     "trick": "",
+     "tables": [
+      {
+       "name": "customers",
+       "cols": [
+        "id",
+        "name"
+       ],
+       "rows": [
+        [
+         "1",
+         "Rahul"
+        ],
+        [
+         "2",
+         "Priya"
+        ],
+        [
+         "3",
+         "Amit"
+        ],
+        [
+         "4",
+         "Sneha"
+        ]
+       ]
+      },
+      {
+       "name": "orders",
+       "cols": [
+        "id",
+        "cust_id"
+       ],
+       "rows": [
+        [
+         "101",
+         "1"
+        ],
+        [
+         "102",
+         "3"
+        ]
+       ]
+      }
+     ],
+     "wrap": 36,
+     "bottom": 1900,
+     "tag": " "
+    }
+   },
+   "cap": "Pehle, sirf customers ke naam chahiye. Phir, base table jisme saare users hain. Uske baad, unmatched users ko list mein rakho. Aakhir mein, jinka order match nahi mila unhe pakdo.",
+   "say": "Pehle, sirf customers ke naam chahiye. Phir, base table jisme saare users hain. Uske baad, unmatched users ko list mein rakho. Aakhir mein, jinka order match nahi mila unhe pakdo.",
+   "cues": [
+    {
+     "word": "saare",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "jisme",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "list",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "check",
+    "columns": [
+     "name",
+     "order_id"
+    ],
+    "rows": [
+     [
+      "Rahul",
+      "101"
+     ],
+     [
+      "Priya",
+      "NULL"
+     ],
+     [
+      "Amit",
+      "102"
+     ],
+     [
+      "Sneha",
+      "NULL"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       3
+      ],
+      "sql": "WHERE o.id IS NULL",
+      "note": "Matching record nahi mila",
+      "at": "literally"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       1,
+       3
+      ],
+      "sql": "Result",
+      "at": "result"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai."
+     }
+    ]
+   },
+   "cap": "Live demo dekho, Rahul-Amit ke match mile par Priya-Sneha ke liye literally NULL cell generate hua. Yehi humara result hai.",
+   "say": "Live demo dekho, Rahul-Amit ke match mile par Priya-Sneha ke liye literally NULL cell generate hua. Yehi humara result hai.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "🔍"
+    },
+    {
+     "word": "match",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Marketing **Target**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "AALSI USERS",
+      "at": "shopping"
+     },
+     {
+      "text": "OFFERS 💸",
+      "at": "marketing"
+     },
+     {
+      "text": "NO CAP 🧢",
+      "at": "cap!"
+     }
+    ]
+   },
+   "cap": "Ye result batata hai kisne ab tak shopping nahi ki. Inpe marketing full on chalegi, no cap!",
+   "say": "Ye result batata hai kisne ab tak shopping nahi ki. Inpe marketing full on chalegi, no cap!",
+   "cues": [
+    {
+     "word": "shopping",
+     "do": "emoji",
+     "target": "🛒"
+    },
+    {
+     "word": "cap!",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "kisne",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Badi **Galti**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "INNER JOIN",
+     "at": "INNER",
+     "points": [
+      {
+       "text": "Drops NULLs",
+       "at": "gayab"
+      }
+     ]
+    },
+    "right": {
+     "label": "LEFT JOIN",
+     "at": "unmatched",
+     "points": [
+      {
+       "text": "Keeps all",
+       "at": "bachata"
+      }
+     ]
+    }
+   },
+   "cap": "INNER JOIN mat lagana, unmatched rows seedha gayab ho jayengi, sach mein!",
+   "say": "INNER JOIN mat lagana, unmatched rows seedha gayab ho jayengi, sach mein!",
+   "cues": [
+    {
+     "word": "mat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "gayab",
+     "do": "flash"
+    },
+    {
+     "word": "unmatched",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Answer**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LEFT JOIN keeps safe 🛡️",
+      "at": "safe"
+     },
+     {
+      "text": "IS NULL finds gaps 🔍",
+      "at": "gaps"
+     }
+    ]
+   },
+   "cap": "LEFT JOIN se rows safe, IS NULL se gaps. Ekdum chill logic!",
+   "say": "LEFT JOIN se rows safe, IS NULL se gaps. Ekdum chill logic!",
+   "cues": [
+    {
+     "word": "safe,",
+     "do": "flash"
+    },
+    {
+     "word": "logic!",
+     "do": "kinetic",
+     "target": "WIN ✅"
+    },
+    {
+     "word": "rows",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: find customers with zero orders (Flipkart)\nZero orders wale users ka asli sach. 🪤\n\n✅ LEFT JOIN se unmatched rows safe rehti hain 🛡️\n✅ IS NULL filter se gaps dhoondna easy hai 🔍\n✅ Marketing team ke liye targeting ka simple funda 📉\n\n💬 Comment karo: Kya ye query NOT IN se likh sakte hain?\n\nSQL Series · Part 204\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #flipkart #dataanalytics #codinginterview #database",
+ "beat_times": [
+  [
+   0.0,
+   1.57
+  ],
+  [
+   1.57,
+   7.25
+  ],
+  [
+   7.25,
+   26.68
+  ],
+  [
+   26.68,
+   34.23
+  ],
+  [
+   34.23,
+   40.07
+  ],
+  [
+   40.07,
+   44.29
+  ],
+  [
+   44.29,
+   48.52
+  ]
+ ],
+ "voice": "gemini"
+}
