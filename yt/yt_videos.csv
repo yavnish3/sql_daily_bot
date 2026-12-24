@@ -5747,3 +5747,45 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #10 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL148,Salary Hikes ka secret formula in SQL? 🤔💸 #shorts,"Kisko mila sabse zyada hike? 💼
+SQL interview ke liye Salary Hikes ka quick formula seekho.
+30 sec mein LAG() aur PARTITION BY ka magic!
+
+📌 SQL Series Part 148: Salary Hikes  (Interview Prep)
+
+Is Short mein seekho:
+✅ LAG() se pichli salary row ka value fetch karo
+✅ PARTITION BY emp_id se har employee ka data alag karo
+✅ Hike % calculate karne ka formula: (curr - prev) * 100.0 / prev
+✅ IS NOT NULL lagane se pehla base year filter ho jata hai
+✅ Common mistake: WHERE (salary - LAG(...)) › 0 se wrong result aata
+
+💻 Example query:
+SELECT emp_id, year,
+  ROUND((salary-p)*100.0/p, 1)
+FROM (
+  SELECT emp_id, year, salary,
+    LAG(salary) OVER (
+      PARTITION BY emp_id
+      ORDER BY year) AS p
+  FROM salary_history
+) t WHERE p IS NOT NULL;
+
+❌ Common mistake: WHERE (salary - LAG(salary) OVER(...)) › 0
+✔️ Sahi tareeka: Subquery / CTE use karke bahar WHERE lagao
+💡 Kyun: Window function SELECT mein chalta hai, WHERE ke pehle nahi 🛑
+
+➡️ Next video: CHAR vs VARCHAR
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Salary Hikes in SQL, SQL interview questions, salary hike calculation using LAG, SQL tutorial in Hindi, data analyst interview prep
+
+#shorts #sql #sqlinhindi #salaryhikes #sqltutorial #sqlinterview #lagfunction #dataanalysis #codingshorts #techshorts #indiancoders #backendjobs #datascience #interviewprep #learnsql","sql lag function, salary hike sql, sql interview question, sql tutorial hindi, salary increase calculation, sql partition by, sql window function, interview prep sql, data analyst interview, backend job prep, sql basics hindi, sql short tutorial, 30 sec sql, salary history sql, sql percent increase, lag salary sql, sql query example, sql mistake where clause, sql for beginners, sql tips india, sql coding shorts, sql learning hindi, sql interview tips, sql, mysql"
