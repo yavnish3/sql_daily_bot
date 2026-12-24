@@ -5802,3 +5802,46 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #11 #sql #database #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL149,CHAR vs VARCHAR in SQL: Kaunsa Choose Kare Interview Mein? 🤔💡 #shorts,"CHAR vs VARCHAR in SQL ka confusion sabko hota hai! 🎯
+Fixed ya variable length, kaunse case mein kaun use kare?
+SQL interview prep ke liye ye quick guide.
+
+📌 SQL Series Part 149: CHAR vs VARCHAR  (Introduction)
+
+Is Short mein seekho:
+✅ CHAR fixed length, har row same space allocate
+✅ VARCHAR variable length, actual size hi store hota hai
+✅ CHAR thoda fast hota hai fixed size data ke liye
+✅ VARCHAR space save karta hai flexible strings ke liye
+✅ Fixed data like country code? Use CHAR
+✅ Flexible data like names? Use VARCHAR
+
+💻 Example query:
+CREATE TABLE users (
+  country_code CHAR(2),
+  user_name VARCHAR(50)
+);
+
+-- Fixed length code
+-- Variable length name
+INSERT INTO users 
+VALUES ('IN', 'Rahul');
+
+❌ Common mistake: Har jagah CHAR use karna, space ki tension nahi
+✔️ Sahi tareeka: Flexible text ke liye VARCHAR hi best hai
+💡 Kyun: CHAR mein waste space se DB ka size faltu badh jaata hai 📉
+
+➡️ Next video: DATE vs DATETIME
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 CHAR vs VARCHAR in SQL interview tips, SQL in Hindi tutorial, fixed vs variable length ka difference, best practice for database design
+
+#shorts #sql #sqlinhindi #charvsvarchar #sqltutorial #sqlinterview #databasetips #coding #tech #indiacoders #programming #databases #sqlshorts #codingtips #learnsql","char vs varchar sql, sql interview question, sql tutorial hindi, sql basics, char datatype, varchar datatype, sql data types, sql storage, fixed length sql, variable length sql, sql performance, sql for beginners, sql in hindi, sql interview prep, database design, sql tips, sql short tutorial, sql interview tips, sql coding, sql learning, char vs varchar difference, sql best practice, sql query example, sql table design, sql hindi tutorial, sql quick guide"

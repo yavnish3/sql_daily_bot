@@ -1,36 +1,45 @@
-run at 2026-12-24 05:30 UTC
+run at 2026-12-24 10:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK011-quick
+  AI answer missing or invalid (attempt 1)
+SQL149: AI text
+SQL149: added to yt_videos.csv
+Next: SQL149
 {
  "snippet": {
-  "title": "Classes With 5+ Students - SQL Interview Question in 30 sec #shorts",
+  "title": "CHAR vs VARCHAR in SQL: Kaunsa Choose Kare Interview Mein? 🤔💡 #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL query",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
-   "data analyst interview",
-   "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "char vs varchar sql",
+   "sql interview question",
+   "sql tutorial hindi",
+   "sql basics",
+   "char datatype",
+   "varchar datatype",
+   "sql data types",
+   "sql storage",
+   "fixed length sql",
+   "variable length sql",
+   "sql performance",
+   "sql for beginners",
+   "sql in hindi",
+   "sql interview prep",
+   "database design",
+   "sql tips",
+   "sql short tutorial",
+   "sql interview tips",
+   "sql coding",
+   "sql learning",
+   "char vs varchar difference",
+   "sql best practice",
+   "sql query example",
+   "sql table design",
+   "sql hindi tutorial",
+   "sql quick guide"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -39,8 +48,8 @@ Next: QUK011-quick
  }
 }
 Cover intro added (1s)
-Downloaded 2.5 MB, uploading to YouTube…
+Downloaded 15.9 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK011-quick: https://youtube.com/shorts/bbCyPBIxTqY  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded SQL149: https://youtube.com/shorts/EcekUWhpahs  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL149']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL149']
