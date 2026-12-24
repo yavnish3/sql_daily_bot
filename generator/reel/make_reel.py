@@ -218,9 +218,11 @@ Each beat (except hook) has:
         column names fit the topic's story (e.g. Swiggy: customer_name, city, order_amount; Uber: driver_name, trips);
         1-2 tables may have 4 columns;
         the final result 1-4 rows and <= 4 columns; dates as 'YYYY-MM' via STRFTIME(col, '%Y-%m'). DDL/DML statements need no tables.
-        NO WITH / CTE and no window functions (the live table cannot show them): top-N / max per group -> a WHERE
-        subquery on one line, e.g. "WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)",
-        or GROUP BY + HAVING; "above average" -> "WHERE amount > (SELECT AVG(amount) FROM orders)".)
+        ONE CTE is fine (user 2026-12-24): "WITH ranked AS (" on line 1, its inner SELECT on the next lines (window
+        functions like ROW_NUMBER() / RANK() / DENSE_RANK() OVER (...) are allowed INSIDE the CTE only), ")" on its own
+        line, then the main SELECT on clause lines using the CTE (e.g. "WHERE rnk <= 3"); the CTE result <= 6 rows.
+        Without a CTE: top / max per group -> a one-line WHERE subquery, e.g.
+        "WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)", or GROUP BY + HAVING.)
     {"type":"table","columns":["<= 10 chars", ... max 4],"rows":[[...], ... max 4],
        "row_at":["word for row 1", ...],"highlight":[row indexes]}
     {"type":"flow","steps":[{"text":"<= 16 chars","at":"word"}, ... 3-5]}   (how it works, step by step)
@@ -320,13 +322,47 @@ def hook_formulas(k=4):
     return "\n".join(f'  - [{cat}] "{f}"' for cat, f in pick)
 
 
-SCENARIO_WORDS = ("6-9", "12-18", "8-10", "6-8", "70-85")  # user 2026-12-24: faster reels (viewers left at ~5 s)
+SCENARIO_WORDS = ("6-9", "12-18", "8-10", "6-8", "85-105")  # user 2026-12-24: fast reels, but a big CTE query needs its words
 SCENARIO_RULES = """
 SCENARIO REEL (this post): the hook screen ALREADY shows the sample table and "Answer in N sec" from 0.3 s, so:
 - the hook is ONE short line naming the company + the task ("Swiggy ko har city ka top customer chahiye"); no teaser needed;
 - b1 = ONE short sentence of what we must find (no definition card, no long setup), then b2 = the live "query" at once;
 - b3 / b4 short (one idea each), galti + recap one punchy line each. Fast pace: the answer must land by ~15-20 s.
+- The query is a BIG, real interview question (user 2026-12-24: main reels = complex queries, quick reels = simple):
+  solve it step by step with 2-3 CTEs - "WITH step1 AS ( ... ), step2 AS ( ... )" then the main SELECT - each CTE one
+  clear step (totals -> ranks -> final filter); window functions (ROW_NUMBER / RANK / DENSE_RANK / LAG / SUM OVER)
+  only INSIDE the CTEs; every CTE result <= 6 rows and <= 4 columns; the main SELECT uses <= 3 tables / CTEs; the
+  b2 voice explains each CTE in one short sentence (what it builds and why), then the main SELECT.
 """
+
+
+def clause_explain(code):
+    """A plain Hinglish explanation of one query line (used only when the AI's lines did not fit the bank query)."""
+    c = code.strip().upper()
+    m = re.match(r"(?:WITH|,)?\s*(\w+)\s+AS\s*\(", code.strip(), re.I)
+    if m:
+        return f"Ek step banate hain, naam {m.group(1)}"
+    if not re.sub(r"[\s(),;]", "", c):
+        return ""
+    for key, text in (("OVER", "har group mein rank ya total lagao"), ("SELECT", "ye columns result mein chahiye"),
+                      ("LEFT JOIN", "saari rows rakho, match ho ya na ho"), ("JOIN", "dono tables ko match karke jodo"),
+                      ("FROM", "is table se rows lo"), ("WHERE", "sirf sahi rows rakho, baaki hatao"),
+                      ("GROUP BY", "same value wali rows ka group banao"), ("HAVING", "sirf sahi groups rakho"),
+                      ("ORDER BY", "result ko sahi order mein lagao"), ("LIMIT", "sirf upar ki rows rakho")):
+        if key in c:
+            return text
+    return "is line se answer aage badhta hai"
+
+
+def post_bank(post):
+    """The hand-checked interview question of this post (user 2026-12-24: main reels never use an AI-made query)."""
+    if (post or {}).get("bank"):
+        return post["bank"]
+    try:
+        from generate import bank_entry
+        return bank_entry((post or {}).get("topic")) if is_scenario(post) else None
+    except ImportError:
+        return None
 
 
 def is_scenario(post):
@@ -495,7 +531,12 @@ def earlier_reels(post):
 def ask_script(post, feedback=None, previous=None, attempt=1):
     from generate import ask_writer
     slides = [{"index": i, **s, "targets": targets(s)} for i, s in enumerate(post["slides"][:6])]
-    prompt = (style(post) + "\nThe post (carousel content) this reel is about:\n"
+    bank = post_bank(post)
+    bank_txt = ("\nFIXED QUERY (hand-checked, user 2026-12-24): the \"query\" visual MUST use exactly these \"tables\" and"
+                " exactly these lines in this order, one entry per line - copy every code line as it is and write only"
+                " \"explain\" (4-7 Hinglish words) and \"at\" for each; the voice explains this query: "
+                + json.dumps({"ask": bank["ask"], "tables": bank["tables"], "lines": bank["lines"]}, ensure_ascii=False) + "\n") if bank else ""
+    prompt = (style(post) + bank_txt + "\nThe post (carousel content) this reel is about:\n"
               + json.dumps({"part": post["part"], "topic": post["topic"], "hook": post["hook"],
                             "next": post.get("next"), "interview": bool(post.get("interview")),
                             "qtype": post.get("qtype") or ("query" if post.get("interview") else None),
@@ -707,6 +748,41 @@ def toy_data(tables):
     return ", ".join(dict.fromkeys(bad))[:200]
 
 
+def split_cte(lines):
+    """[CTE lines], [main query lines], [(name, inner SQL, last CTE line index), ...]  - or [], lines, [].
+    user 2026-12-24: main reels show 1-3 CTEs on the live table - each CTE's result becomes a new table, the main query
+    then runs live on them."""
+    codes = [str(l.get("code", "")) for l in lines]
+    if not codes or not re.match(r"\s*WITH\s+\w+\s+AS\s*\(", codes[0], re.I):
+        return [], lines, []
+    depth, end = 0, None
+    for i, c in enumerate(codes):
+        if i and depth == 0:
+            st, prev = c.strip(), codes[i - 1].strip()
+            if not (prev.endswith(",") or st.startswith(",") or re.match(r",?\s*\w+\s+AS\s*\(", st, re.I)):
+                end = i
+                break
+        depth += c.count("(") - c.count(")")
+    if end is None:
+        raise ValueError("after the CTE(s) the main SELECT must follow on its own clause lines")
+    ctes, depth, cur = [], 0, None
+    for i, c in enumerate(codes[:end]):
+        m = re.match(r"\s*(?:WITH\s+|,\s*)?(\w+)\s+AS\s*\((.*)$", c, re.I) if depth == 0 else None
+        if m:
+            cur = [m.group(1), m.group(2)]
+            depth = 1 + m.group(2).count("(") - m.group(2).count(")")
+        else:
+            cur[1] += " " + c
+            depth += c.count("(") - c.count(")")
+        if depth <= 0:
+            body = cur[1].rstrip().rstrip(",").rstrip()
+            ctes.append((cur[0], body[:body.rfind(")")].strip(), i))
+            depth = 0
+    if not 1 <= len(ctes) <= 3:
+        raise ValueError("use 1-3 CTEs (WITH a AS (...), b AS (...))")
+    return lines[:end], lines[end:], ctes
+
+
 def wrap_query_lines(lines, width=40):
     """Plain query walkthrough: a line longer than the panel is split at spaces into indented continuation lines."""
     out = []
@@ -734,6 +810,9 @@ def merge_open_lines(v, drop_alias=True):
     out, buf = [], None
     for l in v.get("lines", []):
         code = str(l.get("code", "")).strip().rstrip(";")
+        if buf is None and out and re.match(r"ON\b", code, re.I) and re.match(r"(LEFT |RIGHT |INNER |FULL |CROSS )?(OUTER )?JOIN\b", out[-1]["code"], re.I):
+            out[-1] = {**out[-1], "code": out[-1]["code"] + " " + code}  # "ON ..." belongs on its JOIN line
+            continue
         if buf is None and out and (code.startswith("(") or re.search(r"(=|<|>|\bIN|\bAND|\bOR|\bNOT)\s*$", out[-1]["code"], re.I)):
             buf = out.pop()  # "WHERE amount =" + "(SELECT ...)" -> one line
         if buf is not None and "FROM" in buf["code"].upper().rsplit("(", 1)[-1] \
@@ -764,11 +843,102 @@ def merge_open_lines(v, drop_alias=True):
     v["lines"] = [l for l in out if l["code"]]
 
 
+def cte_phases(lines):
+    """WITH a AS (...), b AS (...) + main SELECT -> [("a", [its inner lines]), ("b", [...]), (None, [main lines])], or None.
+    user 2026-12-24: each CTE is built LIVE (its rows appear / group / rank), then fixed as a table; the main SELECT
+    finally runs live on those tables."""
+    pre, main, ctes = split_cte(lines)
+    if not ctes:
+        return None
+    phases, start = [], 0
+    for name, _, last in ctes:
+        block = [dict(l) for l in pre[start:last + 1]]
+        block[0]["code"] = re.sub(r"^\s*(?:WITH\s+|,\s*)?\w+\s+AS\s*\(", "", str(block[0].get("code", "")), flags=re.I)
+        cl = str(block[-1].get("code", "")).rstrip().rstrip(",").rstrip()
+        block[-1]["code"] = cl[:-1] if cl.endswith(")") else cl
+        out, carry = [], ""
+        for l in block:  # empty lines ("WITH a AS (", ")") give their explanation to the next real line
+            code, ex = str(l.get("code", "")).strip(), str(l.get("explain", "")).strip()
+            if not code:
+                carry = (carry + " " + ex).strip()
+                continue
+            out.append({**l, "code": code, "explain": (carry + " " + ex).strip()})
+            carry = ""
+        if carry and out:
+            out[-1]["explain"] = (out[-1]["explain"] + " " + carry).strip()
+        phases.append((name, out))
+        start = last + 1
+    phases.append((None, [dict(l) for l in main]))
+    return phases
+
+
+CLAUSE_RE = re.compile(r"\b(?:FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|(?:LEFT |RIGHT |INNER |FULL |CROSS )?(?:OUTER )?JOIN)\b", re.I)
+
+
+def split_clauses(lines):
+    """'FROM orders GROUP BY city' -> 'FROM orders' + 'GROUP BY city' (the live table needs one clause per line);
+    a clause inside brackets (a subquery) stays where it is."""
+    out = []
+    for l in lines:
+        code = str(l.get("code", ""))
+        cuts, depth = [], 0
+        for i, ch in enumerate(code):
+            depth += (ch == "(") - (ch == ")")
+            if depth == 0 and i > 0 and code[i - 1] == " ":
+                m = CLAUSE_RE.match(code, i)
+                if m and not re.match(r"(LEFT|RIGHT|INNER|FULL|CROSS|OUTER)\s*$", code[:i].rstrip().split(" ")[-1] + " ", re.I):
+                    cuts.append(i)
+        if not cuts:
+            out.append(l)
+            continue
+        parts = [code[a:b].strip() for a, b in zip([0] + cuts, cuts + [len(code)])]
+        out.append({**l, "code": parts[0]})
+        out += [{"code": p, "at": "", "explain": ""} for p in parts[1:]]
+    return out
+
+
+def live_one(Q, tables, lines, min_lines, max_rows, orig):
+    """One live query (a CTE step or the main SELECT) -> (spec, its cleaned lines). Raises ValueError for the AI."""
+    import copy
+    for drop in (True, False):  # first with the subquery alias dropped (shorter line); if that breaks the query, as written
+        vv = {"lines": copy.deepcopy(lines)}
+        merge_open_lines(vv, drop)
+        vv["lines"] = split_clauses(vv["lines"])
+        plan = {"tables": copy.deepcopy(tables), "lines": [str(l.get("code", "")) for l in vv["lines"]],
+                "notes": [str(l.get("explain", "")) for l in vv["lines"]]}
+        changed = drop and any(re.search(r"\(SELECT", l["code"], re.I) for l in vv["lines"])
+        Q.MIN_LINES, Q.MAX_RES_ROWS = min_lines, max_rows
+        try:
+            db = Q.check_plan(plan)
+            spec = Q.build_events(plan, db, intro_at=0, countdown=False, max_dur=999)
+            break
+        except ValueError as e:
+            if changed and re.search(r"not found|does not run|Binder|Catalog", str(e)):
+                continue
+            hint = (" - window functions only inside a CTE (WITH ranked AS ( SELECT ..., ROW_NUMBER() OVER (...) AS rnk"
+                    " FROM ... ) then WHERE rnk = 1), or a one-line WHERE subquery") \
+                if re.search(r"\b(OVER|ROW_NUMBER|RANK|DENSE_RANK)\b", " ".join(plan["lines"]), re.I) else ""
+            print("  live query was: " + " | ".join(str(l.get("code", "")) for l in orig)[:400], flush=True)
+            raise ValueError(f"query visual (live table): {e}{hint}")
+        except Exception as e:  # noqa: BLE001  (DuckDB errors)
+            if changed:
+                continue
+            print("  live query was: " + " | ".join(str(l.get("code", "")) for l in orig)[:400], flush=True)
+            raise ValueError(f"query visual (live table): the query does not run on its tables: {str(e).splitlines()[0][:160]}")
+    for e in spec["events"]:  # which query line each change belongs to (the page re-times it to the voice)
+        e["li"] = max([i for i, t in enumerate(spec["t_line"]) if t <= e["t"] + 0.01] or [0])
+    # bottom: the tables may reach into the caption area (user 2026-12-23)
+    spec.update(wrap=36, dur=9999, intro=0, bottom=1900, question="", title="", sub="", tag=" ", n=None, trick="", level="", lc=None)
+    return spec, vv["lines"]
+
+
 def live_spec(v):
     """user 2026-12-23: the main reel's query walkthrough gets the Quick SQL LIVE table - the rows change as each
-    line is explained; every state comes from DuckDB. Raises ValueError with a reason the AI can fix."""
+    line is explained; every state comes from DuckDB. With CTEs (user 2026-12-24) it is a list of live steps:
+    {"phases": [spec per CTE ..., spec of the main SELECT]}. Raises ValueError with a reason the AI can fix."""
     sys.path.insert(0, os.path.join(GEN, "quick"))
     import quick_reel as Q
+    import copy
     if Q.K != LIVE_K:
         Q.WATCH = {k: round(x / Q.K * LIVE_K, 2) for k, x in Q.WATCH.items()}
         Q.SELECT_STEP, Q.K = round(1.9 * LIVE_K, 2), LIVE_K
@@ -777,41 +947,49 @@ def live_spec(v):
         raise ValueError('the "query" visual needs "tables": the sample rows the query runs on (a live table shows them changing)')
     Q.MAX_COLS = 4
     Q.MAX_RES_COLS = 4
-    Q.SUBQ_MAX, Q.LINE_MAX, Q.MAX_LINES = 100, 64, 9  # user 2026-12-24: the live box wraps long lines - complex queries fit
-    import copy
+    Q.SUBQ_MAX, Q.LINE_MAX, Q.MAX_LINES = 125, 125, 9  # user 2026-12-24: the live box wraps long lines - complex queries fit
+    base_tabs = [{"name": str(t.get("name", "")), "columns": [str(c) for c in t.get("columns", [])],
+                  "rows": [list(r) for r in t.get("rows", [])]} for t in tabs if isinstance(t, dict)]
+    toy = toy_data(base_tabs)
+    if toy:
+        raise ValueError(f"query visual (live table): use realistic data like a real company database, not toy data ({toy})")
     orig = copy.deepcopy(v["lines"])
-    for drop in (True, False):  # first with the subquery alias dropped (shorter line); if that breaks the query, as written
-        v["lines"] = copy.deepcopy(orig)
-        merge_open_lines(v, drop)
-        plan = {"tables": [{"name": str(t.get("name", "")), "columns": [str(c) for c in t.get("columns", [])],
-                            "rows": [list(r) for r in t.get("rows", [])]} for t in tabs if isinstance(t, dict)],
-                "lines": [str(l.get("code", "")) for l in v["lines"]], "notes": [str(l.get("explain", "")) for l in v["lines"]]}
-        toy = toy_data(plan["tables"])
-        if toy:
-            raise ValueError(f"query visual (live table): use realistic data like a real company database, not toy data ({toy})")
-        changed = drop and any(re.search(r"\(SELECT", l["code"], re.I) for l in v["lines"])
-        try:
-            db = Q.check_plan(plan)
-            if len(plan["lines"]) != len(v["lines"]):
-                raise ValueError("every query line must hold code (no empty lines)")
-            spec = Q.build_events(plan, db, intro_at=0, countdown=False, max_dur=999)
-            break
-        except ValueError as e:
-            if changed and re.search(r"not found|does not run|Binder|Catalog", str(e)):
-                continue
-            hint = (" - no WITH / CTE or window functions here: for top / max per group use a one-line WHERE subquery like"
-                    " \"WHERE amount = (SELECT MAX(amount) FROM orders WHERE city = o.city)\"") \
-                if re.search(r"\b(WITH|OVER|ROW_NUMBER|RANK|DENSE_RANK)\b", " ".join(plan["lines"]), re.I) else ""
-            raise ValueError(f"query visual (live table): {e}{hint}")
-        except Exception as e:  # noqa: BLE001  (DuckDB errors)
-            if changed:
-                continue
-            raise ValueError(f"query visual (live table): the query does not run on its tables: {str(e).splitlines()[0][:160]}")
-    for e in spec["events"]:  # which query line each change belongs to (the page re-times it to the voice)
-        e["li"] = max([i for i, t in enumerate(spec["t_line"]) if t <= e["t"] + 0.01] or [0])
-    # bottom: the tables may reach into the caption area (user 2026-12-23)
-    spec.update(wrap=36, dur=9999, intro=0, bottom=1900, question="", title="", sub="", tag=" ", n=None, trick="", level="", lc=None)
-    return spec
+    phases = cte_phases(copy.deepcopy(orig))
+    if not phases:
+        spec, v["lines"] = live_one(Q, base_tabs, orig, 3, 4, orig)
+        return spec
+    db = Q.load_db(copy.deepcopy({"tables": base_tabs}))
+    cte_tabs, specs, all_lines = [], [], []
+    for name, plines in phases:
+        txt = " ".join(str(l.get("code", "")) for l in plines)
+        use = [t for t in cte_tabs + base_tabs if re.search(rf'\b{re.escape(t["name"])}\b', txt, re.I)]
+        step = f"CTE {name}" if name else "the main SELECT"
+        if not use:
+            raise ValueError(f"query visual (live table): {step} uses none of the tables")
+        if len(use) > 3:
+            raise ValueError(f"query visual (live table): {step} may use at most 3 tables / CTEs")
+        spec, lines = live_one(Q, use, plines, 2, 6 if name else 4, orig)
+        if name:  # its result becomes a fixed table for the next steps
+            inner = " ".join(l["code"] for l in lines)
+            try:
+                cur = db.execute(inner)
+                cols, rows = [d[0] for d in cur.description], cur.fetchall()
+                db.execute(f'CREATE TABLE "{name}" AS {inner}')
+            except Exception as e:  # noqa: BLE001
+                raise ValueError(f"query visual (live table): CTE {name} does not run: {str(e).splitlines()[0][:140]}")
+            cte_tabs.append({"name": name, "columns": cols,
+                             "rows": [[Q.show(x) if x is not None else None for x in r] for r in rows]})
+        names = [t["name"] for t in use]
+        done = [f"{c['name']} AS ( … )" for c in cte_tabs if c["name"] != name]  # the CTEs already built, folded
+        head = "WITH " + ", ".join(done + ([f"{name} AS ("] if name else []))
+        spec.update(head=head, file=f"🧩 {name} AS (" if name else "query.sql", res_name=name or "",
+                    cte_tis=[i for i, n in enumerate(names) if n in {c["name"] for c in cte_tabs} and n != name],
+                    n0=len(all_lines))
+        all_lines += lines
+        specs.append(spec)
+    v["lines"] = all_lines
+    v["full_lines"] = [str(l.get("code", "")) for l in orig]  # the whole query as written (pinned card, first comment)
+    return {"phases": specs}
 
 
 def live_pages(beats):
@@ -828,15 +1006,18 @@ def live_pages(beats):
   const sh = nt.map((x, i) => x - S.t_line[i]);
   S.events.forEach(e => { e.t += sh[e.li ?? n - 1]; });
   S.t_line = nt; S.intro = start + 0.05;  // the editor is on screen as soon as the beat starts (no blank gap)
+  return Math.max(nt[n - 1] + (S.d_line[n - 1] || 0), ...S.events.map(e => e.t));  // when this step is done
 };
 """
     out = {}
     for b in beats:
         v = b.get("visual") or {}
         if v.get("type") == "query" and v.get("live"):
-            html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**v["live"], "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "dense": 7, "edw": 1040, "maxScale": 1.0, "dimSrc": True}, ensure_ascii=False))
-            html = html.replace("window.renderFrame = t =>", retime + "window.renderFrame = t =>", 1)
-            out[b["id"]] = html
+            pages = []
+            for sp in v["live"].get("phases") or [v["live"]]:  # CTE steps: one live page each (user 2026-12-24)
+                html = base.replace("</head>", css + "</head>", 1).replace("__SPEC__", json.dumps({**sp, "bottom": 1800, "wrap": 34, "lh": 76, "efs": 42, "dense": 7, "edw": 1040, "maxScale": 1.0, "dimSrc": True}, ensure_ascii=False))
+                pages.append(html.replace("window.renderFrame = t =>", retime + "window.renderFrame = t =>", 1))
+            out[b["id"]] = pages
     return out
 
 
@@ -869,6 +1050,18 @@ def check_script(sc, post):
                 if not (is_select or is_other) or len(v["lines"]) < (1 if is_other else 3):
                     raise ValueError(f"beat {b['id']}: a query visual must hold the FULL statement, 3-7 lines "
                                      f"(SELECT ... FROM ..., or CREATE/ALTER/INSERT/UPDATE/DELETE ... for DDL/DML topics)")
+                bank = post_bank(post)
+                if bank:  # the bank's query + tables, never the AI's own (the AI only explains them)
+                    if len(v["lines"]) != len(bank["lines"]):
+                        if LIVE_STRICT:
+                            raise ValueError(f'the "query" visual must have exactly these {len(bank["lines"])} lines, in this '
+                                             f'order, each with its own explain: ' + json.dumps(bank["lines"], ensure_ascii=False))
+                        # late attempts: never lose the reel - the bank's lines with simple explanations
+                        print(f"  {b['id']}: AI kept the wrong lines; using the bank query with simple explanations", flush=True)
+                        v["lines"] = [{"code": c, "at": "", "explain": clause_explain(c)} for c in bank["lines"]]
+                    for l, code in zip(v["lines"], bank["lines"]):
+                        l["code"] = code
+                    v["tables"] = json.loads(json.dumps(bank["tables"]))
                 if is_select and not is_other:
                     try:
                         v["live"] = live_spec(v)  # the live table (user 2026-12-23)
@@ -877,19 +1070,21 @@ def check_script(sc, post):
                         if LIVE_STRICT:
                             raise
                         print(f"  {b['id']}: live table still failing ({e}); using the plain query walkthrough", flush=True)
-                if not all(len(str(l.get("explain", "")).split()) >= 4 for l in v["lines"]):
+                if not all(len(str(l.get("explain", "")).split()) >= 4 for l in v["lines"]
+                           if len(re.sub(r"[\s(),;]", "", str(l.get("code", "")))) > 0):  # a bare ")" line needs none
                     raise ValueError(f"beat {b['id']}: every query line needs an 'explain' of 4-7 Hinglish words "
                                      f"saying what the clause does and why (e.g. 'Har user rakho, order ho ya na ho')")
                 code_words = set(re.findall(r"[a-z_]+", full.lower()))
                 said = re.findall(r"[a-z_]+", str(b.get("cap", "")).lower())
-                need = (max(20, 6 * len(v["lines"])) if is_scenario(post)
+                need = (max(20, 4 * sum(len(str(l.get("code", "")).strip()) > 3 for l in v["lines"])) if is_scenario(post)
                         else max(40 if post.get("interview") else 28, 6 * len(v["lines"])))
                 reads_code = said and sum(w in code_words for w in said) / len(said) > 0.5
                 if reads_code or len(str(b.get("cap", "")).split()) < need:
                     lead = ["Pehle,", "Phir,", "Uske baad,", "Phir,", "Uske baad,", "Phir,", "Aur"]
                     parts = []
-                    for k, l in enumerate(v["lines"]):
-                        intro = "Aakhir mein," if k == len(v["lines"]) - 1 and k > 0 else lead[min(k, len(lead) - 1)]
+                    spoken = [l for l in v["lines"] if str(l.get("explain", "")).strip()]  # bare ")" lines are not spoken
+                    for k, l in enumerate(spoken):
+                        intro = "Aakhir mein," if k == len(spoken) - 1 and k > 0 else lead[min(k, len(lead) - 1)]
                         ex = str(l["explain"]).strip().rstrip(".")
                         first = re.sub(r"[^a-z ]", "", ex.lower()).split()[:2]
                         if first and (first[0] in ("pehle", "phir", "aakhir", "aur") or first == ["uske", "baad"]):
@@ -948,8 +1143,8 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
-    lo, hi = (60, 115) if is_scenario(post) else (80, 165)  # scenario reels: ~30-35 s (user 2026-12-24)
-    aim = "70-85" if is_scenario(post) else "90-110"
+    lo, hi = (65, 135) if is_scenario(post) else (80, 165)  # scenario reels: ~35-45 s (user 2026-12-24)
+    aim = "85-105" if is_scenario(post) else "90-110"
     if ENGINE == "gemini" and total > hi:  # target 30-45 s; user allows ~10-15 s more (<= ~60 s)
         raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to {aim} words - shorter lines, "
                          "keep only what teaches the topic")
@@ -1379,14 +1574,28 @@ def stretch_live(tl, beats):
                 ta = jt[a] if a >= 0 else first
                 tz = jt[z] if z < len(jt) else last
                 jt[i] = ta + (tz - ta) * (i - a) / (z - a)
-        sp, nt = v["live"], []
-        for i, x in enumerate(jt):
-            nt.append(max(x, nt[-1] + sp["t_line"][i] - sp["t_line"][i - 1]) if i else max(x, bt["start"] + 0.3))
-        bt["live_nt"] = [round(x, 3) for x in nt]   # when each query line starts (for the live sounds)
-        chip = next((e for e in sp["events"] if e["do"] == "chip"), None)
-        if not chip:
+        phases = v["live"].get("phases") or [v["live"]]
+        ps, all_nt, need = bt["start"], [], None
+        for p, sp in enumerate(phases):  # mirrors scene.html: step p starts at its first line, never before step p-1 is done
+            n0 = sp.get("n0", 0)
+            n1 = phases[p + 1]["n0"] if p + 1 < len(phases) else len(jt)
+            sub = jt[n0:n1]
+            if p > 0:
+                ps = max((sub[0] if sub else ps) - 0.6, ps)
+            nt = []
+            for i, x in enumerate(sub):
+                nt.append(max(x, nt[-1] + sp["t_line"][i] - sp["t_line"][i - 1]) if i else max(x, ps + 0.3))
+            sh = [a - b for a, b in zip(nt, sp["t_line"])]
+            ev_end = [e["t"] + sh[min(e.get("li", len(sh) - 1), len(sh) - 1)] for e in sp["events"]]
+            done = max([nt[-1] + (sp["d_line"][-1] if sp.get("d_line") else 0)] + ev_end)
+            all_nt.append({"ps": round(ps, 3), "nt": [round(x, 3) for x in nt]})
+            chip = next((e for e in sp["events"] if e["do"] == "chip"), None)
+            if chip and p == len(phases) - 1:
+                need = chip["t"] + sh[min(chip.get("li", len(sh) - 1), len(sh) - 1)] + 1.6
+            ps = done + 1.0
+        bt["live_nt"] = all_nt   # when each step's lines start (for the live sounds)
+        if need is None:
             continue
-        need = chip["t"] + nt[chip.get("li", len(nt) - 1)] - sp["t_line"][chip.get("li", len(nt) - 1)] + 1.6
         extra = round(need - bt["end"], 3)
         if extra <= 0.05:
             continue
@@ -1450,13 +1659,17 @@ def live_sfx(tl, beats, part):
         bt = next((x for x in tl["beats"] if x["id"] == b["id"]), None)
         if v.get("type") != "query" or not v.get("live") or not bt or not bt.get("live_nt"):
             continue
-        sp, nt = v["live"], bt["live_nt"]
-        sh = [x - t for x, t in zip(nt, sp["t_line"])]
-        ev = [{**e, "t": e["t"] + sh[min(e.get("li", len(sh) - 1), len(sh) - 1)]} for e in sp["events"]]
-        spec = {"n": part, "question": "", "q0": 0, "qchar": 0, "intro": 0.4, "lines": sp["lines"], "t_line": nt,
-                "d_line": sp["d_line"], "events": ev, "k": sp.get("k", 1)}
-        snd = Q.sound_events(spec)[2:]   # no intro pop / page swoosh: the reel has its own beat whoosh
-        out += [(round(t, 3), name, round(g * 0.8, 3)) for t, name, g in snd if bt["start"] - 0.2 <= t <= bt["end"] + 0.5]
+        timing = bt["live_nt"]
+        if timing and not isinstance(timing[0], dict):  # an older saved timeline: one step
+            timing = [{"nt": timing}]
+        for sp, tm in zip(v["live"].get("phases") or [v["live"]], timing):  # every CTE step + the main SELECT
+            nt = tm["nt"]
+            sh = [x - t for x, t in zip(nt, sp["t_line"])]
+            ev = [{**e, "t": e["t"] + sh[min(e.get("li", len(sh) - 1), len(sh) - 1)]} for e in sp["events"]]
+            spec = {"n": part, "question": "", "q0": 0, "qchar": 0, "intro": 0.4, "lines": sp["lines"], "t_line": nt,
+                    "d_line": sp["d_line"], "events": ev, "k": sp.get("k", 1)}
+            snd = Q.sound_events(spec)[2:]   # no intro pop / page swoosh: the reel has its own beat whoosh
+            out += [(round(t, 3), name, round(g * 0.8, 3)) for t, name, g in snd if bt["start"] - 0.2 <= t <= bt["end"] + 0.5]
     return sorted(out)
 
 

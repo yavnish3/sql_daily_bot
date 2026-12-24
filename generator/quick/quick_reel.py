@@ -201,6 +201,8 @@ def kind(line):
 
 LINE_MAX = 42     # characters per query line (the main reel's live box wraps, allows more)
 MAX_LINES = 8     # query lines
+MIN_LINES = 3     # (after CTEs the main SELECT may be 2 lines)
+MAX_RES_ROWS = 4  # result rows (a CTE step of the main reel may give 6)
 MAX_RES_COLS = 3  # result columns (the main reel's live table allows 4)
 MAX_COLS = 3    # columns per table (1-2 tables); the main reel's live table allows 4
 SUBQ_MAX = 58   # a line with a subquery may be this long (the main reel's live table allows a bit more)
@@ -222,8 +224,8 @@ def check_plan(plan):
         if any(len(show(v)) > 12 for r in t["rows"] for v in r) or any(len(c) > 14 for c in t["columns"]):
             raise ValueError(f'table {t["name"]}: a value is longer than 12 characters (or a column name than 14)')
     lines = [l.rstrip().rstrip(";") for l in plan.get("lines", []) if l.strip()]
-    if not 3 <= len(lines) <= MAX_LINES:
-        raise ValueError(f"the query needs 3-{MAX_LINES} lines")
+    if not MIN_LINES <= len(lines) <= MAX_LINES:
+        raise ValueError(f"the query needs {MIN_LINES}-{MAX_LINES} lines")
     for l in lines:
         if not kind(l):
             raise ValueError(f'line "{l}" must start with SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT')
@@ -247,8 +249,8 @@ def check_plan(plan):
     except Exception as e:  # noqa: BLE001
         raise ValueError(f"the query does not run: {str(e).splitlines()[0][:160]}")
     rows = cur.fetchall()
-    if not 1 <= len(rows) <= 4 or len(cur.description) > MAX_RES_COLS:
-        raise ValueError(f"the result must be 1-4 rows and <= {MAX_RES_COLS} columns, it is {len(rows)} rows x {len(cur.description)} columns")
+    if not 1 <= len(rows) <= MAX_RES_ROWS or len(cur.description) > MAX_RES_COLS:
+        raise ValueError(f"the result must be 1-{MAX_RES_ROWS} rows and <= {MAX_RES_COLS} columns, it is {len(rows)} rows x {len(cur.description)} columns")
     return db
 
 

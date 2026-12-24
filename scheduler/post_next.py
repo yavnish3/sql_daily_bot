@@ -160,7 +160,7 @@ def first_comment(kind, post_id, base, token, media_id):
         else:
             sc = json.load(open(os.path.join(content, "reels", f"{post_id}.json"), encoding="utf-8"))
             q = next((b["visual"] for b in sc.get("beats", []) if (b.get("visual") or {}).get("type") == "query"), {})
-            lines = [str(l.get("code", "")) for l in q.get("lines", []) if l.get("code")]
+            lines = q.get("full_lines") or [str(l.get("code", "")) for l in q.get("lines", []) if l.get("code")]
             c = json.load(open(os.path.join(content, f"{post_id}.json"), encoding="utf-8"))
             head, ask = "🧠 Poori query 👇", "Tum kaise likhte? Comment mein batao 👇"
         q_line = next((l for l in c.get("caption", "").splitlines() if l.strip().startswith("💬")), "")

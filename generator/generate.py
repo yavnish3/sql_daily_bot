@@ -307,10 +307,26 @@ SCENARIO_FROM = 203
 COMPANIES = ("Swiggy, Zomato (food delivery), Flipkart, Amazon, Myntra, Blinkit (shopping), PhonePe, Google Pay, CRED, "
              "Paytm (payments), Uber, Ola, Rapido (rides), Netflix, Spotify, YouTube, Hotstar (streaming), "
              "LinkedIn, Naukri (jobs), Instagram, WhatsApp (social), Google, Microsoft (tech), IRCTC, MakeMyTrip (travel)")
-PLANNED_SCENARIOS = ["Swiggy Top per City", "Flipkart No Orders", "PhonePe Failed Txns", "Uber Busiest Driver",
-                     "Netflix Binge Users", "LinkedIn Offer Rate", "Instagram Ghost Users", "Amazon Month Sales",
-                     "CRED Big Spenders", "Ola Repeat Riders", "Zomato Late Orders", "Spotify Top Genre",
-                     "Google 2nd Top Salary", "YouTube Active Days", "Google Pay Duplicate Txns"]
+# user 2026-12-24: the main reels' questions + queries come from a hand-checked bank (real, frequently asked interview
+# problems; solutions written by hand and verified on the live-table engine), not from the AI. In order; after it
+# runs out the AI picks again.
+BANK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "interview_bank.json")
+
+
+def interview_bank():
+    try:
+        return json.load(open(BANK_FILE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def bank_entry(topic):
+    t = re.sub(r"\s+", " ", str(topic or "")).strip().lower()
+    return next((q for q in interview_bank() if q["topic"].lower() == t), None)
+
+
+PLANNED_SCENARIOS = ["Swiggy Top per City", "Flipkart No Orders"] + [q["topic"] for q in interview_bank()
+                                                                     if q["topic"] != "Swiggy Top per City"]
 PLANNED_NAMES = [n for _, n in PLANNED_QUESTIONS] + PLANNED_SCENARIOS
 QTYPE_TEXT = {
     "query": ('an INTERVIEW QUERY QUESTION ("write a query"): one real SQL interview problem - the sample table(s),'
@@ -383,9 +399,15 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
                  " snake_case names (orders, customers, drivers, rides, payments, order_date, amount, city), realistic"
                  " Indian + international first names, real Indian cities, real dates YYYY-MM-DD, realistic amounts in"
                  " Rs (349, 1299, 2450), statuses like 'delivered' / 'failed' - never toy data (A, B, x1, 1, 2, 3)."
-                 " The query answers it and the result answers the business question. The query uses no WITH / CTE and no window"
-                 " functions (the reel shows it on a live table): top / max per group with a WHERE subquery, or"
-                 " GROUP BY + HAVING.")
+                 " The query answers it and the result answers the business question. It is a BIG multi-step interview question (user 2026-12-24:"
+                 " main posts = complex queries): solve it with 2-3 CTEs (WITH a AS (...), b AS (...) then the main"
+                 " SELECT), window functions like ROW_NUMBER / RANK / DENSE_RANK / LAG only inside the CTEs, each CTE"
+                 " result <= 6 rows; the sample table <= 6 rows, <= 4 columns (the reel runs it on a live table).")
+    bank = bank_entry(topic) if part >= SCENARIO_FROM else None
+    if bank:  # the question, its sample tables and its solution are fixed (hand-checked)
+        want += (" Use EXACTLY this interview question, these sample tables and this solution query - copy table names,"
+                 " columns, rows and query lines exactly, change nothing; write everything else around them: "
+                 + json.dumps({k: bank[k] for k in ("ask", "tables", "lines")}, ensure_ascii=False))
     planned = planned_next(part, topic or "")
     if planned:
         want += f' "next" MUST be exactly "{planned}".'
@@ -393,8 +415,9 @@ def build_prompt(pid, part, topic, feedback=None, previous=None):
         want += (' "next" MUST be a new real-life SCENARIO "write a query" question, <= 22 chars, named'
                  f' "<Company> <task>" with a REAL well-known company that fits the task: {COMPANIES}'
                  ' (e.g. "Swiggy Top per City", "CRED Big Spenders"); not a company used in the last 10 posts, solving a common interview pattern'
-                 ' (top-N per group, never ordered, HAVING counts, monthly totals, above average, duplicates,'
-                 ' consecutive days, rates / percentages) that is not covered yet.')
+                 ' that needs 2-3 steps (CTEs): top-N per group with ties, month-over-month growth, share of'
+                 ' total, consecutive days / streaks, repeat within N days, rank vs average, first / last per'
+                 ' user, running totals; not covered yet.')
     elif part + 1 >= ALL_INTERVIEW_FROM:
         want += (f' "next" MUST be {QTYPE_NEXT[qtype(part + 1)]}, <= 22 chars, one of the FAMOUS, most-asked SQL'
                  ' interview questions (the classics from LeetCode SQL 50 / top-50 interview lists / product-company'
@@ -638,6 +661,8 @@ def make_post(pid, part, topic):
         try:
             raw = ask_writer(build_prompt(pid, part, topic, feedback, previous), attempt)
             c = validate(raw, pid, part, topic)
+            if part >= SCENARIO_FROM and bank_entry(c.get("topic")):
+                c["bank"] = bank_entry(c.get("topic"))  # the reel uses exactly this question + query
             check_query_runs(c)
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
             print(f"  bad answer: {e}", flush=True)

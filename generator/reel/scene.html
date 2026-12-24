@@ -328,7 +328,7 @@ R.beats.forEach((b, bi) => {
     els.push({ sel: `#${id}-tl`, kind: 'box' });
     ev.forEach((x, k) => els.push({ sel: `#${id}-t${k}`, at: x.at, kind: 'tev', k, y: k * gap }));
   } else if (t === 'query' && LIVE[id]) {  // user 2026-12-23: the Quick SQL live table, each line changes the rows as it is explained
-    h += `<iframe class="lvf" id="${id}-lf" scrolling="no"></iframe>`;
+    [].concat(LIVE[id]).forEach((_, p) => { h += `<iframe class="lvf" id="${id}-lf${p}" scrolling="no"></iframe>`; });  // one page per CTE step
     (v.lines || []).forEach((l, k) => { h += `<i id="${id}-lv${k}" style="display:none"></i>`; els.push({ sel: `#${id}-lv${k}`, at: l.at, kind: 'lvline', k }); });
     V[id].lv = true;
   } else if (t === 'query') {
@@ -449,7 +449,7 @@ R.beats.forEach((b, bi) => {
   const LQ = R.beats.find(x => (x.visual || {}).type === 'query' && LIVE[x.id]);
   const pin = LQ && bi > R.beats.indexOf(LQ) && !['recap'].includes(id) && t !== 'query';
   const pq = pin ? `<div class="pq" id="${id}-pq"><div class="ph">📌 Query</div>` +
-    (LQ.visual.lines || []).map(l => `<div class="pl">${hl(String(l.code || ''))}</div>`).join('') + `</div>` : '';
+    (LQ.visual.full_lines || (LQ.visual.lines || []).map(l => l.code)).map(c => `<div class="pl">${hl(String(c || ''))}</div>`).join('') + `</div>` : '';
   add(h + `</div>` + pq + `</div>`);
   if (bi > 0 && !(t === 'query' && LIVE[id])) FIT.push([id, pin]);
   if (bi === 0 && document.getElementById(`${id}-tz`)) {  // teaser card sits right under the hook text (never covers it)
@@ -472,7 +472,7 @@ R.beats.forEach((b, bi) => {
   });
 });
 
-Object.keys(LIVE).forEach(id => { const f = document.getElementById(`${id}-lf`); if (f) f.srcdoc = LIVE[id]; });
+Object.keys(LIVE).forEach(id => [].concat(LIVE[id]).forEach((html, p) => { const f = document.getElementById(`${id}-lf${p}`); if (f) f.srcdoc = html; }));
 
 const LVR = [];
 // user 2026-12-24: the middle screens used only the top third - scale each visual up (max 1.3x) and centre it
@@ -532,9 +532,28 @@ Reel.build(R2 => {
     }
 
     if (info.lv) {  // the live table's lines land on the voice's words
-      const fw = document.getElementById(`${b.id}-lf`).contentWindow;
-      fw.retime(els.filter(e => e.kind === 'lvline').sort((a, z) => a.k - z.k).map(e => e.t), start);
-      R2.everyFrame(t => fw.renderFrame(Math.max(0, lead(t))));
+      // user 2026-12-24: a CTE query is several live steps (each CTE built live, then fixed; the main SELECT last).
+      // Step p starts when the voice reaches its first line, but never before step p-1 is done. Mirrored in stretch_live().
+      const jt = els.filter(e => e.kind === 'lvline').sort((a, z) => a.k - z.k).map(e => e.t);
+      const ph = ((info.v.live || {}).phases) || [null], win = [];
+      let ps = start;
+      ph.forEach((sp, p) => {
+        const n0 = sp ? sp.n0 : 0, n1 = p + 1 < ph.length ? ph[p + 1].n0 : jt.length, sub = jt.slice(n0, n1);
+        if (p > 0) ps = Math.max((sub[0] ?? ps) - 0.6, ps);
+        const fw = document.getElementById(`${b.id}-lf${p}`).contentWindow;
+        const done = fw.retime(sub, ps);
+        win.push([p ? ps - 0.25 : -1e9, fw]);
+        ps = done + 1.0;
+      });
+      R2.everyFrame(t => {
+        const T = lead(t);
+        win.forEach(([a, fw], p) => {
+          const z = p + 1 < win.length ? win[p + 1][0] : 1e9;
+          const op = Math.max(0, Math.min(1, (T - a) / 0.25, (z + 0.25 - T) / 0.25));
+          fw.frameElement.style.opacity = op;
+          if (op > 0) fw.renderFrame(Math.max(0, T));
+        });
+      });
       LVR.push([start, end]);  // user 2026-12-23: no big captions over the live table, small subtitles under it
       R2.everyFrame(t => document.body.classList.toggle('lvcap', LVR.some(([a, z]) => lead(t) >= a && lead(t) < z)));
       if (CDT.secs && !document.getElementById('cdt')) {  // user 2026-12-24: a live countdown to the answer keeps people watching
