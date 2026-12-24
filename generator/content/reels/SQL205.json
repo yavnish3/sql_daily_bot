@@ -1,0 +1,866 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[curiosity] Interviewer ka favourite trap: <X>",
+ "plan": "Interviewer asks format makes this complex query relatable. Using 'query' walkthrough in b2 to break down the 8-line CTE logic step-by-step with a live table for clarity.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ka favourite trap: PhonePe failure report 💸 No cap!",
+   "say": "Interviewer ka favourite trap: PhonePe failure report 💸 No cap!",
+   "teaser": {
+    "lines": [
+     "WHERE failed * 2 > total"
+    ],
+    "result": "Aarav ✅ (67% fail)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "trap:",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "PhonePe",
+     "do": "emoji",
+     "target": "💸"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "**payments** table",
+   "cap": "Aarav aur Isha ki payments table se woh users dhoondte hain jinki aadhi payments fail hui bro.",
+   "say": "Aarav aur Isha ki payments table se woh users dhoondte hain jinki aadhi payments fail hui bro.",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_name",
+     "status"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "failed"
+     ],
+     [
+      "Aarav",
+      "failed"
+     ],
+     [
+      "Aarav",
+      "success"
+     ],
+     [
+      "Isha",
+      "success"
+     ],
+     [
+      "Isha",
+      "failed"
+     ]
+    ],
+    "row_at": [
+     "Aarav",
+     "Aarav",
+     "Aarav",
+     "Isha",
+     "Isha"
+    ],
+    "highlight": [
+     0,
+     1,
+     4
+    ]
+   },
+   "cues": [
+    {
+     "word": "bro.",
+     "do": "emoji",
+     "target": "🤝"
+    },
+    {
+     "word": "fail",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "**Full Query** walkthrough",
+   "cap": "CTE start karo. Yahan total aur failed txns count karti hoon. Payments table se user grouping karo. CTE band. Ab main query mein percentage nikaalo. Last mein failed ka double total se zyada check karo.",
+   "say": "CTE start karo. Yahan total aur failed txns count karti hoon. Payments table se user grouping karo. CTE band. Ab main query mein percentage nikaalo. Last mein failed ka double total se zyada check karo.",
+   "visual": {
+    "type": "query",
+    "file": "failed_txns.sql",
+    "lines": [
+     {
+      "code": "SELECT user_name, COUNT(*) AS total, SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed",
+      "at": "count",
+      "explain": "Logic ko clean rakhne ke liye CTE Total aur conditional failed count nikalo"
+     },
+     {
+      "code": "FROM payments",
+      "at": "Payments",
+      "explain": "Source table payments hai"
+     },
+     {
+      "code": "GROUP BY user_name",
+      "at": "grouping",
+      "explain": "Har user ka separate bucket banao CTE yahan khatam"
+     },
+     {
+      "code": "SELECT user_name, ROUND(100.0 * failed / total) AS fail_pct",
+      "at": "percentage",
+      "explain": "Math use karke percentage round karo"
+     },
+     {
+      "code": "FROM stats",
+      "at": "query",
+      "explain": "Ab temporary stats table se data lo"
+     },
+     {
+      "code": "WHERE failed * 2 > total",
+      "at": "double",
+      "explain": "Failed half se zyada hai ya nahi"
+     }
+    ],
+    "tables": [
+     {
+      "name": "payments",
+      "columns": [
+       "user_name",
+       "status"
+      ],
+      "rows": [
+       [
+        "Aarav",
+        "failed"
+       ],
+       [
+        "Aarav",
+        "failed"
+       ],
+       [
+        "Aarav",
+        "success"
+       ],
+       [
+        "Isha",
+        "success"
+       ],
+       [
+        "Isha",
+        "failed"
+       ],
+       [
+        "Rohan",
+        "success"
+       ]
+      ]
+     }
+    ],
+    "full_lines": [
+     "WITH stats AS (",
+     "SELECT user_name, COUNT(*) AS total, SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed",
+     "FROM payments",
+     "GROUP BY user_name",
+     ")",
+     "SELECT user_name, ROUND(100.0 * failed / total) AS fail_pct",
+     "FROM stats",
+     "WHERE failed * 2 > total"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, COUNT(*) AS total, SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed",
+        "FROM payments",
+        "GROUP BY user_name"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.79
+       ],
+       "d_line": [
+        2.6,
+        0.845,
+        1.17
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "Logic ko clean rakhne ke liye CTE Total aur co",
+        "Source table payments hai",
+        "Har user ka separate bucket banao CTE yahan kh"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.65,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.65,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "status"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Aarav",
+            "failed"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "failed"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Aarav",
+            "success"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Isha",
+            "success"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Isha",
+            "failed"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Rohan",
+            "success"
+           ]
+          }
+         ],
+         "t": 4.8,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 7.21,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 2
+         },
+         "t": 7.21,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "user_name",
+          "total",
+          "failed"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Isha",
+            "2",
+            "1"
+           ],
+           "g": 1
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Aarav",
+            "3",
+            "2"
+           ],
+           "g": 0
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Rohan",
+            "1",
+            "0"
+           ],
+           "g": 2
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 2
+         },
+         "t": 8.52,
+         "li": 2
+        },
+        {
+         "t": 9.07,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.27,
+         "do": "chip",
+         "text": "Aarav 3 · Rohan 1 · Isha 2",
+         "cols": [
+          "user_name",
+          "total",
+          "failed"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "3",
+           "2"
+          ],
+          [
+           "Rohan",
+           "1",
+           "0"
+          ],
+          [
+           "Isha",
+           "2",
+           "1"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "payments",
+         "cols": [
+          "user_name",
+          "status"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "failed"
+          ],
+          [
+           "Aarav",
+           "failed"
+          ],
+          [
+           "Aarav",
+           "success"
+          ],
+          [
+           "Isha",
+           "success"
+          ],
+          [
+           "Isha",
+           "failed"
+          ],
+          [
+           "Rohan",
+           "success"
+          ]
+         ]
+        }
+       ],
+       "wrap": 36,
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH stats AS (",
+       "file": "🧩 stats AS (",
+       "res_name": "stats",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, ROUND(100.0 * failed / total) AS fail_pct",
+        "FROM stats",
+        "WHERE failed * 2 > total"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.6
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.56
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Math use karke percentage round karo",
+        "Ab temporary stats table se data lo",
+        "Failed half se zyada hai ya nahi"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "total",
+          "failed"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Isha",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "3",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Rohan",
+            "1",
+            "0"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 7.41,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k0",
+          "k2"
+         ],
+         "marks": [
+          true,
+          false,
+          true
+         ],
+         "t": 7.41,
+         "li": 2
+        },
+        {
+         "t": 11.36,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.36,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "user_name",
+          "fail_pct"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Aarav",
+            "67"
+           ]
+          }
+         ],
+         "t": 11.71,
+         "li": 2
+        },
+        {
+         "t": 13.56,
+         "do": "chip",
+         "text": "Aarav 67",
+         "cols": [
+          "user_name",
+          "fail_pct"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "67"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "stats",
+         "cols": [
+          "user_name",
+          "total",
+          "failed"
+         ],
+         "rows": [
+          [
+           "Isha",
+           "2",
+           "1"
+          ],
+          [
+           "Aarav",
+           "3",
+           "2"
+          ],
+          [
+           "Rohan",
+           "1",
+           "0"
+          ]
+         ]
+        }
+       ],
+       "wrap": 36,
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH stats AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "word": "karti",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "double",
+     "do": "flash"
+    },
+    {
+     "word": "hoon.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "**stats CTE** result",
+   "cap": "Dekho, Aarav ke 2 fails 3 mein se literal 67 percent hain, toh woh select ho gaya.",
+   "say": "Dekho, Aarav ke 2 fails 3 mein se literal 67 percent hain, toh woh select ho gaya.",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "USER_NAME",
+     "TOTAL",
+     "FAILED"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "3",
+      "2"
+     ],
+     [
+      "Isha",
+      "2",
+      "1"
+     ]
+    ],
+    "row_at": [
+     "Aarav",
+     "Isha"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cues": [
+    {
+     "word": "literal",
+     "do": "kinetic",
+     "target": "67% 🔥"
+    },
+    {
+     "word": "Aarav",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "fails",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "**Safe Math** tip",
+   "cap": "Division errors se bachne ke liye multiplication wala logic use karna full on best hai.",
+   "say": "Division errors se bachne ke liye multiplication wala logic use karna full on best hai.",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Risk",
+     "at": "Division",
+     "points": [
+      {
+       "text": "Division by zero",
+       "at": "errors"
+      },
+      {
+       "text": "Float precision",
+       "at": "bachne"
+      }
+     ]
+    },
+    "right": {
+     "label": "Safe ✅",
+     "at": "multiplication",
+     "points": [
+      {
+       "text": "failed * 2 > total",
+       "at": "logic"
+      },
+      {
+       "text": "No cap math",
+       "at": "best"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "word": "best",
+     "do": "emoji",
+     "target": "🎯"
+    },
+    {
+     "word": "liye",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Common mistake**",
+   "cap": "WHERE mein direct aggregate mat daalna bro, syntax error dega.",
+   "say": "WHERE mein direct aggregate mat daalna bro, syntax error dega.",
+   "visual": {
+    "type": "code",
+    "file": "error.sql",
+    "lines": [
+     {
+      "code": "WHERE status = 'failed' AND COUNT(*) > 1",
+      "at": "aggregate"
+     }
+    ],
+    "output": "ERROR: aggregate functions not allowed in WHERE",
+    "output_at": "error"
+   },
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "direct",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "daalna",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Quick recap**",
+   "cap": "SUM CASE conditional count ka weapon hai. CTE logic ekdum clean rakhta hai.",
+   "say": "SUM CASE conditional count ka weapon hai. CTE logic ekdum clean rakhta hai.",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SUM(CASE) for counts",
+      "at": "SUM"
+     },
+     {
+      "text": "CTE for readability",
+      "at": "CTE"
+     },
+     {
+      "text": "Math over division",
+      "at": "clean"
+     }
+    ]
+   },
+   "cues": [
+    {
+     "word": "weapon",
+     "do": "kinetic",
+     "target": "SQL PRO 👑"
+    },
+    {
+     "word": "count",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: users with more than 50 percent failed transactions (PhonePe)\n\nPhonePe failed txn report 💸\n\n✅ SUM(CASE): Conditional counting ke liye best weapon hai.\n✅ CTE: Complex logic ko saaf aur readable banata hai.\n✅ GROUP BY: Har user ka alag bucket banane ke liye.\n✅ Math: failed * 2 calculation safer hai than divisions.\n\n💬 Comment karo: CTE\n\nSQL Series · Part 205\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #datascience #phonepe #coding #interview",
+ "beat_times": [
+  [
+   0.0,
+   2.91
+  ],
+  [
+   2.91,
+   8.97
+  ],
+  [
+   8.97,
+   38.12
+  ],
+  [
+   38.12,
+   43.04
+  ],
+  [
+   43.04,
+   48.47
+  ],
+  [
+   48.47,
+   54.81
+  ],
+  [
+   54.81,
+   59.42
+  ]
+ ],
+ "voice": "gemini"
+}

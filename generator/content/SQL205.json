@@ -1,0 +1,194 @@
+{
+ "id": "SQL205",
+ "part": 205,
+ "module": "Interview Prep",
+ "topic": "PhonePe Failed Txns",
+ "revisit_of": null,
+ "next": "Uber Busiest Driver",
+ "hook": "[[PhonePe]] failed txn report 💸",
+ "cover_sticker": "📉",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "PhonePe [[Failed]] Txns",
+   "sticker": "❓",
+   "points": [
+    "Sawaal: Woh users dhoondo jinki **50% se zyada** payments fail hui.",
+    "Socho: Pehle har user ki **total** aur **failed** count nikalo.",
+    "Logic: Phir check karo failed count, half total se bada hai ya nahi."
+   ],
+   "note": "Aisa report UPI apps me success rate sudhaarne ke liye banta hai ⚡",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[payments]] table",
+   "sticker": "📋",
+   "columns": [
+    "user_name",
+    "status"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "failed"
+    ],
+    [
+     "Aarav",
+     "failed"
+    ],
+    [
+     "Aarav",
+     "success"
+    ],
+    [
+     "Isha",
+     "success"
+    ]
+   ],
+   "note": "Aarav: 2 failed, 1 success. Isha: 1 success (fail = 0).",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Full [[Query]] logic",
+   "sticker": "💻",
+   "file": "failed_pct.sql",
+   "code": "WITH stats AS (\nSELECT user_name, COUNT(*) AS total,\nSUM(CASE WHEN status = 'failed'\nTHEN 1 ELSE 0 END) AS failed\nFROM payments\nGROUP BY user_name\n)\nSELECT user_name,\nROUND(100.0 * failed / total) AS pct\nFROM stats\nWHERE failed * 2 > total;",
+   "note": "failed * 2 > total logic: matlab > 50% fail rates 🎯",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**CTE stats**: User-wise grouping karke counts nikale.",
+    "**SUM(CASE)**: Sirf 'failed' rows ke liye 1 add kiya.",
+    "**WHERE**: Jinki failed count total ke half se zyada hai."
+   ],
+   "note": "Aarav ki failed (2) * 2 = 4, jo ki total (3) se bada hai ✅",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "stats [[CTE]] result",
+   "sticker": "🔄",
+   "columns": [
+    "USER_NAME",
+    "TOTAL",
+    "FAILED"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "3",
+     "2"
+    ],
+    [
+     "Isha",
+     "2",
+     "1"
+    ],
+    [
+     "Rohan",
+     "1",
+     "0"
+    ]
+   ],
+   "note": "Aarav pass hua (2/3 = 67%), Isha (1/2 = 50%) reject hui.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Answer]]",
+   "sticker": "🏆",
+   "columns": [
+    "USER_NAME",
+    "FAIL_PCT"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "67.0"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar output mein exact 50% bhi chahiye ho toh?",
+    "a": "**WHERE failed * 2 >= total** kar do, '>' ki jagah '=' bhi check hoga."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE status = 'failed' AND COUNT(*) > 1",
+   "right": "CTE mein groups banao, phir main query mein filter karo",
+   "why": "WHERE clause aggregate functions (COUNT) ko support nahi karta ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**SUM(CASE)**: Conditional counting ke liye best weapon hai.",
+    "**CTE**: Complex logic ko saaf aur readable banata hai.",
+    "**GROUP BY**: Har user ka alag bucket banane ke liye.",
+    "**Math**: failed * 2 calculation safer hai than divisions."
+   ]
+  }
+ ],
+ "caption": "PhonePe failed txn report 💸\n\nIs post mein:\n✅ Conditional Aggregation logic\n✅ CTE ka use case\n✅ GROUP BY + SUM(CASE) combo\n✅ 50% criteria filter logic\n\n💬 Comment karo: Agar Aarav ki 1 aur transaction success hoti, toh kya woh result mein aata?\n\nSQL Series · Part 205\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #phonepe #dataanalyst #sqltips #learnsql #sqlinhindi #dataanalytics #coding",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "PhonePe Failed Txns",
+  "pattern": "conditional aggregation rate (SUM CASE)",
+  "source": "DataLemur-style: success / failure rate",
+  "ask": "Kin users ki aadhi se zyada payments fail hoti hain?",
+  "tables": [
+   {
+    "name": "payments",
+    "columns": [
+     "user_name",
+     "status"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "failed"
+     ],
+     [
+      "Aarav",
+      "failed"
+     ],
+     [
+      "Aarav",
+      "success"
+     ],
+     [
+      "Isha",
+      "success"
+     ],
+     [
+      "Isha",
+      "failed"
+     ],
+     [
+      "Rohan",
+      "success"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH stats AS (",
+   "SELECT user_name, COUNT(*) AS total, SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed",
+   "FROM payments",
+   "GROUP BY user_name",
+   ")",
+   "SELECT user_name, ROUND(100.0 * failed / total) AS fail_pct",
+   "FROM stats",
+   "WHERE failed * 2 > total"
+  ]
+ }
+}

@@ -1,0 +1,1055 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "Swiggy ko har city ka [[top]] customer chahiye",
+ "plan": "I will use the INTERVIEWER ASKS format to solve the 'top spender' problem using the fixed CTE query. A 'query' walkthrough in b2 explains the ranking logic, and 'demo' beats in b3-b4 show how ties and multiple columns are handled safely.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Swiggy ko har city ka top spender chahiye.",
+   "say": "Swiggy ko har city ka top spender chahiye.",
+   "teaser": {
+    "lines": [
+     "DENSE_RANK() OVER (",
+     "PARTITION BY city",
+     "ORDER BY amount DESC)"
+    ],
+    "result": "Priya & Kabir ✅ (Rank 1)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "city",
+     "do": "flash"
+    },
+    {
+     "word": "spender",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Problem **Statement**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "name",
+     "city",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "Delhi",
+      1200
+     ],
+     [
+      "Priya",
+      "Delhi",
+      1500
+     ],
+     [
+      "Kabir",
+      "Delhi",
+      1500
+     ],
+     [
+      "Sneha",
+      "Mumbai",
+      2200
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Priya",
+     "Kabir",
+     "Sneha"
+    ]
+   },
+   "cap": "Swiggy database mein topper nikalna sikhahati hoon, highest bill wala scene hai, literally.",
+   "say": "Swiggy database mein topper nikalna sikhahati hoon, highest bill wala scene hai, literally.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "topper",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "highest",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Pro** Query",
+   "visual": {
+    "type": "query",
+    "file": "top_spender.sql",
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "customer_name",
+       "city",
+       "amount"
+      ],
+      "rows": [
+       [
+        "Amit",
+        "Delhi",
+        1200
+       ],
+       [
+        "Priya",
+        "Delhi",
+        1500
+       ],
+       [
+        "Kabir",
+        "Delhi",
+        1500
+       ],
+       [
+        "Rahul",
+        "Mumbai",
+        800
+       ],
+       [
+        "Sneha",
+        "Mumbai",
+        2200
+       ],
+       [
+        "Meera",
+        "Mumbai",
+        950
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT customer_name, city, amount, DENSE_RANK() OVER (PARTITION BY city ORDER BY amount DESC) AS rnk",
+      "at": "Pehle,",
+      "explain": "logic organize karne ke liye CTE har city mein ranking reset karo"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Phir,",
+      "explain": "source table se data uthao logic yahan band hua"
+     },
+     {
+      "code": "SELECT city, customer_name, amount",
+      "at": "Uske",
+      "explain": "ab winners ke columns select karo"
+     },
+     {
+      "code": "FROM city_rank",
+      "at": "Phir,",
+      "explain": "ranked data ka use karo"
+     },
+     {
+      "code": "WHERE rnk = 1",
+      "at": "Uske",
+      "explain": "sirf topper filter karna dikhati hoon"
+     },
+     {
+      "code": "ORDER BY city",
+      "at": "Aakhir",
+      "explain": "result city wise sorted hai"
+     }
+    ],
+    "full_lines": [
+     "WITH city_rank AS (",
+     "SELECT customer_name, city, amount, DENSE_RANK() OVER (PARTITION BY city ORDER BY amount DESC) AS rnk",
+     "FROM orders",
+     ")",
+     "SELECT city, customer_name, amount",
+     "FROM city_rank",
+     "WHERE rnk = 1",
+     "ORDER BY city"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT customer_name, city, amount, DENSE_RANK() OVER (PARTITION BY city ORDER BY amount DESC) AS rnk",
+        "FROM orders"
+       ],
+       "t_line": [
+        0.5,
+        3.55
+       ],
+       "d_line": [
+        2.6,
+        0.7150000000000001
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT"
+       ],
+       "notes": [
+        "logic organize karne ke liye CTE har city mein",
+        "source table se data uthao logic yahan band hu"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.52,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.52,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Amit",
+            "Delhi",
+            "1200"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Priya",
+            "Delhi",
+            "1500"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Kabir",
+            "Delhi",
+            "1500"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Rahul",
+            "Mumbai",
+            "800"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Sneha",
+            "Mumbai",
+            "2200"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Meera",
+            "Mumbai",
+            "950"
+           ]
+          }
+         ],
+         "t": 4.67,
+         "li": 1
+        },
+        {
+         "t": 5.67,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.67,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount",
+          "rnk"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Priya",
+            "Delhi",
+            "1500",
+            "1"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Kabir",
+            "Delhi",
+            "1500",
+            "1"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Amit",
+            "Delhi",
+            "1200",
+            "2"
+           ]
+          },
+          {
+           "id": "p3",
+           "v": [
+            "Sneha",
+            "Mumbai",
+            "2200",
+            "1"
+           ]
+          },
+          {
+           "id": "p4",
+           "v": [
+            "Meera",
+            "Mumbai",
+            "950",
+            "2"
+           ]
+          },
+          {
+           "id": "p5",
+           "v": [
+            "Rahul",
+            "Mumbai",
+            "800",
+            "3"
+           ]
+          }
+         ],
+         "t": 6.02,
+         "li": 1
+        },
+        {
+         "t": 7.87,
+         "do": "chip",
+         "text": "6 rows",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount",
+          "rnk"
+         ],
+         "rows": [
+          [
+           "Sneha",
+           "Mumbai",
+           "2200",
+           "1"
+          ],
+          [
+           "Meera",
+           "Mumbai",
+           "950",
+           "2"
+          ],
+          [
+           "Rahul",
+           "Mumbai",
+           "800",
+           "3"
+          ],
+          [
+           "Priya",
+           "Delhi",
+           "1500",
+           "1"
+          ],
+          [
+           "Kabir",
+           "Delhi",
+           "1500",
+           "1"
+          ],
+          [
+           "Amit",
+           "Delhi",
+           "1200",
+           "2"
+          ]
+         ],
+         "li": 1
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "orders",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount"
+         ],
+         "rows": [
+          [
+           "Amit",
+           "Delhi",
+           "1200"
+          ],
+          [
+           "Priya",
+           "Delhi",
+           "1500"
+          ],
+          [
+           "Kabir",
+           "Delhi",
+           "1500"
+          ],
+          [
+           "Rahul",
+           "Mumbai",
+           "800"
+          ],
+          [
+           "Sneha",
+           "Mumbai",
+           "2200"
+          ],
+          [
+           "Meera",
+           "Mumbai",
+           "950"
+          ]
+         ]
+        }
+       ],
+       "wrap": 36,
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH city_rank AS (",
+       "file": "🧩 city_rank AS (",
+       "res_name": "city_rank",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT city, customer_name, amount",
+        "FROM city_rank",
+        "WHERE rnk = 1",
+        "ORDER BY city"
+       ],
+       "t_line": [
+        0.5,
+        3.16,
+        5.47,
+        12.42
+       ],
+       "d_line": [
+        2.21,
+        0.91,
+        0.845,
+        0.845
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT",
+        "ORDER BY"
+       ],
+       "notes": [
+        "ab winners ke columns select karo",
+        "ranked data ka use karo",
+        "sirf topper filter karna dikhati hoon",
+        "result city wise sorted hai"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.32,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.32,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount",
+          "rnk"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Sneha",
+            "Mumbai",
+            "2200",
+            "1"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Meera",
+            "Mumbai",
+            "950",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Rahul",
+            "Mumbai",
+            "800",
+            "3"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Priya",
+            "Delhi",
+            "1500",
+            "1"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Kabir",
+            "Delhi",
+            "1500",
+            "1"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Amit",
+            "Delhi",
+            "1200",
+            "2"
+           ]
+          }
+         ],
+         "t": 4.47,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 6.57,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k1",
+          "k2",
+          "k5"
+         ],
+         "marks": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+         ],
+         "t": 6.57,
+         "li": 2
+        },
+        {
+         "t": 10.52,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 10.52,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_cols",
+         "drop": [
+          3
+         ],
+         "order": [
+          1,
+          0,
+          2
+         ],
+         "remap": {
+          "k0": "p0",
+          "k3": "p1",
+          "k4": "p2"
+         },
+         "cols": [
+          "city",
+          "customer_name",
+          "amount"
+         ],
+         "t": 10.87,
+         "li": 2
+        },
+        {
+         "do": "step",
+         "name": "ORDER BY",
+         "t": 13.51,
+         "li": 3
+        },
+        {
+         "do": "r_sort",
+         "order": [
+          "p1",
+          "p2",
+          "p0"
+         ],
+         "t": 13.51,
+         "li": 3
+        },
+        {
+         "t": 15.86,
+         "do": "chip",
+         "text": "3 rows",
+         "cols": [
+          "city",
+          "customer_name",
+          "amount"
+         ],
+         "rows": [
+          [
+           "Delhi",
+           "Priya",
+           "1500"
+          ],
+          [
+           "Delhi",
+           "Kabir",
+           "1500"
+          ],
+          [
+           "Mumbai",
+           "Sneha",
+           "2200"
+          ]
+         ],
+         "li": 3
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "city_rank",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount",
+          "rnk"
+         ],
+         "rows": [
+          [
+           "Sneha",
+           "Mumbai",
+           "2200",
+           "1"
+          ],
+          [
+           "Meera",
+           "Mumbai",
+           "950",
+           "2"
+          ],
+          [
+           "Rahul",
+           "Mumbai",
+           "800",
+           "3"
+          ],
+          [
+           "Priya",
+           "Delhi",
+           "1500",
+           "1"
+          ],
+          [
+           "Kabir",
+           "Delhi",
+           "1500",
+           "1"
+          ],
+          [
+           "Amit",
+           "Delhi",
+           "1200",
+           "2"
+          ]
+         ]
+        }
+       ],
+       "wrap": 36,
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH city_rank AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 2
+      }
+     ]
+    }
+   },
+   "cap": "Pehle, logic organize karne ke liye CTE har city mein ranking reset karo. Phir, source table se data uthao logic yahan band hua. Uske baad, ab winners ke columns select karo. Phir, ranked data ka use karo. Uske baad, sirf topper filter karna dikhati hoon. Aakhir mein, result city wise sorted hai.",
+   "say": "Pehle, logic organize karne ke liye CTE har city mein ranking reset karo. Phir, source table se data uthao logic yahan band hua. Uske baad, ab winners ke columns select karo. Phir, ranked data ka use karo. Uske baad, sirf topper filter karna dikhati hoon. Aakhir mein, result city wise sorted hai.",
+   "cues": [
+    {
+     "word": "ranking",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "flash"
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Handling **Ties**",
+   "visual": {
+    "type": "demo",
+    "name": "orders",
+    "columns": [
+     "name",
+     "city",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Priya",
+      "Delhi",
+      1500
+     ],
+     [
+      "Kabir",
+      "Delhi",
+      1500
+     ],
+     [
+      "Amit",
+      "Delhi",
+      1200
+     ],
+     [
+      "Sneha",
+      "Mumbai",
+      2200
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rnk",
+      "values": [
+       1,
+       1,
+       2,
+       1
+      ],
+      "sql": "DENSE_RANK() OVER...",
+      "note": "Ties handle ho gayi!",
+      "at": "same"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "banenge,"
+     }
+    ]
+   },
+   "cap": "Delhi mein Priya aur Kabir ka spend same hai, toh dono topper banenge, no cap!",
+   "say": "Delhi mein Priya aur Kabir ka spend same hai, toh dono topper banenge, no cap!",
+   "cues": [
+    {
+     "word": "same",
+     "do": "kinetic",
+     "target": "TIE! 🤝"
+    },
+    {
+     "word": "topper",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Priya",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "city_rank",
+    "columns": [
+     "name",
+     "city",
+     "rnk"
+    ],
+    "rows": [
+     [
+      "Priya",
+      "Delhi",
+      1
+     ],
+     [
+      "Kabir",
+      "Delhi",
+      1
+     ],
+     [
+      "Sneha",
+      "Mumbai",
+      1
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "sql": "SELECT *",
+      "note": "Only winners!",
+      "at": "winners"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "handle"
+     }
+    ]
+   },
+   "cap": "Final result mein winners dikhati hoon. Multiple columns handle karne ka ye logic ekdum sorted hai.",
+   "say": "Final result mein winners dikhati hoon. Multiple columns handle karne ka ye logic ekdum sorted hai.",
+   "cues": [
+    {
+     "word": "winners",
+     "do": "flash"
+    },
+    {
+     "word": "sorted",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "columns",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "The **Trap**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Direct GROUP",
+     "at": "random",
+     "points": [
+      {
+       "text": "Random names",
+       "at": "random"
+      }
+     ]
+    },
+    "right": {
+     "label": "CTE Rank",
+     "at": "accurate",
+     "points": [
+      {
+       "text": "Correct names",
+       "at": "accurate"
+      }
+     ]
+    }
+   },
+   "cap": "Direct GROUP BY se names random aate hain, ye galti mat karna bro.",
+   "say": "Direct GROUP BY se names random aate hain, ye galti mat karna bro.",
+   "cues": [
+    {
+     "word": "random",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "galti",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "names",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Cheat **Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "DENSE_RANK for ties",
+      "at": "ties"
+     },
+     {
+      "text": "PARTITION BY for city",
+      "at": "city"
+     },
+     {
+      "text": "Filter WHERE rnk = 1",
+      "at": "winners"
+     }
+    ]
+   },
+   "cap": "DENSE_RANK se ties handle karo aur filter lagake winners nikaalo.",
+   "say": "DENSE_RANK se ties handle karo aur filter lagake winners nikaalo.",
+   "cues": [
+    {
+     "word": "winners",
+     "do": "kinetic",
+     "target": "SOLVED! 🚀"
+    },
+    {
+     "word": "nikaalo",
+     "do": "flash"
+    },
+    {
+     "word": "handle",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: top spender in every city (Swiggy)\nSwiggy ko har city ka top spender chahiye 🏆\n✅ DENSE_RANK handles ties perfectly in a single step\n✅ PARTITION BY city resets the ranking for every city\n✅ CTE makes the logic super clean and readable\n✅ Best way to solve 'Top-N' per group questions\n💬 Comment karo: RANK vs DENSE_RANK mein se gaps kaun chhodta hai?\nSQL Series · Part 203\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #datascience #database #swiggy #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.14
+  ],
+  [
+   3.14,
+   8.58
+  ],
+  [
+   8.58,
+   35.79
+  ],
+  [
+   35.79,
+   42.79
+  ],
+  [
+   42.79,
+   49.79
+  ],
+  [
+   49.79,
+   53.93
+  ],
+  [
+   53.93,
+   58.68
+  ]
+ ],
+ "voice": "gemini"
+}

@@ -2125,3 +2125,28 @@ SQL Series · Part 204
 
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #flipkart #dataanalytics #codinginterview #database",
+SQL203,Interview Prep,Swiggy Top per City,,Part 203 | Swiggy Top per City,"SQL Interview Question: top spender in every city (Swiggy)
+Swiggy ko har city ka top spender chahiye 🏆
+✅ DENSE_RANK handles ties perfectly in a single step
+✅ PARTITION BY city resets the ranking for every city
+✅ CTE makes the logic super clean and readable
+✅ Best way to solve 'Top-N' per group questions
+💬 Comment karo: RANK vs DENSE_RANK mein se gaps kaun chhodta hai?
+SQL Series · Part 203
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #datascience #database #swiggy #interviewtips",
+SQL205,Interview Prep,PhonePe Failed Txns,,Part 205 | PhonePe Failed Txns,"SQL Interview Question: users with more than 50 percent failed transactions (PhonePe)
+
+PhonePe failed txn report 💸
+
+✅ SUM(CASE): Conditional counting ke liye best weapon hai.
+✅ CTE: Complex logic ko saaf aur readable banata hai.
+✅ GROUP BY: Har user ka alag bucket banane ke liye.
+✅ Math: failed * 2 calculation safer hai than divisions.
+
+💬 Comment karo: CTE
+
+SQL Series · Part 205
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #datascience #phonepe #coding #interview",
