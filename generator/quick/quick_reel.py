@@ -557,7 +557,12 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
     if not any(e["do"] == "step" and e["name"] == "SELECT" for e in ev):
         col = next((e for e in ev if e["do"] == "r_collapse"), None)
         if col:
-            ev.append({"t": round(col["t"] + 0.55 * K, 2), "do": "step", "name": "SELECT"})
+            at = col["t"] + 0.55 * K
+            if "HAVING" in kinds:  # SQL runs HAVING before SELECT: light SELECT once its rows have left, just before the next line
+                h = max(j for j, k in enumerate(kinds) if k == "HAVING")
+                ran = max(e["t"] for e in ev if e["do"] == "r_filter")
+                at = max(ran + 0.4, (t_line[h + 1] if h < last else t + 0.3) - 0.9)
+            ev.append({"t": round(at, 2), "do": "step", "name": "SELECT"})
     ORDER_X = ["FROM", "JOIN", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT"]  # how SQL really runs
     steps = [n for n in ORDER_X if any(e["do"] == "step" and e["name"] == n for e in ev)]
     ev.sort(key=lambda e: e["t"])
