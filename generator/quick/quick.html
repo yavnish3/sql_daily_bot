@@ -33,7 +33,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 #ed{position:absolute;left:60px;width:960px;border-radius:30px;background:#120C22;border:3px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #ed .bar{position:absolute;left:28px;top:22px;display:flex;gap:12px;align-items:center;font:500 26px var(--mono);color:var(--muted)}
 #ed .bar i{width:18px;height:18px;border-radius:50%;display:inline-block}
-.ln{position:absolute;left:40px;font:500 36px/1 var(--mono);white-space:pre;clip-path:inset(0 100% 0 0)}
+.ln{position:absolute;left:40px;font:500 36px/1 var(--mono);white-space:pre;clip-path:inset(0px 100% -12px 0px)}
 .kw{color:var(--pink)}.st{color:var(--gold)}.nu{color:var(--cyan)}.fn{color:var(--green)}
 #cur{position:absolute;width:5px;height:42px;background:var(--gold);opacity:0}
 #hl{position:absolute;left:18px;width:924px;height:56px;border-radius:12px;background:rgba(255,200,87,.12);opacity:0}
@@ -274,7 +274,7 @@ function build() {
       const len = sg.length, ds = d * len / total, id = '#l' + i + (k ? '_' + k : '');
       tl.set('#cur', { opacity: 1, top: 86 + (ROW[i] + k) * LH - 4, left: 40 }, ts);
       tl.to('#cur', { left: 40 + len * cw, duration: ds, ease: `steps(${len})` }, ts);
-      tl.to(id, { clipPath: 'inset(0 0% 0 0)', duration: ds, ease: `steps(${len})` }, ts);
+      tl.to(id, { clipPath: 'inset(0px 0% -12px 0px)', duration: ds, ease: `steps(${len})` }, ts);
       ts += ds;
     });
     tl.to('#hl', { opacity: 1, top: 86 + ROW[i] * LH - 10, height: SEG[i].length * LH, duration: .2 }, t);
