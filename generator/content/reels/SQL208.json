@@ -1,0 +1,888 @@
+{
+ "format": "STORYTIME",
+ "hook_formula": "[story] Ek <X> ne poori report bigaad di",
+ "plan": "I will use the STORYTIME format to show Rahul's struggle with hiring data. A live 'query' walkthrough for the CTE followed by 'bars' to visualize the final percentages makes the math intuitive.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Ek galat logic ne poori hiring report bigaad di.",
+   "say": "Ek galat logic ne poori hiring report bigaad di.",
+   "teaser": {
+    "lines": [
+     "ROUND(100.0 * offers / total)",
+     "ORDER BY offer_pct DESC"
+    ],
+    "result": "Infosys ✅ (67%)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "report",
+     "do": "kinetic",
+     "target": "REDO ❌"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Hiring **Goal**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "company",
+     "result"
+    ],
+    "rows": [
+     [
+      "Infosys",
+      "offer"
+     ],
+     [
+      "Infosys",
+      "reject"
+     ],
+     [
+      "TCS",
+      "offer"
+     ],
+     [
+      "Wipro",
+      "reject"
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "selection",
+     "best",
+     "simple"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Rahul ko dhoondhna hai kis company mein selection chances best hain, scene ekdum simple hai bro.",
+   "say": "Rahul ko dhoondhna hai kis company mein selection chances best hain, scene ekdum simple hai bro.",
+   "cues": [
+    {
+     "word": "simple",
+     "do": "emoji",
+     "target": "🎯"
+    },
+    {
+     "word": "Rahul",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Query**",
+   "visual": {
+    "type": "query",
+    "file": "offer_rate.sql",
+    "tables": [
+     {
+      "name": "interviews",
+      "columns": [
+       "company",
+       "result"
+      ],
+      "rows": [
+       [
+        "Infosys",
+        "offer"
+       ],
+       [
+        "Infosys",
+        "reject"
+       ],
+       [
+        "Infosys",
+        "offer"
+       ],
+       [
+        "TCS",
+        "reject"
+       ],
+       [
+        "TCS",
+        "offer"
+       ],
+       [
+        "Wipro",
+        "reject"
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT company, COUNT(*) AS total, SUM(CASE WHEN result = 'offer' THEN 1 ELSE 0 END) AS offers",
+      "at": "SUM",
+      "explain": "Query ko readable banane ke liye table banaya Total gino aur offers ko filter karke count karo"
+     },
+     {
+      "code": "FROM interviews",
+      "at": "interviews",
+      "explain": "Source data humara interviews table hai"
+     },
+     {
+      "code": "GROUP BY company",
+      "at": "GROUP",
+      "explain": "Har company ka data alag bundle karo CTE yahan khatam, ab calculations"
+     },
+     {
+      "code": "SELECT company, ROUND(100.0 * offers / total) AS offer_pct",
+      "at": "precision",
+      "explain": "Float precision ke liye 100.0 multiply kiya"
+     },
+     {
+      "code": "FROM stats",
+      "at": "stats",
+      "explain": "Tayyar ki hui stats table se data uthao"
+     },
+     {
+      "code": "ORDER BY offer_pct DESC",
+      "at": "ORDER",
+      "explain": "Highest rate wali company sabse upar rakho"
+     }
+    ],
+    "full_lines": [
+     "WITH stats AS (",
+     "SELECT company, COUNT(*) AS total, SUM(CASE WHEN result = 'offer' THEN 1 ELSE 0 END) AS offers",
+     "FROM interviews",
+     "GROUP BY company",
+     ")",
+     "SELECT company, ROUND(100.0 * offers / total) AS offer_pct",
+     "FROM stats",
+     "ORDER BY offer_pct DESC"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT company, COUNT(*) AS total, SUM(CASE WHEN result = 'offer' THEN 1 ELSE 0 END) AS offers",
+        "FROM interviews",
+        "GROUP BY company"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.93
+       ],
+       "d_line": [
+        2.6,
+        0.9750000000000001,
+        1.04
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "Query ko readable banane ke liye table banaya ",
+        "Source data humara interviews table hai",
+        "Har company ka data alag bundle karo CTE yahan"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.78,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.78,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "company",
+          "result"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Infosys",
+            "offer"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Infosys",
+            "reject"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Infosys",
+            "offer"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "TCS",
+            "reject"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "TCS",
+            "offer"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Wipro",
+            "reject"
+           ]
+          }
+         ],
+         "t": 4.93,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 7.22,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 2
+         },
+         "t": 7.22,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "company",
+          "total",
+          "offers"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Wipro",
+            "1",
+            "0"
+           ],
+           "g": 2
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Infosys",
+            "3",
+            "2"
+           ],
+           "g": 0
+          },
+          {
+           "id": "p2",
+           "v": [
+            "TCS",
+            "2",
+            "1"
+           ],
+           "g": 1
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 2
+         },
+         "hav": false,
+         "t": 8.52,
+         "li": 2
+        },
+        {
+         "t": 9.07,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.27,
+         "do": "chip",
+         "text": "TCS 2 · Infosys 3 · Wipro 1",
+         "cols": [
+          "company",
+          "total",
+          "offers"
+         ],
+         "rows": [
+          [
+           "TCS",
+           "2",
+           "1"
+          ],
+          [
+           "Infosys",
+           "3",
+           "2"
+          ],
+          [
+           "Wipro",
+           "1",
+           "0"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "interviews",
+         "cols": [
+          "company",
+          "result"
+         ],
+         "rows": [
+          [
+           "Infosys",
+           "offer"
+          ],
+          [
+           "Infosys",
+           "reject"
+          ],
+          [
+           "Infosys",
+           "offer"
+          ],
+          [
+           "TCS",
+           "reject"
+          ],
+          [
+           "TCS",
+           "offer"
+          ],
+          [
+           "Wipro",
+           "reject"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH stats AS (",
+       "file": "🧩 stats AS (",
+       "res_name": "stats",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT company, ROUND(100.0 * offers / total) AS offer_pct",
+        "FROM stats",
+        "ORDER BY offer_pct DESC"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        7.5
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.495
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT",
+        "ORDER BY"
+       ],
+       "notes": [
+        "Float precision ke liye 100.0 multiply kiya",
+        "Tayyar ki hui stats table se data uthao",
+        "Highest rate wali company sabse upar rakho"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "company",
+          "total",
+          "offers"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Infosys",
+            "3",
+            "2"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "TCS",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Wipro",
+            "1",
+            "0"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "company",
+          "offer_pct"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Infosys",
+            "67"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "TCS",
+            "50"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Wipro",
+            "0"
+           ]
+          }
+         ],
+         "t": 5.95,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "ORDER BY",
+         "t": 9.25,
+         "li": 2
+        },
+        {
+         "do": "r_sort",
+         "order": [
+          "p0",
+          "p1",
+          "p2"
+         ],
+         "t": 9.25,
+         "li": 2
+        },
+        {
+         "t": 11.6,
+         "do": "chip",
+         "text": "Infosys 67 · TCS 50 · Wipro 0",
+         "cols": [
+          "company",
+          "offer_pct"
+         ],
+         "rows": [
+          [
+           "Infosys",
+           "67"
+          ],
+          [
+           "TCS",
+           "50"
+          ],
+          [
+           "Wipro",
+           "0"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "stats",
+         "cols": [
+          "company",
+          "total",
+          "offers"
+         ],
+         "rows": [
+          [
+           "Infosys",
+           "3",
+           "2"
+          ],
+          [
+           "TCS",
+           "2",
+           "1"
+          ],
+          [
+           "Wipro",
+           "1",
+           "0"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH stats AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      }
+     ]
+    }
+   },
+   "cap": "Pehle CTE mein total gino, aur SUM CASE se sirf 'offer' rows ko 1 pakdo. Phir main query mein percentage calculate karo using 100.0 for precision, aur decimals handle karne ke liye ROUND lagati hoon.",
+   "say": "Pehle CTE mein total gino, aur SUM CASE se sirf 'offer' rows ko 1 pakdo. Phir main query mein percentage calculate karo using 100.0 for precision, aur decimals handle karne ke liye ROUND lagati hoon.",
+   "cues": [
+    {
+     "word": "precision",
+     "do": "flash"
+    },
+    {
+     "word": "CTE",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "rows",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Dry Run**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "company",
+     "total",
+     "offers"
+    ],
+    "rows": [
+     [
+      "Infosys",
+      "3",
+      "2"
+     ],
+     [
+      "TCS",
+      "2",
+      "1"
+     ],
+     [
+      "Wipro",
+      "1",
+      "0"
+     ]
+    ],
+    "row_at": [
+     "Infosys",
+     "rows",
+     "offers"
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Stats CTE mein Infosys ki teen rows hain jisme do offers mile, toh scene full on clear hai!",
+   "say": "Stats CTE mein Infosys ki teen rows hain jisme do offers mile, toh scene full on clear hai!",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "kinetic",
+     "target": "FULL ON ✅"
+    },
+    {
+     "word": "Infosys",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "teen",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "bars",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Infosys",
+      "value": 67,
+      "at": "Infosys"
+     },
+     {
+      "label": "TCS",
+      "value": 50,
+      "at": "TCS"
+     },
+     {
+      "label": "Wipro",
+      "value": 0,
+      "at": "lowkey"
+     }
+    ]
+   },
+   "cap": "Final result mein Infosys 67% ke saath top par hai aur Wipro lowkey zero pe reh gayi.",
+   "say": "Final result mein Infosys 67% ke saath top par hai aur Wipro lowkey zero pe reh gayi.",
+   "cues": [
+    {
+     "word": "top",
+     "do": "emoji",
+     "target": "🏆"
+    },
+    {
+     "word": "lowkey",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Integer **Trap**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "direct",
+     "points": [
+      {
+       "text": "offers / total * 100",
+       "at": "karo"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "sach",
+     "points": [
+      {
+       "text": "100.0 * offers / total",
+       "at": "zaroori"
+      }
+     ]
+    }
+   },
+   "cap": "Direct division mat karo bro, integer division result zero kar dega, 100.0 zaroori hai.",
+   "say": "Direct division mat karo bro, integer division result zero kar dega, 100.0 zaroori hai.",
+   "cues": [
+    {
+     "word": "zero",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "100.0",
+     "do": "flash"
+    },
+    {
+     "word": "integer",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SUM(CASE) for logic filter",
+      "at": "SUM"
+     },
+     {
+      "text": "100.0 for float precision",
+      "at": "precision"
+     },
+     {
+      "text": "ROUND for clean output",
+      "at": "output"
+     }
+    ]
+   },
+   "cap": "SUM CASE for filtering aur precision ke liye 100.0, SQL report ekdum ready hai!",
+   "say": "SUM CASE for filtering aur precision ke liye 100.0, SQL report ekdum ready hai!",
+   "cues": [
+    {
+     "word": "ready",
+     "do": "kinetic",
+     "target": "NO CAP 🧢"
+    },
+    {
+     "word": "precision",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "100.0,",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: calculate interview offer conversion rate\nEk galat logic ne poori hiring report bigaad di 💀\n✅ SUM(CASE) se specific category count karna seekho\n✅ CTE use karke logic simplify karo\n✅ 100.0 se integer division trap se bacho\n✅ ROUND se clean report banao\n💬 Comment karo: Agar total zeros ho, toh kaunsa function error handle karega?\nSQL Series · Part 208\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #dataanalytics #interviewtips #dbms #sqlqueries",
+ "beat_times": [
+  [
+   0.0,
+   3.46
+  ],
+  [
+   3.46,
+   9.12
+  ],
+  [
+   9.12,
+   35.7
+  ],
+  [
+   35.7,
+   42.02
+  ],
+  [
+   42.02,
+   47.52
+  ],
+  [
+   47.52,
+   53.26
+  ],
+  [
+   53.26,
+   58.6
+  ]
+ ],
+ "voice": "gemini"
+}

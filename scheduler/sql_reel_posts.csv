@@ -2226,3 +2226,13 @@ SQL Series · Part 207
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #netflix #database #dataanalytics #interviewtips",
+SQL208,Interview Prep,HireHub Offer Rate,,Part 208 | HireHub Offer Rate,"SQL Interview Question: calculate interview offer conversion rate
+Ek galat logic ne poori hiring report bigaad di 💀
+✅ SUM(CASE) se specific category count karna seekho
+✅ CTE use karke logic simplify karo
+✅ 100.0 se integer division trap se bacho
+✅ ROUND se clean report banao
+💬 Comment karo: Agar total zeros ho, toh kaunsa function error handle karega?
+SQL Series · Part 208
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #dataanalytics #interviewtips #dbms #sqlqueries",

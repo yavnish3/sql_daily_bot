@@ -1,0 +1,212 @@
+{
+ "id": "SQL208",
+ "part": 208,
+ "module": "Interview Prep",
+ "topic": "HireHub Offer Rate",
+ "next": "Instagram Silent Users",
+ "revisit_of": null,
+ "hook": "Company ka [[Offer Rate]] nikalna seekho",
+ "cover_sticker": "📊",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Offer %]]?",
+   "sticker": "🤔",
+   "points": [
+    "Har company ka conversion % dhoondo",
+    "**Socho**: (Offers / Total) * 100",
+    "Result: Highest % wali company sabse upar",
+    "Goal: Kaunsi company zyada hire karti hai"
+   ],
+   "note": "Bole toh: 10 interviews mein 2 offer mile toh rate hua 20%",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[interviews]] Table",
+   "sticker": "📋",
+   "columns": [
+    "company",
+    "result"
+   ],
+   "rows": [
+    [
+     "Infosys",
+     "offer"
+    ],
+    [
+     "Infosys",
+     "reject"
+    ],
+    [
+     "Infosys",
+     "offer"
+    ],
+    [
+     "TCS",
+     "reject"
+    ],
+    [
+     "TCS",
+     "offer"
+    ],
+    [
+     "Wipro",
+     "reject"
+    ]
+   ],
+   "note": "Infosys ki 3 rows: 2 'offer' aur 1 'reject' values hain.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "CTE ke saath [[Logic]]",
+   "sticker": "💻",
+   "file": "offer_rate.sql",
+   "code": "WITH stats AS (\n  SELECT company, \n  COUNT(*) AS total,\n  SUM(CASE WHEN result = 'offer'\n      THEN 1 ELSE 0 END) AS offers\n  FROM interviews\n  GROUP BY company\n)\nSELECT company, \nROUND(100.0 * offers / total) \nAS offer_pct\nFROM stats\nORDER BY offer_pct DESC;",
+   "note": "CTE use kiya taki query readable rahe aur calculation easy ho",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Logic [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**SUM(CASE)**: Sirf 'offer' wali rows ko 1 gina aur baaki 0",
+    "**100.0**: Integer division se bachne ke liye float banaya",
+    "**ROUND**: Decimal hata kar whole number rakha",
+    "**ORDER BY**: Best companies ko pehle dikhaya"
+   ],
+   "note": "100.0 isliye kyunki 2/3 SQL mein 0 ho sakta hai, 2.0/3 nahi",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "CTE [[stats]] ka dry run",
+   "sticker": "🔄",
+   "columns": [
+    "company",
+    "total",
+    "offers"
+   ],
+   "rows": [
+    [
+     "Infosys",
+     "3",
+     "2"
+    ],
+    [
+     "TCS",
+     "2",
+     "1"
+    ],
+    [
+     "Wipro",
+     "1",
+     "0"
+    ]
+   ],
+   "note": "Infosys row: total 3 interviews hue, jisme 2 offers the.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]] 🏆",
+   "sticker": "✅",
+   "columns": [
+    "company",
+    "offer_pct"
+   ],
+   "rows": [
+    [
+     "Infosys",
+     "67"
+    ],
+    [
+     "TCS",
+     "50"
+    ],
+    [
+     "Wipro",
+     "0"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar total 0 ho to error aayega?",
+    "a": "**NULLIF** use karo - `offers / NULLIF(total, 0)` se error ki jagah NULL milega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "offers / total * 100",
+   "right": "100.0 * offers / total",
+   "why": "SQL integer division (2/3) ka result 0 deta hai. 100.0 se result decimal mein milta hai. 🎯"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**SUM(CASE)** specific category count karne ka shortcut hai",
+    "**CTE** use karke query complexity kam karo",
+    "**100.0** multiply karke precision safe rakho",
+    "**ROUND** results ko report-friendly banata hai"
+   ]
+  }
+ ],
+ "caption": "Company ka Offer Rate nikalna seekho! 📊\n\nHireHub analysts ko conversion rate chahiye!\nIs post mein:\n✅ Har company ka conversion % calculation\n✅ SUM(CASE) ka mast use case\n✅ CTE for clean query structure\n✅ Integer division trap se bachna\n\n💬 Comment karo: Agar TCS mein 1 offer aur 4 reject hote, toh % kya hota?\n\nSQL Series · Part 208\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #dataanalyst #sqlinhindi #learnsql #database #dataanalytics #coding #hirehub #interviewtips",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "HireHub Offer Rate",
+  "pattern": "funnel conversion per group (SUM CASE / COUNT)",
+  "source": "interview guides: conversion rate",
+  "ask": "Har company ka interview se offer conversion %",
+  "tables": [
+   {
+    "name": "interviews",
+    "columns": [
+     "company",
+     "result"
+    ],
+    "rows": [
+     [
+      "Infosys",
+      "offer"
+     ],
+     [
+      "Infosys",
+      "reject"
+     ],
+     [
+      "Infosys",
+      "offer"
+     ],
+     [
+      "TCS",
+      "reject"
+     ],
+     [
+      "TCS",
+      "offer"
+     ],
+     [
+      "Wipro",
+      "reject"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH stats AS (",
+   "SELECT company, COUNT(*) AS total, SUM(CASE WHEN result = 'offer' THEN 1 ELSE 0 END) AS offers",
+   "FROM interviews",
+   "GROUP BY company",
+   ")",
+   "SELECT company, ROUND(100.0 * offers / total) AS offer_pct",
+   "FROM stats",
+   "ORDER BY offer_pct DESC"
+  ]
+ }
+}
