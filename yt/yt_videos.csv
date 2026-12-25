@@ -5969,3 +5969,40 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 2nd Highest per Dept SQL interview question Hindi mein, DENSE_RANK ka use, SQL tutorial for beginners, data analyst preparation, SQL interview tips
 
 #shorts #sql #sqlinhindi #2ndhighestperdept #sqlinterview #sqltutorial #sqlhindi #databases #coding #tech #indiandevelopers #2ndhighest #dense_rank #sqltips #careerprep","2nd highest per dept sql, sql dense_rank tutorial, sql interview questions, sql in hindi, sql tutorial hindi, sql ranking functions, dense_rank vs row_number, sql tie handling, salary rank sql, sql partition by example, sql order by desc, sql interview prep, data analyst sql, backend job sql, sql for freshers, sql short tutorial, sql tips india, sql hindi tutorial, sql beginner guide, sql ranking, sql query examples, sql interview hacks, sql queries hindi, sql"
+SQL153,Primary vs Foreign Key in SQL: Interviewer ko kaise samjhao? 🔑🤝 #shorts,"PK vs FK? Interviewer ko aise samjhao! 🎯
+Primary vs Foreign Key in SQL ka simple breakdown.
+SQL interview ke liye ready ho jao!
+
+📌 SQL Series Part 153: Primary vs Foreign Key  (Interview Prep)
+
+Is Short mein seekho:
+✅ PK unique hota hai, NOT NULL, table mein sirf 1
+✅ FK duplicate ya NULL dono allowed, multiple FK per table
+✅ PK automatically identity/auto‑increment ban sakta hai
+✅ FK hamesha doosri table ki PK ko reference karta hai
+✅ Galti: ek table mein 2 Primary Keys banana
+
+💻 Example query:
+CREATE TABLE students (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+❌ Common mistake: Ek table mein 2 Primary Keys bana dena
+✔️ Sahi tareeka: Sirf 1 Primary Key rakho, multiple Foreign Keys chalti hain
+💡 Kyun: PK hamesha unique identity hoti hai, isliye ek table mein ek hi allowed hai 🔑
+
+➡️ Next video: Products Never Sold
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Primary vs Foreign Key in SQL in Hindi, SQL interview tips, SQL tutorial for beginners
+
+#shorts #sql #sqlinhindi #primaryvsforeignkey #sqltutorial #sqlinterview #databases #coding #tech #indiandevelopers #programming #sqlshorts #interviewprep #primarykey #foreignkey","primary vs foreign key sql, sql primary key tutorial, sql foreign key tutorial, sql interview questions, sql interview hindi, sql basics hindi, sql hindi tutorial, primary key definition, foreign key definition, sql table relationship, sql keys explained, sql for beginners, sql interview prep, data analyst interview sql, backend job sql interview, sql short video, sql in 30 seconds, sql tips hindi, sql hindi shorts, primary key vs foreign key, sql pk vs fk, sql"

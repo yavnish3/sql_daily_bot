@@ -1,37 +1,35 @@
-run at 2026-12-25 00:30 UTC
+run at 2026-12-25 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL152: AI text
-SQL152: added to yt_videos.csv
-Next: SQL152
+SQL153: AI text
+SQL153: added to yt_videos.csv
+Next: SQL153
 {
  "snippet": {
-  "title": "2nd Highest per Dept ka secret: SQL se kaise nikaale runner-up? 🤔💰 #shorts",
+  "title": "Primary vs Foreign Key in SQL: Interviewer ko kaise samjhao? 🔑🤝 #shorts",
   "tags": [
-   "2nd highest per dept sql",
-   "sql dense_rank tutorial",
+   "primary vs foreign key sql",
+   "sql primary key tutorial",
+   "sql foreign key tutorial",
    "sql interview questions",
-   "sql in hindi",
-   "sql tutorial hindi",
-   "sql ranking functions",
-   "dense_rank vs row_number",
-   "sql tie handling",
-   "salary rank sql",
-   "sql partition by example",
-   "sql order by desc",
-   "sql interview prep",
-   "data analyst sql",
-   "backend job sql",
-   "sql for freshers",
-   "sql short tutorial",
-   "sql tips india",
+   "sql interview hindi",
+   "sql basics hindi",
    "sql hindi tutorial",
-   "sql beginner guide",
-   "sql ranking",
-   "sql query examples",
-   "sql interview hacks",
-   "sql queries hindi",
+   "primary key definition",
+   "foreign key definition",
+   "sql table relationship",
+   "sql keys explained",
+   "sql for beginners",
+   "sql interview prep",
+   "data analyst interview sql",
+   "backend job sql interview",
+   "sql short video",
+   "sql in 30 seconds",
+   "sql tips hindi",
+   "sql hindi shorts",
+   "primary key vs foreign key",
+   "sql pk vs fk",
    "sql"
   ],
   "categoryId": "27",
@@ -45,8 +43,8 @@ Next: SQL152
  }
 }
 Cover intro added (1s)
-Downloaded 15.0 MB, uploading to YouTube…
+Downloaded 14.8 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL152: https://youtube.com/shorts/z5kwbAacy7Y  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL152']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL152']
+Uploaded SQL153: https://youtube.com/shorts/xncKPmG_0Zs  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL153']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL153']
