@@ -1,33 +1,36 @@
-run at 2026-12-25 15:31 UTC
+run at 2026-12-25 19:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: TYP001
+Next: QUK013-quick
 {
  "snippet": {
-  "title": "Is query ne Neha ko gayab kar diya! 😱 SQL NULL Trap | SQL Interview Question #shorts",
+  "title": "Join Three Tables - SQL Interview Question in 30 sec #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL in Hindi",
+   "SQL query",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "sql null",
-   "sql is null",
-   "sql not equal null",
-   "null in where clause",
-   "sql null trap",
-   "sql common mistakes",
-   "data analyst interview",
-   "SQL practice",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts"
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -36,8 +39,8 @@ Next: TYP001
  }
 }
 Cover intro added (1s)
-Downloaded 16.0 MB, uploading to YouTube…
+Downloaded 3.1 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP001: https://youtube.com/shorts/H8QuTcuh2QA  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded QUK013-quick: https://youtube.com/shorts/c_pevw9V3iA  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
