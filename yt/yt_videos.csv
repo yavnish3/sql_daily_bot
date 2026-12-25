@@ -6047,3 +6047,65 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #12 #sql #windowfunctions #database #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP001,Is query ne Neha ko gayab kar diya! 😱 SQL NULL Trap | SQL Interview Question #shorts,"Is query ne Neha ko gayab kar diya! 😱
+SQL interview question: Delhi chhod ke sabko offer bhejna hai (NULL trap)
+
+Is Short mein seekho:
+✅ city != 'Delhi' un logon ko bhi hata deta hai jinki city NULL hai
+✅ NULL ka compare na TRUE hota hai, na FALSE
+✅ Fix: OR city IS NULL
+
+💻 Query:
+SELECT name, city
+FROM customers
+WHERE city != 'Delhi'
+   OR city IS NULL
+
+💬 Comment karo: Kya ye galti tumse bhi hui hai?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql null,sql is null,sql not equal null,null in where clause,sql null trap,sql common mistakes,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+TYP002,Cricket ka Points Table SQL se banao! 🏏 GROUP BY + COUNT | SQL Interview Question #shorts,"Cricket ka ye points table SQL se banao! 🏏
+SQL interview question: match results se points table (1 jeet = 2 points)
+
+Is Short mein seekho:
+✅ GROUP BY winner: har team ki jeet ek saath
+✅ COUNT(*) * 2: jeet ko points mein badlo
+✅ ORDER BY points DESC: sabse upar topper
+
+💻 Query:
+SELECT winner AS team, COUNT(*) * 2 AS points
+FROM matches
+GROUP BY winner
+ORDER BY points DESC
+
+💬 Comment karo: Tumhari favourite team kaunsi hai?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #cricket #sqlinhindi #learnsql #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql group by,sql count,cricket points table sql,sql group by order by,sql aggregate functions,sql project,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+TYP003,Junior vs Senior: Pass Percentage in SQL 😎 AVG + CASE WHEN | SQL Interview Question #shorts,"Junior ki query lambi, senior ki chhoti! 😎
+SQL interview question: class ka pass percentage nikalo
+
+Is Short mein seekho:
+✅ Junior: pass count * 100 / total count, table do baar padhi
+✅ Senior: CASE se pass = 100, fail = 0, phir AVG
+✅ Dono ka jawab same: 60
+
+💻 Query:
+SELECT AVG(CASE WHEN marks >= 40
+           THEN 100 ELSE 0 END) AS pass_pct
+FROM students
+
+💬 Comment karo: Tum kaise likhte, junior ya senior style?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqltips #sqlinhindi #learnsql #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql case when,sql avg case when,sql percentage,junior vs senior developer,sql subquery,sql query optimization,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"

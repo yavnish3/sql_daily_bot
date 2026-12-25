@@ -39,7 +39,8 @@ def queue():
     resp = requests.get(QUEUE_URL, timeout=30)
     resp.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(resp.content.decode("utf-8-sig"))))
-    return sorted(rows, key=lambda r: r["id"])
+    # the new-type reels (TYPxxx, user 2026-12-25) go before the older SQLxxx stock
+    return sorted(rows, key=lambda r: (not r["id"].startswith("TYP"), r["id"]))
 
 
 VIDEOS = os.path.join(HERE, "yt_videos.csv")

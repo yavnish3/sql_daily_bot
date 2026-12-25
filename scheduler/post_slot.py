@@ -62,9 +62,12 @@ def waiting(kind):
     return sorted(i for i in ids if i and i not in done)
 
 
-def post(kind):
-    print(f"--> posting {kind}", flush=True)
-    r = subprocess.run([sys.executable, "-u", "post_next.py", kind], cwd=HERE)
+MORNING = (3, 30)  # 09:00 IST: the new-type main reels (TYPxxx) go here, one a day; 23:00 keeps the SQLxxx stock (user 2026-12-25)
+
+
+def post(kind, *extra):
+    print(f"--> posting {kind} {' '.join(extra)}", flush=True)
+    r = subprocess.run([sys.executable, "-u", "post_next.py", kind, *extra], cwd=HERE)
     return r.returncode == 0
 
 
@@ -94,7 +97,8 @@ def main():
             if kind == "quick" and not waiting("quick"):
                 print("No quick reel ready: posting a full reel in this quick slot")
                 kind = "reel"
-            ok = post(kind)
+            morning = kind == "reel" and not force and (at.hour, at.minute) == MORNING
+            ok = post(kind, *(["--morning"] if morning else []))
     pid = carousel_due()
     if pid:
         time.sleep(120)  # the carousel follows its reel a couple of minutes later, like before

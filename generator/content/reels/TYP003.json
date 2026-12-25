@@ -1,0 +1,17 @@
+{
+ "format": "junior senior",
+ "beats": [
+  {
+   "id": "b2",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT AVG(CASE WHEN marks >= 40",
+     "           THEN 100 ELSE 0 END) AS pass_pct",
+     "FROM students"
+    ]
+   }
+  }
+ ],
+ "caption": "Junior ki query lambi, senior ki chhoti! 😎\n\nSQL interview question: class ka pass percentage nikalo\n\n✅ Junior: pass count * 100 / total count, table do baar padhi\n✅ Senior: CASE se pass = 100, fail = 0, phir AVG\n✅ Dono ka jawab same: 60\n\n💬 Comment karo: Tum kaise likhte, junior ya senior style?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqltips #sqlinhindi #learnsql"
+}

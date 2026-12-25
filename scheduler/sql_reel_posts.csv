@@ -2150,3 +2150,45 @@ SQL Series · Part 205
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #datascience #phonepe #coding #interview",
+TYP001,Interview Prep,Swiggy Offer List,,Swiggy Offer List | Is query ne Neha ko gayab kar diya! 😱,"Is query ne Neha ko gayab kar diya! 😱
+
+SQL interview question: Delhi chhod ke sabko offer bhejna hai (NULL trap)
+
+✅ city != 'Delhi' un logon ko bhi hata deta hai jinki city NULL hai
+✅ NULL ka compare na TRUE hota hai, na FALSE
+✅ Fix: OR city IS NULL
+
+💬 Comment karo: Kya ye galti tumse bhi hui hai?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+TYP002,Interview Prep,Cricket Points Table,,Cricket Points Table | Cricket ka ye points table SQL se banao! 🏏,"Cricket ka ye points table SQL se banao! 🏏
+
+SQL interview question: match results se points table (1 jeet = 2 points)
+
+✅ GROUP BY winner: har team ki jeet ek saath
+✅ COUNT(*) * 2: jeet ko points mein badlo
+✅ ORDER BY points DESC: sabse upar topper
+
+💬 Comment karo: Tumhari favourite team kaunsi hai?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #cricket #sqlinhindi #learnsql",
+TYP003,Interview Prep,Pass Percentage,,"Pass Percentage | Junior ki query lambi, senior ki chhoti! 😎","Junior ki query lambi, senior ki chhoti! 😎
+
+SQL interview question: class ka pass percentage nikalo
+
+✅ Junior: pass count * 100 / total count, table do baar padhi
+✅ Senior: CASE se pass = 100, fail = 0, phir AVG
+✅ Dono ka jawab same: 60
+
+💬 Comment karo: Tum kaise likhte, junior ya senior style?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqltips #sqlinhindi #learnsql",

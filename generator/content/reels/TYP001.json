@@ -1,0 +1,18 @@
+{
+ "format": "wrong first",
+ "beats": [
+  {
+   "id": "b2",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT name, city",
+     "FROM customers",
+     "WHERE city != 'Delhi'",
+     "   OR city IS NULL"
+    ]
+   }
+  }
+ ],
+ "caption": "Is query ne Neha ko gayab kar diya! 😱\n\nSQL interview question: Delhi chhod ke sabko offer bhejna hai (NULL trap)\n\n✅ city != 'Delhi' un logon ko bhi hata deta hai jinki city NULL hai\n✅ NULL ka compare na TRUE hota hai, na FALSE\n✅ Fix: OR city IS NULL\n\n💬 Comment karo: Kya ye galti tumse bhi hui hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+}

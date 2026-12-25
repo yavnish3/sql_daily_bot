@@ -1,0 +1,18 @@
+{
+ "format": "result first",
+ "beats": [
+  {
+   "id": "b2",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT winner AS team, COUNT(*) * 2 AS points",
+     "FROM matches",
+     "GROUP BY winner",
+     "ORDER BY points DESC"
+    ]
+   }
+  }
+ ],
+ "caption": "Cricket ka ye points table SQL se banao! 🏏\n\nSQL interview question: match results se points table (1 jeet = 2 points)\n\n✅ GROUP BY winner: har team ki jeet ek saath\n✅ COUNT(*) * 2: jeet ko points mein badlo\n✅ ORDER BY points DESC: sabse upar topper\n\n💬 Comment karo: Tumhari favourite team kaunsi hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #cricket #sqlinhindi #learnsql"
+}

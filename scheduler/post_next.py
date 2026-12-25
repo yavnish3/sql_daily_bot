@@ -39,7 +39,7 @@ def trim_hashtags(caption, limit=MAX_TAGS):
 
 def fill_hashtags(caption, post_id=""):
     caption = re.sub(r"\[\[|\]\]|\*\*", "", caption)  # slide highlight markup must not reach the caption (SQL151)
-    if post_id[3:].isdigit() and int(post_id[3:]) >= FEW_TAGS_FROM:
+    if post_id.startswith(NEW_TYPE) or (post_id[3:].isdigit() and int(post_id[3:]) >= FEW_TAGS_FROM):
         return trim_hashtags(caption)  # user 2026-12-13: keep the AI's own hashtags as they are (no top-up, max 30)
     caption = trim_hashtags(caption)
     have = re.findall(r"#\w+", caption)
@@ -55,6 +55,17 @@ def fill_hashtags(caption, post_id=""):
         return caption
     out = caption.rstrip() + " " + " ".join(extra)
     return out if len(out) <= 2200 else caption
+
+
+NEW_TYPE = "TYP"  # TYP001, TYP002, ... = the new main-reel types (wrong query first / result first / junior vs senior)
+
+
+def pick(todo, morning=False):
+    """user 2026-12-25: 09:00 posts a new-type reel, 23:00 the SQLxxx stock; when one kind runs out the other fills in."""
+    new = sorted(p for p in todo if p.startswith(NEW_TYPE))
+    stock = sorted(p for p in todo if not p.startswith(NEW_TYPE))
+    order = new + stock if morning else stock + new
+    return order[0] if order else None
 
 
 def load_posted(kind):
@@ -180,7 +191,7 @@ def main():
     args = sys.argv[1:]
     kind = next((a for a in args if a in POSTED), None)
     if not kind:
-        sys.exit("Usage: python post_next.py reel|quick|carousel [--dry-run]")
+        sys.exit("Usage: python post_next.py reel|quick|carousel [--morning] [--dry-run]")
     dry_run = "--dry-run" in args
 
     queue = reel_queue() if kind == "reel" else quick_queue() if kind == "quick" else carousel_queue()
@@ -189,7 +200,7 @@ def main():
     if not todo:
         print(f"Nothing to post: every {kind} is already posted.")
         return
-    post_id = todo[0]
+    post_id = pick(todo, "--morning" in args) if kind == "reel" else todo[0]
     item = queue[post_id]
     original = item
     if kind == "reel":

@@ -1,0 +1,17 @@
+{
+ "id": "TYP001",
+ "part": null,
+ "type": "wrong first",
+ "module": "Interview Prep",
+ "topic": "Swiggy Offer List",
+ "hook": "Is query ne [[Neha]] ko gayab kar diya!",
+ "cover_sticker": "😱",
+ "interview": true,
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT name, city\nFROM customers\nWHERE city != 'Delhi'\n   OR city IS NULL"
+  }
+ ],
+ "caption": "Is query ne Neha ko gayab kar diya! 😱\n\nSQL interview question: Delhi chhod ke sabko offer bhejna hai (NULL trap)\n\n✅ city != 'Delhi' un logon ko bhi hata deta hai jinki city NULL hai\n✅ NULL ka compare na TRUE hota hai, na FALSE\n✅ Fix: OR city IS NULL\n\n💬 Comment karo: Kya ye galti tumse bhi hui hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+}
