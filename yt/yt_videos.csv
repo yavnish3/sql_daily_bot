@@ -6034,3 +6034,16 @@ QUK015-quick,5 SQL Mistakes Beginners Make (and How to Fix Them) #shorts,"5 comm
 Subscribe @the30sec_dev for daily SQL!
 
 #sql #learnsql #database #dataanalyst #coding #shorts","SQL,SQL mistakes,common SQL mistakes,SQL for beginners,learn SQL,SQL tutorial,SQL tips,IS NULL,HAVING vs WHERE,LEFT JOIN,SQL joins,DELETE without WHERE,data analyst,SQL interview,database,MySQL,PostgreSQL,SQL shorts,coding"
+QUK012-quick,Running Total - SQL Interview Question in 30 sec #shorts,"SQL Interview Question: Running Total
+
+SQL interview question: Running Total
+Run the query line by line and watch the table change 👀
+One line instead of a self join! 📈
+Add each day's sales to all the days before it.
+💬 Comment: What changes if you remove ORDER BY inside OVER()?
+Quick SQL #12 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+
+One famous SQL interview question every day. Subscribe for daily SQL!
+
+#12 #sql #windowfunctions #database #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"

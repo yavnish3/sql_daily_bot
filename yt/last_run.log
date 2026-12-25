@@ -1,40 +1,36 @@
-run at 2026-12-25 05:30 UTC
+run at 2026-12-25 10:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL153: AI text
-SQL153: added to yt_videos.csv
-Next: SQL153
+Next: QUK012-quick
 {
  "snippet": {
-  "title": "Primary vs Foreign Key in SQL: Interviewer ko kaise samjhao? 🔑🤝 #shorts",
+  "title": "Running Total - SQL Interview Question in 30 sec #shorts",
   "tags": [
-   "primary vs foreign key sql",
-   "sql primary key tutorial",
-   "sql foreign key tutorial",
-   "sql interview questions",
-   "sql interview hindi",
-   "sql basics hindi",
-   "sql hindi tutorial",
-   "primary key definition",
-   "foreign key definition",
-   "sql table relationship",
-   "sql keys explained",
-   "sql for beginners",
-   "sql interview prep",
-   "data analyst interview sql",
-   "backend job sql interview",
-   "sql short video",
-   "sql in 30 seconds",
-   "sql tips hindi",
-   "sql hindi shorts",
-   "primary key vs foreign key",
-   "sql pk vs fk",
-   "sql"
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -43,8 +39,8 @@ Next: SQL153
  }
 }
 Cover intro added (1s)
-Downloaded 14.8 MB, uploading to YouTube…
+Downloaded 2.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL153: https://youtube.com/shorts/xncKPmG_0Zs  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL153']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL153']
+Uploaded QUK012-quick: https://youtube.com/shorts/CkITlJxiK-c  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
