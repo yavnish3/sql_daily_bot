@@ -180,6 +180,8 @@ def gemini_keys():
 BACKUPS = [
     ("groq", "https://api.groq.com/openai/v1/chat/completions", ("GROQ_API_KEY",),
      os.environ.get("GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b")),
+    ("cloudflare", "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1/chat/completions", ("CF_API_TOKEN",),
+     os.environ.get("CLOUDFLARE_MODELS", "@cf/openai/gpt-oss-120b,@cf/meta/llama-3.3-70b-instruct-fp8-fast")),  # user 2026-12-25; 10,000 free neurons a day
     ("github", "https://models.github.ai/inference/chat/completions", ("GH_MODELS_TOKEN", "GITHUB_TOKEN"),
      os.environ.get("GITHUB_MODELS", "openai/gpt-4.1-mini,openai/gpt-4o-mini,meta/Llama-3.3-70B-Instruct")),
     ("openrouter", "https://openrouter.ai/api/v1/chat/completions", ("OPENROUTER_API_KEY",),
@@ -190,6 +192,8 @@ BACKUPS = [
 def backup_options(name, model):
     """Groq's reasoning models spend the whole default budget thinking and return nothing:
     give them room, keep thinking short, and ask for a JSON object."""
+    if name == "cloudflare":
+        return {"max_tokens": 12000 if "gpt-oss" in model else 6000, **({"reasoning_effort": "low"} if "gpt-oss" in model else {})}
     if name != "groq":
         return {"max_tokens": 12000}
     opts = {"max_completion_tokens": 12000, "response_format": {"type": "json_object"}}
@@ -208,6 +212,11 @@ def ask_backup(prompt, only=None):
         key = next((os.environ.get(v, "").strip() for v in key_vars if os.environ.get(v, "").strip()), "")
         if not key:
             continue
+        if "{CF_ACCOUNT_ID}" in url:
+            account = os.environ.get("CF_ACCOUNT_ID", "").strip()
+            if not account:
+                continue
+            url = url.replace("{CF_ACCOUNT_ID}", account)
         for model in [m.strip() for m in models.split(",") if m.strip()]:
             try:
                 r = requests.post(url, headers={"Authorization": f"Bearer {key}"},
