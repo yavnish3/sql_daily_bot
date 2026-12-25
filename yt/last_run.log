@@ -1,39 +1,38 @@
-run at 2026-12-24 19:30 UTC
+run at 2026-12-25 00:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL151: AI text
-SQL151: added to yt_videos.csv
-Next: SQL151
+SQL152: AI text
+SQL152: added to yt_videos.csv
+Next: SQL152
 {
  "snippet": {
-  "title": "Monthly Revenue SQL ka secret? Interview ke liye ready ho jao! 💰🚀 #shorts",
+  "title": "2nd Highest per Dept ka secret: SQL se kaise nikaale runner-up? 🤔💰 #shorts",
   "tags": [
-   "monthly revenue sql",
-   "sql interview question",
-   "sql tutorial hindi",
+   "2nd highest per dept sql",
+   "sql dense_rank tutorial",
+   "sql interview questions",
    "sql in hindi",
-   "monthly revenue query",
-   "sum group by sql",
-   "date_format sql",
-   "sql month wise sum",
-   "sql for beginners",
+   "sql tutorial hindi",
+   "sql ranking functions",
+   "dense_rank vs row_number",
+   "sql tie handling",
+   "salary rank sql",
+   "sql partition by example",
+   "sql order by desc",
    "sql interview prep",
-   "sql tips hindi",
-   "sql basics hindi",
-   "sql data analysis",
-   "sql revenue report",
-   "sql order by month",
-   "sql group by example",
-   "sql monthly report",
-   "sql tutorial short",
-   "sql hindi short",
-   "sql interview tips",
-   "sql practice questions",
-   "sql coding interview",
-   "sql query tutorial",
-   "sql",
-   "mysql"
+   "data analyst sql",
+   "backend job sql",
+   "sql for freshers",
+   "sql short tutorial",
+   "sql tips india",
+   "sql hindi tutorial",
+   "sql beginner guide",
+   "sql ranking",
+   "sql query examples",
+   "sql interview hacks",
+   "sql queries hindi",
+   "sql"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -46,8 +45,8 @@ Next: SQL151
  }
 }
 Cover intro added (1s)
-Downloaded 19.2 MB, uploading to YouTube…
+Downloaded 15.0 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL151: https://youtube.com/shorts/R9yEcRvmve0  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL151']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL151']
+Uploaded SQL152: https://youtube.com/shorts/z5kwbAacy7Y  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL152']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL152']

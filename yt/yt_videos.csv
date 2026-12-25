@@ -5925,3 +5925,47 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 Monthly Revenue SQL interview question Hindi me kaise solve kare, SQL tutorial for beginners, monthly revenue report in Hindi
 
 #shorts #sql #sqlinhindi #monthlyrevenue #sqlinterview #sqltutorial #datascience #datamanagement #coding #tech #indiancoders #learnsql #sqltips #sqlqueries #sqlforbeginners","monthly revenue sql, sql interview question, sql tutorial hindi, sql in hindi, monthly revenue query, sum group by sql, date_format sql, sql month wise sum, sql for beginners, sql interview prep, sql tips hindi, sql basics hindi, sql data analysis, sql revenue report, sql order by month, sql group by example, sql monthly report, sql tutorial short, sql hindi short, sql interview tips, sql practice questions, sql coding interview, sql query tutorial, sql, mysql"
+SQL152,2nd Highest per Dept ka secret: SQL se kaise nikaale runner-up? 🤔💰 #shorts,"Har dept ka 2nd ameer banda dhoondo! 💰
+2nd Highest per Dept in SQL ka quick formula.
+SQL interview ke liye ready ho jao, dekhte hi samajh lo!
+
+📌 SQL Series Part 152: 2nd Highest per Dept  (Interview Prep)
+
+Is Short mein seekho:
+✅ DENSE_RANK() se ties handle karo
+✅ PARTITION BY se har dept alag karo
+✅ ORDER BY DESC se salary descending
+✅ WHERE rnk = 2 se runner‑up milta hai
+✅ ROW_NUMBER() ties ke case me kyun galat hai
+
+💻 Example query:
+WITH Ranked AS (
+  SELECT name, dept, salary,
+  DENSE_RANK() OVER(
+    PARTITION BY dept
+    ORDER BY salary DESC
+  ) as rnk
+  FROM employees
+)
+SELECT name, dept, salary
+FROM Ranked
+WHERE rnk = 2;
+
+❌ Common mistake: ROW_NUMBER() use karna ties ke waqt
+✔️ Sahi tareeka: DENSE_RANK() use karna
+💡 Kyun: HR mein agar top pe 2 log ho, ROW_NUMBER agle ko rank 3 dega ❌
+
+➡️ Next video: Primary vs Foreign Key
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 2nd Highest per Dept SQL interview question Hindi mein, DENSE_RANK ka use, SQL tutorial for beginners, data analyst preparation, SQL interview tips
+
+#shorts #sql #sqlinhindi #2ndhighestperdept #sqlinterview #sqltutorial #sqlhindi #databases #coding #tech #indiandevelopers #2ndhighest #dense_rank #sqltips #careerprep","2nd highest per dept sql, sql dense_rank tutorial, sql interview questions, sql in hindi, sql tutorial hindi, sql ranking functions, dense_rank vs row_number, sql tie handling, salary rank sql, sql partition by example, sql order by desc, sql interview prep, data analyst sql, backend job sql, sql for freshers, sql short tutorial, sql tips india, sql hindi tutorial, sql beginner guide, sql ranking, sql query examples, sql interview hacks, sql queries hindi, sql"
