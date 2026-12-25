@@ -13,6 +13,7 @@ import csv
 import json
 import os
 import re
+import datetime
 import shutil
 import subprocess
 import sys
@@ -173,6 +174,8 @@ def show(v):
     """A value as shown on screen."""
     if v is None:
         return "NULL"
+    if isinstance(v, datetime.time):
+        return v.strftime("%H:%M")
     if isinstance(v, float):
         return str(int(v)) if v == int(v) else f"{v:.2f}".rstrip("0").rstrip(".")
     return str(v)
@@ -191,6 +194,8 @@ def load_db(plan):
             vals = [r[k] for r in t["rows"] if k < len(r) and r[k] is not None and str(r[k]).lower() != "null"]
             if vals and all(num(v) is not None for v in vals):
                 kinds.append("BIGINT" if all(float(num(v)).is_integer() for v in vals) else "DOUBLE")
+            elif vals and all(re.fullmatch(r"\d{2}:\d{2}", str(v)) for v in vals):
+                kinds.append("TIME")
             elif vals and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v)) for v in vals):
                 kinds.append("DATE")
             else:
@@ -725,15 +730,18 @@ def sound_events(spec):
             out += [(t, P["sort"], 0.6)] + [(t + .35 + .1 * i, P["result"], 0.4) for i in range(len(e["rows"]))]
         elif do == "r_filter":   # a tick per checked row (✓ click, ✗ error), then strike + leave for the ✗ rows
             marks = e.get("marks") or [True] * len(e["gone"])
-            out += [(t + i * .22 * k, P["err"] if bad else P["click"], 0.55 if bad else 0.45) for i, bad in enumerate(marks)]
-            t2 = t + (len(marks) * .22 + .5) * k
+            mo = e.get("mo") or [i * .22 * k for i in range(len(marks))]
+            out += [(t + mo[i], P["err"] if bad else P["click"], 0.55 if bad else 0.45) for i, bad in enumerate(marks)]
+            t2 = t + ((mo[-1] + .7 * k) if e.get("mo") else (len(marks) * .22 + .5) * k)
             for i in range(len(e["gone"])):
                 out += [(t2 + i * .15 * k, P["strike"], 0.55), (t2 + (.8 + i * .15) * k, P["leave"], 0.6)]
         elif do == "r_group":
-            out += [(t + .45 * g * k, P["group"], 0.7) for g in sorted(set(e["groups"].values()))]
+            out += [(t + (e["go"][g] if e.get("go") else .45 * g * k), P["group"], 0.7) for g in sorted(set(e["groups"].values()))]
+        elif do == "reveal":
+            out += [(t + x, P["click"], 0.6) for x in e["go"]]
         elif do == "r_collapse":
             out += [(t, P["sort"], 0.65), (t + .55 * k, P["result"], 0.5)]
-        elif do == "r_cols":
+        elif do == "r_cols" and e.get("drop"):
             out += [(t, P["err"], 0.5), (t + .6 * k, P["leave"], 0.6)]
         elif do == "r_sort":
             out.append((t, P["sort"], 0.7))

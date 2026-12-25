@@ -46,6 +46,15 @@ def queue():
 VIDEOS = os.path.join(HERE, "yt_videos.csv")
 
 
+def type_row(pid):
+    """New-type reels (TYPxxx): title / description / tags are hand-written with the question."""
+    try:
+        with open(os.path.join(HERE, "..", "generator", "content", f"{pid}.json"), encoding="utf-8") as f:
+            return json.load(f).get("yt") if pid.startswith("TYP") else None
+    except (OSError, ValueError):
+        return None
+
+
 def video_row(pid, item):
     from yt_meta import FIELDS, build
     rows = {}
@@ -54,7 +63,7 @@ def video_row(pid, item):
             rows = {r["id"]: r for r in csv.DictReader(f)}
     if pid in rows:
         return rows[pid]
-    row = build(pid, item)
+    row = type_row(pid) or build(pid, item)
     new_file = not os.path.exists(VIDEOS)
     with open(VIDEOS, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)

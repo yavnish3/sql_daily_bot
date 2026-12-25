@@ -943,7 +943,7 @@ def live_one(Q, tables, lines, min_lines, max_rows, orig):
     return spec, vv["lines"]
 
 
-def live_spec(v):
+def live_spec(v, min_lines=3):
     """user 2026-12-23: the main reel's query walkthrough gets the Quick SQL LIVE table - the rows change as each
     line is explained; every state comes from DuckDB. With CTEs (user 2026-12-24) it is a list of live steps:
     {"phases": [spec per CTE ..., spec of the main SELECT]}. Raises ValueError with a reason the AI can fix."""
@@ -967,7 +967,7 @@ def live_spec(v):
     orig = copy.deepcopy(v["lines"])
     phases = cte_phases(copy.deepcopy(orig))
     if not phases:
-        spec, v["lines"] = live_one(Q, base_tabs, orig, 3, 4, orig)
+        spec, v["lines"] = live_one(Q, base_tabs, orig, min_lines, 4, orig)
         return spec
     db = Q.load_db(copy.deepcopy({"tables": base_tabs}))
     cte_tabs, specs, all_lines = [], [], []
@@ -1015,7 +1015,7 @@ def live_pages(beats):
   const n = S.lines.length, nt = [];
   for (let i = 0; i < n; i++) nt[i] = i ? Math.max(jt[i] ?? 0, nt[i - 1] + (S.t_line[i] - S.t_line[i - 1])) : Math.max(jt[0] ?? start, start + 0.3);
   const sh = nt.map((x, i) => x - S.t_line[i]);
-  S.events.forEach(e => { e.t += sh[e.li ?? n - 1]; });
+  S.events.forEach(e => { if (!e.abs) e.t += sh[e.li ?? n - 1]; });
   S.t_line = nt; S.intro = start + 0.05;  // the editor is on screen as soon as the beat starts (no blank gap)
   return Math.max(nt[n - 1] + (S.d_line[n - 1] || 0), ...S.events.map(e => e.t));  // when this step is done
 };

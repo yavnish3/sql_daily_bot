@@ -113,7 +113,7 @@ if (S.level || S.lc) $('#lvw').innerHTML = `<div class="lv" style="color:${LVC[S
 { const w = $('#steps').scrollWidth; if (w > 1020) $('#steps').style.transform = `scale(${1020 / w})`; }
 $('#iq').innerHTML = [...(S.question || '')].map((c, i) => `<span class="qc" id="qc${i}">${esc(c)}</span>`).join('');
 const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>`)
-  .replace(/\b(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|AS|IS|NULL|IN|DESC|ASC)\b/g, '<span class="kw">$1</span>')
+  .replace(/\b(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|AS|IS|NULL|IN|DESC|ASC|CASE|WHEN|THEN|ELSE|END)\b/g, '<span class="kw">$1</span>')
   .replace(/\b(COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE)\b/g, '<span class="fn">$1</span>')
   .replace(/(^|[^\w.#])(\d+)\b/g, '$1<span class="nu">$2</span>');
 
@@ -121,6 +121,8 @@ const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>
 // a long line (one-line subquery) wraps over 2+ rows in the editor so the font stays big (main reel: S.wrap)
 const WRAP = S.wrap || 999;
 const segs = l => {
+  const cut = [].concat(S.brk || []).map(b => l.indexOf(b)).filter(q => q > 0).sort((a, b) => a - b);   // fixed line breaks
+  if (cut.length) return [0, ...cut].map((q, k) => (k ? '  ' : '') + l.slice(q, cut[k] ?? undefined).trimEnd());
   if (l.length <= WRAP) return [l];
   const out = []; let cur = '';
   for (const x of l.split(' ')) {
@@ -135,6 +137,7 @@ const SEG = S.lines.map(segs), ROW = []; let NR = 0; SEG.forEach(x => { ROW.push
 // a CTE step (main reel): the CTEs so far sit folded in ONE line on top of the code (user 2026-12-24)
 const HEAD = S.head ? 1 : 0;
 if (HEAD) { for (let i = 0; i < ROW.length; i++) ROW[i] += 1; NR += 1; }
+if (S.ask) document.body.insertAdjacentHTML('beforeend', `<div id="askq" style="opacity:0;position:absolute;left:30px;right:30px;top:262px;text-align:center;font:800 54px/1.2 var(--text);color:#fff">${S.ask}</div>`);
 const PRE = S.cte ? (S.sel_li || 0) : 0, PREROWS = PRE ? ROW[PRE] : 0, NRFULL = NR;
 if (PRE) { for (let i = PRE; i < SEG.length; i++) ROW[i] = ROW[i] - PREROWS + 1; NR = NR - PREROWS + 1; }
 const DENSE = S.dense && NR > S.dense ? .86 : 1;  // a long query: slightly tighter lines + font, the tables keep room
@@ -193,7 +196,7 @@ S.order.forEach((ti, k) => {
       `<b class="nul">NULL</b></div>`).join('') + `</div></div>`);
 });
 const tH = Math.max(...S.tables.map(t => 40 + 46 + t.rows.length * (RH + 6) + 6));
-const areaTop = edTop + edH + ((S.notes || []).length ? (S.scn ? 150 : 110) : 40), areaH = tTop + tH, avail = (S.bottom || 1920 - 310) - areaTop;
+const areaTop = edTop + edH + ((S.notes || []).length ? (S.scn ? 150 : 110) : S.ask ? 150 : 40), areaH = tTop + tH, avail = (S.bottom || 1920 - 310) - areaTop;
 const scale = Math.min(S.maxScale || (S.events.some(e => e.do === 'r_filter') ? 1 : 1.1), avail / areaH);   // at 1.1 the ✓/✗ marks would leave the screen
 area.style.top = areaTop + 'px'; area.style.transform = `scale(${scale})`;
 
@@ -267,11 +270,14 @@ function build() {
   tl.fromTo('#ed', { y: 60 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out', immediateRender: false }, I + .15);
   if (!PRE && !(QUICK && I < 2)) tl.to('#area', { opacity: 1, duration: .35 }, I + .3);
   tl.to('#steps', { opacity: 1, duration: .35 }, I + .25);
+  if (S.ask) tl.to('#askq', { opacity: 1, duration: .25 }, I);
   S.lines.forEach((l, i) => {
     const t = S.t_line[i], d = S.d_line[i], cw = EFS * 0.6, total = SEG[i].join('').length;
     let ts = t;
     SEG[i].forEach((sg, k) => {
       const len = sg.length, ds = d * len / total, id = '#l' + i + (k ? '_' + k : '');
+      if (S.only && !(i === S.only[0] && (S.only[1] == null || k === S.only[1]))) { tl.set(id, { clipPath: 'inset(0px 0% -12px 0px)' }, 0); return; }
+      if (S.only) { document.querySelector(id).style.cssText += ';background:rgba(92,255,176,.22);border-radius:10px;padding:8px 14px 8px 0;margin-top:-8px'; ts = t; }
       tl.set('#cur', { opacity: 1, top: 86 + (ROW[i] + k) * LH - 4, left: 40 }, ts);
       tl.to('#cur', { left: 40 + len * cw, duration: ds, ease: `steps(${len})` }, ts);
       tl.to(id, { clipPath: 'inset(0px 0% -12px 0px)', duration: ds, ease: `steps(${len})` }, ts);
@@ -351,7 +357,7 @@ function build() {
       tabs.forEach(ti => L.fromTo(`#t${ti} .r`, { borderColor: 'rgba(61,245,255,.16)' }, { borderColor: '#B18CFF', duration: .3, stagger: .08 }, t));
     } else if (e.do === 'r_filter') {   // user 2026-12-22: first every row gets ✓ (stays) or ✗ (leaves), then the ✗ rows go
       curIds.forEach((id, i) => {        // 1) check each row, one by one
-        const s = el[id], bad = e.gone.includes(id), at = t + i * .22;
+        const s = el[id], bad = e.gone.includes(id), at = t + (e.mo ? e.mo[i] / K : i * .22);
         const gc = document.querySelector(`${s} .gc`);
         if (gc && gc.dataset.h) L.set(`${s} .gc`, { textContent: gc.dataset.h, background: bad ? '#FF5C7A' : '#5CFFB0' }, at);   // "5 ≥ 5 ?"
         L.set(`${s} .mk`, { textContent: bad ? '✗' : '✓', background: bad ? '#FF5C7A' : '#5CFFB0' }, at);
@@ -359,7 +365,7 @@ function build() {
         L.to(s, bad ? { borderColor: 'rgba(255,92,122,.9)', background: 'rgba(255,92,122,.18)', duration: .25 }
                     : { borderColor: 'rgba(92,255,176,.8)', background: 'rgba(92,255,176,.12)', duration: .25 }, at);
       });
-      const t2 = t + curIds.length * .22 + .5;
+      const t2 = t + (e.mo ? e.mo[curIds.length - 1] / K + .2 : curIds.length * .22) + .5;
       e.gone.forEach((id, i) => {        // 2) the ✗ rows: strike through, then out
         const s = el[id], at = t2 + i * .15;
         L.fromTo(s, { x: 0 }, { x: 8, duration: .06, yoyo: true, repeat: 5 }, at);
@@ -375,7 +381,7 @@ function build() {
       const byG = {};
       Object.entries(e.groups).forEach(([id, g]) => { if (el[id]) (byG[g] = byG[g] || []).push(el[id]); });
       Object.entries(byG).forEach(([g, sels]) => {
-        const at = t + .45 * g, c = PAL[g % PAL.length];
+        const at = t + (e.go ? e.go[g] / K : .45 * g), c = PAL[g % PAL.length];
         L.to(sels, { borderColor: c, background: c + '26', duration: .3 }, at);
         pulse(sels, at);
       });
@@ -432,6 +438,46 @@ function build() {
       T0.fromTo('#gl', { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, t);
       T0.fromTo('#gl .gb i', { scaleX: 0 }, { scaleX: 1, duration: 3, ease: 'none', immediateRender: false }, t + .2);
       T0.to('#gl', { opacity: 0, duration: .18 }, t + 3.2);
+    } else if (e.do === 'verdict') {
+      const RED = '#FF5C7A', GRN = '#5CFFB0', c0 = e.tone === 'gold' ? '#FFC857' : e.ok ? GRN : RED;
+      (e.rows || []).forEach(([id, ok], i) => {
+        const s = el[id], at = t + i * .25, c = ok ? GRN : RED;
+        T0.set(`${s} .mk`, { textContent: ok ? '✓' : '✗', background: c }, at);
+        T0.fromTo(`${s} .mk`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.5)', immediateRender: false }, at);
+        T0.to(s, { borderColor: c, background: ok ? 'rgba(92,255,176,.14)' : 'rgba(255,92,122,.3)', boxShadow: `0 0 34px ${c}88`, duration: .25 }, at);
+        if (!ok) T0.fromTo(s, { x: 0 }, { x: 10, duration: .06, yoyo: true, repeat: 5, immediateRender: false }, at + .1);
+      });
+      T0.to('#ed', { borderColor: c0, boxShadow: `0 0 60px ${c0}55`, duration: .3 }, t);
+      if (e.note) {
+        const nt = $('#note').cloneNode(true); nt.id = 'vnote' + k; const old = [...document.querySelectorAll('[id^=vnote]')]; if (old.length) T0.to(old, { opacity: 0, duration: .15 }, t - .1); nt.style.cssText = `position:absolute;left:40px;right:40px;top:${$('#note').style.top};text-align:center;font:800 38px/1.25 var(--text);color:#fff;opacity:0;z-index:6`;
+        nt.innerHTML = `<span style="display:inline-block;background:${e.tone === 'gold' ? '#3D2F0B' : e.ok ? '#0E3B2A' : '#4A1020'};border:3px solid ${c0};border-radius:18px;padding:10px 24px">${esc(e.note)}</span>`;
+        document.body.appendChild(nt);
+        T0.to('#note', { opacity: 0, duration: .15 }, t - .1);
+        T0.fromTo(nt, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.2)', immediateRender: false }, t);
+      }
+      (e.src || []).forEach((a, i) => {
+        const r = document.getElementById(`t${a.t}r${a.r}`), c = a.ok ? GRN : RED, p1 = pos(r), id = `vs${k}_${i}`;
+        T0.to(`#t${a.t}`, { opacity: 1, duration: .25 }, t);
+        T0.to(`#t${a.t} .r:not(#t${a.t}r${a.r})`, { opacity: .35, duration: .25 }, t);
+        T0.to(r, { borderColor: c, background: a.ok ? 'rgba(30,80,60,.95)' : 'rgba(110,22,46,.98)', boxShadow: `0 0 40px ${c}`, scale: 1.05, duration: .3, ease: 'back.out(2)' }, t);
+      });
+      (e.arcs || []).forEach((a, i) => {
+        const id = `va${k}_${i}`, at = t + (a.dt || 0), c = a.ok ? GRN : RED, A = document.getElementById(`t${a.t}r${a.a}`), B2 = document.getElementById(`t${a.t}r${a.b}`);
+        link(A, B2, c, id);
+        const p1 = pos(A), p2 = pos(B2);
+        area.insertAdjacentHTML('beforeend', `<div id="${id}l" style="position:absolute;left:${p1.x + p1.w - 40}px;top:${(p1.y + p2.y + p2.h) / 2 - 27}px;width:150px;height:54px;line-height:54px;text-align:center;border-radius:14px;background:${c};color:#0B0716;font:800 30px/54px var(--text);opacity:0;z-index:6">${esc(a.text)}</div>`);
+        T0.to(`#t${a.t}`, { opacity: 1, duration: .25 }, t);
+        T0.to([`#t${a.t}r${a.a}`, `#t${a.t}r${a.b}`], { borderColor: c, background: a.ok ? 'rgba(30,80,60,.95)' : 'rgba(90,22,42,.95)', duration: .25 }, at);
+        T0.to('#' + id, { strokeDashoffset: 0, duration: .5, ease: 'power2.out' }, at + .1);
+        T0.fromTo(`#${id}l`, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.4)', immediateRender: false }, at + .4);
+      });
+    } else if (e.do === 'reveal') {     // one cell per row pops in on its spoken word
+      curIds.forEach((id, i) => {
+        const c = `${el[id]} .c${e.col}`, node = document.querySelector(c), hit = node.textContent !== '0', at = t + e.go[i];
+        node.style.color = hit ? '#5CFFB0' : '#FF5C7A'; node.style.fontWeight = 800; gsap.set(c, { opacity: 0, scale: .3 });
+        T0.to(c, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(3)' }, at);
+        T0.to(el[id], { borderColor: hit ? 'rgba(92,255,176,.8)' : 'rgba(255,92,122,.8)', background: hit ? 'rgba(92,255,176,.12)' : 'rgba(255,92,122,.14)', duration: .25 }, at);
+      });
     } else if (e.do === 'chip') {        // the finished result glows, then the big ANSWER card (answer + query + trick)
       if ((e.rows || []).length > 1 && (e.cols || []).length > 1 || /rows$/.test(e.text)) {  // a multi-row / multi-column answer: a small table
         const fsA = e.cols.length <= 2 ? 40 : e.cols.length === 3 ? 34 : 28;
@@ -444,7 +490,7 @@ function build() {
       if (S.trick) $('#atr').textContent = '🧠 ' + S.trick; else $('#atr').style.display = 'none';
       T0.set('#cur', { opacity: 0 }, t - 1.2);
       const fin = curIds.map(id => el[id]);
-      if (fin.length) { T0.to(fin, { borderColor: '#5CFFB0', boxShadow: '0 0 36px rgba(92,255,176,.55)', duration: .4 }, t - .9); }
+      if (fin.length && !S.wrong) { T0.to(fin, { borderColor: '#5CFFB0', boxShadow: '0 0 36px rgba(92,255,176,.55)', duration: .4 }, t - .9); }
       T0.to('#dim', { opacity: 1, duration: .45 }, t);
       T0.fromTo('#ans', { opacity: 0, scale: .6, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: .55, ease: 'back.out(1.8)', immediateRender: false }, t + .1);
       T0.fromTo('#atr', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35, immediateRender: false }, t + .9);

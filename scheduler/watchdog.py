@@ -638,6 +638,13 @@ def check_stock():
             "add questions to generator/interview_bank.json")
     else:
         ok(f"main reel stock: {len(left)} reels to upload (~{len(left) // 2} days)")
+    try:  # the new-type reels of the 09:00 slot (user 2026-12-25)
+        types = json.load(open(os.path.join(gen, "type_bank.json"), encoding="utf-8"))
+        t_open = [t["id"] for t in types if t["id"] not in posted]
+        (bad if len(t_open) <= 2 else ok)(f"new-type reels (09:00): {len(t_open)} questions not posted yet"
+                                          + (" - add more to generator/type_bank.json" if len(t_open) <= 2 else ""))
+    except (OSError, ValueError, KeyError):
+        pass
     try:
         bank = json.load(open(os.path.join(gen, "interview_bank.json"), encoding="utf-8"))
     except (OSError, ValueError):

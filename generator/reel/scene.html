@@ -87,6 +87,10 @@ b{color:var(--gold);font-weight:800}
 .st .lab{font:700 56px var(--head);color:var(--ink);margin-top:20px}
 .st .barw{width:760px;height:30px;border-radius:15px;margin:44px auto 0;background:rgba(255,255,255,.08);overflow:hidden}
 .st .bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.vq{background:#120C22;border:4px solid;border-radius:24px;padding:18px 28px 20px;margin-bottom:22px;text-align:left}
+.vq b{display:block;font:800 40px var(--head);margin-bottom:6px}
+.who{position:absolute;left:90px;width:900px;height:124px;border-radius:26px;background:#150E27;border:3px solid rgba(255,255,255,.14);display:flex;align-items:center;padding:0 34px;font:800 54px var(--text);color:#fff}
+.who b{width:300px;color:#fff}.who span{flex:1;font-weight:600;color:var(--gold)}.who i{font:800 40px var(--text);color:#0B0716;padding:12px 22px;border-radius:18px}
 .cp{position:absolute;top:580px;width:460px;min-height:420px;border-radius:30px;padding:30px;border:3px solid}
 .cp .lb{font:800 54px/1.05 var(--head);margin-bottom:24px}
 .cp .li{font:600 38px/1.3 var(--text);margin-bottom:20px;position:relative}
@@ -209,7 +213,7 @@ function hl(line) {
 }
 const norm = w => String(w).toLowerCase().normalize('NFKD').replace(/[^a-z0-9_]/g, '');
 const P = R.post, stage = document.getElementById('stage');
-const FTAG = ({ 'BUG HUNT': 'BUG HUNT 🐞', 'BEFORE AFTER': 'BEFORE/AFTER', 'REAL WORLD': 'REAL LIFE', 'BUILD UP': 'BUILD UP',
+const FTAG = ({ 'BUG HUNT': 'BUG HUNT 🐞', 'WRONG FIRST': 'GALAT ❌', 'RESULT FIRST': 'TARGET 🎯', 'JUNIOR SENIOR': '👶 VS 😎', 'BEFORE AFTER': 'BEFORE/AFTER', 'REAL WORLD': 'REAL LIFE', 'BUILD UP': 'BUILD UP',
   'INTERVIEWER ASKS': 'INTERVIEW', 'MYTH VS FACT': 'MYTH VS FACT', 'SPEED RUN': 'SPEED RUN', 'DO THIS NOT THAT': 'DO THIS',
   'LISTICLE': 'LIST', 'NOBODY TELLS YOU': 'SECRET 🤫', 'STORYTIME': 'STORY', 'HOT TAKE': 'HOT TAKE 🔥', 'TIER LIST': 'TIER LIST',
   'REPLY TO COMMENT': 'REPLY 💬', 'MISTAKES': 'MISTAKE', 'STEAL MY CHEAT SHEET': 'CHEAT SHEET' })[R.format] || 'POV';
@@ -259,14 +263,21 @@ R.beats.forEach((b, bi) => {
     const tz = b.teaser && (b.teaser.lines || []).length ? b.teaser : null;
     // user 2026-12-24: live-table reels open on the PROBLEM - the sample table + "answer in N sec" (viewers left at ~5 s)
     const lb = R.beats.find(x => (x.visual || {}).type === 'query' && LIVE[x.id] && ((x.visual || {}).tables || []).length);
-    if (lb) {
-      const tb = lb.visual.tables[0], cols = (tb.columns || []).slice(0, 4), rows = (tb.rows || []).slice(0, 4);
+    if (R.format === 'WRONG FIRST') { CDT.secs = R.answer_at || 0; HOOKCAP.off = true; document.body.classList.add('noemo'); }
+    if (R.versus) {   // junior's long query against senior's short one
+      HOOKCAP.off = true; document.body.classList.add('noemo');
+      h += `<div class="tz vz2" id="${id}-tz" style="padding:0;background:none;border:none;box-shadow:none;width:920px">` + R.versus.map((x, k) =>
+        `<div class="vq" style="border-color:${k ? '#5CFFB0' : '#FF5C7A'}"><b style="color:${k ? '#5CFFB0' : '#FF5C7A'}">${esc(x.name)}</b>${x.lines.map(l => `<span class="cl">${hl(l)}</span>`).join('')}</div>`).join('') + `<div class="tr" id="${id}-tr" style="border:none;color:var(--gold)">Dono ka jawab same! 🤯</div></div>`;
+      els.push({ sel: `#${id}-tz`, kind: 'teaser' }, { sel: `#${id}-e` });
+      h = h.replace(/<div class="ivs".*?<\/div>/, `<div class="ivs" style="display:none" id="${id}-iv"></div>`);
+    } else if (lb && R.format !== 'WRONG FIRST') {
+      const tb = R.target || lb.visual.tables[0], cols = (tb.columns || []).slice(0, 4), rows = (tb.rows || []).slice(0, 4);
       const tlb = (TL.beats || []).find(x => x.id === lb.id), secs = tlb ? Math.max(5, Math.round(tlb.end - 1)) : 15;
-      CDT.secs = secs;  // the corner timer counts down to the same answer time
+      CDT.secs = R.target ? 0 : secs;  // the corner timer counts down to the same answer time
       h += `<div class="tz pz" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${esc(tb.name || 'table')}</div>` +
         `<div class="pg" style="grid-template-columns:repeat(${cols.length},1fr)">` + cols.map(c => `<b>${esc(c)}</b>`).join('') +
         rows.map(r => cols.map((_, k) => `<span>${esc(r[k] == null ? 'NULL' : r[k])}</span>`).join('')).join('') + `</div>` +
-        `<div class="tr" id="${id}-tr">⏱ Answer ${secs} sec mein 👇</div></div>`;
+        `<div class="tr" id="${id}-tr">${R.target ? '🤔 Query kya hogi?' : `⏱ Answer ${secs} sec mein 👇`}</div></div>`;
       els.push({ sel: `#${id}-tz`, kind: 'teaser' }, { sel: `#${id}-e` });
       h = h.replace('class="ivs"', 'class="ivs" style="top:1120px"').replace(`id="${id}-e" style="`, `id="${id}-e" style="display:none;`);
       HOOKCAP.off = true;  // the hook text is already big on screen: no caption under it
@@ -350,6 +361,12 @@ R.beats.forEach((b, bi) => {
     els.push({ sel: `#${id}-tb`, kind: 'box' });
     rows.forEach((r, k) => els.push({ sel: `#${id}-r${k}`, at: (v.row_at || [])[k] || r[0], kind: 'row', k }));
     if ((v.highlight || []).length) els.push({ sel: `#${id}-tb`, kind: 'tfilter' });
+  } else if (t === 'who') {   // the task in plain words: who should get it, one row per person
+    (v.rows || []).forEach((r, k) => {
+      h += `<div class="who" id="${id}-w${k}" style="top:${600 + k * 150}px"><b>${esc(r.name)}</b><span${r.nul ? ' style="color:#FF8FA3;font-style:italic"' : ''}>${esc(r.city)}</span><i id="${id}-m${k}" style="background:${r.ok ? '#5CFFB0' : '#FF5C7A'}">${r.badge ?? (r.ok ? '🎁 offer' : '✗ nahi')}</i></div>`;
+      els.push({ sel: `#${id}-w${k}`, kind: 'whorow', k });
+    });
+    (v.rows || []).forEach((r, k) => els.push({ sel: `#${id}-m${k}`, at: r.at, kind: 'whomk', k }));
   } else if (t === 'flow') {
     const steps = (v.steps || []).slice(0, 5), top0 = 590;
     const gap = steps.length > 1 ? Math.min(300, (1330 - top0 - 150) / (steps.length - 1)) : 0;  // fill the space
@@ -534,7 +551,7 @@ Reel.build(R2 => {
     if (info.lv) {  // the live table's lines land on the voice's words
       // user 2026-12-24: a CTE query is several live steps (each CTE built live, then fixed; the main SELECT last).
       // Step p starts when the voice reaches its first line, but never before step p-1 is done. Mirrored in stretch_live().
-      const jt = els.filter(e => e.kind === 'lvline').sort((a, z) => a.k - z.k).map(e => e.t);
+      const jt = els.filter(e => e.kind === 'lvline').sort((a, z) => a.k - z.k).map((e, k) => (info.v.jt || [])[k] ?? e.t);
       const ph = ((info.v.live || {}).phases) || [null], win = [];
       let ps = start;
       ph.forEach((sp, p) => {
@@ -657,6 +674,8 @@ Reel.build(R2 => {
         master.to(`#${b.id}-x${e.k}`, { backgroundColor: ACC, duration: 0.15 }, at + 0.25);
         master.to(`#${b.id}-x${e.k} span`, { opacity: 1, scale: 1.3, duration: 0.2, yoyo: true, repeat: 1 }, at + 0.25);
       }
+      else if (e.kind === 'whorow') { gsap.set(e.sel, { opacity: 0, x: -80 }); master.to(e.sel, { opacity: 1, x: 0, duration: .35, ease: 'expo.out' }, start + .3 + e.k * .18); }
+      else if (e.kind === 'whomk') { const w = (info.v.mt || [])[e.k] ?? at; gsap.set(e.sel, { opacity: 0, scale: .3 }); master.to(e.sel, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.5)' }, w); }
       else if (e.kind === 'vs') { gsap.set(e.sel, { opacity: 0, scale: 0, rotate: -90 }); master.to(e.sel, { opacity: 1, scale: 1, rotate: 0, duration: 0.5, ease: 'back.out(3)' }, at); }
       else if (e.kind === 'stamp') {
         gsap.set(e.sel, { opacity: 0, scale: 2.6, rotate: -14 });

@@ -1,0 +1,937 @@
+[
+ {
+  "id": "TYP004",
+  "type": "wrong_first",
+  "topic": "Veg Restaurant List",
+  "sticker": "🍗",
+  "hook": {
+   "say": "Veg maanga, SQL ne chicken de diya!",
+   "show": "Veg maanga, SQL ne [[chicken]] de diya!",
+   "teaser": "Chicken Hub aa gaya!",
+   "lines": [
+    "SELECT name FROM restaurants",
+    "WHERE city = 'Pune' OR city = 'Goa'",
+    "  AND type = 'Veg'"
+   ]
+  },
+  "tables": [
+   {
+    "name": "restaurants",
+    "columns": [
+     "name",
+     "city",
+     "type"
+    ],
+    "rows": [
+     [
+      "Dosa Point",
+      "Pune",
+      "Veg"
+     ],
+     [
+      "Chicken Hub",
+      "Pune",
+      "Non-Veg"
+     ],
+     [
+      "Green Thali",
+      "Goa",
+      "Veg"
+     ],
+     [
+      "Fish Shack",
+      "Goa",
+      "Non-Veg"
+     ]
+    ]
+   }
+  ],
+  "ask": "Pune ya Goa ke <b style='color:#FFD23F'>veg</b> restaurant 🥗",
+  "task": {
+   "title": "Sirf **veg** chahiye 🥗",
+   "say": [
+    "Dost ko veg restaurant chahiye. Pune mein ho, ya Goa mein.",
+    "Toh sirf do sahi hain. Dosa Point, aur Green Thali."
+   ],
+   "rows": [
+    {
+     "name": "Dosa Point",
+     "city": "Pune · Veg",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Dosa"
+    },
+    {
+     "name": "Chicken Hub",
+     "city": "Pune · Non-Veg",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Thali++"
+    },
+    {
+     "name": "Green Thali",
+     "city": "Goa · Veg",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Green"
+    },
+    {
+     "name": "Fish Shack",
+     "city": "Goa · Non-Veg",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Thali+++"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "wrong": true,
+    "brk": [
+     "AND type"
+    ],
+    "lines": [
+     "SELECT name, city, type",
+     "FROM restaurants",
+     "WHERE city = 'Pune' OR city = 'Goa' AND type = 'Veg'"
+    ],
+    "say": [
+     [
+      "Query pehle chaaron restaurant laati hai.",
+      "line 0",
+      "line 1 @chaaron",
+      "run FROM @laati"
+     ],
+     [
+      "Phir shart: city Pune ho, ya Goa ho, aur type Veg ho.",
+      "line 2 @shart"
+     ],
+     [
+      "Dosa Point theek. Chicken Hub bhi theek. Green Thali theek. Fish Shack bahar.",
+      "run WHERE @theek,theek#2,theek#3,bahar"
+     ],
+     [
+      "Arre, chicken wala andar kaise aa gaya?",
+      "note bad @chicken: ❌ Veg list mein Chicken Hub!",
+      "mark bad 1 @chicken"
+     ],
+     [
+      "Kyunki SQL pehle AND jodta hai. Toh Veg ki shart sirf Goa par lagi, Pune par nahi.",
+      "note bad @AND: AND pehle chalta hai, OR baad mein",
+      "mark bad 1 @Pune"
+     ]
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "only": [
+     2,
+     0
+    ],
+    "brk": [
+     "AND type"
+    ],
+    "lines": [
+     "SELECT name, city, type",
+     "FROM restaurants",
+     "WHERE (city = 'Pune' OR city = 'Goa') AND type = 'Veg'"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Dono city ko bracket mein daal do.",
+      "line 2 @bracket"
+     ],
+     [
+      "Ab dobara check. Dosa Point theek. Chicken Hub bahar. Green Thali theek. Fish Shack bahar.",
+      "run WHERE @theek,bahar,theek#2,bahar#2"
+     ],
+     [
+      "Ab sirf veg restaurant bache!",
+      "note ok+rows @veg: ✅ Ab list sahi hai!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Bracket** ka dhyan rakho",
+   "say": "Yaad rakho: OR aur AND saath aaye, toh bracket zaroor lagao.",
+   "lines": [
+    {
+     "text": "**OR + AND** saath?",
+     "at": "OR"
+    },
+    {
+     "text": "AND pehle chalta hai",
+     "at": "saath"
+    },
+    {
+     "text": "**( )** lagao ✅",
+     "at": "bracket"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Dosa Point",
+     "Pune",
+     "Veg"
+    ],
+    [
+     "Chicken Hub",
+     "Pune",
+     "Non-Veg"
+    ],
+    [
+     "Green Thali",
+     "Goa",
+     "Veg"
+    ]
+   ],
+   [
+    [
+     "Dosa Point",
+     "Pune",
+     "Veg"
+    ],
+    [
+     "Green Thali",
+     "Goa",
+     "Veg"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Veg maanga, SQL ne chicken de diya! 🍗",
+   "ask": "Pune ya Goa ke sirf veg restaurant nikalo",
+   "points": [
+    "SQL pehle AND chalata hai, OR baad mein",
+    "Isliye Veg ki shart sirf Goa par lagi",
+    "Fix: (city = 'Pune' OR city = 'Goa') AND type = 'Veg'"
+   ],
+   "question": "Tum bracket lagana bhoolte ho ya nahi?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Veg maanga, SQL ne chicken de diya! 🍗 AND vs OR Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql and or precedence,sql where clause,sql brackets,sql operator precedence,sql common mistakes,sql and or"
+ },
+ {
+  "id": "TYP005",
+  "type": "result_first",
+  "topic": "Restaurant Bill",
+  "sticker": "🧾",
+  "hook": {
+   "say": "Restaurant ka ye bill, SQL se banao!",
+   "show": "Restaurant ka [[bill]] SQL se banao!"
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "item",
+     "qty"
+    ],
+    "rows": [
+     [
+      "Dosa",
+      2
+     ],
+     [
+      "Idli",
+      3
+     ],
+     [
+      "Coffee",
+      2
+     ]
+    ]
+   },
+   {
+    "name": "menu",
+    "columns": [
+     "item",
+     "price"
+    ],
+    "rows": [
+     [
+      "Dosa",
+      80
+     ],
+     [
+      "Idli",
+      40
+     ],
+     [
+      "Coffee",
+      50
+     ]
+    ]
+   }
+  ],
+  "ask": "Har item ka <b style='color:#FFD23F'>total</b> nikalo 🧾",
+  "task": {
+   "title": "Bill kaise **banta** hai? 🧾",
+   "say": [
+    "Do Dosa, assi rupaye ka ek. Matlab ek sau saath.",
+    "Isi tarah Idli, aur Coffee."
+   ],
+   "rows": [
+    {
+     "name": "Dosa",
+     "city": "2 × ₹80",
+     "ok": true,
+     "badge": "₹160",
+     "at": "saath"
+    },
+    {
+     "name": "Idli",
+     "city": "3 × ₹40",
+     "ok": true,
+     "badge": "₹120",
+     "at": "Idli"
+    },
+    {
+     "name": "Coffee",
+     "city": "2 × ₹50",
+     "ok": true,
+     "badge": "₹100",
+     "at": "Coffee"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "bill.sql",
+    "brk": [
+     "o.qty"
+    ],
+    "lines": [
+     "SELECT o.item, o.qty * m.price AS total",
+     "FROM orders o",
+     "JOIN menu m ON o.item = m.item"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Pehle likho: item, aur ginti guna price.",
+      "line 0 @item"
+     ],
+     [
+      "Orders table se teen item aa gaye.",
+      "line 1 @Orders",
+      "run FROM @teen"
+     ],
+     [
+      "Par price toh menu table mein hai. Isliye JOIN. Dosa se Dosa milao, Idli se Idli.",
+      "line 2 @JOIN",
+      "run JOIN @milao"
+     ],
+     [
+      "Ab har item ke saath uska price aa gaya."
+     ],
+     [
+      "Bas guna karo, aur bill taiyaar!",
+      "run SELECT @guna",
+      "note ok+rows @bill: ✅ Wahi bill ban gaya!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Bas **2 kaam**",
+   "say": "Yaad rakho: data do table mein ho, toh JOIN karo, phir guna.",
+   "lines": [
+    {
+     "text": "Data 2 table mein?",
+     "at": "table"
+    },
+    {
+     "text": "**JOIN** se jodo",
+     "at": "JOIN"
+    },
+    {
+     "text": "qty **×** price ✅",
+     "at": "guna"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Dosa",
+     "160"
+    ],
+    [
+     "Idli",
+     "120"
+    ],
+    [
+     "Coffee",
+     "100"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Restaurant ka ye bill SQL se banao! 🧾",
+   "ask": "Har item ka total = qty × price (do table se)",
+   "points": [
+    "qty orders table mein, price menu table mein",
+    "JOIN ... ON item se dono table jude",
+    "o.qty * m.price = har item ka total"
+   ],
+   "question": "Tumhara favourite kya hai, Dosa ya Idli?",
+   "tags": "#sql #sqlinterview #sqljoins #sqlinhindi #learnsql"
+  },
+  "yt_title": "Restaurant ka Bill SQL se banao! 🧾 JOIN + Multiply | SQL Interview Question #shorts",
+  "yt_tags": "sql join,sql inner join example,sql multiply columns,sql join two tables,sql project,sql join in hindi"
+ },
+ {
+  "id": "TYP006",
+  "type": "junior_senior",
+  "topic": "Lowest Price Finder",
+  "sticker": "🤯",
+  "hook": {
+   "say": "Senior ne poori CASE ek word se hata di!",
+   "show": "Senior ne poori CASE [[ek word]] se hata di!"
+  },
+  "tables": [
+   {
+    "name": "prices",
+    "columns": [
+     "phone",
+     "amazon",
+     "flipkart"
+    ],
+    "rows": [
+     [
+      "iPhone",
+      58000,
+      56000
+     ],
+     [
+      "OnePlus",
+      39000,
+      41000
+     ],
+     [
+      "Redmi",
+      14000,
+      13000
+     ]
+    ]
+   }
+  ],
+  "ask": "Har phone ka <b style='color:#FFD23F'>sabse sasta</b> price 📱",
+  "task": {
+   "title": "Sabse **sasta** kahan? 📱",
+   "say": [
+    "Teen phone hain. Amazon aur Flipkart, dono par price alag.",
+    "Humein har phone ka sabse sasta price chahiye."
+   ],
+   "rows": [
+    {
+     "name": "iPhone",
+     "city": "58000 / 56000",
+     "ok": true,
+     "badge": "56000",
+     "at": "sabse"
+    },
+    {
+     "name": "OnePlus",
+     "city": "39000 / 41000",
+     "ok": true,
+     "badge": "39000",
+     "at": "sabse+"
+    },
+    {
+     "name": "Redmi",
+     "city": "14000 / 13000",
+     "ok": true,
+     "badge": "13000",
+     "at": "sabse++"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "brk": [
+     "CASE",
+     "THEN",
+     "END"
+    ],
+    "lines": [
+     "SELECT phone, CASE WHEN amazon < flipkart THEN amazon ELSE flipkart END AS best",
+     "FROM prices"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. Lambi CASE. Amazon sasta ho toh wahi lo, warna Flipkart.",
+      "line 0 @Lambi"
+     ],
+     [
+      "Prices table se teeno phone aa gaye.",
+      "line 1 @Prices",
+      "run FROM @teeno"
+     ],
+     [
+      "iPhone Flipkart par sasta. OnePlus Amazon par. Redmi Flipkart par.",
+      "reveal @Flipkart,Amazon,Flipkart#2: CASE WHEN amazon < flipkart THEN amazon ELSE flipkart END | sasta"
+     ],
+     [
+      "Jawab sahi hai, par query lambi.",
+      "run SELECT @sahi",
+      "note gold @lambi: 👶 Sahi hai, par lambi"
+     ]
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "brk": [
+     "LEAST"
+    ],
+    "lines": [
+     "SELECT phone, LEAST(amazon, flipkart) AS best",
+     "FROM prices"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. Bas ek word, LEAST. Matlab, sabse chhota.",
+      "line 0 @LEAST"
+     ],
+     [
+      "Wahi teen phone, wahi price.",
+      "line 1",
+      "run FROM @teen"
+     ],
+     [
+      "LEAST khud sabse sasta chun leta hai.",
+      "run SELECT @chun"
+     ],
+     [
+      "Wahi jawab, sirf ek word mein!",
+      "note ok+rows @Wahi: 😎 Same jawab, ek word mein"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**2 word** yaad rakho",
+   "say": "Yaad rakho: sabse chhota chahiye toh LEAST, sabse bada chahiye toh GREATEST.",
+   "lines": [
+    {
+     "text": "**LEAST** = chhota",
+     "at": "LEAST"
+    },
+    {
+     "text": "**GREATEST** = bada",
+     "at": "GREATEST"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "iPhone",
+     "56000"
+    ],
+    [
+     "OnePlus",
+     "39000"
+    ],
+    [
+     "Redmi",
+     "13000"
+    ]
+   ],
+   [
+    [
+     "iPhone",
+     "56000"
+    ],
+    [
+     "OnePlus",
+     "39000"
+    ],
+    [
+     "Redmi",
+     "13000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Senior ne poori CASE ek word se hata di! 🤯",
+   "ask": "Har phone ka sabse sasta price nikalo (sample data)",
+   "points": [
+    "Junior: CASE WHEN ... THEN ... ELSE ... END",
+    "Senior: LEAST(amazon, flipkart)",
+    "Sabse bada chahiye toh GREATEST()"
+   ],
+   "question": "LEAST pehle se pata tha ya aaj pata chala?",
+   "tags": "#sql #sqlinterview #sqltips #sqlinhindi #learnsql"
+  },
+  "yt_title": "Senior ne CASE ek word se hata di! 🤯 LEAST in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql least function,sql greatest,sql case when,junior vs senior developer,sql tips and tricks,sql compare two columns"
+ },
+ {
+  "id": "TYP007",
+  "type": "wrong_first",
+  "topic": "Top 2 Scorers",
+  "sticker": "🏏",
+  "hook": {
+   "say": "Top do maange, SQL ne galat do de diye!",
+   "show": "Top 2 maange, SQL ne [[galat]] 2 de diye!",
+   "teaser": "Topper Kabir gayab!"
+  },
+  "tables": [
+   {
+    "name": "players",
+    "columns": [
+     "name",
+     "runs"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      45
+     ],
+     [
+      "Rohan",
+      30
+     ],
+     [
+      "Kabir",
+      82
+     ],
+     [
+      "Vivaan",
+      67
+     ]
+    ]
+   }
+  ],
+  "ask": "Sabse zyada run wale <b style='color:#FFD23F'>top 2</b> 🏏",
+  "task": {
+   "title": "**Top 2** kaun? 🏏",
+   "say": [
+    "Chaar players hain. Sabse zyada run wale do chahiye.",
+    "Yaani Kabir, aur Vivaan."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "45 runs",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Vivaan++"
+    },
+    {
+     "name": "Rohan",
+     "city": "30 runs",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Vivaan+++"
+    },
+    {
+     "name": "Kabir",
+     "city": "82 runs",
+     "ok": true,
+     "badge": "✓ top",
+     "at": "Kabir"
+    },
+    {
+     "name": "Vivaan",
+     "city": "67 runs",
+     "ok": true,
+     "badge": "✓ top",
+     "at": "Vivaan"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "wrong": true,
+    "lines": [
+     "SELECT name, runs",
+     "FROM players",
+     "LIMIT 2"
+    ],
+    "say": [
+     [
+      "Query pehle chaaron players laati hai.",
+      "line 0",
+      "line 1 @chaaron",
+      "run FROM @laati"
+     ],
+     [
+      "Phir LIMIT do. Matlab, sirf do rakho.",
+      "line 2 @LIMIT",
+      "run LIMIT @sirf"
+     ],
+     [
+      "Par ye toh pehle do hain, top do nahi! Kabir toh gayab hai.",
+      "note bad @pehle: ❌ Pehle 2 aaye, top 2 nahi",
+      "mark bad 2 @Kabir"
+     ],
+     [
+      "LIMIT sirf ginti karta hai. Kaun bada hai, use pata nahi.",
+      "note bad @ginti: LIMIT = sirf ginti"
+     ]
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "only": [
+     2
+    ],
+    "lines": [
+     "SELECT name, runs",
+     "FROM players",
+     "ORDER BY runs DESC",
+     "LIMIT 2"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Pehle ORDER BY lagao, zyada run wala upar.",
+      "line 2 @ORDER",
+      "run ORDER @zyada"
+     ],
+     [
+      "Ab LIMIT do. Kabir aur Vivaan bache.",
+      "run LIMIT @LIMIT"
+     ],
+     [
+      "Yahi hain asli top do!",
+      "note ok+rows @asli: ✅ Asli top 2 mil gaye!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**LIMIT** ka sahi tareeka",
+   "say": "Yaad rakho: LIMIT se pehle ORDER BY, warna koi bhi row aa sakti hai.",
+   "lines": [
+    {
+     "text": "**ORDER BY** pehle",
+     "at": "ORDER"
+    },
+    {
+     "text": "phir **LIMIT**",
+     "at": "BY"
+    },
+    {
+     "text": "Warna koi bhi row ❌",
+     "at": "warna"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "45"
+    ],
+    [
+     "Rohan",
+     "30"
+    ]
+   ],
+   [
+    [
+     "Kabir",
+     "82"
+    ],
+    [
+     "Vivaan",
+     "67"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Top 2 maange, SQL ne galat 2 de diye! 🏏",
+   "ask": "Sabse zyada run wale 2 players nikalo",
+   "points": [
+    "LIMIT sirf ginti karta hai, bada chhota nahi dekhta",
+    "Bina ORDER BY ke koi bhi 2 row aa sakti hain",
+    "Fix: ORDER BY runs DESC, phir LIMIT 2"
+   ],
+   "question": "Bottom 2 nikalne ke liye kya badloge?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Top 2 maange, SQL ne galat 2 de diye! 🏏 LIMIT Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql limit,sql order by,sql top n rows,sql limit without order by,sql common mistakes,sql desc"
+ },
+ {
+  "id": "TYP008",
+  "type": "result_first",
+  "topic": "Monthly Expense Report",
+  "sticker": "💸",
+  "hook": {
+   "say": "Saara paisa kahan gaya, SQL se pakdo!",
+   "show": "Saara paisa [[kahan gaya]], SQL se pakdo!"
+  },
+  "tables": [
+   {
+    "name": "expenses",
+    "columns": [
+     "category",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Food",
+      300
+     ],
+     [
+      "Cab",
+      200
+     ],
+     [
+      "Food",
+      500
+     ],
+     [
+      "Movie",
+      400
+     ],
+     [
+      "Cab",
+      250
+     ]
+    ]
+   }
+  ],
+  "ask": "Mahine ka <b style='color:#FFD23F'>kharcha report</b> 💸",
+  "task": {
+   "title": "Kharcha **jodo** 💸",
+   "say": [
+    "Mahine ke paanch kharche hain. Food do baar aaya, jodo: aath sau."
+   ],
+   "rows": [
+    {
+     "name": "Food",
+     "city": "₹300",
+     "ok": true,
+     "badge": "+300",
+     "at": "jodo"
+    },
+    {
+     "name": "Cab",
+     "city": "₹200",
+     "ok": true,
+     "badge": ""
+    },
+    {
+     "name": "Food",
+     "city": "₹500",
+     "ok": true,
+     "badge": "+500",
+     "at": "jodo+"
+    },
+    {
+     "name": "Movie",
+     "city": "₹400",
+     "ok": true,
+     "badge": ""
+    },
+    {
+     "name": "Cab",
+     "city": "₹250",
+     "ok": true,
+     "badge": ""
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "report.sql",
+    "brk": [
+     "SUM(amount)"
+    ],
+    "lines": [
+     "SELECT category, SUM(amount) AS total",
+     "FROM expenses",
+     "GROUP BY category",
+     "ORDER BY total DESC"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Pehle likho: category, aur amount ka SUM.",
+      "line 0 @category"
+     ],
+     [
+      "Expenses table se saare kharche aa gaye.",
+      "line 1 @Expenses",
+      "run FROM @saare"
+     ],
+     [
+      "Phir GROUP BY category. Food ek saath, Cab ek saath, Movie ek saath.",
+      "line 2 @GROUP",
+      "run GROUP @Food,Cab,Movie"
+     ],
+     [
+      "Har group ka amount jud gaya.",
+      "run SELECT @jud"
+     ],
+     [
+      "Ab sabse bada kharcha upar chahiye. Isliye ORDER BY total, bada pehle.",
+      "line 3 @ORDER",
+      "run ORDER @bada#2"
+     ],
+     [
+      "Dekho, sabse zyada paisa Food par gaya!",
+      "note ok+rows @Food: ✅ Food par ₹800!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Bas **3 kaam**",
+   "say": "Yaad rakho: GROUP BY se har category alag, SUM se total, ORDER BY se ranking.",
+   "lines": [
+    {
+     "text": "**GROUP BY** = category",
+     "at": "GROUP"
+    },
+    {
+     "text": "**SUM** = total",
+     "at": "SUM"
+    },
+    {
+     "text": "**ORDER BY** = ranking",
+     "at": "ORDER"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Food",
+     "800"
+    ],
+    [
+     "Cab",
+     "450"
+    ],
+    [
+     "Movie",
+     "400"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Saara paisa kahan gaya, SQL se pakdo! 💸",
+   "ask": "Har category ka total kharcha, sabse bada upar",
+   "points": [
+    "GROUP BY category: har category ek saath",
+    "SUM(amount): us category ka total",
+    "ORDER BY total DESC: sabse bada kharcha upar"
+   ],
+   "question": "Tumhara sabse zyada paisa kahan jaata hai?",
+   "tags": "#sql #sqlinterview #moneytips #sqlinhindi #learnsql"
+  },
+  "yt_title": "Saara paisa kahan gaya, SQL se pakdo! 💸 GROUP BY + SUM | SQL Interview Question #shorts",
+  "yt_tags": "sql sum,sql group by,expense report sql,sql group by sum order by,sql aggregate functions,sql project"
+ }
+]

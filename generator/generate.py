@@ -714,6 +714,8 @@ def main():
     if "--preview" not in args and "--no-reel" not in args:
         fix_flagged_carousels()
         retry_missing_reels()
+        if make_next_type():
+            return  # this run's main reel was a new-type one
     if need <= 0:
         print(f"Stock is fine: {len(left)} unposted carousels ready.")
         if "--preview" not in args and "--no-reel" not in args and kind == "both":
@@ -792,6 +794,49 @@ def make_reel_for(c):
         return True
     except Exception as e:
         print(f"{pid}: reel failed ({type(e).__name__}: {e}); the carousel is still queued", flush=True)
+        return False
+
+
+TYPE_BANK, TYPE_STOCK = os.path.join(HERE, "type_bank.json"), 3
+
+
+def make_next_type():
+    """user 2026-12-25: the 09:00 slot gets a new-type reel (TYPxxx) every day. The next hand-written entry of
+    type_bank.json is made while fewer than 3 are waiting. True when one was made; any problem -> False (a normal reel instead)."""
+    try:
+        read = lambda p: {r["id"] for r in csv.DictReader(open(p, encoding="utf-8-sig"))}
+        have, posted = read(REELS_CSV), read(os.path.join(SCHED, "posted.csv"))
+        waiting = [i for i in have if i.startswith("TYP") and i not in posted]
+        fpath = os.path.join(CONTENT, "types_failed.json")
+        failed = json.load(open(fpath, encoding="utf-8")) if os.path.exists(fpath) else {}
+        spec = next((s for s in json.load(open(TYPE_BANK, encoding="utf-8"))
+                     if s["id"] not in have and failed.get(s["id"], 0) < 3), None)
+        if len(waiting) >= TYPE_STOCK or not spec:
+            print(f"new-type reels: {len(waiting)} waiting, " + ("enough" if spec else "no new entry in type_bank.json"), flush=True)
+            return False
+    except (OSError, ValueError, KeyError) as e:
+        print(f"new-type reels skipped ({type(e).__name__}: {e})", flush=True)
+        return False
+    tid = spec["id"]
+    print(f"{tid}: new-type reel ({spec['type']}) on {spec['topic']!r}", flush=True)
+    try:
+        subprocess.run([sys.executable, "-u", os.path.join(HERE, "reel", "type_reel.py"), tid], check=True, timeout=5400)
+        wd = os.path.join(OUT, f"type_{tid}")
+        saved = json.load(open(os.path.join(wd, "saved.json"), encoding="utf-8"))
+        upload(os.path.join(wd, f"{tid}.mp4"), f"insta/reel/{tid}", "insta/reel", "video")
+        upload(os.path.join(wd, f"{tid}.jpg"), f"insta/thumbnails/{tid}", "insta/thumbnails", "image")
+        os.makedirs(os.path.join(CONTENT, "reels"), exist_ok=True)
+        for path, data in ((f"{tid}.json", saved["post"]), (os.path.join("reels", f"{tid}.json"), saved["script"])):
+            json.dump(data, open(os.path.join(CONTENT, path), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        with open(REELS_CSV, "a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow([tid, "Interview Prep", spec["topic"], "", f"{spec['topic']} | {spec['caption']['head']}",
+                                    saved["post"]["caption"], ""])
+        print(f"{tid}: new-type reel ready", flush=True)
+        return True
+    except Exception as e:  # noqa: BLE001
+        failed[tid] = failed.get(tid, 0) + 1
+        json.dump(failed, open(fpath, "w", encoding="utf-8"), indent=1)
+        print(f"{tid}: new-type reel failed ({type(e).__name__}: {e}); try {failed[tid]}/3, making a normal reel", flush=True)
         return False
 
 
