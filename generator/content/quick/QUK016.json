@@ -1,0 +1,84 @@
+{
+ "title": "Top [[3]] Dept Salaries",
+ "sub": "Watch the table change",
+ "ask": "Find the top 3 earners in each department.",
+ "question": "Find employees who have a salary in the top three unique salaries for their department. Return department, employee name, and salary.",
+ "tables": [
+  {
+   "name": "departments",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     1,
+     "IT"
+    ],
+    [
+     2,
+     "Sales"
+    ]
+   ]
+  },
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "salary",
+    "dept_id"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     92000,
+     1
+    ],
+    [
+     "Rohan",
+     85000,
+     1
+    ],
+    [
+     "Meera",
+     81000,
+     1
+    ],
+    [
+     "John",
+     75000,
+     1
+    ],
+    [
+     "Sara",
+     95000,
+     2
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT d.name AS dept, e.name, e.salary",
+  "FROM employees e",
+  "JOIN departments d ON e.dept_id = d.id",
+  "WHERE (SELECT COUNT(DISTINCT e2.salary) FROM employees e2 WHERE e2.dept_id = e.dept_id AND e2.salary > e.salary) < 3",
+  "ORDER BY dept, salary DESC"
+ ],
+ "notes": [
+  "Choose the columns to display",
+  "Start with the employee records",
+  "Join to get department names",
+  "Filter for top 3 unique salaries",
+  "Sort results by department and pay"
+ ],
+ "level": "Hard",
+ "trick": "Correlated subquery counts rank",
+ "caption": "SQL Interview Question: Department Top 3 Salaries\nCan you find the highest earners? 💰\nSelect the top 3 unique salaries per dept.\n💬 Comment: Which SQL keyword handles ties?\nQuick SQL #16 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #dataengineering #coding #interview #dbms",
+ "qid": "QUK016",
+ "n": 16,
+ "topic": "Department Top 3 Salaries",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 36.69,
+ "uploaded": true
+}

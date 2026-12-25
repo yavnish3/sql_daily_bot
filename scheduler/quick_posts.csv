@@ -102,3 +102,10 @@ QUK015,5 SQL Mistakes,"5 SQL mistakes beginners make (number 5 is scary) 😬
 Quick SQL #15
 Follow @the30secdev for daily SQL!
 #sql #learnsql #database #dataanalyst #coding",42.05,0.5
+QUK016,Department Top 3 Salaries,"SQL Interview Question: Department Top 3 Salaries
+Can you find the highest earners? 💰
+Select the top 3 unique salaries per dept.
+💬 Comment: Which SQL keyword handles ties?
+Quick SQL #16 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #dataengineering #coding #interview #dbms",36.69,1.1
