@@ -1,0 +1,19 @@
+{
+ "qid": "QUK014",
+ "n": 14,
+ "format": "roadmap",
+ "topic": "Learn SQL Roadmap",
+ "title": "Learn SQL in 5 steps",
+ "steps": [
+  "SELECT + WHERE: get only the rows you need",
+  "GROUP BY: turn many rows into totals",
+  "JOIN: connect two tables",
+  "CTE: break a big query into small steps",
+  "Window functions: rank rows, running totals"
+ ],
+ "caption": "Fastest way to learn SQL: 5 steps, in this order 🚀\n1. SELECT + WHERE: get only the rows you need\n2. GROUP BY: turn many rows into totals\n3. JOIN: connect two tables\n4. CTE: break a big query into small steps\n5. Window functions: rank rows, running totals\n📌 Save this roadmap and finish step 1 today.\n💬 Comment: Which step are you on right now?\nQuick SQL #14\nFollow @the30secdev for daily SQL!\n#sql #learnsql #database #dataanalyst #coding",
+ "cover_at": 0.5,
+ "has_cover": true,
+ "dur": 28.83,
+ "uploaded": true
+}

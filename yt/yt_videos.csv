@@ -6006,3 +6006,17 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 🔎 Primary vs Foreign Key in SQL in Hindi, SQL interview tips, SQL tutorial for beginners
 
 #shorts #sql #sqlinhindi #primaryvsforeignkey #sqltutorial #sqlinterview #databases #coding #tech #indiandevelopers #programming #sqlshorts #interviewprep #primarykey #foreignkey","primary vs foreign key sql, sql primary key tutorial, sql foreign key tutorial, sql interview questions, sql interview hindi, sql basics hindi, sql hindi tutorial, primary key definition, foreign key definition, sql table relationship, sql keys explained, sql for beginners, sql interview prep, data analyst interview sql, backend job sql interview, sql short video, sql in 30 seconds, sql tips hindi, sql hindi shorts, primary key vs foreign key, sql pk vs fk, sql"
+QUK014-quick,Fastest Way to Learn SQL: 5 Steps (SQL Roadmap for Beginners) #shorts,"Learn SQL in the right order: 5 steps, each with a small live example.
+
+1. SELECT + WHERE: get only the rows you need
+2. GROUP BY: turn many rows into totals
+3. JOIN: connect two tables
+4. CTE: break a big query into small steps
+5. Window functions: rank rows, running totals
+
+📌 Save this SQL roadmap and finish step 1 today.
+💬 Comment: Which step are you on right now?
+
+Subscribe @the30sec_dev for daily SQL!
+
+#sql #learnsql #database #dataanalyst #coding #shorts","SQL,learn SQL,SQL roadmap,how to learn SQL,SQL for beginners,SQL tutorial,fastest way to learn SQL,SQL basics,SQL joins,SQL group by,CTE,window functions,data analyst,data analyst roadmap,database,MySQL,PostgreSQL,SQL shorts,coding"
