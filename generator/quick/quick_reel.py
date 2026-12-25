@@ -61,14 +61,19 @@ Rules:
   the question has days or dates (never day = 1, 2, 3), real cities / products / short emails. No placeholders (A, B, x1, Ana, Bob).
   1 table: <= 3 columns, 4-6 rows. 2 tables: <= 3 columns each, 3-6 rows. 3 tables: <= 2 columns each, 3-5 rows.
   Cell values <= 12 characters; numbers as plain numbers (92000, 1299); NULL as null.
-- The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 40 characters, starting with exactly one of
+- The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 40 characters if it can be (a hard
+  question may have ONE or TWO longer lines, up to 95 characters: the screen wraps them), starting with exactly one of
   SELECT / FROM / JOIN / LEFT JOIN / CROSS JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first),
   or AND / OR to continue the WHERE / HAVING / ON condition of the line above (one condition per line).
   NEVER drop a condition of the real answer (e.g. Consecutive Numbers needs BOTH l1.num = l2.num AND l2.num = l3.num).
   A JOIN line holds its ON condition, a HAVING / WHERE line holds its whole subquery on the SAME line
-  (e.g. "HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products)", such a line may be up to 56 characters).
+  (e.g. "HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products)", such a line may be up to 125 characters). Never break one line into two yourself.
   Short table aliases (o, c, p). Standard SQL that runs in DuckDB.
-- No CTE, no window functions, no subquery - unless the question cannot be solved without one (then one short line).
+- No CTE and no subquery in FROM. A subquery in WHERE / HAVING only when the question needs it (on one line). A window
+  function only when it is THE classic answer (e.g. Running Total: SUM(amount) OVER (ORDER BY sale_date) AS total), only
+  inside the SELECT line. Classic patterns for hard questions: top N per group -> WHERE (SELECT COUNT(DISTINCT x.salary)
+  FROM employees x WHERE x.dept = e.dept AND x.salary > e.salary) < 3; year over year -> self JOIN on year - 1; a rate ->
+  ROUND(AVG(CASE WHEN ... THEN 1 ELSE 0 END), 2). Dates in one table are all different.
 - Use the classic interview answer. Never hard-code a number the answer must compute (e.g. "= 2" instead of
   "= (SELECT COUNT(*) FROM products)"). Your query is checked against an independent solution on random data.
 - The result: 1-4 rows, <= 3 columns, and it must answer the question.
@@ -91,14 +96,14 @@ Tables (name, columns, rows): __T__
 FAMOUS = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
           "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
           "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students",
-          # user 2026-12-25: famous AND simple first (one JOIN / GROUP BY); quick reels stay simple
-          "Repeat Customers", "Game Play: First Login", "Big Countries", "Not Boring Movies", "Project Employees Avg Exp",
-          "Average Selling Price", "Students And Exams", "Friend With Most Friends", "Monthly Transactions",
-          "Confirmation Rate", "Immediate Food Delivery", "Biggest Single Number", "Running Total",
-          # need a window function, a long subquery or several steps: last
-          "Exchange Seats", "Count Salary Categories", "Product Price On A Date", "Last Person In The Bus",
-          "Top Category Per Month", "Department Top 3 Salaries", "Median Salary", "Year Over Year Growth",
-          "Trips And Users", "Pivot Rows To Columns", "Gaps And Islands"]
+          # user 2026-12-25: famous AND hard first
+          "Running Total", "Department Top 3 Salaries", "Median Salary", "Trips And Users", "Year Over Year Growth",
+          "Exchange Seats", "Last Person In The Bus", "Pivot Rows To Columns", "Confirmation Rate", "Monthly Transactions",
+          "Immediate Food Delivery", "Average Selling Price", "Biggest Single Number", "Friend With Most Friends",
+          "Students And Exams", "Repeat Customers", "Game Play: First Login", "Project Employees Avg Exp",
+          "Big Countries", "Not Boring Movies",
+          # need several nested steps (more than one quick query can show): last
+          "Top Category Per Month", "Product Price On A Date", "Count Salary Categories", "Gaps And Islands"]
 
 
 # LeetCode problem numbers of the classics (shown on the topic card only when known for sure)
@@ -203,13 +208,13 @@ def kind(line):
     return m.group(1).upper() if m else None
 
 
-LINE_MAX = 42     # characters per query line (the main reel's live box wraps, allows more)
+LINE_MAX = 100    # characters per query line; the editor wraps long lines (user 2026-12-25: famous + hard questions first)
 MAX_LINES = 8     # query lines
 MIN_LINES = 3     # (after CTEs the main SELECT may be 2 lines)
 MAX_RES_ROWS = 4  # result rows (a CTE step of the main reel may give 6)
 MAX_RES_COLS = 3  # result columns (the main reel's live table allows 4)
 MAX_COLS = 3    # columns per table (1-2 tables); the main reel's live table allows 4
-SUBQ_MAX = 58   # a line with a subquery may be this long (the main reel's live table allows a bit more)
+SUBQ_MAX = 130  # a line with a subquery may be this long
 
 
 def check_plan(plan):
@@ -588,7 +593,7 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
             "level": level if level in ("Easy", "Medium", "Hard") else "",
             "lc": LEETCODE.get(str(plan.get("topic", "")).lower()),
             "aliases": {str(ti): v for ti, v in names_of.items() if len(v) > 1},
-            "question": question, "q0": Q0, "qchar": QCHAR, "events": ev, "dur": dur, "loop": LOOP,
+            "wrap": 40, "dense": 7, "question": question, "q0": Q0, "qchar": QCHAR, "events": ev, "dur": dur, "loop": LOOP,
             "title": plan.get("title", ""), "sub": plan.get("sub", ""), "n": plan.get("n"), "trick": plan.get("trick", ""),
             "tables": [{"name": t.get("label", t["name"]), "cols": t["columns"],
                         "rows": [[show(v if str(v).lower() != "null" else None) for v in r] for r in t["rows"]]} for t in tabs]}

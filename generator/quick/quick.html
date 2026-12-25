@@ -429,8 +429,8 @@ function build() {
         $('#av').innerHTML = `<table class="atab" style="font-size:${fsA}px"><tr>${e.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` +
           e.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('') + `</table>`;
       } else $('#av').textContent = e.text;
-      $('#aqy').innerHTML = S.lines.map(hlsql).join('\n');
-      const qf = Math.min(34, Math.floor(820 / (Math.max(...S.lines.map(l => l.length)) * 0.6)));
+      $('#aqy').innerHTML = SEG.flat().map(hlsql).join('\n');   // long lines wrapped like in the editor
+      const qf = Math.min(34, Math.floor(780 / (Math.max(...SEG.flat().map(l => l.length)) * 0.6)));
       $('#aqy').style.fontSize = qf + 'px';
       if (S.trick) $('#atr').textContent = '🧠 ' + S.trick; else $('#atr').style.display = 'none';
       T0.set('#cur', { opacity: 0 }, t - 1.2);
