@@ -1,0 +1,19 @@
+{
+ "qid": "QUK015",
+ "n": 15,
+ "format": "mistakes",
+ "topic": "5 SQL Mistakes",
+ "title": "5 SQL mistakes",
+ "steps": [
+  "= NULL finds nothing. Write IS NULL",
+  "COUNT() in WHERE is an error. Use HAVING",
+  "OR without brackets lets wrong rows in. Use ( )",
+  "WHERE after LEFT JOIN drops rows. Move the filter into ON",
+  "DELETE without WHERE deletes everything 😱"
+ ],
+ "caption": "5 SQL mistakes beginners make (number 5 is scary) 😬\n1. = NULL finds nothing. Write IS NULL\n2. COUNT() in WHERE is an error. Use HAVING\n3. OR without brackets lets wrong rows in. Use ( )\n4. WHERE after LEFT JOIN drops rows. Move the filter into ON\n5. DELETE without WHERE deletes everything 😱\n📌 Save this list before your next query.\n💬 Comment: Which one did you make? Tell me the number.\nQuick SQL #15\nFollow @the30secdev for daily SQL!\n#sql #learnsql #database #dataanalyst #coding",
+ "cover_at": 0.5,
+ "has_cover": true,
+ "dur": 42.05,
+ "uploaded": true
+}

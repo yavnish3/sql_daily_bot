@@ -6020,3 +6020,17 @@ QUK014-quick,Fastest Way to Learn SQL: 5 Steps (SQL Roadmap for Beginners) #shor
 Subscribe @the30sec_dev for daily SQL!
 
 #sql #learnsql #database #dataanalyst #coding #shorts","SQL,learn SQL,SQL roadmap,how to learn SQL,SQL for beginners,SQL tutorial,fastest way to learn SQL,SQL basics,SQL joins,SQL group by,CTE,window functions,data analyst,data analyst roadmap,database,MySQL,PostgreSQL,SQL shorts,coding"
+QUK015-quick,5 SQL Mistakes Beginners Make (and How to Fix Them) #shorts,"5 common SQL mistakes: see the wrong result, then the one-line fix.
+
+1. = NULL finds nothing. Write IS NULL
+2. COUNT() in WHERE is an error. Use HAVING
+3. OR without brackets lets wrong rows in. Use ( )
+4. WHERE after LEFT JOIN drops rows. Move the filter into ON
+5. DELETE without WHERE deletes everything 😱
+
+📌 Save this list before your next query.
+💬 Comment: Which one did you make? Tell me the number.
+
+Subscribe @the30sec_dev for daily SQL!
+
+#sql #learnsql #database #dataanalyst #coding #shorts","SQL,SQL mistakes,common SQL mistakes,SQL for beginners,learn SQL,SQL tutorial,SQL tips,IS NULL,HAVING vs WHERE,LEFT JOIN,SQL joins,DELETE without WHERE,data analyst,SQL interview,database,MySQL,PostgreSQL,SQL shorts,coding"

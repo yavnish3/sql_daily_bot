@@ -91,3 +91,14 @@ QUK014,Learn SQL Roadmap,"Fastest way to learn SQL: 5 steps, in this order 🚀
 Quick SQL #14
 Follow @the30secdev for daily SQL!
 #sql #learnsql #database #dataanalyst #coding",28.83,0.5
+QUK015,5 SQL Mistakes,"5 SQL mistakes beginners make (number 5 is scary) 😬
+1. = NULL finds nothing. Write IS NULL
+2. COUNT() in WHERE is an error. Use HAVING
+3. OR without brackets lets wrong rows in. Use ( )
+4. WHERE after LEFT JOIN drops rows. Move the filter into ON
+5. DELETE without WHERE deletes everything 😱
+📌 Save this list before your next query.
+💬 Comment: Which one did you make? Tell me the number.
+Quick SQL #15
+Follow @the30secdev for daily SQL!
+#sql #learnsql #database #dataanalyst #coding",42.05,0.5
