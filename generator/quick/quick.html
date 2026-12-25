@@ -180,13 +180,14 @@ const cIcon = (c, vals) => /(^id$|_id$|^id_)/i.test(c) ? '🔑 ' : (vals.some(is
   (vals.length && vals.every(v => isNum(v) || v === 'NULL')) ? '# ' : '';
 S.order.forEach((ti, k) => {
   const t = S.tables[ti], x = left0 + k * (W + GAP), nc = t.cols.length;
-  const heads = t.cols.map((c, j) => cIcon(c, t.rows.map(r => r[j])) + c);
-  const longest = Math.max(...heads.map((h, j) => Math.max(h.length + 1, ...t.rows.map(r => String(r[j]).length))));
+  const T3 = QUICK && n === 3, heads = t.cols.map((c, j) => (T3 ? '' : cIcon(c, t.rows.map(r => r[j]))) + c);   // three tables: every px goes to the text
+  const longest = Math.max(...heads.map((h, j) => Math.max(T3 ? 0 : h.length + 1, ...t.rows.map(r => String(r[j]).length))));
   const fs = Math.max(16, Math.min(FS, Math.floor((W / nc - 18) / (longest * 0.62))));
+  const hfs = T3 ? Math.min(24, Math.floor((W / nc - 6) / (Math.max(...heads.map(h => h.length)) * 0.6))) : Math.min(26, fs);
   const al = (S.aliases || {})[ti], tag = al ? ` <i>as ${al.map(esc).join(' · ')}</i>` : '';
   area.insertAdjacentHTML('beforeend', `<div class="t" id="t${ti}" style="left:${x}px;top:${tTop}px;width:${W}px">` +
-    `<div class="nm">${(S.cte_tis || []).includes(ti) ? '🧩 WITH' : tIcon(t.name)} <b>${esc(t.name)}</b> · ${t.rows.length} rows${tag}</div>` +
-    `<div class="hd" style="font-size:${Math.min(26, fs)}px">${heads.map(h => `<span>${esc(h)}</span>`).join('')}</div><div class="body" style="height:${t.rows.length * (RH + 6) + 6}px">` +
+    `<div class="nm"${T3 ? ' style="font-size:24px;white-space:nowrap"' : ''}>${(S.cte_tis || []).includes(ti) ? '🧩 WITH' : tIcon(t.name)} <b>${esc(t.name)}</b> · ${t.rows.length} rows${tag}</div>` +
+    `<div class="hd" style="font-size:${hfs}px">${heads.map(h => `<span>${esc(h)}</span>`).join('')}</div><div class="body" style="height:${t.rows.length * (RH + 6) + 6}px">` +
     t.rows.map((r, i) => `<div class="r${i % 2 ? ' z' : ''}" id="t${ti}r${i}" style="top:${6 + i * (RH + 6)}px;height:${RH}px;font-size:${fs}px">` +
       r.map(v => `<span class="${v === 'NULL' ? 'nl' : isNum(v) ? 'n' : ''}">${esc(v)}</span>`).join('') +
       `<b class="nul">NULL</b></div>`).join('') + `</div></div>`);
@@ -207,7 +208,7 @@ function mkShape(e, colorOf) {
   const bl = Math.max(0, ...e.rows.map(r => badge(r) ? Math.max(badge(r).length, (r.h || '').length) : 0)), bp = bl ? 14 + 24 + bl * 17 + 14 : 0;
   const both = bp && e.cols.length === 1, padL = bp ? `padding-left:${bp}px;${both ? `padding-right:${bp}px;` : ''}` : '';   // one column stays centred
   const fs = Math.max(18, Math.min(rfs(e.cols.length), Math.floor(((940 - bp * (both ? 2 : 1)) / e.cols.length - 18) / (longest * 0.62))));
-  $('#res').insertAdjacentHTML('beforeend', `<div class="rh" id="h${gen}" style="${padL}">${e.cols.map((c, j) => `<span class="hc${j}">${esc(c)}</span>`).join('')}</div>`);
+  $('#res').insertAdjacentHTML('beforeend', `<div class="rh" id="h${gen}" style="${padL}${QUICK ? `font-size:${Math.min(26, Math.floor(((940 - bp * (both ? 2 : 1)) / e.cols.length - 6) / (Math.max(...e.cols.map(c => String(c).length)) * .6)))}px` : ''}">${e.cols.map((c, j) => `<span class="hc${j}">${esc(c)}</span>`).join('')}</div>`);
   const ids = [];
   e.rows.forEach((r, i) => {
     const id = `g${gen}r${i}`, c = colorOf ? colorOf(r) : null;
@@ -424,7 +425,7 @@ function build() {
       count(L, curIds.length, t + 1.25);
     } else if (e.do === 'countdown') {   // the RESULT stays clear; the guess line runs 3 s, then the last change + the answer
       const nx = S.events.slice(k + 1).find(x => !['step', 'focus', 'flash', 'hl_select'].includes(x.do)) || {};
-      const ask = { r_filter: curIds.length === 1 ? 'Will this row stay?' : 'Which rows will stay?', r_limit: 'Which rows will stay?', r_sort: 'Which row comes first?', r_group: 'How many rows after this?', r_collapse: 'What will be left?' }[nx.do] || 'What will the result be?';
+      const ask = { r_filter: curIds.length === 1 ? 'Will this row stay?' : 'Which rows will stay?', r_limit: 'Which rows will stay?', r_sort: (nx.order || []).every((id, i) => id === curIds[i]) ? 'Will the order change?' : 'Which row comes first?', r_group: 'How many rows after this?', r_collapse: 'What will be left?' }[nx.do] || 'What will the result be?';
       area.insertAdjacentHTML('beforeend', `<div id="gl" style="top:${100 + ypos(curIds.length) + 18}px"><div class="gt">🤔 ${ask}</div><div class="gb"><i></i></div></div>`);
       T0.fromTo('#gl', { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, t);
       T0.fromTo('#gl .gb i', { scaleX: 0 }, { scaleX: 1, duration: 3, ease: 'none', immediateRender: false }, t + .2);

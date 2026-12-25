@@ -1,0 +1,53 @@
+{
+ "qid": "QUK012",
+ "n": 12,
+ "topic": "Running Total",
+ "title": "Running [[Total]]",
+ "sub": "SUM() OVER in one line",
+ "level": "Hard",
+ "ask": "What is the running total of sales after each day?",
+ "question": "Write a query to show each sale date with the running total of sales up to that day, oldest day first.",
+ "tables": [
+  {
+   "name": "sales",
+   "columns": [
+    "sale_date",
+    "amount"
+   ],
+   "rows": [
+    [
+     "2026-01-01",
+     500
+    ],
+    [
+     "2026-01-02",
+     300
+    ],
+    [
+     "2026-01-03",
+     700
+    ],
+    [
+     "2026-01-04",
+     200
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT sale_date, SUM(amount) OVER (ORDER BY sale_date) AS total",
+  "FROM sales",
+  "ORDER BY sale_date"
+ ],
+ "notes": [
+  "Add today to all earlier days",
+  "Read the sales table",
+  "Oldest day first"
+ ],
+ "trick": "SUM() OVER (ORDER BY) = running total",
+ "caption": "SQL Interview Question: Running Total\nOne line instead of a self join! 📈\nAdd each day's sales to all the days before it.\n💬 Comment: What changes if you remove ORDER BY inside OVER()?\nQuick SQL #12 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #windowfunctions #database #interview #data",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 21.77,
+ "uploaded": true
+}

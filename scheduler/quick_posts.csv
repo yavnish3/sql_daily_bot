@@ -66,3 +66,17 @@ Find classes with at least 5 students.
 Quick SQL #11 · one famous interview question every day
 Follow @the30secdev for daily SQL!
 #sql #database #coding #interview #data",27.33,2.94
+QUK012,Running Total,"SQL Interview Question: Running Total
+One line instead of a self join! 📈
+Add each day's sales to all the days before it.
+💬 Comment: What changes if you remove ORDER BY inside OVER()?
+Quick SQL #12 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #windowfunctions #database #interview #data",21.77,1.1
+QUK013,Join Three Tables,"SQL Interview Question: Join Three Tables
+Two JOINs, three tables, one answer! 🔗
+Find every student who took the SQL exam.
+💬 Comment: Which table connects the other two?
+Quick SQL #13 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #joins #database #interview #data",35.73,1.1

@@ -1,0 +1,95 @@
+{
+ "qid": "QUK013",
+ "n": 13,
+ "topic": "Join Three Tables",
+ "title": "Join [[3]] Tables",
+ "sub": "One JOIN per extra table",
+ "level": "Medium",
+ "ask": "Which students took the SQL exam?",
+ "question": "Write a query to list the students who took the SQL exam, using the students, results and exams tables.",
+ "tables": [
+  {
+   "name": "students",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     1,
+     "Aarav"
+    ],
+    [
+     2,
+     "Priya"
+    ],
+    [
+     3,
+     "Rohan"
+    ]
+   ]
+  },
+  {
+   "name": "results",
+   "columns": [
+    "student_id",
+    "exam_id"
+   ],
+   "rows": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     1,
+     20
+    ]
+   ]
+  },
+  {
+   "name": "exams",
+   "columns": [
+    "id",
+    "subject"
+   ],
+   "rows": [
+    [
+     10,
+     "SQL"
+    ],
+    [
+     20,
+     "Python"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT s.name, e.subject",
+  "FROM students s",
+  "JOIN results r ON r.student_id = s.id",
+  "JOIN exams e ON e.id = r.exam_id",
+  "WHERE e.subject = 'SQL'"
+ ],
+ "notes": [
+  "Show name and subject",
+  "Start with the students",
+  "Find each student's results",
+  "Find the subject of each exam",
+  "Keep only SQL"
+ ],
+ "trick": "One JOIN per extra table",
+ "caption": "SQL Interview Question: Join Three Tables\nTwo JOINs, three tables, one answer! 🔗\nFind every student who took the SQL exam.\n💬 Comment: Which table connects the other two?\nQuick SQL #13 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #joins #database #interview #data",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 35.73,
+ "uploaded": true
+}
