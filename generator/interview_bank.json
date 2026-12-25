@@ -2254,5 +2254,3246 @@
    "WHERE skill_cnt = (SELECT COUNT(*) FROM job_skills)",
    "ORDER BY cand_name"
   ]
+ },
+ {
+  "topic": "Uber Third Ride",
+  "pattern": "nth row per group (ROW_NUMBER)",
+  "source": "DataLemur pattern: user's third transaction",
+  "ask": "Har rider ki teesri ride kab hui aur kitne ki?",
+  "tables": [
+   {
+    "name": "rides",
+    "columns": [
+     "rider_name",
+     "ride_date",
+     "fare"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      120
+     ],
+     [
+      "Aarav",
+      "2026-12-04",
+      90
+     ],
+     [
+      "Aarav",
+      "2026-12-09",
+      250
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      80
+     ],
+     [
+      "Isha",
+      "2026-12-05",
+      140
+     ],
+     [
+      "Rohan",
+      "2026-12-03",
+      60
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT rider_name, ride_date, fare, ROW_NUMBER() OVER (PARTITION BY rider_name ORDER BY ride_date) AS rn",
+   "FROM rides",
+   ")",
+   "SELECT rider_name, ride_date, fare",
+   "FROM ranked",
+   "WHERE rn = 3"
+  ]
+ },
+ {
+  "topic": "TCS Top 3 Salaries",
+  "pattern": "top 3 per group with ties (DENSE_RANK)",
+  "source": "LeetCode 185 pattern",
+  "ask": "Har department ki top 3 salary kin logon ki hai?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "dept",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "IT",
+      90000
+     ],
+     [
+      "Isha",
+      "IT",
+      80000
+     ],
+     [
+      "Rohan",
+      "IT",
+      70000
+     ],
+     [
+      "Neha",
+      "IT",
+      60000
+     ],
+     [
+      "Meera",
+      "HR",
+      50000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT emp_name, dept, salary, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk",
+   "FROM employees",
+   ")",
+   "SELECT dept, emp_name, salary",
+   "FROM ranked",
+   "WHERE rnk <= 3",
+   "ORDER BY dept, salary DESC, emp_name"
+  ]
+ },
+ {
+  "topic": "Infosys Median Salary",
+  "pattern": "median (ROW_NUMBER + COUNT OVER)",
+  "source": "LeetCode 569 pattern",
+  "ask": "Beech wali yaani median salary kitni hai?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      30000
+     ],
+     [
+      "Isha",
+      80000
+     ],
+     [
+      "Rohan",
+      50000
+     ],
+     [
+      "Neha",
+      100000
+     ],
+     [
+      "Kabir",
+      60000
+     ],
+     [
+      "Meera",
+      40000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT salary, ROW_NUMBER() OVER (ORDER BY salary) AS rn, COUNT(*) OVER () AS total",
+   "FROM employees",
+   ")",
+   "SELECT AVG(salary) AS median_salary",
+   "FROM ranked",
+   "WHERE rn BETWEEN total / 2.0 AND total / 2.0 + 1"
+  ]
+ },
+ {
+  "topic": "Wipro Richer Than Boss",
+  "pattern": "employee vs manager (self join)",
+  "source": "LeetCode 181 pattern",
+  "ask": "Kaun apne boss se zyada kamata hai?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "salary",
+     "boss"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      95000,
+      "Meera"
+     ],
+     [
+      "Isha",
+      60000,
+      "Meera"
+     ],
+     [
+      "Rohan",
+      70000,
+      "Isha"
+     ],
+     [
+      "Neha",
+      50000,
+      "Isha"
+     ],
+     [
+      "Meera",
+      90000,
+      null
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH pairs AS (",
+   "SELECT e.emp_name, e.salary, b.salary AS boss_salary",
+   "FROM employees e",
+   "JOIN employees b ON b.emp_name = e.boss",
+   ")",
+   "SELECT emp_name, salary, boss_salary",
+   "FROM pairs",
+   "WHERE salary > boss_salary",
+   "ORDER BY emp_name"
+  ]
+ },
+ {
+  "topic": "Amazon Top 2 Products",
+  "pattern": "top 2 per group after SUM",
+  "source": "DataLemur pattern: highest grossing items",
+  "ask": "Har category ke top 2 kamaane wale products?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "category",
+     "product",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Mobile",
+      "iPhone",
+      70000
+     ],
+     [
+      "Mobile",
+      "Redmi",
+      12000
+     ],
+     [
+      "Mobile",
+      "Redmi",
+      13000
+     ],
+     [
+      "Mobile",
+      "Vivo",
+      18000
+     ],
+     [
+      "Fashion",
+      "Shoes",
+      2000
+     ],
+     [
+      "Fashion",
+      "Shirt",
+      900
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH totals AS (",
+   "SELECT category, product, SUM(amount) AS total",
+   "FROM orders",
+   "GROUP BY category, product",
+   "),",
+   "ranked AS (",
+   "SELECT category, product, total, RANK() OVER (PARTITION BY category ORDER BY total DESC) AS rnk",
+   "FROM totals",
+   ")",
+   "SELECT category, product, total",
+   "FROM ranked",
+   "WHERE rnk <= 2",
+   "ORDER BY category, total DESC"
+  ]
+ },
+ {
+  "topic": "Google Odd Even Sum",
+  "pattern": "odd / even rows (ROW_NUMBER % 2)",
+  "source": "DataLemur pattern: odd and even measurements",
+  "ask": "Odd aur even reading ka alag alag total?",
+  "tables": [
+   {
+    "name": "readings",
+    "columns": [
+     "read_time",
+     "reading"
+    ],
+    "rows": [
+     [
+      "10:00",
+      5
+     ],
+     [
+      "10:10",
+      3
+     ],
+     [
+      "10:20",
+      7
+     ],
+     [
+      "10:30",
+      4
+     ],
+     [
+      "10:40",
+      6
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH numbered AS (",
+   "SELECT reading, ROW_NUMBER() OVER (ORDER BY read_time) % 2 AS is_odd",
+   "FROM readings",
+   ")",
+   "SELECT is_odd, SUM(reading) AS total",
+   "FROM numbered",
+   "GROUP BY is_odd",
+   "ORDER BY is_odd DESC"
+  ]
+ },
+ {
+  "topic": "Ola Cancel Rate",
+  "pattern": "rate per day after a JOIN filter",
+  "source": "LeetCode 262 pattern",
+  "ask": "Banned users hata kar har din ka cancel rate?",
+  "tables": [
+   {
+    "name": "trips",
+    "columns": [
+     "trip_date",
+     "user_name",
+     "status"
+    ],
+    "rows": [
+     [
+      "2026-12-01",
+      "Aarav",
+      "done"
+     ],
+     [
+      "2026-12-01",
+      "Isha",
+      "cancelled"
+     ],
+     [
+      "2026-12-01",
+      "Rohan",
+      "cancelled"
+     ],
+     [
+      "2026-12-02",
+      "Aarav",
+      "done"
+     ],
+     [
+      "2026-12-02",
+      "Rohan",
+      "cancelled"
+     ],
+     [
+      "2026-12-02",
+      "Isha",
+      "done"
+     ]
+    ]
+   },
+   {
+    "name": "users",
+    "columns": [
+     "user_name",
+     "banned"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "No"
+     ],
+     [
+      "Isha",
+      "No"
+     ],
+     [
+      "Rohan",
+      "Yes"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH valid AS (",
+   "SELECT t.trip_date, t.status",
+   "FROM trips t",
+   "JOIN users u ON u.user_name = t.user_name",
+   "WHERE u.banned = 'No'",
+   ")",
+   "SELECT trip_date, AVG(CASE WHEN status = 'cancelled' THEN 100 ELSE 0 END) AS cancel_pct",
+   "FROM valid",
+   "GROUP BY trip_date",
+   "ORDER BY trip_date"
+  ]
+ },
+ {
+  "topic": "Facebook Active Users",
+  "pattern": "active in two months in a row (self join)",
+  "source": "DataLemur pattern: active user retention",
+  "ask": "Kaun users November aur December, dono mein active the?",
+  "tables": [
+   {
+    "name": "activity",
+    "columns": [
+     "user_name",
+     "month_no"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      11
+     ],
+     [
+      "Aarav",
+      12
+     ],
+     [
+      "Isha",
+      11
+     ],
+     [
+      "Rohan",
+      11
+     ],
+     [
+      "Rohan",
+      12
+     ],
+     [
+      "Rohan",
+      12
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH monthly AS (",
+   "SELECT DISTINCT user_name, month_no",
+   "FROM activity",
+   ")",
+   "SELECT a.user_name",
+   "FROM monthly a",
+   "JOIN monthly b ON b.user_name = a.user_name AND b.month_no = a.month_no + 1",
+   "ORDER BY a.user_name"
+  ]
+ },
+ {
+  "topic": "Google Session Count",
+  "pattern": "sessionization (gap > 30 minutes)",
+  "source": "classic: user sessions",
+  "ask": "30 minute ka gap = naya session. Kiske kitne session?",
+  "tables": [
+   {
+    "name": "clicks",
+    "columns": [
+     "user_name",
+     "click_min"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      5
+     ],
+     [
+      "Aarav",
+      20
+     ],
+     [
+      "Aarav",
+      70
+     ],
+     [
+      "Aarav",
+      80
+     ],
+     [
+      "Isha",
+      10
+     ],
+     [
+      "Isha",
+      15
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH gaps AS (",
+   "SELECT user_name, click_min - LAG(click_min) OVER (PARTITION BY user_name ORDER BY click_min) AS gap",
+   "FROM clicks",
+   ")",
+   "SELECT user_name, 1 + SUM(CASE WHEN gap > 30 THEN 1 ELSE 0 END) AS sessions",
+   "FROM gaps",
+   "GROUP BY user_name",
+   "ORDER BY user_name"
+  ]
+ },
+ {
+  "topic": "Nykaa YoY Growth",
+  "pattern": "year over year growth (LAG)",
+  "source": "DataLemur pattern: Y-on-Y growth rate",
+  "ask": "Har product ki sale pichhle saal se kitne % badhi?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "product",
+     "sale_year",
+     "revenue"
+    ],
+    "rows": [
+     [
+      "Lipstick",
+      2024,
+      200
+     ],
+     [
+      "Lipstick",
+      2025,
+      300
+     ],
+     [
+      "Lipstick",
+      2026,
+      360
+     ],
+     [
+      "Perfume",
+      2025,
+      500
+     ],
+     [
+      "Perfume",
+      2026,
+      400
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH yearly AS (",
+   "SELECT product, sale_year, revenue, LAG(revenue) OVER (PARTITION BY product ORDER BY sale_year) AS prev",
+   "FROM sales",
+   ")",
+   "SELECT product, sale_year, ROUND(100.0 * (revenue - prev) / prev) AS yoy_pct",
+   "FROM yearly",
+   "WHERE prev IS NOT NULL",
+   "ORDER BY product, sale_year"
+  ]
+ },
+ {
+  "topic": "Twitter 3 Day Average",
+  "pattern": "rolling average (ROWS BETWEEN)",
+  "source": "DataLemur pattern: rolling averages",
+  "ask": "Kin dino 3 din ka average 20 ya zyada tha?",
+  "tables": [
+   {
+    "name": "daily",
+    "columns": [
+     "tweet_date",
+     "tweets"
+    ],
+    "rows": [
+     [
+      "2026-12-01",
+      10
+     ],
+     [
+      "2026-12-02",
+      20
+     ],
+     [
+      "2026-12-03",
+      30
+     ],
+     [
+      "2026-12-04",
+      40
+     ],
+     [
+      "2026-12-05",
+      20
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH rolling AS (",
+   "SELECT tweet_date, AVG(tweets) OVER (ORDER BY tweet_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS avg_3day",
+   "FROM daily",
+   ")",
+   "SELECT tweet_date, avg_3day",
+   "FROM rolling",
+   "WHERE avg_3day >= 20",
+   "ORDER BY tweet_date"
+  ]
+ },
+ {
+  "topic": "AWS Server Uptime",
+  "pattern": "start / stop pairs (LEAD)",
+  "source": "DataLemur pattern: server utilization time",
+  "ask": "Har server total kitne ghante chala?",
+  "tables": [
+   {
+    "name": "server_log",
+    "columns": [
+     "server",
+     "status",
+     "log_hour"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "start",
+      2
+     ],
+     [
+      "Alpha",
+      "stop",
+      10
+     ],
+     [
+      "Alpha",
+      "start",
+      12
+     ],
+     [
+      "Alpha",
+      "stop",
+      16
+     ],
+     [
+      "Beta",
+      "start",
+      5
+     ],
+     [
+      "Beta",
+      "stop",
+      8
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH paired AS (",
+   "SELECT server, status, log_hour, LEAD(log_hour) OVER (PARTITION BY server ORDER BY log_hour) AS next_hour",
+   "FROM server_log",
+   ")",
+   "SELECT server, SUM(next_hour - log_hour) AS up_hours",
+   "FROM paired",
+   "WHERE status = 'start'",
+   "GROUP BY server",
+   "ORDER BY up_hours DESC"
+  ]
+ },
+ {
+  "topic": "OYO Double Booking",
+  "pattern": "overlapping dates (LAG)",
+  "source": "classic: overlapping bookings",
+  "ask": "Kaunsa room ek hi raat do logon ko mil gaya?",
+  "tables": [
+   {
+    "name": "bookings",
+    "columns": [
+     "room_no",
+     "guest",
+     "check_in",
+     "check_out"
+    ],
+    "rows": [
+     [
+      101,
+      "Aarav",
+      "2026-12-10",
+      "2026-12-13"
+     ],
+     [
+      101,
+      "Isha",
+      "2026-12-12",
+      "2026-12-15"
+     ],
+     [
+      102,
+      "Rohan",
+      "2026-12-10",
+      "2026-12-12"
+     ],
+     [
+      102,
+      "Neha",
+      "2026-12-12",
+      "2026-12-14"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH stays AS (",
+   "SELECT room_no, guest, check_in, LAG(check_out) OVER (PARTITION BY room_no ORDER BY check_in) AS last_out",
+   "FROM bookings",
+   ")",
+   "SELECT room_no, guest, check_in, last_out",
+   "FROM stays",
+   "WHERE check_in < last_out"
+  ]
+ },
+ {
+  "topic": "Zoom Peak Users",
+  "pattern": "max at the same time (running +1 / -1)",
+  "source": "classic: peak concurrent users",
+  "ask": "Ek saath sabse zyada log kab online the?",
+  "tables": [
+   {
+    "name": "events",
+    "columns": [
+     "event_time",
+     "user_name",
+     "action"
+    ],
+    "rows": [
+     [
+      "10:00",
+      "Aarav",
+      "join"
+     ],
+     [
+      "10:05",
+      "Isha",
+      "join"
+     ],
+     [
+      "10:10",
+      "Aarav",
+      "leave"
+     ],
+     [
+      "10:15",
+      "Rohan",
+      "join"
+     ],
+     [
+      "10:20",
+      "Neha",
+      "join"
+     ],
+     [
+      "10:30",
+      "Isha",
+      "leave"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH online AS (",
+   "SELECT event_time, SUM(CASE WHEN action = 'join' THEN 1 ELSE -1 END) OVER (ORDER BY event_time) AS live_users",
+   "FROM events",
+   ")",
+   "SELECT event_time, live_users",
+   "FROM online",
+   "ORDER BY live_users DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "PVR Seat Swap",
+  "pattern": "swap neighbours (LAG + LEAD)",
+  "source": "LeetCode 626 pattern",
+  "ask": "Har do padosi seat ke log aapas mein badlo",
+  "tables": [
+   {
+    "name": "seats",
+    "columns": [
+     "seat_no",
+     "person"
+    ],
+    "rows": [
+     [
+      1,
+      "Aarav"
+     ],
+     [
+      2,
+      "Isha"
+     ],
+     [
+      3,
+      "Rohan"
+     ],
+     [
+      4,
+      "Neha"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH near AS (",
+   "SELECT seat_no, person, LAG(person) OVER (ORDER BY seat_no) AS prev, LEAD(person) OVER (ORDER BY seat_no) AS nxt",
+   "FROM seats",
+   ")",
+   "SELECT seat_no, CASE WHEN seat_no % 2 = 0 THEN prev ELSE COALESCE(nxt, person) END AS new_person",
+   "FROM near",
+   "ORDER BY seat_no"
+  ]
+ },
+ {
+  "topic": "Otis Lift Limit",
+  "pattern": "running total up to a limit",
+  "source": "LeetCode 1204 pattern",
+  "ask": "250 kg ki lift mein aakhri banda kaun chadhega?",
+  "tables": [
+   {
+    "name": "lift_queue",
+    "columns": [
+     "turn",
+     "person",
+     "weight"
+    ],
+    "rows": [
+     [
+      1,
+      "Aarav",
+      80
+     ],
+     [
+      2,
+      "Isha",
+      60
+     ],
+     [
+      3,
+      "Rohan",
+      90
+     ],
+     [
+      4,
+      "Neha",
+      55
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH running AS (",
+   "SELECT person, SUM(weight) OVER (ORDER BY turn) AS total_kg",
+   "FROM lift_queue",
+   ")",
+   "SELECT person, total_kg",
+   "FROM running",
+   "WHERE total_kg <= 250",
+   "ORDER BY total_kg DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "Croma Price On Date",
+  "pattern": "latest value before a date",
+  "source": "LeetCode 1164 pattern",
+  "ask": "15 December ko har product ka price kya tha?",
+  "tables": [
+   {
+    "name": "price_log",
+    "columns": [
+     "product",
+     "price",
+     "change_date"
+    ],
+    "rows": [
+     [
+      "TV",
+      40000,
+      "2026-12-01"
+     ],
+     [
+      "TV",
+      36000,
+      "2026-12-10"
+     ],
+     [
+      "TV",
+      32000,
+      "2026-12-20"
+     ],
+     [
+      "AC",
+      30000,
+      "2026-12-05"
+     ],
+     [
+      "AC",
+      28000,
+      "2026-12-25"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH latest AS (",
+   "SELECT product, price, ROW_NUMBER() OVER (PARTITION BY product ORDER BY change_date DESC) AS rn",
+   "FROM price_log",
+   "WHERE change_date <= '2026-12-15'",
+   ")",
+   "SELECT product, price",
+   "FROM latest",
+   "WHERE rn = 1",
+   "ORDER BY product"
+  ]
+ },
+ {
+  "topic": "Strava 3 Day Streak",
+  "pattern": "3 days in a row (LAG 2)",
+  "source": "LeetCode 180 pattern: consecutive rows",
+  "ask": "Kisne lagataar 3 din run kiya?",
+  "tables": [
+   {
+    "name": "runs",
+    "columns": [
+     "runner",
+     "run_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-02"
+     ],
+     [
+      "Aarav",
+      "2026-12-03"
+     ],
+     [
+      "Isha",
+      "2026-12-01"
+     ],
+     [
+      "Isha",
+      "2026-12-03"
+     ],
+     [
+      "Isha",
+      "2026-12-04"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH marked AS (",
+   "SELECT runner, run_date, LAG(run_date, 2) OVER (PARTITION BY runner ORDER BY run_date) AS two_back",
+   "FROM runs",
+   ")",
+   "SELECT DISTINCT runner",
+   "FROM marked",
+   "WHERE run_date - two_back = 2"
+  ]
+ },
+ {
+  "topic": "Dominos Instant Order",
+  "pattern": "rate on the first order only",
+  "source": "LeetCode 1174 pattern",
+  "ask": "Kitne % customers ka pehla order usi din ka tha?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "customer",
+     "order_date",
+     "want_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-05",
+      "2026-12-07"
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      "2026-12-03"
+     ],
+     [
+      "Rohan",
+      "2026-12-04",
+      "2026-12-04"
+     ],
+     [
+      "Neha",
+      "2026-12-06",
+      "2026-12-08"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH firsts AS (",
+   "SELECT customer, order_date, want_date, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY order_date) AS rn",
+   "FROM orders",
+   ")",
+   "SELECT AVG(CASE WHEN order_date = want_date THEN 100 ELSE 0 END) AS instant_pct",
+   "FROM firsts",
+   "WHERE rn = 1"
+  ]
+ },
+ {
+  "topic": "Razorpay Success Percent",
+  "pattern": "monthly money received vs asked",
+  "source": "LeetCode 1193 pattern",
+  "ask": "Har mahine maange hue paise ka kitna % aaya?",
+  "tables": [
+   {
+    "name": "payments",
+    "columns": [
+     "pay_month",
+     "status",
+     "amount"
+    ],
+    "rows": [
+     [
+      "2026-11",
+      "success",
+      500
+     ],
+     [
+      "2026-11",
+      "failed",
+      500
+     ],
+     [
+      "2026-11",
+      "success",
+      1000
+     ],
+     [
+      "2026-12",
+      "success",
+      900
+     ],
+     [
+      "2026-12",
+      "failed",
+      100
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH monthly AS (",
+   "SELECT pay_month, SUM(amount) AS asked, SUM(CASE WHEN status = 'success' THEN amount ELSE 0 END) AS received",
+   "FROM payments",
+   "GROUP BY pay_month",
+   ")",
+   "SELECT pay_month, received, ROUND(100.0 * received / asked) AS success_pct",
+   "FROM monthly",
+   "ORDER BY pay_month"
+  ]
+ },
+ {
+  "topic": "Ajio Average Price",
+  "pattern": "weighted average price (JOIN on two columns)",
+  "source": "LeetCode 1251 pattern",
+  "ask": "Har mahine price alag, toh asli average price kya hai?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "product",
+     "month_no",
+     "units"
+    ],
+    "rows": [
+     [
+      "Shirt",
+      11,
+      10
+     ],
+     [
+      "Shirt",
+      12,
+      30
+     ],
+     [
+      "Jeans",
+      12,
+      5
+     ]
+    ]
+   },
+   {
+    "name": "prices",
+    "columns": [
+     "product",
+     "month_no",
+     "price"
+    ],
+    "rows": [
+     [
+      "Shirt",
+      11,
+      500
+     ],
+     [
+      "Shirt",
+      12,
+      300
+     ],
+     [
+      "Jeans",
+      12,
+      1000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH bills AS (",
+   "SELECT s.product, s.units, s.units * p.price AS amount",
+   "FROM sales s",
+   "JOIN prices p ON p.product = s.product AND p.month_no = s.month_no",
+   ")",
+   "SELECT product, 1.0 * SUM(amount) / SUM(units) AS avg_price",
+   "FROM bills",
+   "GROUP BY product",
+   "ORDER BY product"
+  ]
+ },
+ {
+  "topic": "Facebook Most Friends",
+  "pattern": "count on both sides of a pair",
+  "source": "LeetCode 602 pattern",
+  "ask": "Sabse zyada friends kiske hain?",
+  "tables": [
+   {
+    "name": "users",
+    "columns": [
+     "user_name"
+    ],
+    "rows": [
+     [
+      "Aarav"
+     ],
+     [
+      "Isha"
+     ],
+     [
+      "Rohan"
+     ],
+     [
+      "Neha"
+     ]
+    ]
+   },
+   {
+    "name": "friends",
+    "columns": [
+     "user_1",
+     "user_2"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Rohan"
+     ],
+     [
+      "Isha",
+      "Rohan"
+     ],
+     [
+      "Rohan",
+      "Neha"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH counts AS (",
+   "SELECT u.user_name, COUNT(*) AS total",
+   "FROM users u",
+   "JOIN friends f ON u.user_name = f.user_1 OR u.user_name = f.user_2",
+   "GROUP BY u.user_name",
+   ")",
+   "SELECT user_name, total",
+   "FROM counts",
+   "WHERE total = (SELECT MAX(total) FROM counts)"
+  ]
+ },
+ {
+  "topic": "Byjus Exam Count",
+  "pattern": "all pairs with zero (CROSS + LEFT JOIN)",
+  "source": "LeetCode 1280 pattern",
+  "ask": "Har student ne har subject ke kitne exam diye?",
+  "tables": [
+   {
+    "name": "students",
+    "columns": [
+     "student"
+    ],
+    "rows": [
+     [
+      "Aarav"
+     ],
+     [
+      "Isha"
+     ]
+    ]
+   },
+   {
+    "name": "subjects",
+    "columns": [
+     "subject"
+    ],
+    "rows": [
+     [
+      "Maths"
+     ],
+     [
+      "SQL"
+     ]
+    ]
+   },
+   {
+    "name": "exams",
+    "columns": [
+     "student",
+     "subject"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Maths"
+     ],
+     [
+      "Aarav",
+      "Maths"
+     ],
+     [
+      "Isha",
+      "SQL"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH all_pairs AS (",
+   "SELECT s.student, b.subject",
+   "FROM students s",
+   "CROSS JOIN subjects b",
+   ")",
+   "SELECT p.student, p.subject, COUNT(e.student) AS exams_given",
+   "FROM all_pairs p",
+   "LEFT JOIN exams e ON e.student = p.student AND e.subject = p.subject",
+   "GROUP BY p.student, p.subject",
+   "ORDER BY p.student, p.subject"
+  ]
+ },
+ {
+  "topic": "Instagram New Users",
+  "pattern": "new users per day (first date)",
+  "source": "LeetCode 1107 pattern",
+  "ask": "Har din kitne naye users aaye?",
+  "tables": [
+   {
+    "name": "logins",
+    "columns": [
+     "user_name",
+     "login_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Isha",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-02"
+     ],
+     [
+      "Rohan",
+      "2026-12-02"
+     ],
+     [
+      "Isha",
+      "2026-12-03"
+     ],
+     [
+      "Neha",
+      "2026-12-03"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH firsts AS (",
+   "SELECT user_name, MIN(login_date) AS first_day",
+   "FROM logins",
+   "GROUP BY user_name",
+   ")",
+   "SELECT first_day, COUNT(*) AS new_users",
+   "FROM firsts",
+   "GROUP BY first_day",
+   "ORDER BY first_day"
+  ]
+ },
+ {
+  "topic": "Zomato New vs Old",
+  "pattern": "new vs repeat customers",
+  "source": "classic: new vs returning",
+  "ask": "Naye order se zyada kamai ya purane customers se?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "customer",
+     "order_date",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      300
+     ],
+     [
+      "Aarav",
+      "2026-12-06",
+      500
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      200
+     ],
+     [
+      "Isha",
+      "2026-12-09",
+      600
+     ],
+     [
+      "Rohan",
+      "2026-12-04",
+      400
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT amount, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY order_date) AS rn",
+   "FROM orders",
+   "),",
+   "typed AS (",
+   "SELECT amount, CASE WHEN rn = 1 THEN 'New' ELSE 'Repeat' END AS order_type",
+   "FROM ranked",
+   ")",
+   "SELECT order_type, SUM(amount) AS total",
+   "FROM typed",
+   "GROUP BY order_type",
+   "ORDER BY total DESC"
+  ]
+ },
+ {
+  "topic": "Hotstar Lost Users",
+  "pattern": "churn: last seen 30+ days ago",
+  "source": "classic: churned users",
+  "ask": "31 December tak kaun 30 din se nahi aaya?",
+  "tables": [
+   {
+    "name": "views",
+    "columns": [
+     "user_name",
+     "view_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-11-02"
+     ],
+     [
+      "Aarav",
+      "2026-12-28"
+     ],
+     [
+      "Isha",
+      "2026-10-05"
+     ],
+     [
+      "Isha",
+      "2026-11-10"
+     ],
+     [
+      "Rohan",
+      "2026-12-01"
+     ],
+     [
+      "Neha",
+      "2026-11-25"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH last_seen AS (",
+   "SELECT user_name, MAX(view_date) AS last_date",
+   "FROM views",
+   "GROUP BY user_name",
+   ")",
+   "SELECT user_name, last_date",
+   "FROM last_seen",
+   "WHERE last_date < '2026-12-01'",
+   "ORDER BY last_date"
+  ]
+ },
+ {
+  "topic": "Paytm Missing Invoice",
+  "pattern": "missing numbers (LEAD)",
+  "source": "classic: gaps in a sequence",
+  "ask": "Beech ke kaunse invoice number gayab hain?",
+  "tables": [
+   {
+    "name": "invoices",
+    "columns": [
+     "invoice_no",
+     "amount"
+    ],
+    "rows": [
+     [
+      101,
+      500
+     ],
+     [
+      102,
+      300
+     ],
+     [
+      105,
+      900
+     ],
+     [
+      106,
+      250
+     ],
+     [
+      108,
+      700
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH nexts AS (",
+   "SELECT invoice_no, LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no",
+   "FROM invoices",
+   ")",
+   "SELECT invoice_no + 1 AS gap_from, next_no - 1 AS gap_to",
+   "FROM nexts",
+   "WHERE next_no - invoice_no > 1",
+   "ORDER BY gap_from"
+  ]
+ },
+ {
+  "topic": "Google Ads CTR",
+  "pattern": "click-through rate (two CTEs + JOIN)",
+  "source": "DataLemur pattern: app click-through rate",
+  "ask": "Kis ad par sabse zyada % log click karte hain?",
+  "tables": [
+   {
+    "name": "ad_stats",
+    "columns": [
+     "ad",
+     "action",
+     "total"
+    ],
+    "rows": [
+     [
+      "Shoes",
+      "view",
+      200
+     ],
+     [
+      "Shoes",
+      "click",
+      30
+     ],
+     [
+      "Phone",
+      "view",
+      500
+     ],
+     [
+      "Phone",
+      "click",
+      25
+     ],
+     [
+      "Bag",
+      "view",
+      100
+     ],
+     [
+      "Bag",
+      "click",
+      4
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ad_views AS (",
+   "SELECT ad, total AS views",
+   "FROM ad_stats",
+   "WHERE action = 'view'",
+   "),",
+   "ad_clicks AS (",
+   "SELECT ad, total AS clicks",
+   "FROM ad_stats",
+   "WHERE action = 'click'",
+   ")",
+   "SELECT v.ad, ROUND(100.0 * c.clicks / v.views) AS ctr_pct",
+   "FROM ad_views v",
+   "JOIN ad_clicks c ON c.ad = v.ad",
+   "ORDER BY ctr_pct DESC"
+  ]
+ },
+ {
+  "topic": "Flipkart Cart Funnel",
+  "pattern": "funnel: users per step",
+  "source": "classic: conversion funnel",
+  "ask": "View se buy tak kitne % log pahunche?",
+  "tables": [
+   {
+    "name": "events",
+    "columns": [
+     "user_name",
+     "step"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "view"
+     ],
+     [
+      "Aarav",
+      "cart"
+     ],
+     [
+      "Aarav",
+      "buy"
+     ],
+     [
+      "Isha",
+      "view"
+     ],
+     [
+      "Isha",
+      "cart"
+     ],
+     [
+      "Rohan",
+      "view"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH steps AS (",
+   "SELECT step, COUNT(DISTINCT user_name) AS people",
+   "FROM events",
+   "GROUP BY step",
+   "),",
+   "tops AS (",
+   "SELECT step, people, MAX(people) OVER () AS start_people",
+   "FROM steps",
+   ")",
+   "SELECT step, people, ROUND(100.0 * people / start_people) AS pct",
+   "FROM tops",
+   "ORDER BY people DESC"
+  ]
+ },
+ {
+  "topic": "Tata Month Compare",
+  "pattern": "rows to columns (pivot)",
+  "source": "classic: pivot with CASE",
+  "ask": "Kis car ki sale November se December mein badhi?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "car",
+     "mon",
+     "units"
+    ],
+    "rows": [
+     [
+      "Nexon",
+      "Nov",
+      50
+     ],
+     [
+      "Nexon",
+      "Dec",
+      70
+     ],
+     [
+      "Punch",
+      "Nov",
+      40
+     ],
+     [
+      "Punch",
+      "Dec",
+      30
+     ],
+     [
+      "Tiago",
+      "Nov",
+      20
+     ],
+     [
+      "Tiago",
+      "Dec",
+      35
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH pivot_sales AS (",
+   "SELECT car, SUM(CASE WHEN mon = 'Nov' THEN units END) AS nov_sale, SUM(CASE WHEN mon = 'Dec' THEN units END) AS dec_sale",
+   "FROM sales",
+   "GROUP BY car",
+   ")",
+   "SELECT car, nov_sale, dec_sale, dec_sale - nov_sale AS growth",
+   "FROM pivot_sales",
+   "WHERE dec_sale > nov_sale",
+   "ORDER BY growth DESC"
+  ]
+ },
+ {
+  "topic": "Swiggy VIP Users",
+  "pattern": "top third of users (NTILE)",
+  "source": "classic: top x percent",
+  "ask": "Kharche ke hisaab se top 33% users kaun hain?",
+  "tables": [
+   {
+    "name": "spends",
+    "columns": [
+     "user_name",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      900
+     ],
+     [
+      "Isha",
+      4500
+     ],
+     [
+      "Rohan",
+      1200
+     ],
+     [
+      "Neha",
+      3800
+     ],
+     [
+      "Kabir",
+      600
+     ],
+     [
+      "Meera",
+      2100
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH grouped AS (",
+   "SELECT user_name, amount, NTILE(3) OVER (ORDER BY amount DESC) AS grp",
+   "FROM spends",
+   ")",
+   "SELECT user_name, amount",
+   "FROM grouped",
+   "WHERE grp = 1",
+   "ORDER BY amount DESC"
+  ]
+ },
+ {
+  "topic": "Fitbit Weight Loss",
+  "pattern": "first value vs today (FIRST_VALUE)",
+  "source": "classic: first vs latest",
+  "ask": "1 se 20 December tak kisne weight ghataya?",
+  "tables": [
+   {
+    "name": "weights",
+    "columns": [
+     "user_name",
+     "log_date",
+     "kg"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      80
+     ],
+     [
+      "Aarav",
+      "2026-12-10",
+      78
+     ],
+     [
+      "Aarav",
+      "2026-12-20",
+      75
+     ],
+     [
+      "Isha",
+      "2026-12-01",
+      60
+     ],
+     [
+      "Isha",
+      "2026-12-20",
+      61
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH journey AS (",
+   "SELECT user_name, log_date, kg, FIRST_VALUE(kg) OVER (PARTITION BY user_name ORDER BY log_date) AS start_kg",
+   "FROM weights",
+   ")",
+   "SELECT user_name, start_kg - kg AS lost_kg",
+   "FROM journey",
+   "WHERE log_date = '2026-12-20' AND kg < start_kg"
+  ]
+ },
+ {
+  "topic": "Zendesk First Reply",
+  "pattern": "time to first reply (two CTEs)",
+  "source": "classic: response time",
+  "ask": "Har ticket ka pehla reply kitne minute baad aaya?",
+  "tables": [
+   {
+    "name": "messages",
+    "columns": [
+     "ticket",
+     "sender",
+     "sent_min"
+    ],
+    "rows": [
+     [
+      5001,
+      "customer",
+      0
+     ],
+     [
+      5001,
+      "support",
+      12
+     ],
+     [
+      5001,
+      "support",
+      20
+     ],
+     [
+      5002,
+      "customer",
+      5
+     ],
+     [
+      5002,
+      "support",
+      10
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH asked AS (",
+   "SELECT ticket, MIN(sent_min) AS ask_min",
+   "FROM messages",
+   "WHERE sender = 'customer'",
+   "GROUP BY ticket",
+   "),",
+   "replied AS (",
+   "SELECT ticket, MIN(sent_min) AS reply_min",
+   "FROM messages",
+   "WHERE sender = 'support'",
+   "GROUP BY ticket",
+   ")",
+   "SELECT a.ticket, r.reply_min - a.ask_min AS wait_mins",
+   "FROM asked a",
+   "JOIN replied r ON r.ticket = a.ticket",
+   "ORDER BY wait_mins DESC"
+  ]
+ },
+ {
+  "topic": "Twitter Salary Gap",
+  "pattern": "difference of two group maximums",
+  "source": "StrataScratch pattern: salaries differences",
+  "ask": "Do departments ki top salary mein kitna farak hai?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "dept",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Tech",
+      95000
+     ],
+     [
+      "Isha",
+      "Tech",
+      80000
+     ],
+     [
+      "Rohan",
+      "Sales",
+      70000
+     ],
+     [
+      "Neha",
+      "Sales",
+      60000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH tops AS (",
+   "SELECT dept, MAX(salary) AS top_salary",
+   "FROM employees",
+   "GROUP BY dept",
+   ")",
+   "SELECT MAX(top_salary) - MIN(top_salary) AS salary_gap",
+   "FROM tops"
+  ]
+ },
+ {
+  "topic": "Amazon Order Gap",
+  "pattern": "average days between orders (LAG)",
+  "source": "classic: days between orders",
+  "ask": "Har customer average kitne din baad order karta hai?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "customer",
+     "order_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-05"
+     ],
+     [
+      "Aarav",
+      "2026-12-11"
+     ],
+     [
+      "Isha",
+      "2026-12-02"
+     ],
+     [
+      "Isha",
+      "2026-12-12"
+     ],
+     [
+      "Rohan",
+      "2026-12-07"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH gaps AS (",
+   "SELECT customer, order_date - LAG(order_date) OVER (PARTITION BY customer ORDER BY order_date) AS days_gap",
+   "FROM orders",
+   ")",
+   "SELECT customer, AVG(days_gap) AS avg_gap",
+   "FROM gaps",
+   "WHERE days_gap IS NOT NULL",
+   "GROUP BY customer",
+   "ORDER BY avg_gap"
+  ]
+ },
+ {
+  "topic": "JioMart Category Share",
+  "pattern": "percent of total (SUM OVER)",
+  "source": "classic: share of total sales",
+  "ask": "Har category total sale ka kitna % laati hai?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "category",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Fruits",
+      300
+     ],
+     [
+      "Fruits",
+      200
+     ],
+     [
+      "Dairy",
+      300
+     ],
+     [
+      "Snacks",
+      200
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH cats AS (",
+   "SELECT category, SUM(amount) AS total",
+   "FROM sales",
+   "GROUP BY category",
+   "),",
+   "shares AS (",
+   "SELECT category, total, SUM(total) OVER () AS grand",
+   "FROM cats",
+   ")",
+   "SELECT category, ROUND(100.0 * total / grand) AS share_pct",
+   "FROM shares",
+   "ORDER BY share_pct DESC"
+  ]
+ },
+ {
+  "topic": "Telegram User Growth",
+  "pattern": "cumulative users per month",
+  "source": "classic: running count",
+  "ask": "Har mahine ke end tak total kitne users the?",
+  "tables": [
+   {
+    "name": "signups",
+    "columns": [
+     "user_name",
+     "join_month"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-10"
+     ],
+     [
+      "Isha",
+      "2026-11"
+     ],
+     [
+      "Rohan",
+      "2026-11"
+     ],
+     [
+      "Neha",
+      "2026-12"
+     ],
+     [
+      "Kabir",
+      "2026-12"
+     ],
+     [
+      "Meera",
+      "2026-12"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH monthly AS (",
+   "SELECT join_month, COUNT(*) AS new_users",
+   "FROM signups",
+   "GROUP BY join_month",
+   "),",
+   "growth AS (",
+   "SELECT join_month, new_users, SUM(new_users) OVER (ORDER BY join_month) AS total_users",
+   "FROM monthly",
+   ")",
+   "SELECT join_month, new_users, total_users",
+   "FROM growth",
+   "ORDER BY join_month"
+  ]
+ },
+ {
+  "topic": "Maruti First Year Sale",
+  "pattern": "rows of the first year (MIN + JOIN)",
+  "source": "LeetCode 1070 pattern",
+  "ask": "Har car apne pehle saal mein kitni biki?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "car",
+     "sale_year",
+     "units"
+    ],
+    "rows": [
+     [
+      "Swift",
+      2024,
+      900
+     ],
+     [
+      "Swift",
+      2025,
+      1100
+     ],
+     [
+      "Baleno",
+      2025,
+      700
+     ],
+     [
+      "Baleno",
+      2026,
+      650
+     ],
+     [
+      "Fronx",
+      2026,
+      400
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH firsts AS (",
+   "SELECT car, MIN(sale_year) AS first_year",
+   "FROM sales",
+   "GROUP BY car",
+   ")",
+   "SELECT s.car, s.sale_year, s.units",
+   "FROM sales s",
+   "JOIN firsts f ON f.car = s.car AND f.first_year = s.sale_year",
+   "ORDER BY s.car"
+  ]
+ },
+ {
+  "topic": "Boat Growing Product",
+  "pattern": "always increasing (LAG + MIN)",
+  "source": "classic: growth in every month",
+  "ask": "Kis product ki sale har mahine badhi?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "product",
+     "month_no",
+     "units"
+    ],
+    "rows": [
+     [
+      "Earbuds",
+      10,
+      20
+     ],
+     [
+      "Earbuds",
+      11,
+      35
+     ],
+     [
+      "Earbuds",
+      12,
+      50
+     ],
+     [
+      "Speaker",
+      10,
+      15
+     ],
+     [
+      "Speaker",
+      11,
+      12
+     ],
+     [
+      "Speaker",
+      12,
+      18
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH moves AS (",
+   "SELECT product, units - LAG(units) OVER (PARTITION BY product ORDER BY month_no) AS change",
+   "FROM sales",
+   ")",
+   "SELECT product, MIN(change) AS min_change",
+   "FROM moves",
+   "GROUP BY product",
+   "HAVING MIN(change) > 0"
+  ]
+ },
+ {
+  "topic": "HDFC Two City Fraud",
+  "pattern": "same card, two cities (self join)",
+  "source": "classic: fraud check",
+  "ask": "Kaunsa card 1 ghante mein do cities mein chala?",
+  "tables": [
+   {
+    "name": "swipes",
+    "columns": [
+     "card_no",
+     "city",
+     "swipe_min"
+    ],
+    "rows": [
+     [
+      4411,
+      "Delhi",
+      10
+     ],
+     [
+      4411,
+      "Mumbai",
+      40
+     ],
+     [
+      5522,
+      "Pune",
+      15
+     ],
+     [
+      5522,
+      "Pune",
+      50
+     ],
+     [
+      6633,
+      "Goa",
+      5
+     ],
+     [
+      6633,
+      "Delhi",
+      300
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH pairs AS (",
+   "SELECT a.card_no, a.city AS city_1, b.city AS city_2, b.swipe_min - a.swipe_min AS gap_min",
+   "FROM swipes a",
+   "JOIN swipes b ON b.card_no = a.card_no AND b.swipe_min > a.swipe_min",
+   ")",
+   "SELECT card_no, city_1, city_2, gap_min",
+   "FROM pairs",
+   "WHERE city_1 <> city_2 AND gap_min <= 60"
+  ]
+ },
+ {
+  "topic": "Amazon Trusted Rating",
+  "pattern": "average with a minimum count",
+  "source": "classic: rating with enough reviews",
+  "ask": "2+ review walon mein sabse achha product?",
+  "tables": [
+   {
+    "name": "reviews",
+    "columns": [
+     "product",
+     "stars"
+    ],
+    "rows": [
+     [
+      "Kettle",
+      5
+     ],
+     [
+      "Mixer",
+      5
+     ],
+     [
+      "Mixer",
+      4
+     ],
+     [
+      "Iron",
+      4
+     ],
+     [
+      "Iron",
+      3
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ratings AS (",
+   "SELECT product, COUNT(*) AS review_cnt, AVG(stars) AS rating",
+   "FROM reviews",
+   "GROUP BY product",
+   ")",
+   "SELECT product, rating",
+   "FROM ratings",
+   "WHERE review_cnt >= 2",
+   "ORDER BY rating DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "CRED Cashback Limit",
+  "pattern": "cap per row, then SUM (LEAST)",
+  "source": "classic: capped reward",
+  "ask": "10% cashback, max 100. Kisko kitna mila?",
+  "tables": [
+   {
+    "name": "payments",
+    "columns": [
+     "user_name",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      500
+     ],
+     [
+      "Aarav",
+      2000
+     ],
+     [
+      "Isha",
+      800
+     ],
+     [
+      "Isha",
+      300
+     ],
+     [
+      "Rohan",
+      5000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH rewards AS (",
+   "SELECT user_name, amount, LEAST(amount / 10, 100) AS cashback",
+   "FROM payments",
+   ")",
+   "SELECT user_name, SUM(cashback) AS total_cashback",
+   "FROM rewards",
+   "GROUP BY user_name",
+   "ORDER BY total_cashback DESC"
+  ]
+ },
+ {
+  "topic": "Meesho Second Order",
+  "pattern": "days from 1st to 2nd order",
+  "source": "classic: second purchase time",
+  "ask": "Doosra order kitne din baad aaya?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "customer",
+     "order_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-04"
+     ],
+     [
+      "Aarav",
+      "2026-12-20"
+     ],
+     [
+      "Isha",
+      "2026-12-02"
+     ],
+     [
+      "Isha",
+      "2026-12-12"
+     ],
+     [
+      "Rohan",
+      "2026-12-05"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT customer, order_date, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY order_date) AS rn",
+   "FROM orders",
+   ")",
+   "SELECT a.customer, b.order_date - a.order_date AS days_taken",
+   "FROM ranked a",
+   "JOIN ranked b ON b.customer = a.customer AND b.rn = 2",
+   "WHERE a.rn = 1",
+   "ORDER BY days_taken"
+  ]
+ },
+ {
+  "topic": "Paytm Lucky Token",
+  "pattern": "biggest value that comes once",
+  "source": "LeetCode 619 pattern",
+  "ask": "Sabse bada token jo sirf ek baar aaya?",
+  "tables": [
+   {
+    "name": "tokens",
+    "columns": [
+     "person",
+     "token_no"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      8
+     ],
+     [
+      "Isha",
+      3
+     ],
+     [
+      "Rohan",
+      8
+     ],
+     [
+      "Neha",
+      6
+     ],
+     [
+      "Kabir",
+      3
+     ],
+     [
+      "Meera",
+      1
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH counts AS (",
+   "SELECT token_no, COUNT(*) AS times",
+   "FROM tokens",
+   "GROUP BY token_no",
+   ")",
+   "SELECT MAX(token_no) AS lucky_token",
+   "FROM counts",
+   "WHERE times = 1"
+  ]
+ },
+ {
+  "topic": "SBI Minimum Balance",
+  "pattern": "lowest running balance per account",
+  "source": "classic: running balance per user",
+  "ask": "Kiska balance kabhi 1000 se neeche gaya?",
+  "tables": [
+   {
+    "name": "txns",
+    "columns": [
+     "account",
+     "txn_date",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      5000
+     ],
+     [
+      "Aarav",
+      "2026-12-08",
+      -4500
+     ],
+     [
+      "Aarav",
+      "2026-12-15",
+      2000
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      3000
+     ],
+     [
+      "Isha",
+      "2026-12-10",
+      -1000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH running AS (",
+   "SELECT account, txn_date, SUM(amount) OVER (PARTITION BY account ORDER BY txn_date) AS balance",
+   "FROM txns",
+   ")",
+   "SELECT account, MIN(balance) AS lowest",
+   "FROM running",
+   "GROUP BY account",
+   "HAVING MIN(balance) < 1000"
+  ]
+ },
+ {
+  "topic": "eBay Winning Bid",
+  "pattern": "highest bid, earliest on a tie",
+  "source": "classic: auction winner",
+  "ask": "Har item kaun jeeta? Barabar bid par pehle wala",
+  "tables": [
+   {
+    "name": "bids",
+    "columns": [
+     "item",
+     "bidder",
+     "amount",
+     "bid_time"
+    ],
+    "rows": [
+     [
+      "Watch",
+      "Aarav",
+      5000,
+      "10:00"
+     ],
+     [
+      "Watch",
+      "Isha",
+      6000,
+      "10:05"
+     ],
+     [
+      "Watch",
+      "Rohan",
+      6000,
+      "10:09"
+     ],
+     [
+      "Guitar",
+      "Neha",
+      3000,
+      "10:02"
+     ],
+     [
+      "Guitar",
+      "Aarav",
+      2500,
+      "10:04"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT item, bidder, amount, ROW_NUMBER() OVER (PARTITION BY item ORDER BY amount DESC, bid_time) AS rn",
+   "FROM bids",
+   ")",
+   "SELECT item, bidder, amount",
+   "FROM ranked",
+   "WHERE rn = 1",
+   "ORDER BY item"
+  ]
+ },
+ {
+  "topic": "IPL Win Percent",
+  "pattern": "team on either side of a match",
+  "source": "classic: team record",
+  "ask": "Har team kitne % match jeeti?",
+  "tables": [
+   {
+    "name": "teams",
+    "columns": [
+     "team"
+    ],
+    "rows": [
+     [
+      "CSK"
+     ],
+     [
+      "MI"
+     ],
+     [
+      "RCB"
+     ]
+    ]
+   },
+   {
+    "name": "matches",
+    "columns": [
+     "team_1",
+     "team_2",
+     "winner"
+    ],
+    "rows": [
+     [
+      "CSK",
+      "MI",
+      "CSK"
+     ],
+     [
+      "MI",
+      "RCB",
+      "MI"
+     ],
+     [
+      "RCB",
+      "CSK",
+      "CSK"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH record AS (",
+   "SELECT t.team, COUNT(*) AS played, SUM(CASE WHEN m.winner = t.team THEN 1 ELSE 0 END) AS won",
+   "FROM teams t",
+   "JOIN matches m ON t.team = m.team_1 OR t.team = m.team_2",
+   "GROUP BY t.team",
+   ")",
+   "SELECT team, played, won, ROUND(100.0 * won / played) AS win_pct",
+   "FROM record",
+   "ORDER BY win_pct DESC"
+  ]
+ },
+ {
+  "topic": "Olympics Medal Table",
+  "pattern": "pivot count + two sort keys",
+  "source": "classic: medal table",
+  "ask": "Pehle gold, phir total. Kaun sabse upar?",
+  "tables": [
+   {
+    "name": "medals",
+    "columns": [
+     "country",
+     "medal"
+    ],
+    "rows": [
+     [
+      "India",
+      "Gold"
+     ],
+     [
+      "India",
+      "Silver"
+     ],
+     [
+      "Japan",
+      "Gold"
+     ],
+     [
+      "Japan",
+      "Gold"
+     ],
+     [
+      "Kenya",
+      "Gold"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH tally AS (",
+   "SELECT country, SUM(CASE WHEN medal = 'Gold' THEN 1 ELSE 0 END) AS gold, COUNT(*) AS total",
+   "FROM medals",
+   "GROUP BY country",
+   ")",
+   "SELECT country, gold, total",
+   "FROM tally",
+   "ORDER BY gold DESC, total DESC"
+  ]
+ },
+ {
+  "topic": "Airtel Call Pairs",
+  "pattern": "A-B same as B-A (LEAST / GREATEST)",
+  "source": "LeetCode 1699 pattern",
+  "ask": "Kaunse do log aapas mein sabse zyada baat karte hain?",
+  "tables": [
+   {
+    "name": "calls",
+    "columns": [
+     "caller",
+     "receiver",
+     "mins"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Isha",
+      10
+     ],
+     [
+      "Isha",
+      "Aarav",
+      5
+     ],
+     [
+      "Rohan",
+      "Neha",
+      20
+     ],
+     [
+      "Neha",
+      "Rohan",
+      8
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH pairs AS (",
+   "SELECT LEAST(caller, receiver) AS person_1, GREATEST(caller, receiver) AS person_2, mins",
+   "FROM calls",
+   ")",
+   "SELECT person_1, person_2, SUM(mins) AS total_mins",
+   "FROM pairs",
+   "GROUP BY person_1, person_2",
+   "ORDER BY total_mins DESC"
+  ]
+ },
+ {
+  "topic": "IMDb Weighted Rating",
+  "pattern": "weighted average",
+  "source": "classic: weighted average",
+  "ask": "Votes ke hisaab se movie ki asli rating?",
+  "tables": [
+   {
+    "name": "ratings",
+    "columns": [
+     "movie",
+     "stars",
+     "votes"
+    ],
+    "rows": [
+     [
+      "RRR",
+      5,
+      80
+     ],
+     [
+      "RRR",
+      3,
+      20
+     ],
+     [
+      "Jawan",
+      5,
+      30
+     ],
+     [
+      "Jawan",
+      3,
+      70
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH points AS (",
+   "SELECT movie, votes, stars * votes AS score",
+   "FROM ratings",
+   ")",
+   "SELECT movie, ROUND(1.0 * SUM(score) / SUM(votes), 1) AS rating",
+   "FROM points",
+   "GROUP BY movie",
+   "ORDER BY rating DESC"
+  ]
+ },
+ {
+  "topic": "Adobe Extra Spend",
+  "pattern": "spend of buyers of A on other items",
+  "source": "DataLemur pattern: photoshop revenue analysis",
+  "ask": "Photoshop walon ne baaki products par kitna kharcha?",
+  "tables": [
+   {
+    "name": "purchases",
+    "columns": [
+     "customer",
+     "product",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Photoshop",
+      1000
+     ],
+     [
+      "Aarav",
+      "Illustrator",
+      1500
+     ],
+     [
+      "Aarav",
+      "Lightroom",
+      500
+     ],
+     [
+      "Isha",
+      "Photoshop",
+      1000
+     ],
+     [
+      "Isha",
+      "Premiere",
+      2500
+     ],
+     [
+      "Rohan",
+      "Acrobat",
+      800
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH buyers AS (",
+   "SELECT DISTINCT customer",
+   "FROM purchases",
+   "WHERE product = 'Photoshop'",
+   ")",
+   "SELECT p.customer, SUM(p.amount) AS other_spend",
+   "FROM purchases p",
+   "JOIN buyers b ON b.customer = p.customer",
+   "WHERE p.product <> 'Photoshop'",
+   "GROUP BY p.customer",
+   "ORDER BY other_spend DESC"
+  ]
+ },
+ {
+  "topic": "LinkedIn Common Friends",
+  "pattern": "mutual friends (two CTEs + JOIN)",
+  "source": "classic: mutual friends",
+  "ask": "Aarav aur Isha ke common friends kaun hain?",
+  "tables": [
+   {
+    "name": "friends",
+    "columns": [
+     "user_name",
+     "friend"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Rohan"
+     ],
+     [
+      "Aarav",
+      "Neha"
+     ],
+     [
+      "Aarav",
+      "Kabir"
+     ],
+     [
+      "Isha",
+      "Neha"
+     ],
+     [
+      "Isha",
+      "Kabir"
+     ],
+     [
+      "Isha",
+      "Meera"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH aarav_list AS (",
+   "SELECT friend",
+   "FROM friends",
+   "WHERE user_name = 'Aarav'",
+   "),",
+   "isha_list AS (",
+   "SELECT friend",
+   "FROM friends",
+   "WHERE user_name = 'Isha'",
+   ")",
+   "SELECT a.friend",
+   "FROM aarav_list a",
+   "JOIN isha_list i ON i.friend = a.friend",
+   "ORDER BY a.friend"
+  ]
+ },
+ {
+  "topic": "McDonalds Weekend Sale",
+  "pattern": "weekday vs weekend (DAYNAME)",
+  "source": "classic: weekend vs weekday",
+  "ask": "Weekend par average sale kitni zyada hai?",
+  "tables": [
+   {
+    "name": "sales",
+    "columns": [
+     "sale_date",
+     "amount"
+    ],
+    "rows": [
+     [
+      "2026-12-24",
+      400
+     ],
+     [
+      "2026-12-25",
+      500
+     ],
+     [
+      "2026-12-26",
+      900
+     ],
+     [
+      "2026-12-27",
+      1000
+     ],
+     [
+      "2026-12-28",
+      300
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH tagged AS (",
+   "SELECT amount, CASE WHEN DAYNAME(sale_date) IN ('Saturday', 'Sunday') THEN 'Weekend' ELSE 'Weekday' END AS day_type",
+   "FROM sales",
+   ")",
+   "SELECT day_type, AVG(amount) AS avg_sale",
+   "FROM tagged",
+   "GROUP BY day_type",
+   "ORDER BY avg_sale DESC"
+  ]
+ },
+ {
+  "topic": "Uber Driver Idle Time",
+  "pattern": "free time between trips (LAG)",
+  "source": "classic: idle time",
+  "ask": "Kaunsa driver trips ke beech sabse zyada khaali raha?",
+  "tables": [
+   {
+    "name": "trips",
+    "columns": [
+     "driver",
+     "start_min",
+     "end_min"
+    ],
+    "rows": [
+     [
+      "Raju",
+      0,
+      20
+     ],
+     [
+      "Raju",
+      35,
+      50
+     ],
+     [
+      "Raju",
+      60,
+      80
+     ],
+     [
+      "Aman",
+      5,
+      30
+     ],
+     [
+      "Aman",
+      35,
+      55
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH idle AS (",
+   "SELECT driver, start_min - LAG(end_min) OVER (PARTITION BY driver ORDER BY start_min) AS idle_mins",
+   "FROM trips",
+   ")",
+   "SELECT driver, SUM(idle_mins) AS total_idle",
+   "FROM idle",
+   "GROUP BY driver",
+   "ORDER BY total_idle DESC"
+  ]
+ },
+ {
+  "topic": "Accenture Biggest Team",
+  "pattern": "count of reports (self join)",
+  "source": "LeetCode 570 pattern",
+  "ask": "Kis manager ki team sabse badi hai?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_id",
+     "emp_name",
+     "boss_id"
+    ],
+    "rows": [
+     [
+      2,
+      "Aarav",
+      1
+     ],
+     [
+      3,
+      "Isha",
+      1
+     ],
+     [
+      4,
+      "Rohan",
+      1
+     ],
+     [
+      5,
+      "Neha",
+      3
+     ],
+     [
+      6,
+      "Kabir",
+      3
+     ],
+     [
+      1,
+      "Meera",
+      null
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH teams AS (",
+   "SELECT boss_id, COUNT(*) AS team_size",
+   "FROM employees",
+   "WHERE boss_id IS NOT NULL",
+   "GROUP BY boss_id",
+   ")",
+   "SELECT e.emp_name, t.team_size",
+   "FROM teams t",
+   "JOIN employees e ON e.emp_id = t.boss_id",
+   "ORDER BY t.team_size DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "Walmart Latest Basket",
+  "pattern": "all rows of the latest date (RANK)",
+  "source": "DataLemur pattern: histogram of users and purchases",
+  "ask": "Har user ne aakhri baar kitne items liye?",
+  "tables": [
+   {
+    "name": "purchases",
+    "columns": [
+     "user_name",
+     "buy_date",
+     "item"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-10",
+      "Milk"
+     ],
+     [
+      "Aarav",
+      "2026-12-20",
+      "Bread"
+     ],
+     [
+      "Aarav",
+      "2026-12-20",
+      "Eggs"
+     ],
+     [
+      "Isha",
+      "2026-12-12",
+      "Soap"
+     ],
+     [
+      "Isha",
+      "2026-12-18",
+      "Rice"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT user_name, buy_date, RANK() OVER (PARTITION BY user_name ORDER BY buy_date DESC) AS rnk",
+   "FROM purchases",
+   ")",
+   "SELECT user_name, buy_date, COUNT(*) AS items",
+   "FROM ranked",
+   "WHERE rnk = 1",
+   "GROUP BY user_name, buy_date",
+   "ORDER BY user_name"
+  ]
+ },
+ {
+  "topic": "Snapchat Time Split",
+  "pattern": "percent of time per group (SUM CASE)",
+  "source": "DataLemur pattern: sending vs opening snaps",
+  "ask": "Har age group ka kitna % time snap bhejne mein jaata hai?",
+  "tables": [
+   {
+    "name": "activities",
+    "columns": [
+     "age_group",
+     "action",
+     "mins"
+    ],
+    "rows": [
+     [
+      "18-25",
+      "send",
+      30
+     ],
+     [
+      "18-25",
+      "open",
+      10
+     ],
+     [
+      "26-35",
+      "send",
+      15
+     ],
+     [
+      "26-35",
+      "open",
+      45
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH split AS (",
+   "SELECT age_group, SUM(mins) AS total, SUM(CASE WHEN action = 'send' THEN mins ELSE 0 END) AS send_mins",
+   "FROM activities",
+   "GROUP BY age_group",
+   ")",
+   "SELECT age_group, ROUND(100.0 * send_mins / total) AS send_pct",
+   "FROM split",
+   "ORDER BY send_pct DESC"
+  ]
+ },
+ {
+  "topic": "Facebook Post Gap",
+  "pattern": "days between first and last (MIN / MAX)",
+  "source": "DataLemur pattern: average post hiatus",
+  "ask": "Pehli aur aakhri post ke beech kitne din?",
+  "tables": [
+   {
+    "name": "posts",
+    "columns": [
+     "user_name",
+     "post_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-11"
+     ],
+     [
+      "Isha",
+      "2026-12-05"
+     ],
+     [
+      "Rohan",
+      "2026-12-02"
+     ],
+     [
+      "Rohan",
+      "2026-12-06"
+     ],
+     [
+      "Rohan",
+      "2026-12-20"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH span AS (",
+   "SELECT user_name, MIN(post_date) AS first_post, MAX(post_date) AS last_post",
+   "FROM posts",
+   "GROUP BY user_name",
+   ")",
+   "SELECT user_name, last_post - first_post AS gap_days",
+   "FROM span",
+   "WHERE last_post > first_post",
+   "ORDER BY gap_days DESC"
+  ]
+ },
+ {
+  "topic": "Deloitte Same Salary",
+  "pattern": "same value in other rows (COUNT OVER)",
+  "source": "classic: employees with the same salary",
+  "ask": "Kin logon ki salary kisi aur ke barabar hai?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      50000
+     ],
+     [
+      "Isha",
+      70000
+     ],
+     [
+      "Rohan",
+      50000
+     ],
+     [
+      "Neha",
+      90000
+     ],
+     [
+      "Kabir",
+      70000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH counted AS (",
+   "SELECT emp_name, salary, COUNT(*) OVER (PARTITION BY salary) AS same_cnt",
+   "FROM employees",
+   ")",
+   "SELECT emp_name, salary",
+   "FROM counted",
+   "WHERE same_cnt > 1",
+   "ORDER BY salary, emp_name"
+  ]
+ },
+ {
+  "topic": "HCL Salary Bands",
+  "pattern": "groups made with CASE",
+  "source": "LeetCode 1907 pattern",
+  "ask": "Low, Mid aur High salary mein kitne log?",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      20000
+     ],
+     [
+      "Isha",
+      45000
+     ],
+     [
+      "Rohan",
+      55000
+     ],
+     [
+      "Neha",
+      58000
+     ],
+     [
+      "Kabir",
+      90000
+     ],
+     [
+      "Meera",
+      80000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH bands AS (",
+   "SELECT emp_name, CASE WHEN salary < 30000 THEN 'Low' WHEN salary <= 60000 THEN 'Mid' ELSE 'High' END AS band",
+   "FROM employees",
+   ")",
+   "SELECT band, COUNT(*) AS people",
+   "FROM bands",
+   "GROUP BY band",
+   "ORDER BY people DESC"
+  ]
  }
 ]

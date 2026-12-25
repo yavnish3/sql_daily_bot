@@ -297,7 +297,11 @@ def live_visual(spec, q):
     code = " ".join(q["lines"])  # only the tables this query reads
     used = [t for t in spec["tables"] if re.search(rf"\b{t['name']}\b", code)]
     v = {"type": "query", "lines": [{"code": c, "at": "", "explain": ""} for c in q["lines"]], "tables": copy.deepcopy(used)}
-    sp = M.live_spec(v, min_lines=2)
+    Q.MIN_RES_ROWS = 0 if q.get("wrong") else 1  # a wrong query may find nothing
+    try:
+        sp = M.live_spec(v, min_lines=2)
+    finally:
+        Q.MIN_RES_ROWS = 1
     if "phases" in sp:
         raise ValueError("no CTE in these reels")
     if sp["lines"] != q["lines"]:

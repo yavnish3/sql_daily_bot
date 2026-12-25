@@ -9645,5 +9645,6959 @@
   },
   "yt_title": "Kisne homework nahi kiya? 📚 LEFT JOIN + IS NULL | SQL Interview Question #shorts",
   "yt_tags": "sql left join is null,sql anti join,sql find missing records,sql not in another table,sql project"
+ },
+ {
+  "id": "TYP059",
+  "type": "wrong_first",
+  "topic": "Equals Null Trap",
+  "sticker": "📵",
+  "hook": {
+   "say": "Phone khaali tha, SQL ne koi nahi dhundha!",
+   "show": "Phone khaali tha, SQL ko [[koi nahi]] mila!",
+   "teaser": "0 rows ?!"
+  },
+  "tables": [
+   {
+    "name": "friends",
+    "columns": [
+     "name",
+     "phone"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "98201-11"
+     ],
+     [
+      "Isha",
+      null
+     ],
+     [
+      "Rohan",
+      "99305-42"
+     ]
+    ]
+   }
+  ],
+  "ask": "Kiska <b style='color:#FFD23F'>phone khaali</b> hai? 📵",
+  "task": {
+   "title": "Kiska number **nahi**? 📵",
+   "say": [
+    "Isha ne number diya hi nahi. Humein wahi dhundhni hai."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "98201-11",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "dhundhni"
+    },
+    {
+     "name": "Isha",
+     "city": "(khaali)",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Isha",
+     "nul": true
+    },
+    {
+     "name": "Rohan",
+     "city": "99305-42",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "dhundhni+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name",
+     "FROM friends",
+     "WHERE phone = NULL"
+    ],
+    "say": [
+     [
+      "Query pehle saare dost laati hai.",
+      "line 0",
+      "line 1 @saare",
+      "run FROM @laati"
+     ],
+     [
+      "Phir shart: phone, barabar NULL.",
+      "line 2 @shart"
+     ],
+     [
+      "Aarav bahar. Isha bahar. Rohan bahar.",
+      "run WHERE @bahar,bahar#2,bahar#3"
+     ],
+     [
+      "Arre! Isha bhi bahar? Ek bhi naam nahi bacha.",
+      "note bad @Isha: ❌ Zero rows mile!"
+     ],
+     [
+      "NULL matlab, pata nahi. Aur pata nahi, kisi ke barabar nahi hota.",
+      "note bad @barabar: = NULL kabhi sach nahi"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name",
+     "FROM friends",
+     "WHERE phone IS NULL"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Barabar hatao, aur IS NULL likho.",
+      "line 2 @IS"
+     ],
+     [
+      "Aarav bahar. Isha andar. Rohan bahar.",
+      "run WHERE @bahar,andar,bahar#2"
+     ],
+     [
+      "Isha mil gayi!",
+      "note ok+rows @mil: ✅ Isha mil gayi!"
+     ]
+    ],
+    "only": [
+     2
+    ]
+   }
+  ],
+  "recap": {
+   "title": "NULL ke liye **IS**",
+   "say": "Yaad rakho: khaali dhundhna ho, toh IS NULL. Bhara hua chahiye, toh IS NOT NULL.",
+   "lines": [
+    {
+     "text": "= NULL ❌",
+     "at": "khaali"
+    },
+    {
+     "text": "**IS NULL** ✅",
+     "at": "IS"
+    },
+    {
+     "text": "**IS NOT NULL** ✅",
+     "at": "NOT"
+    }
+   ]
+  },
+  "results": [
+   [],
+   [
+    [
+     "Isha"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Phone khaali tha, SQL ko koi nahi mila! 📵",
+   "ask": "Jin doston ka phone number khaali hai unhe dhundho",
+   "points": [
+    "phone = NULL kabhi sach nahi hota, isliye 0 rows",
+    "NULL matlab 'pata nahi', usse barabar nahi kar sakte",
+    "Fix: phone IS NULL"
+   ],
+   "question": "= NULL wali galti tumne bhi ki hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Phone khaali tha, SQL ko koi nahi mila! 📵 = NULL Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql is null,sql equals null,sql null comparison,sql null trap,sql common mistakes,sql is not null"
+ },
+ {
+  "id": "TYP060",
+  "type": "result_first",
+  "topic": "Duplicate Email Finder",
+  "sticker": "👯",
+  "hook": {
+   "say": "Ek hi email se do account, SQL pakdega!",
+   "show": "Ek email, [[do account!]] SQL pakdega!"
+  },
+  "tables": [
+   {
+    "name": "users",
+    "columns": [
+     "name",
+     "email"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "dev@abc.in"
+     ],
+     [
+      "Isha",
+      "isha@abc.in"
+     ],
+     [
+      "Rohan",
+      "dev@abc.in"
+     ]
+    ]
+   }
+  ],
+  "ask": "Kaunsi email <b style='color:#FFD23F'>do baar</b> hai? 👯",
+  "task": {
+   "title": "Email **repeat** hui? 👯",
+   "say": [
+    "Aarav aur Rohan, dono ki email same hai. Wahi email chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "dev@abc.in",
+     "ok": false,
+     "badge": "same",
+     "at": "same"
+    },
+    {
+     "name": "Isha",
+     "city": "isha@abc.in",
+     "ok": true,
+     "badge": "alag",
+     "at": "Wahi"
+    },
+    {
+     "name": "Rohan",
+     "city": "dev@abc.in",
+     "ok": false,
+     "badge": "same",
+     "at": "same+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "duplicate.sql",
+    "lines": [
+     "SELECT email, COUNT(*) AS total",
+     "FROM users",
+     "GROUP BY email",
+     "HAVING COUNT(*) > 1"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Email likho, aur uski ginti.",
+      "line 0 @Email"
+     ],
+     [
+      "Users table se teeno log aa gaye.",
+      "line 1 @Users",
+      "run FROM @teeno"
+     ],
+     [
+      "GROUP BY email. Dev wali ek saath, Isha wali alag.",
+      "line 2 @GROUP",
+      "run GROUP @Dev,Isha"
+     ],
+     [
+      "Ab HAVING. Ginti ek se zyada ho.",
+      "line 3 @HAVING"
+     ],
+     [
+      "Dev wali andar. Isha wali bahar.",
+      "run HAVING @andar,bahar"
+     ],
+     [
+      "Duplicate email pakdi gayi!",
+      "note ok+rows @pakdi: 👯 dev@abc.in, 2 baar!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Duplicate** dhundho",
+   "say": "Yaad rakho: duplicate dhundhna ho, toh GROUP BY, aur HAVING COUNT ek se zyada.",
+   "lines": [
+    {
+     "text": "**GROUP BY** email",
+     "at": "GROUP"
+    },
+    {
+     "text": "**HAVING COUNT(*) > 1** ✅",
+     "at": "HAVING"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "dev@abc.in",
+     "2"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Ek email se do account, SQL pakdega! 👯",
+   "ask": "Jo email ek se zyada baar aayi hai wo nikalo",
+   "points": [
+    "GROUP BY email: same email ek group mein",
+    "COUNT(*): group mein kitni rows",
+    "HAVING COUNT(*) > 1: sirf repeat wali"
+   ],
+   "question": "Tumhare kitne email account hain?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Duplicate Email kaise dhundhe? 👯 GROUP BY + HAVING | SQL Interview Question #shorts",
+  "yt_tags": "sql duplicate emails,sql find duplicates,sql having count,sql group by having,leetcode 182,sql interview"
+ },
+ {
+  "id": "TYP061",
+  "type": "wrong_first",
+  "topic": "Rank Gap Bug",
+  "sticker": "🏅",
+  "hook": {
+   "say": "Do gold diye, silver gayab ho gaya!",
+   "show": "Do gold diye, [[silver]] gayab ho gaya!",
+   "teaser": "Rohan = 3 ?!"
+  },
+  "tables": [
+   {
+    "name": "race",
+    "columns": [
+     "name",
+     "points"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      90
+     ],
+     [
+      "Isha",
+      90
+     ],
+     [
+      "Rohan",
+      80
+     ]
+    ]
+   }
+  ],
+  "ask": "Rohan ko <b style='color:#FFD23F'>silver</b> milna chahiye 🏅",
+  "task": {
+   "title": "Points **barabar** 🏅",
+   "say": [
+    "Aarav aur Isha, dono ke nabbe. Dono ko gold.",
+    "Phir Rohan, matlab silver. Number do."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "90 points",
+     "ok": true,
+     "badge": "🥇 1",
+     "at": "gold"
+    },
+    {
+     "name": "Isha",
+     "city": "90 points",
+     "ok": true,
+     "badge": "🥇 1",
+     "at": "gold+"
+    },
+    {
+     "name": "Rohan",
+     "city": "80 points",
+     "ok": true,
+     "badge": "🥈 2",
+     "at": "silver"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name, RANK() OVER (ORDER BY points DESC) AS rnk",
+     "FROM race"
+    ],
+    "say": [
+     [
+      "Query mein RANK likha. Zyada points pehle.",
+      "line 0 @RANK"
+     ],
+     [
+      "Race table se teeno log aaye.",
+      "line 1 @Race",
+      "run FROM @teeno"
+     ],
+     [
+      "Aarav one. Isha one. Rohan teen!",
+      "reveal @one,one#2,teen: RANK() OVER (ORDER BY points DESC) | rank"
+     ],
+     [
+      "Arre, number do kahan gaya?",
+      "run SELECT @Arre",
+      "note bad @do: ❌ Rohan 3rd ho gaya!",
+      "mark bad 2 @do"
+     ],
+     [
+      "RANK barabar walon ke baad, number chhod deta hai.",
+      "note bad @chhod: RANK: 1, 1, 3"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "AS rnk"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name, DENSE_RANK() OVER (ORDER BY points DESC) AS rnk",
+     "FROM race"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. RANK ke aage DENSE lagao.",
+      "line 0 @DENSE"
+     ],
+     [
+      "Wahi teen log.",
+      "line 1 @Wahi",
+      "run FROM @teen"
+     ],
+     [
+      "Aarav one. Isha one. Rohan do.",
+      "reveal @one,one#2,do: DENSE_RANK() OVER (ORDER BY points DESC) | rank"
+     ],
+     [
+      "Rohan ko silver mil gaya!",
+      "run SELECT @silver",
+      "note ok+rows @mil: ✅ Rohan = silver 🥈"
+     ]
+    ],
+    "brk": [
+     "AS rnk"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**RANK** vs **DENSE**",
+   "say": "Yaad rakho: RANK number chhodta hai. DENSE RANK kabhi nahi chhodta.",
+   "lines": [
+    {
+     "text": "RANK: 1, 1, **3**",
+     "at": "RANK"
+    },
+    {
+     "text": "DENSE_RANK: 1, 1, **2** ✅",
+     "at": "DENSE"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "1"
+    ],
+    [
+     "Isha",
+     "1"
+    ],
+    [
+     "Rohan",
+     "3"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "1"
+    ],
+    [
+     "Isha",
+     "1"
+    ],
+    [
+     "Rohan",
+     "2"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Do gold diye, silver gayab ho gaya! 🏅",
+   "ask": "Barabar points par agla rank 2 hona chahiye",
+   "points": [
+    "RANK: 1, 1, 3 (number chhod deta hai)",
+    "DENSE_RANK: 1, 1, 2 (nahi chhodta)",
+    "ROW_NUMBER: 1, 2, 3 (barabar ko bhi alag number)"
+   ],
+   "question": "RANK ya DENSE_RANK: interview mein kaunsa poocha gaya?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Do gold diye, silver gayab! 🏅 RANK vs DENSE_RANK | SQL Interview Question #shorts",
+  "yt_tags": "sql rank vs dense_rank,sql dense_rank,sql rank,sql row_number,sql window functions,sql interview"
+ },
+ {
+  "id": "TYP062",
+  "type": "junior_senior",
+  "topic": "Third Highest Salary",
+  "sticker": "🥉",
+  "hook": {
+   "say": "Teesri sabse badi salary! Junior phasa, senior nikla!",
+   "show": "[[Teesri]] sabse badi salary nikalo!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      90000
+     ],
+     [
+      "Isha",
+      70000
+     ],
+     [
+      "Rohan",
+      50000
+     ],
+     [
+      "Neha",
+      80000
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Teesri</b> sabse badi salary 🥉",
+  "task": {
+   "title": "Number **3** kaunsi? 🥉",
+   "say": [
+    "Sabse badi nabbe hazaar. Phir assi. Phir sattar.",
+    "Toh jawab, sattar hazaar."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "₹90000",
+     "ok": false,
+     "badge": "1",
+     "at": "nabbe"
+    },
+    {
+     "name": "Isha",
+     "city": "₹70000",
+     "ok": true,
+     "badge": "3 ✓",
+     "at": "sattar"
+    },
+    {
+     "name": "Rohan",
+     "city": "₹50000",
+     "ok": false,
+     "badge": "4",
+     "at": "sattar+"
+    },
+    {
+     "name": "Neha",
+     "city": "₹80000",
+     "ok": false,
+     "badge": "2",
+     "at": "assi"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "lines": [
+     "SELECT MAX(salary) AS salary",
+     "FROM staff",
+     "WHERE salary < (SELECT MAX(salary) FROM staff WHERE salary < (SELECT MAX(salary) FROM staff))"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. MAX.",
+      "line 0 @MAX"
+     ],
+     [
+      "Staff table se chaaron log aaye.",
+      "line 1 @Staff",
+      "run FROM @chaaron"
+     ],
+     [
+      "Phir shart ke andar shart: sabse badi hatao, phir doosri bhi hatao.",
+      "line 2 @shart"
+     ],
+     [
+      "Aarav bahar. Isha andar. Rohan andar. Neha bahar.",
+      "run WHERE @bahar,andar,andar#2,bahar#2"
+     ],
+     [
+      "Sahi hai. Par dasvi salary chahiye, toh?",
+      "run SELECT @Sahi",
+      "note gold @dasvi: 👶 10vi ke liye 9 MAX?"
+     ]
+    ],
+    "brk": [
+     "(SELECT MAX(salary) FROM staff WHERE",
+     "(SELECT MAX(salary) FROM staff))"
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "lines": [
+     "SELECT DISTINCT salary",
+     "FROM staff",
+     "ORDER BY salary DESC",
+     "LIMIT 1 OFFSET 2"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. DISTINCT salary, taaki same salary ek hi baar aaye.",
+      "line 0 @DISTINCT"
+     ],
+     [
+      "Wahi chaaron log.",
+      "line 1",
+      "run FROM @chaaron"
+     ],
+     [
+      "ORDER BY, badi pehle.",
+      "line 2 @ORDER",
+      "run ORDER @badi"
+     ],
+     [
+      "Ab OFFSET do. Matlab, do chhodo, agli lo.",
+      "line 3 @OFFSET",
+      "run LIMIT @agli"
+     ],
+     [
+      "Wahi jawab! Dasvi chahiye, toh OFFSET nau.",
+      "note ok+rows @jawab: 😎 Same jawab, bas OFFSET"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Nth = **OFFSET N-1**",
+   "say": "Yaad rakho: DISTINCT, phir ORDER BY, phir OFFSET. Teesri chahiye, toh do chhodo.",
+   "lines": [
+    {
+     "text": "**DISTINCT** pehle",
+     "at": "DISTINCT"
+    },
+    {
+     "text": "Teesri = **OFFSET 2** ✅",
+     "at": "Teesri"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "70000"
+    ]
+   ],
+   [
+    [
+     "70000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Teesri sabse badi salary nikalo! 🥉",
+   "ask": "Company ki third highest salary kitni hai?",
+   "points": [
+    "Junior: MAX ke andar MAX ke andar MAX",
+    "Senior: SELECT DISTINCT salary ... ORDER BY salary DESC LIMIT 1 OFFSET 2",
+    "Nth highest = OFFSET N-1"
+   ],
+   "question": "Interview mein 2nd poocha tha ya Nth?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Third Highest Salary! 🥉 Junior vs Senior SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql third highest salary,sql nth highest salary,sql offset,sql limit offset,leetcode 177,junior vs senior developer"
+ },
+ {
+  "id": "TYP063",
+  "type": "result_first",
+  "topic": "Who Is The Boss",
+  "sticker": "🧑‍💼",
+  "hook": {
+   "say": "Kiska boss kaun, ek hi table se!",
+   "show": "Kiska [[boss]] kaun? Ek hi table se!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "boss_id",
+     "id"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      null,
+      1
+     ],
+     [
+      "Isha",
+      1,
+      2
+     ],
+     [
+      "Rohan",
+      1,
+      3
+     ],
+     [
+      "Neha",
+      2,
+      4
+     ]
+    ]
+   }
+  ],
+  "ask": "Sabke aage <b style='color:#FFD23F'>boss ka naam</b> 🧑‍💼",
+  "task": {
+   "title": "Kiska boss **kaun**? 🧑‍💼",
+   "say": [
+    "Isha ka boss number one, yaani Aarav. Rohan ka bhi.",
+    "Neha ka boss number do, yaani Isha."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "id 1",
+     "ok": true,
+     "badge": "👑 malik",
+     "at": "Aarav"
+    },
+    {
+     "name": "Isha",
+     "city": "boss 1",
+     "ok": true,
+     "badge": "Aarav",
+     "at": "Aarav+"
+    },
+    {
+     "name": "Rohan",
+     "city": "boss 1",
+     "ok": true,
+     "badge": "Aarav",
+     "at": "Rohan"
+    },
+    {
+     "name": "Neha",
+     "city": "boss 2",
+     "ok": true,
+     "badge": "Isha",
+     "at": "Isha#2"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "boss.sql",
+    "lines": [
+     "SELECT e.name, b.name AS boss",
+     "FROM staff e",
+     "JOIN staff b ON b.id = e.boss_id"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Ek naam employee ka, ek naam boss ka.",
+      "line 0 @naam"
+     ],
+     [
+      "Staff table se chaaron log aa gaye.",
+      "line 1 @Staff",
+      "run FROM @chaaron"
+     ],
+     [
+      "Ab usi table ko phir se JOIN karo. Boss id, kisi ki id se milao.",
+      "line 2 @JOIN",
+      "run JOIN @milao"
+     ],
+     [
+      "Bas do naam rakho.",
+      "run SELECT @naam"
+     ],
+     [
+      "Boss list taiyaar!",
+      "note ok+rows @taiyaar: ✅ Sabka boss mil gaya!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Self JOIN**",
+   "say": "Yaad rakho: table khud se bhi judti hai. Bas do alag naam do. Ise self join kehte hain.",
+   "lines": [
+    {
+     "text": "Ek table, **do naam**",
+     "at": "naam"
+    },
+    {
+     "text": "**SELF JOIN** ✅",
+     "at": "self"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Isha",
+     "Aarav"
+    ],
+    [
+     "Rohan",
+     "Aarav"
+    ],
+    [
+     "Neha",
+     "Isha"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Kiska boss kaun, ek hi table se! 🧑‍💼",
+   "ask": "Har employee ke saath uske boss ka naam dikhao",
+   "points": [
+    "staff e = employee, staff b = boss (same table)",
+    "ON b.id = e.boss_id se boss milta hai",
+    "Aarav ka boss nahi, isliye wo list mein nahi. Use bhi chahiye toh LEFT JOIN"
+   ],
+   "question": "Tumhara boss kaisa hai? Sach batana!",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Kiska Boss Kaun? 🧑‍💼 SELF JOIN in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql self join,sql employee manager query,sql self join example,sql joins,sql interview question"
+ },
+ {
+  "id": "TYP064",
+  "type": "wrong_first",
+  "topic": "Not In Null Trap",
+  "sticker": "💸",
+  "hook": {
+   "say": "Ek khaali naam, aur poori list gayab!",
+   "show": "Ek khaali naam, [[poori list]] gayab!",
+   "teaser": "0 rows ?!",
+   "lines": [
+    "SELECT name FROM students",
+    "WHERE name NOT IN",
+    "(SELECT name FROM fees)"
+   ]
+  },
+  "tables": [
+   {
+    "name": "students",
+    "columns": [
+     "name"
+    ],
+    "rows": [
+     [
+      "Aarav"
+     ],
+     [
+      "Isha"
+     ],
+     [
+      "Rohan"
+     ]
+    ]
+   },
+   {
+    "name": "fees",
+    "columns": [
+     "name",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      500
+     ],
+     [
+      null,
+      500
+     ]
+    ]
+   }
+  ],
+  "ask": "Kisne <b style='color:#FFD23F'>fees nahi</b> di? 💸",
+  "task": {
+   "title": "Kiska naam **nahi**? 💸",
+   "say": [
+    "Fees Aarav ne di. Ek entry mein naam likhna bhool gaye.",
+    "Toh Isha aur Rohan dikhne chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "₹500 diye",
+     "ok": true,
+     "badge": "✓ di",
+     "at": "Aarav"
+    },
+    {
+     "name": "Isha",
+     "city": "naam nahi",
+     "ok": false,
+     "badge": "✗ baaki",
+     "at": "Isha"
+    },
+    {
+     "name": "Rohan",
+     "city": "naam nahi",
+     "ok": false,
+     "badge": "✗ baaki",
+     "at": "Rohan"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name",
+     "FROM students",
+     "WHERE name NOT IN (SELECT name FROM fees)"
+    ],
+    "say": [
+     [
+      "Query pehle teeno student laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Shart: naam, fees wali list mein na ho.",
+      "line 2 @Shart"
+     ],
+     [
+      "Aarav bahar. Isha bahar. Rohan bahar.",
+      "run WHERE @bahar,bahar#2,bahar#3"
+     ],
+     [
+      "Arre, poori list khaali!",
+      "note bad @khaali: ❌ Zero rows mile!"
+     ],
+     [
+      "Fees list mein ek NULL hai. SQL bola: pata nahi, shayad wo Isha ho.",
+      "note bad @NULL: NOT IN + NULL = kuch nahi"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "(SELECT"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name",
+     "FROM students",
+     "WHERE name NOT IN (SELECT name FROM fees WHERE name IS NOT NULL)"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Andar wali list se NULL hata do.",
+      "line 2 @NULL"
+     ],
+     [
+      "Aarav bahar. Isha andar. Rohan andar.",
+      "run WHERE @bahar,andar,andar#2"
+     ],
+     [
+      "Dono mil gaye!",
+      "note ok+rows @mil: ✅ Isha aur Rohan ki fees baaki"
+     ]
+    ],
+    "only": [
+     2
+    ],
+    "brk": [
+     "(SELECT",
+     "WHERE name IS NOT"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**NOT IN** + NULL",
+   "say": "Yaad rakho: NOT IN ki list mein ek bhi NULL ho, toh jawab khaali aata hai.",
+   "lines": [
+    {
+     "text": "NOT IN + **NULL** ❌",
+     "at": "NULL"
+    },
+    {
+     "text": "Pehle **NULL hatao** ✅",
+     "at": "khaali"
+    }
+   ]
+  },
+  "results": [
+   [],
+   [
+    [
+     "Isha"
+    ],
+    [
+     "Rohan"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Ek khaali naam, aur poori list gayab! 💸",
+   "ask": "Jin students ne fees nahi di unke naam nikalo",
+   "points": [
+    "NOT IN ki list mein NULL ho toh result hamesha khaali",
+    "Fix 1: andar WHERE name IS NOT NULL",
+    "Fix 2: NOT EXISTS, use NULL se farak nahi padta"
+   ],
+   "question": "Ye trap pehle se pata tha? Sach batao!",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Ek khaali naam, poori list gayab! 💸 NOT IN + NULL Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql not in null,sql not in returns nothing,sql not exists,sql null trap,sql tricky interview questions"
+ },
+ {
+  "id": "TYP065",
+  "type": "result_first",
+  "topic": "Earns More Than Boss",
+  "sticker": "🤑",
+  "hook": {
+   "say": "Boss se zyada salary kiski? SQL batayega!",
+   "show": "[[Boss se zyada]] salary kiski?"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "salary",
+     "boss"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      90000,
+      null
+     ],
+     [
+      "Isha",
+      60000,
+      "Aarav"
+     ],
+     [
+      "Rohan",
+      95000,
+      "Aarav"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Boss se zyada</b> kamane wala 🤑",
+  "task": {
+   "title": "Boss = **₹90000** 🤑",
+   "say": [
+    "Dono ka boss Aarav. Uski salary nabbe hazaar.",
+    "Rohan ki pachaanve. Boss se bhi zyada!"
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "₹90000",
+     "ok": true,
+     "badge": "👑 boss",
+     "at": "Aarav"
+    },
+    {
+     "name": "Isha",
+     "city": "₹60000",
+     "ok": false,
+     "badge": "kam",
+     "at": "nabbe"
+    },
+    {
+     "name": "Rohan",
+     "city": "₹95000",
+     "ok": true,
+     "badge": "zyada!",
+     "at": "zyada"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "boss_salary.sql",
+    "lines": [
+     "SELECT e.name, e.salary",
+     "FROM staff e",
+     "JOIN staff b ON b.name = e.boss",
+     "WHERE e.salary > b.salary"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Likho: naam, aur salary.",
+      "line 0 @naam"
+     ],
+     [
+      "Staff table se teeno log aa gaye.",
+      "line 1 @Staff",
+      "run FROM @teeno"
+     ],
+     [
+      "Table ko khud se JOIN karo. Ab boss ki salary bhi saath aa gayi.",
+      "line 2 @JOIN",
+      "run JOIN @boss"
+     ],
+     [
+      "Shart: meri salary, boss ki salary se zyada.",
+      "line 3 @Shart"
+     ],
+     [
+      "Isha bahar. Rohan andar.",
+      "run WHERE @bahar,andar"
+     ],
+     [
+      "Rohan toh boss se aage nikla!",
+      "note ok+rows @aage: 🤑 Rohan = ₹95000"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Khud se **JOIN**",
+   "say": "Yaad rakho: ek hi table ki do row compare karni ho, toh table ko khud se JOIN karo.",
+   "lines": [
+    {
+     "text": "Do row **compare**?",
+     "at": "compare"
+    },
+    {
+     "text": "**SELF JOIN** ✅",
+     "at": "JOIN"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Rohan",
+     "95000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Boss se zyada salary kiski? 🤑",
+   "ask": "Un logon ko nikalo jo apne boss se zyada kamate hain",
+   "points": [
+    "staff e = employee, staff b = uska boss",
+    "JOIN ke baad dono ki salary ek hi row mein",
+    "WHERE e.salary > b.salary"
+   ],
+   "question": "Kya boss se zyada salary honi chahiye?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Boss se zyada salary kiski? 🤑 Famous SQL Question | SQL Interview Question #shorts",
+  "yt_tags": "sql employees earning more than managers,leetcode 181,sql self join,sql employee manager salary,sql interview"
+ },
+ {
+  "id": "TYP066",
+  "type": "wrong_first",
+  "topic": "Paid Filter Bug",
+  "sticker": "🧲",
+  "hook": {
+   "say": "LEFT JOIN lagaya, phir bhi customer gayab!",
+   "show": "LEFT JOIN lagaya, phir bhi [[gayab!]]",
+   "teaser": "2 customer gayab!",
+   "lines": [
+    "FROM customers c",
+    "LEFT JOIN orders o",
+    "WHERE o.status = 'Paid'"
+   ]
+  },
+  "tables": [
+   {
+    "name": "customers",
+    "columns": [
+     "name"
+    ],
+    "rows": [
+     [
+      "Aarav"
+     ],
+     [
+      "Isha"
+     ],
+     [
+      "Rohan"
+     ]
+    ]
+   },
+   {
+    "name": "orders",
+    "columns": [
+     "name",
+     "status"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Paid"
+     ],
+     [
+      "Rohan",
+      "Failed"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Sab customer</b>, aur unka Paid order 🧲",
+  "task": {
+   "title": "Teeno **dikhe** 🧲",
+   "say": [
+    "List mein teeno customer chahiye. Paid order ho toh likho, warna khaali."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "Paid",
+     "ok": true,
+     "badge": "Paid",
+     "at": "Paid"
+    },
+    {
+     "name": "Isha",
+     "city": "order nahi",
+     "ok": true,
+     "badge": "khaali",
+     "at": "khaali"
+    },
+    {
+     "name": "Rohan",
+     "city": "Failed",
+     "ok": true,
+     "badge": "khaali",
+     "at": "khaali+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT c.name, o.status",
+     "FROM customers c",
+     "LEFT JOIN orders o ON o.name = c.name",
+     "WHERE o.status = 'Paid'"
+    ],
+    "say": [
+     [
+      "Naam likha, aur status.",
+      "line 0 @Naam"
+     ],
+     [
+      "Customers table se teeno log aaye.",
+      "line 1 @Customers",
+      "run FROM @teeno"
+     ],
+     [
+      "Phir LEFT JOIN lagaya. Dekho, teeno abhi bhi yahin hain.",
+      "line 2 @LEFT",
+      "run JOIN @abhi"
+     ],
+     [
+      "Phir shart: status Paid ho.",
+      "line 3 @shart"
+     ],
+     [
+      "Aarav andar. Isha bahar. Rohan bahar.",
+      "run WHERE @andar,bahar,bahar#2"
+     ],
+     [
+      "Arre, sirf Aarav bacha! LEFT JOIN ka fayda hi khatam.",
+      "note bad @sirf: ❌ 2 customer gayab!",
+      "mark bad 1,2 @sirf"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "ON o.name"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT c.name, o.status",
+     "FROM customers c",
+     "LEFT JOIN orders o ON o.name = c.name AND o.status = 'Paid'"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Shart ko WHERE se hatao, ON mein daalo.",
+      "line 2 @ON"
+     ],
+     [
+      "Ab Paid order hi judega. Baaki ke aage khaali.",
+      "run JOIN @judega"
+     ],
+     [
+      "Teeno customer dikh gaye!",
+      "run SELECT @customer",
+      "note ok+rows @dikh: ✅ Teeno bach gaye!"
+     ]
+    ],
+    "only": [
+     2
+    ],
+    "brk": [
+     "ON o.name",
+     "AND o.status"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**ON** vs **WHERE**",
+   "say": "Yaad rakho: LEFT JOIN mein doosri table ki shart, ON mein likho. WHERE sabko hata dega.",
+   "lines": [
+    {
+     "text": "LEFT JOIN + WHERE ❌",
+     "at": "LEFT"
+    },
+    {
+     "text": "Shart **ON** mein ✅",
+     "at": "ON"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "Paid"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "Paid"
+    ],
+    [
+     "Isha",
+     "NULL"
+    ],
+    [
+     "Rohan",
+     "NULL"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "LEFT JOIN lagaya, phir bhi customer gayab! 🧲",
+   "ask": "Saare customers dikhao, sirf Paid order ke saath",
+   "points": [
+    "WHERE o.status = 'Paid' khaali rows ko hata deta hai",
+    "Yaani LEFT JOIN wapas JOIN ban jaata hai",
+    "Fix: shart ko ON mein likho"
+   ],
+   "question": "ON aur WHERE ka farak interview mein poocha gaya?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "LEFT JOIN lagaya, phir bhi gayab! 🧲 ON vs WHERE Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql on vs where,sql left join where clause,sql left join filter,sql joins interview,sql common mistakes"
+ },
+ {
+  "id": "TYP067",
+  "type": "result_first",
+  "topic": "Dept Top Salary",
+  "sticker": "🏢",
+  "hook": {
+   "say": "Har department ki sabse badi salary!",
+   "show": "Har [[department]] ki sabse badi salary!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "dept",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "IT",
+      60000
+     ],
+     [
+      "Isha",
+      "HR",
+      40000
+     ],
+     [
+      "Rohan",
+      "IT",
+      90000
+     ],
+     [
+      "Neha",
+      "HR",
+      55000
+     ]
+    ]
+   }
+  ],
+  "ask": "Har dept ki <b style='color:#FFD23F'>top salary</b> 🏢",
+  "task": {
+   "title": "**IT** aur **HR** 🏢",
+   "say": [
+    "IT mein do log. Badi salary, nabbe hazaar.",
+    "HR mein badi, pachpan hazaar."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "IT 60000",
+     "ok": false,
+     "badge": "-",
+     "at": "IT"
+    },
+    {
+     "name": "Isha",
+     "city": "HR 40000",
+     "ok": false,
+     "badge": "-",
+     "at": "HR"
+    },
+    {
+     "name": "Rohan",
+     "city": "IT 90000",
+     "ok": true,
+     "badge": "IT top",
+     "at": "nabbe"
+    },
+    {
+     "name": "Neha",
+     "city": "HR 55000",
+     "ok": true,
+     "badge": "HR top",
+     "at": "pachpan"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "top_salary.sql",
+    "lines": [
+     "SELECT dept, MAX(salary) AS top_salary",
+     "FROM staff",
+     "GROUP BY dept"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Department likho, aur MAX salary.",
+      "line 0 @Department"
+     ],
+     [
+      "Staff table se chaaron log aa gaye.",
+      "line 1 @Staff",
+      "run FROM @chaaron"
+     ],
+     [
+      "GROUP BY dept. IT ek saath, HR ek saath.",
+      "line 2 @GROUP",
+      "run GROUP @IT,HR"
+     ],
+     [
+      "MAX ne har group se sabse badi utha li.",
+      "run SELECT @har"
+     ],
+     [
+      "Dono department ka jawab ready!",
+      "note ok+rows @ready: ✅ IT 90000, HR 55000"
+     ]
+    ],
+    "brk": [
+     "AS top_salary"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Har group ka **MAX**",
+   "say": "Yaad rakho: har group mein se sabse bada chahiye, toh GROUP BY, aur MAX.",
+   "lines": [
+    {
+     "text": "**Har** group ka bada?",
+     "at": "bada"
+    },
+    {
+     "text": "**GROUP BY + MAX** ✅",
+     "at": "GROUP"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "IT",
+     "90000"
+    ],
+    [
+     "HR",
+     "55000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Har department ki sabse badi salary! 🏢",
+   "ask": "Har department ki highest salary nikalo",
+   "points": [
+    "GROUP BY dept: har department ka ek group",
+    "MAX(salary): group mein sabse badi",
+    "Naam bhi chahiye toh RANK() OVER (PARTITION BY dept ...)"
+   ],
+   "question": "Kaunse department mein sabse zyada salary hoti hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Har Department ki Top Salary! 🏢 GROUP BY + MAX | SQL Interview Question #shorts",
+  "yt_tags": "sql highest salary in each department,sql group by max,sql max salary per department,leetcode 184,sql interview"
+ },
+ {
+  "id": "TYP068",
+  "type": "junior_senior",
+  "topic": "Dept Average Salary",
+  "sticker": "⚖️",
+  "hook": {
+   "say": "Apni salary, aur department ka average saath mein!",
+   "show": "Apni salary + dept ka [[average]] saath mein!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "dept",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "IT",
+      90000
+     ],
+     [
+      "Isha",
+      "IT",
+      70000
+     ],
+     [
+      "Rohan",
+      "HR",
+      50000
+     ]
+    ]
+   }
+  ],
+  "ask": "Sabke saath <b style='color:#FFD23F'>dept ka average</b> ⚖️",
+  "task": {
+   "title": "IT = **80000** ⚖️",
+   "say": [
+    "IT mein nabbe aur sattar. Average, assi hazaar.",
+    "Har bande ke aage ye average chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "IT 90000",
+     "ok": true,
+     "badge": "avg 80000",
+     "at": "assi"
+    },
+    {
+     "name": "Isha",
+     "city": "IT 70000",
+     "ok": true,
+     "badge": "avg 80000",
+     "at": "assi+"
+    },
+    {
+     "name": "Rohan",
+     "city": "HR 50000",
+     "ok": true,
+     "badge": "avg 50000",
+     "at": "bande"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "lines": [
+     "SELECT name, salary, (SELECT AVG(salary) FROM staff WHERE dept = a.dept) AS dept_avg",
+     "FROM staff a"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. SELECT ke andar, ek aur query.",
+      "line 0 @andar"
+     ],
+     [
+      "Staff table se teeno log aaye.",
+      "line 1 @Staff",
+      "run FROM @teeno"
+     ],
+     [
+      "Andar wali query har bande ke liye, alag se chali.",
+      "run SELECT @har"
+     ],
+     [
+      "Jawab sahi hai. Par lakh log hue, toh lakh baar?",
+      "note gold @lakh: 👶 Har row par nayi query"
+     ]
+    ],
+    "brk": [
+     "(SELECT",
+     "AS dept_avg"
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "lines": [
+     "SELECT name, salary, AVG(salary) OVER (PARTITION BY dept) AS dept_avg",
+     "FROM staff"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. AVG ke peeche OVER, aur PARTITION BY dept.",
+      "line 0 @AVG"
+     ],
+     [
+      "Wahi teen log.",
+      "line 1",
+      "run FROM @teen"
+     ],
+     [
+      "PARTITION matlab, har department ka alag hisaab. Par row koi nahi hati.",
+      "run SELECT @alag"
+     ],
+     [
+      "Wahi jawab, ek hi query mein!",
+      "note ok+rows @Wahi: 😎 Same jawab, ek query"
+     ]
+    ],
+    "brk": [
+     "AVG(salary)",
+     "AS dept_avg"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**PARTITION BY**",
+   "say": "Yaad rakho: group ka average bhi chahiye, aur har row bhi, toh PARTITION BY.",
+   "lines": [
+    {
+     "text": "GROUP BY: rows **kam**",
+     "at": "group"
+    },
+    {
+     "text": "**PARTITION BY** ✅",
+     "at": "PARTITION"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "90000",
+     "80000"
+    ],
+    [
+     "Isha",
+     "70000",
+     "80000"
+    ],
+    [
+     "Rohan",
+     "50000",
+     "50000"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "90000",
+     "80000"
+    ],
+    [
+     "Isha",
+     "70000",
+     "80000"
+    ],
+    [
+     "Rohan",
+     "50000",
+     "50000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Apni salary aur department ka average saath mein! ⚖️",
+   "ask": "Har employee ke saath uske department ka average dikhao",
+   "points": [
+    "Junior: SELECT ke andar subquery (har row par chalti hai)",
+    "Senior: AVG(salary) OVER (PARTITION BY dept)",
+    "GROUP BY rows ghatata hai, PARTITION BY nahi"
+   ],
+   "question": "Tumhari salary average se upar hai ya neeche?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Junior vs Senior: Dept Average ⚖️ PARTITION BY | SQL Interview Question #shorts",
+  "yt_tags": "sql partition by,sql avg over partition by,sql window functions,sql group by vs partition by,junior vs senior developer"
+ },
+ {
+  "id": "TYP069",
+  "type": "wrong_first",
+  "topic": "Bonus Null Bug",
+  "sticker": "🎁",
+  "hook": {
+   "say": "Bonus nahi mila, toh salary bhi gayab!",
+   "show": "Bonus nahi mila, toh [[salary bhi]] gayab!",
+   "teaser": "Isha = NULL ?!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "salary",
+     "bonus"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      50000,
+      5000
+     ],
+     [
+      "Isha",
+      60000,
+      null
+     ],
+     [
+      "Rohan",
+      40000,
+      2000
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Salary + bonus</b> kitna bana? 🎁",
+  "task": {
+   "title": "Bonus **khaali** 🎁",
+   "say": [
+    "Isha ko bonus nahi mila. Par saath hazaar salary toh milni chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "+ 5000",
+     "ok": true,
+     "badge": "₹55000",
+     "at": "bonus"
+    },
+    {
+     "name": "Isha",
+     "city": "(khaali)",
+     "ok": true,
+     "badge": "₹60000",
+     "at": "saath",
+     "nul": true
+    },
+    {
+     "name": "Rohan",
+     "city": "+ 2000",
+     "ok": true,
+     "badge": "₹42000",
+     "at": "salary"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name, salary + bonus AS total",
+     "FROM staff"
+    ],
+    "say": [
+     [
+      "Seedha likha: salary plus bonus.",
+      "line 0 @salary"
+     ],
+     [
+      "Staff table se teeno log aaye.",
+      "line 1 @Staff",
+      "run FROM @teeno"
+     ],
+     [
+      "Aur total ban gaya.",
+      "run SELECT @total"
+     ],
+     [
+      "Arre, Isha ka total hi khaali!",
+      "note bad @Isha: ❌ Isha ko kuch nahi?!",
+      "mark bad 1 @Isha"
+     ],
+     [
+      "Kuch bhi plus NULL, jawab NULL.",
+      "note bad @NULL: 60000 + NULL = NULL"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "AS total"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name, salary + COALESCE(bonus, 0) AS total",
+     "FROM staff"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. COALESCE lagao. Bonus khaali ho, toh zero maano.",
+      "line 0 @COALESCE"
+     ],
+     [
+      "Wahi teen log.",
+      "line 1 @Wahi",
+      "run FROM @teen"
+     ],
+     [
+      "Ab Isha ko poore saath hazaar!",
+      "run SELECT @Isha",
+      "note ok+rows @saath: ✅ Isha = ₹60000"
+     ]
+    ],
+    "brk": [
+     "AS total"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "NULL sab **kha jaata**",
+   "say": "Yaad rakho: hisaab mein ek bhi NULL ho, toh jawab NULL. Pehle COALESCE lagao.",
+   "lines": [
+    {
+     "text": "60000 + NULL = **NULL** ❌",
+     "at": "NULL"
+    },
+    {
+     "text": "**COALESCE(bonus, 0)** ✅",
+     "at": "COALESCE"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "55000"
+    ],
+    [
+     "Isha",
+     "NULL"
+    ],
+    [
+     "Rohan",
+     "42000"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "55000"
+    ],
+    [
+     "Isha",
+     "60000"
+    ],
+    [
+     "Rohan",
+     "42000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Bonus nahi mila, toh salary bhi gayab! 🎁",
+   "ask": "Har employee ka salary + bonus nikalo",
+   "points": [
+    "salary + NULL = NULL",
+    "COALESCE(bonus, 0): khaali ho toh 0",
+    "Fix: salary + COALESCE(bonus, 0)"
+   ],
+   "question": "Is saal bonus mila kya?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Bonus nahi mila, salary bhi gayab! 🎁 NULL Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql null addition,sql coalesce,sql null plus number,sql null trap,sql common mistakes"
+ },
+ {
+  "id": "TYP070",
+  "type": "result_first",
+  "topic": "Hotter Than Yesterday",
+  "sticker": "🌡️",
+  "hook": {
+   "say": "Kal se zyada garmi kis din? SQL batayega!",
+   "show": "[[Kal se zyada]] garmi kis din?"
+  },
+  "tables": [
+   {
+    "name": "weather",
+    "columns": [
+     "day_no",
+     "day_name",
+     "temp"
+    ],
+    "rows": [
+     [
+      1,
+      "Mon",
+      30
+     ],
+     [
+      2,
+      "Tue",
+      34
+     ],
+     [
+      3,
+      "Wed",
+      31
+     ],
+     [
+      4,
+      "Thu",
+      36
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Pichhle din se garam</b> din 🌡️",
+  "task": {
+   "title": "Kal se **garam**? 🌡️",
+   "say": [
+    "Monday tees. Tuesday chauntees, matlab garmi badhi.",
+    "Wednesday kam. Thursday phir badhi."
+   ],
+   "rows": [
+    {
+     "name": "Mon",
+     "city": "30°",
+     "ok": false,
+     "badge": "pehla din",
+     "at": "Monday"
+    },
+    {
+     "name": "Tue",
+     "city": "34°",
+     "ok": true,
+     "badge": "🔥 +4",
+     "at": "badhi"
+    },
+    {
+     "name": "Wed",
+     "city": "31°",
+     "ok": false,
+     "badge": "kam",
+     "at": "kam"
+    },
+    {
+     "name": "Thu",
+     "city": "36°",
+     "ok": true,
+     "badge": "🔥 +5",
+     "at": "badhi#2"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "weather.sql",
+    "lines": [
+     "SELECT t.day_name, t.temp",
+     "FROM weather t",
+     "JOIN weather y ON y.day_no = t.day_no - 1",
+     "WHERE t.temp > y.temp"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Likho: din, aur temperature.",
+      "line 0 @din"
+     ],
+     [
+      "Weather table se chaaron din aa gaye.",
+      "line 1 @Weather",
+      "run FROM @chaaron"
+     ],
+     [
+      "Ab table ko khud se JOIN karo. Har din ke saath, uska pichhla din.",
+      "line 2 @JOIN",
+      "run JOIN @saath"
+     ],
+     [
+      "Shart: aaj ka temperature, kal se zyada.",
+      "line 3 @Shart"
+     ],
+     [
+      "Tuesday andar. Wednesday bahar. Thursday andar.",
+      "run WHERE @andar,bahar,andar#2"
+     ],
+     [
+      "Do din garmi badhi!",
+      "note ok+rows @badhi: 🔥 Tue aur Thu"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Kal se **compare**",
+   "say": "Yaad rakho: aaj ko kal se milana ho, toh table ko khud se JOIN karo, ek din peeche.",
+   "lines": [
+    {
+     "text": "Aaj vs **kal**?",
+     "at": "kal"
+    },
+    {
+     "text": "JOIN ON **day - 1** ✅",
+     "at": "JOIN"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Tue",
+     "34"
+    ],
+    [
+     "Thu",
+     "36"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Kal se zyada garmi kis din? 🌡️",
+   "ask": "Wo din nikalo jab temperature pichhle din se zyada tha",
+   "points": [
+    "Table ko khud se JOIN: t = aaj, y = kal",
+    "ON y.day_no = t.day_no - 1",
+    "LAG() se bhi ho sakta hai"
+   ],
+   "question": "Tumhare sheher mein aaj kitna temperature hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Kal se zyada garmi kis din? 🌡️ Rising Temperature SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql rising temperature,leetcode 197,sql self join,sql compare previous row,sql interview question"
+ },
+ {
+  "id": "TYP071",
+  "type": "wrong_first",
+  "topic": "Latest Order Bug",
+  "sticker": "🧾",
+  "hook": {
+   "say": "Aakhri order teen sau ka, SQL ne nau sau bola!",
+   "show": "Aakhri order ₹300 ka, SQL ne [[₹900]] bola!",
+   "teaser": "amount = 900 ?"
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "item",
+     "order_date",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Shoes",
+      "2027-03-01",
+      900
+     ],
+     [
+      "Pizza",
+      "2027-03-05",
+      300
+     ],
+     [
+      "Book",
+      "2027-03-03",
+      500
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Aakhri order</b> kitne ka? 🧾",
+  "task": {
+   "title": "Sabse **nayi** date 🧾",
+   "say": [
+    "Sabse naya order Pizza ka hai, paanch March. Amount, teen sau."
+   ],
+   "rows": [
+    {
+     "name": "Shoes",
+     "city": "1 Mar",
+     "ok": false,
+     "badge": "₹900",
+     "at": "Pizza+"
+    },
+    {
+     "name": "Pizza",
+     "city": "5 Mar",
+     "ok": true,
+     "badge": "₹300 ✓",
+     "at": "teen"
+    },
+    {
+     "name": "Book",
+     "city": "3 Mar",
+     "ok": false,
+     "badge": "₹500",
+     "at": "Pizza++"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT MAX(order_date) AS last_date, MAX(amount) AS amount",
+     "FROM orders"
+    ],
+    "say": [
+     [
+      "Date ka MAX likha, aur amount ka bhi MAX.",
+      "line 0 @Date"
+     ],
+     [
+      "Orders table se teeno order aaye.",
+      "line 1 @Orders",
+      "run FROM @teeno"
+     ],
+     [
+      "Jawab aaya: paanch March, nau sau.",
+      "run SELECT @Jawab"
+     ],
+     [
+      "Galat! Nau sau toh Shoes wale ka tha.",
+      "note bad @Galat: ❌ Date Pizza ki, amount Shoes ka",
+      "mark bad 0,1 @Shoes"
+     ],
+     [
+      "Har MAX alag alag chalta hai. Dono ek row se nahi aate.",
+      "note bad @alag: 2 MAX = 2 alag rows"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "MAX(amount)"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT order_date, amount",
+     "FROM orders",
+     "WHERE order_date = (SELECT MAX(order_date) FROM orders)"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Poori row lo, MAX ko shart mein daalo.",
+      "line 0 @row"
+     ],
+     [
+      "Wahi teen order.",
+      "line 1 @Wahi",
+      "run FROM @teen"
+     ],
+     [
+      "Shart: date, sabse nayi date ke barabar ho.",
+      "line 2 @Shart"
+     ],
+     [
+      "Shoes bahar. Pizza andar. Book bahar.",
+      "run WHERE @bahar,andar,bahar#2"
+     ],
+     [
+      "Ab sahi amount, teen sau!",
+      "note ok+rows @teen: ✅ Aakhri order = ₹300"
+     ]
+    ],
+    "brk": [
+     "(SELECT"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Poori row** lao",
+   "say": "Yaad rakho: do MAX, do alag row se aate hain. Poori row chahiye, toh MAX ko WHERE mein daalo.",
+   "lines": [
+    {
+     "text": "MAX, MAX = **mix** ❌",
+     "at": "alag"
+    },
+    {
+     "text": "**WHERE date = MAX** ✅",
+     "at": "WHERE"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "2027-03-05",
+     "900"
+    ]
+   ],
+   [
+    [
+     "2027-03-05",
+     "300"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Aakhri order ₹300 ka, SQL ne ₹900 bola! 🧾",
+   "ask": "Sabse naye order ki date aur amount nikalo",
+   "points": [
+    "MAX(order_date) aur MAX(amount) alag rows se aaye",
+    "Fix: WHERE order_date = (SELECT MAX(order_date) FROM orders)",
+    "Ya: ORDER BY order_date DESC LIMIT 1"
+   ],
+   "question": "Tumhara aakhri online order kitne ka tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Aakhri order ₹300, SQL bola ₹900! 🧾 MAX Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql latest record,sql max date row,sql last order query,sql max trap,sql common mistakes"
+ },
+ {
+  "id": "TYP072",
+  "type": "result_first",
+  "topic": "Odd Roll Number",
+  "sticker": "🔢",
+  "hook": {
+   "say": "Sirf odd roll number wale bachche nikalo!",
+   "show": "Sirf [[odd]] roll number nikalo!"
+  },
+  "tables": [
+   {
+    "name": "students",
+    "columns": [
+     "roll_no",
+     "name"
+    ],
+    "rows": [
+     [
+      1,
+      "Aarav"
+     ],
+     [
+      2,
+      "Isha"
+     ],
+     [
+      3,
+      "Rohan"
+     ],
+     [
+      4,
+      "Neha"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Odd</b> roll number wale 🔢",
+  "task": {
+   "title": "1, 3, 5 … **odd** 🔢",
+   "say": [
+    "Do se bhaag karo. Ek bacha, toh odd.",
+    "Toh Aarav, aur Rohan."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "roll 1",
+     "ok": true,
+     "badge": "odd",
+     "at": "Aarav"
+    },
+    {
+     "name": "Isha",
+     "city": "roll 2",
+     "ok": false,
+     "badge": "even",
+     "at": "Rohan+"
+    },
+    {
+     "name": "Rohan",
+     "city": "roll 3",
+     "ok": true,
+     "badge": "odd",
+     "at": "Rohan"
+    },
+    {
+     "name": "Neha",
+     "city": "roll 4",
+     "ok": false,
+     "badge": "even",
+     "at": "Rohan++"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "odd.sql",
+    "lines": [
+     "SELECT roll_no, name",
+     "FROM students",
+     "WHERE roll_no % 2 = 1"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Likho: roll number, aur naam.",
+      "line 0 @roll"
+     ],
+     [
+      "Students table se chaaron bachche aa gaye.",
+      "line 1 @Students",
+      "run FROM @chaaron"
+     ],
+     [
+      "Shart: do se bhaag karne par, ek bache.",
+      "line 2 @Shart"
+     ],
+     [
+      "Aarav andar. Isha bahar. Rohan andar. Neha bahar.",
+      "run WHERE @andar,bahar,andar#2,bahar#2"
+     ],
+     [
+      "Odd wale mil gaye!",
+      "note ok+rows @mil: ✅ Roll 1 aur 3"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**%** = kya bacha",
+   "say": "Yaad rakho: percent sign bhaag ka bacha hua deta hai. Ek bacha toh odd, zero bacha toh even.",
+   "lines": [
+    {
+     "text": "**% 2 = 1** → odd",
+     "at": "odd"
+    },
+    {
+     "text": "**% 2 = 0** → even ✅",
+     "at": "even"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "1",
+     "Aarav"
+    ],
+    [
+     "3",
+     "Rohan"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Sirf odd roll number wale nikalo! 🔢",
+   "ask": "Odd roll number wale students nikalo",
+   "points": [
+    "roll_no % 2 = 1: odd",
+    "roll_no % 2 = 0: even",
+    "MOD(roll_no, 2) bhi yahi kaam karta hai"
+   ],
+   "question": "Tumhara roll number odd tha ya even?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Odd Roll Number kaise nikale? 🔢 Modulo in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql odd even rows,sql modulo,sql mod function,sql odd rows,sql interview question"
+ },
+ {
+  "id": "TYP073",
+  "type": "wrong_first",
+  "topic": "Both Items Buyer",
+  "sticker": "🖊️",
+  "hook": {
+   "say": "Pen aur Book dono lene wala, SQL ko koi nahi mila!",
+   "show": "Pen AND Book maanga, [[koi nahi]] mila!",
+   "teaser": "0 rows ?!"
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "name",
+     "item"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pen"
+     ],
+     [
+      "Isha",
+      "Pen"
+     ],
+     [
+      "Aarav",
+      "Book"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Pen aur Book</b> dono kisne liye? 🖊️",
+  "task": {
+   "title": "**Dono** kisne liye? 🖊️",
+   "say": [
+    "Aarav ne Pen bhi li, aur Book bhi. Isha ne sirf Pen.",
+    "Toh jawab, Aarav."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "Pen",
+     "ok": true,
+     "badge": "1 of 2",
+     "at": "Pen"
+    },
+    {
+     "name": "Isha",
+     "city": "Pen",
+     "ok": false,
+     "badge": "sirf Pen",
+     "at": "sirf"
+    },
+    {
+     "name": "Aarav",
+     "city": "Book",
+     "ok": true,
+     "badge": "2 of 2",
+     "at": "Book"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name",
+     "FROM orders",
+     "WHERE item = 'Pen' AND item = 'Book'"
+    ],
+    "say": [
+     [
+      "Query pehle teeno order laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Shart: item Pen ho, aur item Book ho.",
+      "line 2 @Shart"
+     ],
+     [
+      "Pehli bahar. Doosri bahar. Teesri bhi bahar.",
+      "run WHERE @bahar,bahar#2,bahar#3"
+     ],
+     [
+      "Koi nahi bacha!",
+      "note bad @nahi: ❌ Zero rows mile!"
+     ],
+     [
+      "Ek row mein ek hi item hota hai. Wo Pen aur Book, dono kaise hoga?",
+      "note bad @ek: 1 row = 1 item"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "AND item"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name",
+     "FROM orders",
+     "WHERE item IN ('Pen', 'Book')",
+     "GROUP BY name",
+     "HAVING COUNT(DISTINCT item) = 2"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Pehle IN se, Pen ya Book wali rows lo.",
+      "line 0",
+      "line 1",
+      "line 2 @IN"
+     ],
+     [
+      "Teeno andar aa gayi.",
+      "run WHERE @andar"
+     ],
+     [
+      "Phir GROUP BY. Aarav ek saath, Isha alag.",
+      "line 3 @GROUP",
+      "run GROUP @Aarav,Isha"
+     ],
+     [
+      "Ab HAVING: alag item, poore do hon.",
+      "line 4 @HAVING"
+     ],
+     [
+      "Aarav andar. Isha bahar.",
+      "run HAVING @andar,bahar"
+     ],
+     [
+      "Aarav mil gaya!",
+      "note ok+rows @mil: ✅ Aarav ne dono liye!"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Dono** chahiye?",
+   "say": "Yaad rakho: AND ek hi row dekhta hai. Dono cheez chahiye, toh IN, phir COUNT do.",
+   "lines": [
+    {
+     "text": "AND = **ek row** ❌",
+     "at": "AND"
+    },
+    {
+     "text": "**IN** + GROUP BY",
+     "at": "IN"
+    },
+    {
+     "text": "**COUNT = 2** ✅",
+     "at": "COUNT"
+    }
+   ]
+  },
+  "results": [
+   [],
+   [
+    [
+     "Aarav"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Pen AND Book maanga, koi nahi mila! 🖊️",
+   "ask": "Un customers ko nikalo jinhone Pen aur Book dono kharide",
+   "points": [
+    "AND ek hi row par check hota hai, isliye 0 rows",
+    "IN ('Pen', 'Book') se dono tarah ki rows lo",
+    "GROUP BY name HAVING COUNT(DISTINCT item) = 2"
+   ],
+   "question": "Ye question interview mein suna tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Pen AND Book maanga, koi nahi mila! 🖊️ SQL Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql customers who bought both products,sql and trap,sql having count distinct,sql bought both items,sql interview"
+ },
+ {
+  "id": "TYP074",
+  "type": "junior_senior",
+  "topic": "Year Filter Speed",
+  "sticker": "🚀",
+  "hook": {
+   "say": "Dono sahi, par senior wali query tez kyun?",
+   "show": "Dono sahi, par senior wali [[tez]] kyun?"
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "item",
+     "order_date"
+    ],
+    "rows": [
+     [
+      "Phone",
+      "2025-12-31"
+     ],
+     [
+      "Shoes",
+      "2026-01-01"
+     ],
+     [
+      "Book",
+      "2026-07-15"
+     ]
+    ]
+   }
+  ],
+  "ask": "Sirf <b style='color:#FFD23F'>2026 ke order</b> 🚀",
+  "task": {
+   "title": "Saal **2026** 🚀",
+   "say": [
+    "Humein sirf do hazaar chhabbees ke order chahiye.",
+    "Yaani Shoes, aur Book."
+   ],
+   "rows": [
+    {
+     "name": "Phone",
+     "city": "31 Dec 2025",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Shoes+"
+    },
+    {
+     "name": "Shoes",
+     "city": "1 Jan 2026",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Shoes"
+    },
+    {
+     "name": "Book",
+     "city": "15 Jul 2026",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Book"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "lines": [
+     "SELECT item, order_date",
+     "FROM orders",
+     "WHERE YEAR(order_date) = 2026"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. Pehle saare order aaye.",
+      "line 0",
+      "line 1 @Pehle",
+      "run FROM @saare"
+     ],
+     [
+      "Phir shart: date ka YEAR nikaalo, aur check karo.",
+      "line 2 @shart"
+     ],
+     [
+      "Phone bahar. Shoes andar. Book andar.",
+      "run WHERE @bahar,andar,andar#2"
+     ],
+     [
+      "Sahi hai. Par YEAR har row par chalta hai. Index kaam nahi aata.",
+      "note gold @Index: 👶 Badi table par slow"
+     ]
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "lines": [
+     "SELECT item, order_date",
+     "FROM orders",
+     "WHERE order_date >= '2026-01-01' AND order_date < '2027-01-01'"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. Date ko chhedo mat. Bas shuru, aur aakhir likho.",
+      "line 2 @shuru"
+     ],
+     [
+      "Phone bahar. Shoes andar. Book andar.",
+      "run WHERE @bahar,andar,andar#2"
+     ],
+     [
+      "Wahi jawab, aur date ka index bhi lag jaata hai!",
+      "note ok+rows @index: 😎 Same jawab, index chalega"
+     ]
+    ],
+    "only": [
+     2
+    ],
+    "brk": [
+     "AND order_date"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Column ko **mat chhedo**",
+   "say": "Yaad rakho: WHERE mein column ke upar function mat lagao. Range likho, toh index kaam aata hai.",
+   "lines": [
+    {
+     "text": "YEAR(date) = … 🐢",
+     "at": "function"
+    },
+    {
+     "text": "**date >= … AND < …** ✅",
+     "at": "Range"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Shoes",
+     "2026-01-01"
+    ],
+    [
+     "Book",
+     "2026-07-15"
+    ]
+   ],
+   [
+    [
+     "Shoes",
+     "2026-01-01"
+    ],
+    [
+     "Book",
+     "2026-07-15"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Dono sahi, par senior wali tez kyun? 🚀",
+   "ask": "Sirf 2026 ke orders nikalo",
+   "points": [
+    "YEAR(order_date) har row par chalta hai, normal index nahi lagta",
+    "Range likho: >= '2026-01-01' AND < '2027-01-01'",
+    "order_date par index ho toh range wali query use kar sakti hai"
+   ],
+   "question": "Tumhari query kabhi slow chali hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Junior vs Senior: Year Filter 🚀 Index kyun nahi laga? | SQL Interview Question #shorts",
+  "yt_tags": "sql index function where,sql sargable query,sql year filter,sql query optimization,junior vs senior developer"
+ },
+ {
+  "id": "TYP075",
+  "type": "result_first",
+  "topic": "Items In One Line",
+  "sticker": "📋",
+  "hook": {
+   "say": "Saare items ek hi line mein, comma ke saath!",
+   "show": "Saare items [[ek line]] mein!"
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "name",
+     "item"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pizza"
+     ],
+     [
+      "Isha",
+      "Dosa"
+     ],
+     [
+      "Aarav",
+      "Coke"
+     ]
+    ]
+   }
+  ],
+  "ask": "Har bande ke items <b style='color:#FFD23F'>ek line</b> mein 📋",
+  "task": {
+   "title": "Do row, **ek line** 📋",
+   "say": [
+    "Aarav ne Pizza bhi li, aur Coke bhi.",
+    "Dono ek hi line mein chahiye, beech mein comma."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "Pizza",
+     "ok": true,
+     "badge": "Pizza, Coke",
+     "at": "Dono"
+    },
+    {
+     "name": "Isha",
+     "city": "Dosa",
+     "ok": true,
+     "badge": "Dosa",
+     "at": "comma"
+    },
+    {
+     "name": "Aarav",
+     "city": "Coke",
+     "ok": true,
+     "badge": "upar juda",
+     "at": "Dono+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "list.sql",
+    "lines": [
+     "SELECT name, STRING_AGG(item, ', ') AS items",
+     "FROM orders",
+     "GROUP BY name"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. STRING AGG matlab, text ko jodte jao.",
+      "line 0 @STRING"
+     ],
+     [
+      "Orders table se teeno order aa gaye.",
+      "line 1 @Orders",
+      "run FROM @teeno"
+     ],
+     [
+      "GROUP BY naam. Aarav ek saath, Isha alag.",
+      "line 2 @GROUP",
+      "run GROUP @Aarav,Isha"
+     ],
+     [
+      "Items comma ke saath jud gaye.",
+      "run SELECT @comma"
+     ],
+     [
+      "Ek banda, ek line!",
+      "note ok+rows @line: ✅ Pizza, Coke"
+     ]
+    ],
+    "brk": [
+     "STRING_AGG"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Text ka **SUM**",
+   "say": "Yaad rakho: number jodna ho toh SUM. Text jodna ho, toh STRING AGG.",
+   "lines": [
+    {
+     "text": "Number = **SUM**",
+     "at": "SUM"
+    },
+    {
+     "text": "Text = **STRING_AGG** ✅",
+     "at": "STRING"
+    },
+    {
+     "text": "MySQL: GROUP_CONCAT",
+     "at": "AGG"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "Pizza, Coke"
+    ],
+    [
+     "Isha",
+     "Dosa"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Saare items ek hi line mein! 📋",
+   "ask": "Har customer ke saare items ek line mein dikhao",
+   "points": [
+    "STRING_AGG(item, ', ') text ko comma se jodta hai (PostgreSQL, SQL Server)",
+    "MySQL mein: GROUP_CONCAT(item SEPARATOR ', ')",
+    "GROUP BY name: har bande ki ek line"
+   ],
+   "question": "Tumhara aakhri food order kya tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Saare items ek line mein! 📋 STRING_AGG / GROUP_CONCAT | SQL Interview Question #shorts",
+  "yt_tags": "sql string_agg,sql group_concat,sql combine rows into one,sql concatenate rows,sql interview"
+ },
+ {
+  "id": "TYP076",
+  "type": "wrong_first",
+  "topic": "Rahul Salary Mixup",
+  "sticker": "🪪",
+  "hook": {
+   "say": "Do Rahul the, SQL ne chaar bana diye!",
+   "show": "2 Rahul the, SQL ne [[4]] bana diye!",
+   "teaser": "2 log, 4 rows ?!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      101,
+      "Rahul"
+     ],
+     [
+      102,
+      "Rahul"
+     ]
+    ]
+   },
+   {
+    "name": "salaries",
+    "columns": [
+     "id",
+     "name",
+     "salary"
+    ],
+    "rows": [
+     [
+      101,
+      "Rahul",
+      50000
+     ],
+     [
+      102,
+      "Rahul",
+      90000
+     ]
+    ]
+   }
+  ],
+  "ask": "Kis Rahul ki <b style='color:#FFD23F'>kitni salary</b>? 🪪",
+  "task": {
+   "title": "Naam same, **id alag** 🪪",
+   "say": [
+    "Office mein do Rahul hain. Ek ki pachaas hazaar, doosre ki nabbe.",
+    "List mein sirf do row aani chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Rahul",
+     "city": "id 101",
+     "ok": true,
+     "badge": "₹50000",
+     "at": "pachaas"
+    },
+    {
+     "name": "Rahul",
+     "city": "id 102",
+     "ok": true,
+     "badge": "₹90000",
+     "at": "nabbe"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT s.id, s.name, p.salary",
+     "FROM staff s",
+     "JOIN salaries p ON p.name = s.name"
+    ],
+    "say": [
+     [
+      "Likha: id, naam, aur salary.",
+      "line 0 @id"
+     ],
+     [
+      "Staff table se dono Rahul aaye.",
+      "line 1 @Staff",
+      "run FROM @dono"
+     ],
+     [
+      "Phir naam se JOIN kiya. Har Rahul, dono salary se jud gaya!",
+      "line 2 @naam",
+      "run JOIN @Har"
+     ],
+     [
+      "Do log, aur chaar row!",
+      "run SELECT @log",
+      "note bad @chaar: ❌ 2 Rahul, 4 rows!"
+     ],
+     [
+      "Naam sabka alag nahi hota. Isliye SQL confuse ho gaya.",
+      "note bad @alag: Naam se JOIN = khatra"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT s.id, s.name, p.salary",
+     "FROM staff s",
+     "JOIN salaries p ON p.id = s.id"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Naam se nahi, id se JOIN karo.",
+      "line 2 @id"
+     ],
+     [
+      "Ab har Rahul, sirf apni salary se juda.",
+      "run JOIN @sirf"
+     ],
+     [
+      "Do Rahul, do row!",
+      "run SELECT @Rahul",
+      "note ok+rows @row: ✅ Sahi salary, sahi Rahul"
+     ]
+    ],
+    "only": [
+     2
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**id** se JOIN karo",
+   "say": "Yaad rakho: naam do logon ka same ho sakta hai. JOIN hamesha id se karo.",
+   "lines": [
+    {
+     "text": "ON name = name ❌",
+     "at": "naam"
+    },
+    {
+     "text": "**ON id = id** ✅",
+     "at": "id"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "101",
+     "Rahul",
+     "50000"
+    ],
+    [
+     "101",
+     "Rahul",
+     "90000"
+    ],
+    [
+     "102",
+     "Rahul",
+     "50000"
+    ],
+    [
+     "102",
+     "Rahul",
+     "90000"
+    ]
+   ],
+   [
+    [
+     "101",
+     "Rahul",
+     "50000"
+    ],
+    [
+     "102",
+     "Rahul",
+     "90000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "2 Rahul the, SQL ne 4 bana diye! 🪪",
+   "ask": "Har employee ki sahi salary dikhao",
+   "points": [
+    "Naam se JOIN: 2 Rahul × 2 salary = 4 rows",
+    "id har employee ki alag hoti hai (primary key)",
+    "Fix: ON p.id = s.id"
+   ],
+   "question": "Tumhare office mein kitne Rahul hain?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "2 Rahul the, SQL ne 4 bana diye! 🪪 JOIN Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql join duplicates,sql join on wrong column,sql primary key join,sql duplicate rows after join,sql common mistakes"
+ },
+ {
+  "id": "TYP077",
+  "type": "result_first",
+  "topic": "First Login Date",
+  "sticker": "🔑",
+  "hook": {
+   "say": "Pehli baar app kab khola? SQL batayega!",
+   "show": "[[Pehli baar]] app kab khola?"
+  },
+  "tables": [
+   {
+    "name": "logins",
+    "columns": [
+     "name",
+     "login_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2027-03-03"
+     ],
+     [
+      "Isha",
+      "2027-03-02"
+     ],
+     [
+      "Aarav",
+      "2027-03-01"
+     ]
+    ]
+   }
+  ],
+  "ask": "Sabka <b style='color:#FFD23F'>pehla login</b> 🔑",
+  "task": {
+   "title": "**Sabse purani** date 🔑",
+   "say": [
+    "Aarav do baar aaya. Pehli baar, ek March ko.",
+    "Isha, do March ko."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "3 Mar",
+     "ok": false,
+     "badge": "baad mein",
+     "at": "baar"
+    },
+    {
+     "name": "Isha",
+     "city": "2 Mar",
+     "ok": true,
+     "badge": "pehla ✓",
+     "at": "Isha"
+    },
+    {
+     "name": "Aarav",
+     "city": "1 Mar",
+     "ok": true,
+     "badge": "pehla ✓",
+     "at": "Pehli"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "first_login.sql",
+    "lines": [
+     "SELECT name, MIN(login_date) AS first_login",
+     "FROM logins",
+     "GROUP BY name"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Naam likho, aur date ka MIN.",
+      "line 0 @Naam"
+     ],
+     [
+      "Logins table se teeno entry aa gayi.",
+      "line 1 @Logins",
+      "run FROM @teeno"
+     ],
+     [
+      "GROUP BY naam. Aarav ek saath, Isha alag.",
+      "line 2 @GROUP",
+      "run GROUP @Aarav,Isha"
+     ],
+     [
+      "MIN ne sabse purani date utha li.",
+      "run SELECT @purani"
+     ],
+     [
+      "Sabka pehla login mil gaya!",
+      "note ok+rows @mil: ✅ Aarav 1 Mar, Isha 2 Mar"
+     ]
+    ],
+    "brk": [
+     "AS first_login"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Date par bhi **MIN**",
+   "say": "Yaad rakho: sabse pehli date chahiye toh MIN. Sabse nayi chahiye, toh MAX.",
+   "lines": [
+    {
+     "text": "Pehli = **MIN(date)**",
+     "at": "MIN"
+    },
+    {
+     "text": "Nayi = **MAX(date)** ✅",
+     "at": "MAX"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "2027-03-01"
+    ],
+    [
+     "Isha",
+     "2027-03-02"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Pehli baar app kab khola? 🔑",
+   "ask": "Har user ki first login date nikalo",
+   "points": [
+    "MIN(login_date): sabse purani date",
+    "GROUP BY name: har user ki ek row",
+    "MAX(login_date) se aakhri login milega"
+   ],
+   "question": "Instagram pehli baar kis saal khola tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Pehla Login kab hua? 🔑 MIN(date) + GROUP BY | SQL Interview Question #shorts",
+  "yt_tags": "sql first login date,leetcode 511,sql min date,sql group by min,sql first order date,sql interview"
+ },
+ {
+  "id": "TYP078",
+  "type": "wrong_first",
+  "topic": "Last Day Missing",
+  "sticker": "🗓️",
+  "hook": {
+   "say": "Ikattis March ka order report se gayab!",
+   "show": "31 March ka order [[gayab!]]",
+   "teaser": "Shoes gayab!",
+   "lines": [
+    "FROM orders",
+    "WHERE ordered_at",
+    "BETWEEN '03-01' AND '03-31'"
+   ]
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "item",
+     "ordered_at"
+    ],
+    "rows": [
+     [
+      "Phone",
+      "03-05 10:00"
+     ],
+     [
+      "Shoes",
+      "03-31 18:30"
+     ],
+     [
+      "Book",
+      "04-01 09:00"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>March ke saare</b> order 🗓️",
+  "task": {
+   "title": "1 se **31 March** 🗓️",
+   "say": [
+    "Shoes ikattis March ki shaam ko mangwaye. Toh wo bhi March mein aane chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Phone",
+     "city": "5 Mar 10:00",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Shoes+"
+    },
+    {
+     "name": "Shoes",
+     "city": "31 Mar 18:30",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "shaam"
+    },
+    {
+     "name": "Book",
+     "city": "1 Apr 9:00",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "March#2"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT item, ordered_at",
+     "FROM orders",
+     "WHERE ordered_at BETWEEN '03-01' AND '03-31'"
+    ],
+    "say": [
+     [
+      "Query pehle teeno order laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Phir BETWEEN. Ek March se, ikattis March.",
+      "line 2 @BETWEEN"
+     ],
+     [
+      "Phone andar. Shoes bahar. Book bahar.",
+      "run WHERE @andar,bahar,bahar#2"
+     ],
+     [
+      "Arre, Shoes toh March ke hi the!",
+      "note bad @Shoes: ❌ 31 March gayab!",
+      "mark bad 1 @Shoes"
+     ],
+     [
+      "Bina time ke, date ka matlab raat ke barah baje. Shaam uske baad hai.",
+      "note bad @barah: '03-31' = 31 ki raat 00:00"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "BETWEEN"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT item, ordered_at",
+     "FROM orders",
+     "WHERE ordered_at >= '03-01' AND ordered_at < '04-01'"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Aakhri din mat likho. Likho: ek April se pehle.",
+      "line 2 @April"
+     ],
+     [
+      "Phone andar. Shoes andar. Book bahar.",
+      "run WHERE @andar,andar#2,bahar"
+     ],
+     [
+      "Ab poora March aa gaya!",
+      "note ok+rows @poora: ✅ Poora March mil gaya!"
+     ]
+    ],
+    "only": [
+     2
+    ],
+    "brk": [
+     "AND ordered_at"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Date + **time** = dhyan",
+   "say": "Yaad rakho: column mein time bhi ho, toh BETWEEN mat lagao. Agle mahine se chhota likho.",
+   "lines": [
+    {
+     "text": "BETWEEN … AND 31 ❌",
+     "at": "BETWEEN"
+    },
+    {
+     "text": "**< agle mahine ki 1** ✅",
+     "at": "chhota"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Phone",
+     "03-05 10:00"
+    ]
+   ],
+   [
+    [
+     "Phone",
+     "03-05 10:00"
+    ],
+    [
+     "Shoes",
+     "03-31 18:30"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "31 March ka order report se gayab! 🗓️",
+   "ask": "March ke saare orders nikalo (date + time)",
+   "points": [
+    "BETWEEN ... AND '2027-03-31' ka matlab 31 March 00:00 tak",
+    "Us din ke baad ke saare time chhoot jaate hain",
+    "Fix: >= '2027-03-01' AND < '2027-04-01'"
+   ],
+   "question": "Month end report mein ye galti pakdi hai kabhi?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "31 March ka order gayab! 🗓️ BETWEEN + Time Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql between dates,sql between datetime,sql date range query,sql last day of month missing,sql common mistakes"
+ },
+ {
+  "id": "TYP079",
+  "type": "result_first",
+  "topic": "Two Seats Together",
+  "sticker": "🎬",
+  "hook": {
+   "say": "Movie mein do seat saath mein chahiye!",
+   "show": "Movie mein [[2 seat]] saath mein chahiye!"
+  },
+  "tables": [
+   {
+    "name": "seats",
+    "columns": [
+     "seat",
+     "seat_no",
+     "status"
+    ],
+    "rows": [
+     [
+      "H-11",
+      11,
+      "Free"
+     ],
+     [
+      "H-12",
+      12,
+      "Booked"
+     ],
+     [
+      "H-13",
+      13,
+      "Free"
+     ],
+     [
+      "H-14",
+      14,
+      "Free"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Do khaali seat</b>, saath mein 🎬",
+  "task": {
+   "title": "Kaunsi **jodi**? 🎬",
+   "say": [
+    "Do dost hain, toh do seat saath mein. H terah, aur H chaudah."
+   ],
+   "rows": [
+    {
+     "name": "H-11",
+     "city": "Free",
+     "ok": false,
+     "badge": "akeli",
+     "at": "seat"
+    },
+    {
+     "name": "H-12",
+     "city": "Booked",
+     "ok": false,
+     "badge": "✗ bhari",
+     "at": "saath"
+    },
+    {
+     "name": "H-13",
+     "city": "Free",
+     "ok": true,
+     "badge": "jodi ✓",
+     "at": "terah"
+    },
+    {
+     "name": "H-14",
+     "city": "Free",
+     "ok": true,
+     "badge": "jodi ✓",
+     "at": "chaudah"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "seats.sql",
+    "lines": [
+     "SELECT a.seat, b.seat AS next_seat",
+     "FROM seats a",
+     "JOIN seats b ON b.seat_no = a.seat_no + 1",
+     "WHERE a.status = 'Free' AND b.status = 'Free'"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Ek seat, aur uske bagal wali.",
+      "line 0 @seat"
+     ],
+     [
+      "Seats table se chaaron seat aa gayi.",
+      "line 1 @Seats",
+      "run FROM @chaaron"
+     ],
+     [
+      "Table ko khud se JOIN karo. Har seat ke saath, agla number.",
+      "line 2 @JOIN",
+      "run JOIN @saath"
+     ],
+     [
+      "Shart: dono Free honi chahiye.",
+      "line 3 @Shart"
+     ],
+     [
+      "Pehli jodi bahar. Doosri bahar. Teesri andar.",
+      "run WHERE @bahar,bahar#2,andar"
+     ],
+     [
+      "Jodi mil gayi, ticket book karo!",
+      "note ok+rows @mil: 🎬 H-13 aur H-14"
+     ]
+    ],
+    "brk": [
+     "AND b.status"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Agla **number**",
+   "say": "Yaad rakho: bagal wali row chahiye, toh khud se JOIN, aur number mein plus one.",
+   "lines": [
+    {
+     "text": "Bagal wali row?",
+     "at": "bagal"
+    },
+    {
+     "text": "JOIN ON **no + 1** ✅",
+     "at": "plus"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "H-13",
+     "H-14"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Movie mein do seat saath mein chahiye! 🎬",
+   "ask": "Wo do seats dhundho jo saath mein aur khaali hain",
+   "points": [
+    "seats a = meri seat, seats b = bagal wali",
+    "ON b.seat_no = a.seat_no + 1",
+    "WHERE mein dono ka status Free"
+   ],
+   "question": "Movie kiske saath dekhne jaoge? Tag karo!",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Movie mein 2 seat saath mein! 🎬 Consecutive Seats SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql consecutive seats,leetcode 603,sql self join,sql consecutive available seats,sql interview question"
+ },
+ {
+  "id": "TYP080",
+  "type": "result_first",
+  "topic": "Men Women Count",
+  "sticker": "🚻",
+  "hook": {
+   "say": "Men aur women ki ginti, ek hi row mein!",
+   "show": "Men aur women ki ginti [[ek row]] mein!"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "gender"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Male"
+     ],
+     [
+      "Isha",
+      "Female"
+     ],
+     [
+      "Rohan",
+      "Male"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Men | Women</b> ek row mein 🚻",
+  "task": {
+   "title": "Kitne **men**, kitni **women**? 🚻",
+   "say": [
+    "Do men, ek woman. Dono ginti saath saath chahiye."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "Male",
+     "ok": true,
+     "badge": "men +1",
+     "at": "men"
+    },
+    {
+     "name": "Isha",
+     "city": "Female",
+     "ok": true,
+     "badge": "women +1",
+     "at": "woman"
+    },
+    {
+     "name": "Rohan",
+     "city": "Male",
+     "ok": true,
+     "badge": "men +1",
+     "at": "men+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "count.sql",
+    "lines": [
+     "SELECT SUM(CASE WHEN gender = 'Male' THEN 1 ELSE 0 END) AS men, SUM(CASE WHEN gender = 'Female' THEN 1 ELSE 0 END) AS women",
+     "FROM staff"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Male ho toh one, warna zero. Phir sabko SUM kar do.",
+      "line 0 @Male"
+     ],
+     [
+      "Staff table se teeno log aa gaye.",
+      "line 1 @Staff",
+      "run FROM @teeno"
+     ],
+     [
+      "Male ke liye: one, zero, one.",
+      "reveal @one,zero,one#2: CASE WHEN gender = 'Male' THEN 1 ELSE 0 END | men"
+     ],
+     [
+      "Female ke liye: zero, one, zero.",
+      "reveal @zero,one,zero#2: CASE WHEN gender = 'Female' THEN 1 ELSE 0 END | women"
+     ],
+     [
+      "Jodo, aur ek row mein jawab!",
+      "run SELECT @Jodo",
+      "note ok+rows @jawab: ✅ Men 2, Women 1"
+     ]
+    ],
+    "brk": [
+     "ELSE 0 END) AS men",
+     "SUM(CASE WHEN gender = 'F",
+     "ELSE 0 END) AS women"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**SUM + CASE**",
+   "say": "Yaad rakho: alag alag ginti ek row mein chahiye, toh SUM ke andar CASE.",
+   "lines": [
+    {
+     "text": "Sahi = **1**, warna **0**",
+     "at": "alag"
+    },
+    {
+     "text": "**SUM(CASE …)** ✅",
+     "at": "SUM"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "2",
+     "1"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Men aur women ki ginti ek hi row mein! 🚻",
+   "ask": "Ek hi row mein male aur female count dikhao",
+   "points": [
+    "CASE: match ho toh 1, warna 0",
+    "SUM un sabko jod deta hai",
+    "GROUP BY gender se 2 rows aati, yahan 1 row chahiye thi"
+   ],
+   "question": "Tumhari team mein ratio kya hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Men Women Count ek row mein! 🚻 SUM + CASE | SQL Interview Question #shorts",
+  "yt_tags": "sql count male female,sql sum case when,sql conditional aggregation,sql pivot,sql interview question"
+ },
+ {
+  "id": "TYP081",
+  "type": "wrong_first",
+  "topic": "Case Without Else",
+  "sticker": "🐌",
+  "hook": {
+   "say": "Sabse late parcel ka status hi khaali!",
+   "show": "Sabse late parcel ka status [[khaali!]]",
+   "teaser": "Shoes = NULL ?!"
+  },
+  "tables": [
+   {
+    "name": "parcels",
+    "columns": [
+     "item",
+     "days"
+    ],
+    "rows": [
+     [
+      "Phone",
+      2
+     ],
+     [
+      "Shoes",
+      9
+     ],
+     [
+      "Book",
+      5
+     ]
+    ]
+   }
+  ],
+  "ask": "Parcel <b style='color:#FFD23F'>Fast, OK ya Late</b>? 🐌",
+  "task": {
+   "title": "Kitne **din** lage? 🐌",
+   "say": [
+    "Teen din tak Fast. Saat din tak OK. Usse zyada, Late."
+   ],
+   "rows": [
+    {
+     "name": "Phone",
+     "city": "2 din",
+     "ok": true,
+     "badge": "Fast",
+     "at": "Fast"
+    },
+    {
+     "name": "Shoes",
+     "city": "9 din",
+     "ok": false,
+     "badge": "Late",
+     "at": "Late"
+    },
+    {
+     "name": "Book",
+     "city": "5 din",
+     "ok": true,
+     "badge": "OK",
+     "at": "OK"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT item, CASE WHEN days <= 3 THEN 'Fast' WHEN days <= 7 THEN 'OK' END AS speed",
+     "FROM parcels"
+    ],
+    "say": [
+     [
+      "CASE mein do shart likhi. Fast, aur OK.",
+      "line 0 @CASE"
+     ],
+     [
+      "Parcels table se teeno parcel aaye.",
+      "line 1 @Parcels",
+      "run FROM @teeno"
+     ],
+     [
+      "Phone, Fast. Shoes, kuch nahi. Book, OK.",
+      "reveal @Fast,kuch,OK: CASE WHEN days <= 3 THEN 'Fast' WHEN days <= 7 THEN 'OK' END | speed"
+     ],
+     [
+      "Arre, Shoes ka status khaali!",
+      "run SELECT @Arre",
+      "note bad @khaali: ❌ Shoes = NULL",
+      "mark bad 1 @khaali"
+     ],
+     [
+      "Nau din, kisi shart mein aaya hi nahi. Toh CASE ne NULL de diya.",
+      "note bad @NULL: ELSE nahi = NULL"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "CASE",
+     "WHEN days <= 7",
+     "END AS"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT item, CASE WHEN days <= 3 THEN 'Fast' WHEN days <= 7 THEN 'OK' ELSE 'Late' END AS speed",
+     "FROM parcels"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. End mein ELSE likho. Matlab, baaki sab Late.",
+      "line 0 @ELSE"
+     ],
+     [
+      "Wahi teen parcel.",
+      "line 1 @Wahi",
+      "run FROM @teen"
+     ],
+     [
+      "Phone, Fast. Shoes, Late. Book, OK.",
+      "reveal @Fast,Late,OK: CASE WHEN days <= 3 THEN 'Fast' WHEN days <= 7 THEN 'OK' ELSE 'Late' END | speed"
+     ],
+     [
+      "Ab koi khaali nahi!",
+      "run SELECT @Ab",
+      "note ok+rows @nahi: ✅ Shoes = Late"
+     ]
+    ],
+    "brk": [
+     "CASE",
+     "WHEN days <= 7",
+     "ELSE"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "CASE ka **ELSE**",
+   "say": "Yaad rakho: CASE mein ELSE nahi likha, toh baaki sab NULL ho jaate hain.",
+   "lines": [
+    {
+     "text": "ELSE nahi = **NULL** ❌",
+     "at": "nahi"
+    },
+    {
+     "text": "**ELSE** hamesha likho ✅",
+     "at": "NULL"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Phone",
+     "Fast"
+    ],
+    [
+     "Shoes",
+     "NULL"
+    ],
+    [
+     "Book",
+     "OK"
+    ]
+   ],
+   [
+    [
+     "Phone",
+     "Fast"
+    ],
+    [
+     "Shoes",
+     "Late"
+    ],
+    [
+     "Book",
+     "OK"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Sabse late parcel ka status hi khaali! 🐌",
+   "ask": "Har parcel ko Fast, OK ya Late likho",
+   "points": [
+    "CASE mein koi shart match nahi hui toh NULL aata hai",
+    "Shoes 9 din: na <= 3, na <= 7",
+    "Fix: ELSE 'Late'"
+   ],
+   "question": "Sabse late parcel kis app se aaya tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Late parcel ka status khaali! 🐌 CASE without ELSE Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql case without else,sql case when null,sql case else,sql case statement,sql common mistakes"
+ },
+ {
+  "id": "TYP082",
+  "type": "result_first",
+  "topic": "Fizz Buzz SQL",
+  "sticker": "🥤",
+  "hook": {
+   "say": "Fizz Buzz, par SQL mein! Kar paoge?",
+   "show": "[[FizzBuzz]] par SQL mein! Kar paoge?"
+  },
+  "tables": [
+   {
+    "name": "numbers",
+    "columns": [
+     "no"
+    ],
+    "rows": [
+     [
+      3
+     ],
+     [
+      5
+     ],
+     [
+      7
+     ],
+     [
+      15
+     ]
+    ]
+   }
+  ],
+  "ask": "3 aur 5, dono = <b style='color:#FFD23F'>FizzBuzz</b> 🥤",
+  "task": {
+   "title": "Kaun kya **bolega**? 🥤",
+   "say": [
+    "Teen se bat jaye, toh Fizz. Paanch se bat jaye, toh Buzz.",
+    "Dono se bat jaye, toh Fizz Buzz."
+   ],
+   "rows": [
+    {
+     "name": "3",
+     "city": "3 se bata",
+     "ok": true,
+     "badge": "Fizz",
+     "at": "Fizz"
+    },
+    {
+     "name": "5",
+     "city": "5 se bata",
+     "ok": true,
+     "badge": "Buzz",
+     "at": "Buzz"
+    },
+    {
+     "name": "7",
+     "city": "kisi se nahi",
+     "ok": false,
+     "badge": "-",
+     "at": "Buzz+"
+    },
+    {
+     "name": "15",
+     "city": "dono se",
+     "ok": true,
+     "badge": "FizzBuzz",
+     "at": "Dono"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "fizzbuzz.sql",
+    "lines": [
+     "SELECT no, CASE WHEN no % 15 = 0 THEN 'FizzBuzz' WHEN no % 3 = 0 THEN 'Fizz' WHEN no % 5 = 0 THEN 'Buzz' ELSE '-' END AS say",
+     "FROM numbers"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. CASE mein, pandrah wali shart sabse pehle.",
+      "line 0 @CASE"
+     ],
+     [
+      "Numbers table se chaaron number aa gaye.",
+      "line 1 @Numbers",
+      "run FROM @chaaron"
+     ],
+     [
+      "Fizz. Buzz. Kuch nahi. Aur, FizzBuzz!",
+      "reveal @Fizz,Buzz,Kuch,FizzBuzz: CASE WHEN no % 15 = 0 THEN 'FizzBuzz' WHEN no % 3 = 0 THEN 'Fizz' WHEN no % 5 = 0 THEN 'Buzz' ELSE '-' END | bolo"
+     ],
+     [
+      "Pandrah ko pehle check kiya. Warna wo sirf Fizz bolta.",
+      "run SELECT @check"
+     ],
+     [
+      "Fizz Buzz ho gaya!",
+      "note ok+rows @gaya: 🥤 SQL mein FizzBuzz!"
+     ]
+    ],
+    "brk": [
+     "CASE",
+     "WHEN no % 3",
+     "WHEN no % 5",
+     "ELSE"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Dono** wali pehle",
+   "say": "Yaad rakho: jo shart sabse khaas hai, use CASE mein sabse pehle likho.",
+   "lines": [
+    {
+     "text": "15 wali **pehle**",
+     "at": "khaas"
+    },
+    {
+     "text": "Phir 3, phir 5 ✅",
+     "at": "pehle"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "3",
+     "Fizz"
+    ],
+    [
+     "5",
+     "Buzz"
+    ],
+    [
+     "7",
+     "-"
+    ],
+    [
+     "15",
+     "FizzBuzz"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "FizzBuzz, par SQL mein! 🥤",
+   "ask": "3 par Fizz, 5 par Buzz, dono par FizzBuzz",
+   "points": [
+    "no % 15 = 0 sabse pehle check karo",
+    "Phir no % 3, phir no % 5",
+    "% ka matlab: bhaag ke baad kya bacha"
+   ],
+   "question": "FizzBuzz pehli baar kis language mein likha tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "FizzBuzz in SQL! 🥤 CASE + Modulo | SQL Interview Question #shorts",
+  "yt_tags": "fizzbuzz sql,sql fizzbuzz,sql case when,sql modulo,coding interview question,sql interview"
+ },
+ {
+  "id": "TYP083",
+  "type": "wrong_first",
+  "topic": "Reverse Between",
+  "sticker": "↔️",
+  "hook": {
+   "say": "Dukaan mein shoes the, SQL ko ek nahi mila!",
+   "show": "Shoes the, par SQL ko [[ek bhi nahi]] mila!",
+   "teaser": "0 rows ?!"
+  },
+  "tables": [
+   {
+    "name": "shoes",
+    "columns": [
+     "brand",
+     "price"
+    ],
+    "rows": [
+     [
+      "Bata",
+      900
+     ],
+     [
+      "Puma",
+      1800
+     ],
+     [
+      "Nike",
+      5000
+     ]
+    ]
+   }
+  ],
+  "ask": "₹500 se ₹2000 <b style='color:#FFD23F'>ke beech</b> ↔️",
+  "task": {
+   "title": "Budget **500 – 2000** ↔️",
+   "say": [
+    "Budget paanch sau se do hazaar. Toh Bata, aur Puma."
+   ],
+   "rows": [
+    {
+     "name": "Bata",
+     "city": "₹900",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Bata"
+    },
+    {
+     "name": "Puma",
+     "city": "₹1800",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Puma"
+    },
+    {
+     "name": "Nike",
+     "city": "₹5000",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Puma+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT brand, price",
+     "FROM shoes",
+     "WHERE price BETWEEN 2000 AND 500"
+    ],
+    "say": [
+     [
+      "Query pehle teeno shoes laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Phir BETWEEN, do hazaar aur paanch sau.",
+      "line 2 @BETWEEN"
+     ],
+     [
+      "Bata bahar. Puma bahar. Nike bahar.",
+      "run WHERE @bahar,bahar#2,bahar#3"
+     ],
+     [
+      "Ek bhi nahi mila! Aur error bhi nahi aaya.",
+      "note bad @nahi: ❌ Zero rows, no error!"
+     ],
+     [
+      "BETWEEN matlab: pehle wale se bada, aur doosre se chhota. Aisa number hai hi nahi.",
+      "note bad @bada: >= 2000 AND <= 500 ?!"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT brand, price",
+     "FROM shoes",
+     "WHERE price BETWEEN 500 AND 2000"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Chhota number pehle, bada baad mein.",
+      "line 2 @Chhota"
+     ],
+     [
+      "Bata andar. Puma andar. Nike bahar.",
+      "run WHERE @andar,andar#2,bahar"
+     ],
+     [
+      "Do shoes mil gaye!",
+      "note ok+rows @mil: ✅ Bata aur Puma 👟"
+     ]
+    ],
+    "only": [
+     2
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**Chhota** pehle",
+   "say": "Yaad rakho: BETWEEN mein chhota number pehle, bada baad mein. Dono number bhi shaamil hote hain.",
+   "lines": [
+    {
+     "text": "2000 AND 500 ❌",
+     "at": "BETWEEN"
+    },
+    {
+     "text": "**500 AND 2000** ✅",
+     "at": "bada"
+    },
+    {
+     "text": "Dono **shaamil**",
+     "at": "shaamil"
+    }
+   ]
+  },
+  "results": [
+   [],
+   [
+    [
+     "Bata",
+     "900"
+    ],
+    [
+     "Puma",
+     "1800"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Shoes the, par SQL ko ek bhi nahi mila! ↔️",
+   "ask": "₹500 se ₹2000 ke beech wale shoes nikalo",
+   "points": [
+    "BETWEEN 2000 AND 500 = price >= 2000 AND price <= 500",
+    "Aisa koi number nahi, isliye 0 rows, bina error ke",
+    "Fix: chhota number pehle"
+   ],
+   "question": "Shoes ka tumhara budget kitna hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Shoes the, SQL ko nahi mile! ↔️ BETWEEN Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql between,sql between order,sql between not working,sql zero rows,sql common mistakes"
+ },
+ {
+  "id": "TYP084",
+  "type": "result_first",
+  "topic": "Palindrome Checker",
+  "sticker": "🪞",
+  "hook": {
+   "say": "Naman ulta likho, phir bhi Naman! SQL pakdega!",
+   "show": "[[naman]] ulta likho, phir bhi naman!"
+  },
+  "tables": [
+   {
+    "name": "words",
+    "columns": [
+     "word"
+    ],
+    "rows": [
+     [
+      "naman"
+     ],
+     [
+      "mango"
+     ],
+     [
+      "level"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Ulta bhi same</b> word 🪞",
+  "task": {
+   "title": "Ulta padho **🪞**",
+   "say": [
+    "Naman ko ulta padho, phir bhi Naman. Level bhi same.",
+    "Mango ulta, ognam. Wo same nahi."
+   ],
+   "rows": [
+    {
+     "name": "naman",
+     "city": "naman",
+     "ok": true,
+     "badge": "same ✓",
+     "at": "phir"
+    },
+    {
+     "name": "mango",
+     "city": "ognam",
+     "ok": false,
+     "badge": "alag",
+     "at": "ognam"
+    },
+    {
+     "name": "level",
+     "city": "level",
+     "ok": true,
+     "badge": "same ✓",
+     "at": "Level"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "palindrome.sql",
+    "lines": [
+     "SELECT word",
+     "FROM words",
+     "WHERE word = REVERSE(word)"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Word table se teeno word aa gaye.",
+      "line 0",
+      "line 1 @table",
+      "run FROM @teeno"
+     ],
+     [
+      "REVERSE har word ko ulta kar deta hai. Naman. Ognam. Level.",
+      "reveal @Naman,Ognam,Level: REVERSE(word) | ulta"
+     ],
+     [
+      "Shart: word, apne ulte ke barabar ho.",
+      "line 2 @Shart"
+     ],
+     [
+      "Naman andar. Mango bahar. Level andar.",
+      "run WHERE @andar,bahar,andar#2"
+     ],
+     [
+      "Do palindrome mil gaye!",
+      "note ok+rows @mil: 🪞 naman aur level"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**REVERSE** = ulta",
+   "say": "Yaad rakho: text ulta karna ho, toh REVERSE. Ulta bhi same, toh palindrome.",
+   "lines": [
+    {
+     "text": "**REVERSE(word)** = ulta",
+     "at": "REVERSE"
+    },
+    {
+     "text": "Same = **palindrome** ✅",
+     "at": "palindrome"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "naman"
+    ],
+    [
+     "level"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "naman ulta likho, phir bhi naman! 🪞",
+   "ask": "Palindrome words nikalo",
+   "points": [
+    "REVERSE(word) text ko ulta kar deta hai",
+    "word = REVERSE(word) matlab palindrome",
+    "Bade chhote letter mix hon toh pehle LOWER lagao"
+   ],
+   "question": "Ek aur palindrome naam batao comment mein!",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "naman ulta bhi naman! 🪞 Palindrome in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql palindrome,sql reverse function,sql reverse string,sql string functions,coding interview question"
+ },
+ {
+  "id": "TYP085",
+  "type": "wrong_first",
+  "topic": "Extra Space Bug",
+  "sticker": "👀",
+  "hook": {
+   "say": "Isha Pune ki hai, par SQL ko dikhi nahi!",
+   "show": "Isha Pune ki hai, SQL ko [[dikhi nahi!]]",
+   "teaser": "Isha gayab!"
+  },
+  "tables": [
+   {
+    "name": "users",
+    "columns": [
+     "name",
+     "city"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pune"
+     ],
+     [
+      "Isha",
+      "Pune "
+     ],
+     [
+      "Rohan",
+      "Goa"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Pune</b> wale log 👀",
+  "task": {
+   "title": "Kaun **Pune** se? 👀",
+   "say": [
+    "Aarav aur Isha, dono Pune se hain. Rohan Goa se."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "Pune",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Aarav"
+    },
+    {
+     "name": "Isha",
+     "city": "Pune",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "Isha"
+    },
+    {
+     "name": "Rohan",
+     "city": "Goa",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "Rohan"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name, city",
+     "FROM users",
+     "WHERE city = 'Pune'"
+    ],
+    "say": [
+     [
+      "Query pehle teeno log laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Phir shart: city, Pune ho.",
+      "line 2 @shart"
+     ],
+     [
+      "Aarav andar. Isha bahar. Rohan bahar.",
+      "run WHERE @andar,bahar,bahar#2"
+     ],
+     [
+      "Arre, Isha bhi toh Pune ki hai!",
+      "note bad @Isha: ❌ Isha chhoot gayi!",
+      "mark bad 1 @Isha"
+     ],
+     [
+      "Kisi ne Pune ke peeche, ek space daal diya. Aankh ko dikhta nahi.",
+      "note bad @space: 'Pune␣' ≠ 'Pune'"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name, city",
+     "FROM users",
+     "WHERE TRIM(city) = 'Pune'"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. TRIM lagao. Ye aage peeche ka space hata deta hai.",
+      "line 2 @TRIM"
+     ],
+     [
+      "Aarav andar. Isha andar. Rohan bahar.",
+      "run WHERE @andar,andar#2,bahar"
+     ],
+     [
+      "Isha mil gayi!",
+      "note ok+rows @mil: ✅ Dono Pune wale mile!"
+     ]
+    ],
+    "only": [
+     2
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**TRIM** = space saaf",
+   "say": "Yaad rakho: text sahi dikhe, par match na ho, toh space check karo. TRIM lagao.",
+   "lines": [
+    {
+     "text": "Match **nahi** hua?",
+     "at": "match"
+    },
+    {
+     "text": "**TRIM(city)** ✅",
+     "at": "TRIM"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "Pune"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "Pune"
+    ],
+    [
+     "Isha",
+     "Pune "
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Isha Pune ki hai, par SQL ko dikhi nahi! 👀",
+   "ask": "Pune ke saare users nikalo",
+   "points": [
+    "City mein 'Pune ' likha tha, peeche ek space",
+    "'Pune ' aur 'Pune' alag maane ja sakte hain",
+    "Fix: TRIM(city) = 'Pune'"
+   ],
+   "question": "Data mein aisa chhupa hua space kabhi mila?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Isha Pune ki, SQL ko dikhi nahi! 👀 TRIM Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql trim,sql extra space,sql where not matching,sql data cleaning,sql string functions,sql common mistakes"
+ },
+ {
+  "id": "TYP086",
+  "type": "result_first",
+  "topic": "Yearly Joining Count",
+  "sticker": "📈",
+  "hook": {
+   "say": "Kis saal kitne log join hue? SQL batayega!",
+   "show": "Kis [[saal]] kitne log join hue?"
+  },
+  "tables": [
+   {
+    "name": "staff",
+    "columns": [
+     "name",
+     "joined"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2025-03-10"
+     ],
+     [
+      "Isha",
+      "2026-01-05"
+     ],
+     [
+      "Rohan",
+      "2026-08-20"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Har saal</b> kitne join hue? 📈",
+  "task": {
+   "title": "Date mein se **saal** 📈",
+   "say": [
+    "Do hazaar pachees mein ek. Chhabbees mein do."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "10 Mar 2025",
+     "ok": true,
+     "badge": "2025",
+     "at": "ek"
+    },
+    {
+     "name": "Isha",
+     "city": "5 Jan 2026",
+     "ok": true,
+     "badge": "2026",
+     "at": "do#2"
+    },
+    {
+     "name": "Rohan",
+     "city": "20 Aug 2026",
+     "ok": true,
+     "badge": "2026",
+     "at": "do#2+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "yearly.sql",
+    "lines": [
+     "SELECT YEAR(joined) AS yr, COUNT(*) AS total",
+     "FROM staff",
+     "GROUP BY YEAR(joined)",
+     "ORDER BY yr"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. YEAR likho, aur ginti.",
+      "line 0 @YEAR"
+     ],
+     [
+      "Staff table se teeno log aa gaye.",
+      "line 1 @Staff",
+      "run FROM @teeno"
+     ],
+     [
+      "GROUP BY saal. Pachees alag, chhabbees ek saath.",
+      "line 2 @GROUP",
+      "run GROUP @Pachees,chhabbees"
+     ],
+     [
+      "Har saal ki ginti ho gayi. Purana saal upar.",
+      "run SELECT @ginti",
+      "line 3 @Purana",
+      "run ORDER @upar"
+     ],
+     [
+      "Report taiyaar!",
+      "note ok+rows @taiyaar: ✅ 2025: 1, 2026: 2"
+     ]
+    ],
+    "brk": [
+     "COUNT"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Date se **group**",
+   "say": "Yaad rakho: saal ke hisaab se report chahiye, toh YEAR nikaalo, aur usi par GROUP BY.",
+   "lines": [
+    {
+     "text": "**YEAR(date)** nikaalo",
+     "at": "YEAR"
+    },
+    {
+     "text": "Usi par **GROUP BY** ✅",
+     "at": "GROUP"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "2025",
+     "1"
+    ],
+    [
+     "2026",
+     "2"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Kis saal kitne log join hue? 📈",
+   "ask": "Har saal kitne employees join hue?",
+   "points": [
+    "YEAR(joined): date mein se saal",
+    "GROUP BY YEAR(joined): har saal ka ek group",
+    "PostgreSQL mein: EXTRACT(YEAR FROM joined)"
+   ],
+   "question": "Tumne pehli job kis saal join ki?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Kis saal kitne join hue? 📈 GROUP BY YEAR | SQL Interview Question #shorts",
+  "yt_tags": "sql group by year,sql year function,sql count by year,sql date functions,sql yearly report,sql interview"
+ },
+ {
+  "id": "TYP087",
+  "type": "junior_senior",
+  "topic": "Daily Steps Change",
+  "sticker": "👟",
+  "hook": {
+   "say": "Kal se kitne kadam zyada? Senior ka ek word!",
+   "show": "Kal se kitne [[kadam]] zyada?"
+  },
+  "tables": [
+   {
+    "name": "walks",
+    "columns": [
+     "day_no",
+     "day_name",
+     "steps"
+    ],
+    "rows": [
+     [
+      1,
+      "Mon",
+      4000
+     ],
+     [
+      2,
+      "Tue",
+      7000
+     ],
+     [
+      3,
+      "Wed",
+      5000
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Kal se farak</b> kitna? 👟",
+  "task": {
+   "title": "Aaj **−** kal 👟",
+   "say": [
+    "Monday chaar hazaar. Tuesday saat hazaar, matlab teen hazaar zyada.",
+    "Wednesday do hazaar kam."
+   ],
+   "rows": [
+    {
+     "name": "Mon",
+     "city": "4000",
+     "ok": true,
+     "badge": "-",
+     "at": "Monday"
+    },
+    {
+     "name": "Tue",
+     "city": "7000",
+     "ok": true,
+     "badge": "+3000",
+     "at": "zyada"
+    },
+    {
+     "name": "Wed",
+     "city": "5000",
+     "ok": false,
+     "badge": "−2000",
+     "at": "kam"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "lines": [
+     "SELECT day_name, steps - (SELECT steps FROM walks WHERE day_no = a.day_no - 1) AS diff",
+     "FROM walks a"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. Aaj ke kadam, minus, andar ek aur query.",
+      "line 0 @Aaj"
+     ],
+     [
+      "Walks table se teeno din aaye.",
+      "line 1 @Walks",
+      "run FROM @teeno"
+     ],
+     [
+      "Andar wali query har din ke liye, kal ke kadam dhundhti hai.",
+      "run SELECT @kal"
+     ],
+     [
+      "Jawab sahi hai. Par ek chhote kaam ke liye, query ke andar query!",
+      "note gold @chhote: 👶 Sahi hai, par lamba"
+     ]
+    ],
+    "brk": [
+     "(SELECT",
+     "AS diff"
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "lines": [
+     "SELECT day_name, steps - LAG(steps) OVER (ORDER BY day_no) AS diff",
+     "FROM walks"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. LAG. Matlab, pichhli row ki value.",
+      "line 0 @LAG"
+     ],
+     [
+      "Wahi teen din.",
+      "line 1",
+      "run FROM @teen"
+     ],
+     [
+      "Pichhle kadam khud saath aa gaye. Khaali, chaar hazaar, saat hazaar.",
+      "reveal @Khaali,chaar,saat: LAG(steps) OVER (ORDER BY day_no) | kal"
+     ],
+     [
+      "Aaj minus kal. Wahi jawab, ek word se!",
+      "run SELECT @minus",
+      "note ok+rows @Wahi: 😎 Same jawab, bas LAG"
+     ]
+    ],
+    "brk": [
+     "OVER",
+     "AS diff"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**LAG** = pichhli row",
+   "say": "Yaad rakho: pichhli row chahiye toh LAG. Agli row chahiye, toh LEAD.",
+   "lines": [
+    {
+     "text": "**LAG** = pichhli",
+     "at": "LAG"
+    },
+    {
+     "text": "**LEAD** = agli ✅",
+     "at": "LEAD"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Mon",
+     "NULL"
+    ],
+    [
+     "Tue",
+     "3000"
+    ],
+    [
+     "Wed",
+     "-2000"
+    ]
+   ],
+   [
+    [
+     "Mon",
+     "NULL"
+    ],
+    [
+     "Tue",
+     "3000"
+    ],
+    [
+     "Wed",
+     "-2000"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Kal se kitne kadam zyada? 👟",
+   "ask": "Har din ke steps mein pichhle din se farak nikalo",
+   "points": [
+    "Junior: SELECT ke andar ek aur query",
+    "Senior: steps - LAG(steps) OVER (ORDER BY day_no)",
+    "Pehle din ke liye kal nahi, isliye NULL"
+   ],
+   "question": "Aaj kitne steps chale? Sach batana!",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Junior vs Senior: Kal se Farak 👟 LAG() in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql lag function,sql compare previous row,sql lag vs subquery,sql window functions,junior vs senior developer"
+ },
+ {
+  "id": "TYP088",
+  "type": "wrong_first",
+  "topic": "Room Number Order",
+  "sticker": "🏨",
+  "hook": {
+   "say": "Room do se pehle room das aa gaya!",
+   "show": "Room 2 se pehle [[Room 10]] aa gaya!",
+   "teaser": "1, 10, 2 ?!"
+  },
+  "tables": [
+   {
+    "name": "bookings",
+    "columns": [
+     "guest",
+     "room"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Room 2"
+     ],
+     [
+      "Isha",
+      "Room 10"
+     ],
+     [
+      "Rohan",
+      "Room 1"
+     ]
+    ]
+   }
+  ],
+  "ask": "Room <b style='color:#FFD23F'>number ke order</b> mein 🏨",
+  "task": {
+   "title": "1, 2, **10** 🏨",
+   "say": [
+    "Order sahi chahiye. Room one, room two, phir room ten."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "Room 2",
+     "ok": true,
+     "badge": "2nd",
+     "at": "two"
+    },
+    {
+     "name": "Isha",
+     "city": "Room 10",
+     "ok": true,
+     "badge": "3rd",
+     "at": "ten"
+    },
+    {
+     "name": "Rohan",
+     "city": "Room 1",
+     "ok": true,
+     "badge": "1st",
+     "at": "one"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT guest, room",
+     "FROM bookings",
+     "ORDER BY room"
+    ],
+    "say": [
+     [
+      "Query pehle teeno booking laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Phir ORDER BY room.",
+      "line 2 @ORDER",
+      "run ORDER @room"
+     ],
+     [
+      "Arre, room ten, room two se pehle!",
+      "note bad @ten: ❌ 1, 10, 2 ?!",
+      "mark bad 1 @ten"
+     ],
+     [
+      "Room yahan text hai. SQL ek ek letter dekhta hai. One, two se chhota.",
+      "note bad @text: '1' < '2', isliye 10 pehle"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT guest, room",
+     "FROM bookings",
+     "ORDER BY LENGTH(room), room"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Pehle LENGTH se lagao. Chhota text pehle.",
+      "line 2 @LENGTH"
+     ],
+     [
+      "Room ten lamba hai, toh wo aakhir mein gaya.",
+      "run ORDER @aakhir"
+     ],
+     [
+      "Ab order ekdum sahi!",
+      "note ok+rows @sahi: ✅ 1, 2, 10"
+     ]
+    ],
+    "only": [
+     2
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Text ka order **alag**",
+   "say": "Yaad rakho: text mein das, do se pehle aata hai. Number ko number column mein hi rakho.",
+   "lines": [
+    {
+     "text": "Text: 1, **10**, 2 ❌",
+     "at": "text"
+    },
+    {
+     "text": "**LENGTH** pehle ✅",
+     "at": "pehle"
+    },
+    {
+     "text": "Best: number column",
+     "at": "column"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Rohan",
+     "Room 1"
+    ],
+    [
+     "Isha",
+     "Room 10"
+    ],
+    [
+     "Aarav",
+     "Room 2"
+    ]
+   ],
+   [
+    [
+     "Rohan",
+     "Room 1"
+    ],
+    [
+     "Aarav",
+     "Room 2"
+    ],
+    [
+     "Isha",
+     "Room 10"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Room 2 se pehle Room 10 aa gaya! 🏨",
+   "ask": "Rooms ko number ke sahi order mein lagao",
+   "points": [
+    "room text hai, toh SQL letter by letter dekhta hai",
+    "Fix: ORDER BY LENGTH(room), room",
+    "Sabse achha: room number ko INT column mein rakho"
+   ],
+   "question": "Excel mein bhi ye problem hui hai kabhi?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Room 2 se pehle Room 10! 🏨 Text Sorting Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql sort text as number,sql order by varchar number,sql natural sort,sql order by length,sql common mistakes"
+ },
+ {
+  "id": "TYP089",
+  "type": "result_first",
+  "topic": "Email Domain Finder",
+  "sticker": "📮",
+  "hook": {
+   "say": "Email ke at ke baad kya hai? SQL kaatega!",
+   "show": "Email mein [[@ ke baad]] kya hai?"
+  },
+  "tables": [
+   {
+    "name": "users",
+    "columns": [
+     "name",
+     "email"
+    ],
+    "rows": [
+     [
+      "Om",
+      "om@gmail.com"
+     ],
+     [
+      "Isha",
+      "isha@zoho.in"
+     ],
+     [
+      "Dev",
+      "dev@abc.in"
+     ]
+    ]
+   }
+  ],
+  "ask": "Email ka <b style='color:#FFD23F'>@ ke baad</b> wala hissa 📮",
+  "task": {
+   "title": "Kaunsi **company**? 📮",
+   "say": [
+    "Om ki email Gmail par. Isha ki Zoho par. Dev ki A B C par."
+   ],
+   "rows": [
+    {
+     "name": "Om",
+     "city": "om@…",
+     "ok": true,
+     "badge": "gmail.com",
+     "at": "Gmail"
+    },
+    {
+     "name": "Isha",
+     "city": "isha@…",
+     "ok": true,
+     "badge": "zoho.in",
+     "at": "Zoho"
+    },
+    {
+     "name": "Dev",
+     "city": "dev@…",
+     "ok": true,
+     "badge": "abc.in",
+     "at": "C"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "domain.sql",
+    "lines": [
+     "SELECT name, SPLIT_PART(email, '@', 2) AS domain",
+     "FROM users"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. SPLIT PART matlab, text ko tod do.",
+      "line 0 @SPLIT"
+     ],
+     [
+      "Users table se teeno log aa gaye.",
+      "line 1 @Users",
+      "run FROM @teeno"
+     ],
+     [
+      "At ke sign par toda. Pehla tukda naam. Doosra tukda, company.",
+      "reveal @toda,Pehla,Doosra: SPLIT_PART(email, '@', 2) | 2nd hissa"
+     ],
+     [
+      "Humne doosra tukda liya.",
+      "run SELECT @doosra"
+     ],
+     [
+      "Sabki company mil gayi!",
+      "note ok+rows @mil: ✅ gmail, zoho, abc"
+     ]
+    ],
+    "brk": [
+     "AS domain"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Text ke **tukde**",
+   "say": "Yaad rakho: kisi sign par text todna ho, toh SPLIT PART. Number batata hai, kaunsa tukda.",
+   "lines": [
+    {
+     "text": "Kahan todna? **'@'**",
+     "at": "sign"
+    },
+    {
+     "text": "Kaunsa tukda? **2** ✅",
+     "at": "kaunsa"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Om",
+     "gmail.com"
+    ],
+    [
+     "Isha",
+     "zoho.in"
+    ],
+    [
+     "Dev",
+     "abc.in"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Email mein @ ke baad kya hai? 📮",
+   "ask": "Har email ka domain nikalo",
+   "points": [
+    "SPLIT_PART(email, '@', 2): @ ke baad wala hissa (PostgreSQL)",
+    "MySQL mein: SUBSTRING_INDEX(email, '@', -1)",
+    "1 likhoge toh @ se pehle wala hissa"
+   ],
+   "question": "Gmail ke alawa kaunsi email use karte ho?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Email ka Domain kaise nikale? 📮 SPLIT_PART in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql extract domain from email,sql split_part,sql substring_index,sql string functions,sql interview question"
+ },
+ {
+  "id": "TYP090",
+  "type": "wrong_first",
+  "topic": "Running Total Tie",
+  "sticker": "🔁",
+  "hook": {
+   "say": "Ek hi din do kharche, aur total bigad gaya!",
+   "show": "Ek din, 2 kharche, total [[bigad]] gaya!",
+   "teaser": "Auto = 450 ?!",
+   "lines": [
+    "SELECT item, SUM(amount)",
+    "OVER (ORDER BY spend_date)",
+    "FROM spends"
+   ]
+  },
+  "tables": [
+   {
+    "name": "spends",
+    "columns": [
+     "id",
+     "item",
+     "spend_date",
+     "amount"
+    ],
+    "rows": [
+     [
+      1,
+      "Chai",
+      "2027-03-01",
+      100
+     ],
+     [
+      2,
+      "Auto",
+      "2027-03-02",
+      50
+     ],
+     [
+      3,
+      "Pizza",
+      "2027-03-02",
+      300
+     ]
+    ]
+   }
+  ],
+  "ask": "Har kharche ke baad <b style='color:#FFD23F'>total</b> 🔁",
+  "task": {
+   "title": "Total **badhta** jaye 🔁",
+   "say": [
+    "Chai sau. Phir Auto pachaas, total dedh sau.",
+    "Phir Pizza teen sau, total saadhe chaar sau."
+   ],
+   "rows": [
+    {
+     "name": "Chai",
+     "city": "₹100",
+     "ok": true,
+     "badge": "100",
+     "at": "Chai"
+    },
+    {
+     "name": "Auto",
+     "city": "₹50",
+     "ok": true,
+     "badge": "150",
+     "at": "dedh"
+    },
+    {
+     "name": "Pizza",
+     "city": "₹300",
+     "ok": true,
+     "badge": "450",
+     "at": "saadhe"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT item, SUM(amount) OVER (ORDER BY spend_date) AS total",
+     "FROM spends"
+    ],
+    "say": [
+     [
+      "SUM OVER likha, date ke order mein.",
+      "line 0 @SUM"
+     ],
+     [
+      "Spends table se teeno kharche aaye.",
+      "line 1 @Spends",
+      "run FROM @teeno"
+     ],
+     [
+      "Chai par sau. Auto par, seedha saadhe chaar sau?",
+      "reveal @sau,seedha,seedha+: SUM(amount) OVER (ORDER BY spend_date) | total"
+     ],
+     [
+      "Galat! Auto ke baad dedh sau hona chahiye tha.",
+      "run SELECT @Galat",
+      "note bad @dedh: ❌ Auto = 450 ?!",
+      "mark bad 1 @dedh"
+     ],
+     [
+      "Auto aur Pizza ki date same hai. SQL ne dono ek saath jod diye.",
+      "note bad @same: Same date = ek saath jude"
+     ]
+    ],
+    "wrong": true,
+    "brk": [
+     "OVER",
+     "AS total"
+    ]
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT item, SUM(amount) OVER (ORDER BY spend_date, id) AS total",
+     "FROM spends"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Order mein date ke baad, id bhi likho.",
+      "line 0 @id"
+     ],
+     [
+      "Wahi teen kharche.",
+      "line 1 @Wahi",
+      "run FROM @teen"
+     ],
+     [
+      "Sau. Dedh sau. Saadhe chaar sau.",
+      "reveal @Sau,Dedh,Saadhe: SUM(amount) OVER (ORDER BY spend_date, id) | total"
+     ],
+     [
+      "Ab har step sahi!",
+      "run SELECT @har",
+      "note ok+rows @sahi: ✅ 100, 150, 450"
+     ]
+    ],
+    "brk": [
+     "OVER",
+     "AS total"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Order **unique** rakho",
+   "say": "Yaad rakho: running total mein date same ho sakti hai. Saath mein id bhi likho.",
+   "lines": [
+    {
+     "text": "ORDER BY date ❌",
+     "at": "same"
+    },
+    {
+     "text": "**ORDER BY date, id** ✅",
+     "at": "id"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Chai",
+     "100"
+    ],
+    [
+     "Auto",
+     "450"
+    ],
+    [
+     "Pizza",
+     "450"
+    ]
+   ],
+   [
+    [
+     "Chai",
+     "100"
+    ],
+    [
+     "Auto",
+     "150"
+    ],
+    [
+     "Pizza",
+     "450"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Ek din do kharche, aur total bigad gaya! 🔁",
+   "ask": "Har kharche ke baad ka running total nikalo",
+   "points": [
+    "ORDER BY spend_date: same date wali rows ek saath judti hain",
+    "Isliye Auto par bhi 450 aa gaya",
+    "Fix: ORDER BY spend_date, id"
+   ],
+   "question": "Ek din mein sabse zyada kitna uda diya?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Running Total bigad gaya! 🔁 Same Date Trap | SQL Interview Question #shorts",
+  "yt_tags": "sql running total,sql running total duplicate dates,sql sum over order by,sql window functions trap,sql tricky question"
+ },
+ {
+  "id": "TYP091",
+  "type": "result_first",
+  "topic": "Count Letter A",
+  "sticker": "🍌",
+  "hook": {
+   "say": "Banana mein kitne A hain? SQL ginega!",
+   "show": "banana mein kitne [[a]] hain?"
+  },
+  "tables": [
+   {
+    "name": "words",
+    "columns": [
+     "word"
+    ],
+    "rows": [
+     [
+      "banana"
+     ],
+     [
+      "mango"
+     ],
+     [
+      "papaya"
+     ]
+    ]
+   }
+  ],
+  "ask": "Word mein <b style='color:#FFD23F'>kitne a</b>? 🍌",
+  "task": {
+   "title": "Kitne **a**? 🍌",
+   "say": [
+    "Banana mein teen. Mango mein ek. Papaya mein teen."
+   ],
+   "rows": [
+    {
+     "name": "banana",
+     "city": "b-a-n-a-n-a",
+     "ok": true,
+     "badge": "3",
+     "at": "teen"
+    },
+    {
+     "name": "mango",
+     "city": "m-a-n-g-o",
+     "ok": true,
+     "badge": "1",
+     "at": "ek"
+    },
+    {
+     "name": "papaya",
+     "city": "p-a-p-a-y-a",
+     "ok": true,
+     "badge": "3",
+     "at": "teen#2"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "letters.sql",
+    "lines": [
+     "SELECT word, LENGTH(word) - LENGTH(REPLACE(word, 'a', '')) AS total_a",
+     "FROM words"
+    ],
+    "say": [
+     [
+      "Iska ek mast trick hai. Poori lambai, minus, A hata kar lambai.",
+      "line 0 @trick"
+     ],
+     [
+      "Words table se teeno word aa gaye.",
+      "line 1 @Words",
+      "run FROM @teeno"
+     ],
+     [
+      "A hata do. Bacha: b n n. M n g o. Aur, p p y.",
+      "reveal @b,M,p: REPLACE(word, 'a', '') | a hata kar"
+     ],
+     [
+      "Chhe minus teen, matlab teen A.",
+      "run SELECT @teen"
+     ],
+     [
+      "Ginti ho gayi!",
+      "note ok+rows @gayi: 🍌 banana = 3"
+     ]
+    ],
+    "brk": [
+     "- LENGTH",
+     "AS total_a"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Hatao, phir **gino**",
+   "say": "Yaad rakho: letter ginna ho, toh use REPLACE se hatao, aur lambai ka farak dekho.",
+   "lines": [
+    {
+     "text": "**REPLACE** se hatao",
+     "at": "REPLACE"
+    },
+    {
+     "text": "**LENGTH** ka farak ✅",
+     "at": "farak"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "banana",
+     "3"
+    ],
+    [
+     "mango",
+     "1"
+    ],
+    [
+     "papaya",
+     "3"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "banana mein kitne a hain? 🍌",
+   "ask": "Har word mein letter 'a' kitni baar aaya?",
+   "points": [
+    "REPLACE(word, 'a', '') saare a hata deta hai",
+    "LENGTH(poora) - LENGTH(bina a) = a ki ginti",
+    "Bade A bhi ho sakte hain toh pehle LOWER lagao"
+   ],
+   "question": "Tumhare naam mein kitne a hain?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "banana mein kitne a? 🍌 Letter Count Trick in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql count character in string,sql length replace,sql count letters,sql string functions,sql tricky question"
+ },
+ {
+  "id": "TYP092",
+  "type": "wrong_first",
+  "topic": "Leave Days Count",
+  "sticker": "🏖️",
+  "hook": {
+   "say": "Teen din ki chhutti, SQL ne do gini!",
+   "show": "3 din ki chhutti, SQL ne [[2]] gini!",
+   "teaser": "Aarav = 2 din ?"
+  },
+  "tables": [
+   {
+    "name": "leaves",
+    "columns": [
+     "name",
+     "from_date",
+     "to_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2027-03-10",
+      "2027-03-12"
+     ],
+     [
+      "Isha",
+      "2027-03-15",
+      "2027-03-15"
+     ]
+    ]
+   }
+  ],
+  "ask": "Chhutti <b style='color:#FFD23F'>kitne din</b> ki? 🏖️",
+  "task": {
+   "title": "10, 11, 12 = **3 din** 🏖️",
+   "say": [
+    "Aarav ki chhutti das se barah. Das, gyarah, barah. Poore teen din.",
+    "Isha ki ek din."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "10 → 12 Mar",
+     "ok": true,
+     "badge": "3 din",
+     "at": "teen"
+    },
+    {
+     "name": "Isha",
+     "city": "15 → 15 Mar",
+     "ok": true,
+     "badge": "1 din",
+     "at": "ek"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name, to_date - from_date AS days",
+     "FROM leaves"
+    ],
+    "say": [
+     [
+      "Seedha likha: aakhri date, minus pehli date.",
+      "line 0 @aakhri"
+     ],
+     [
+      "Leaves table se dono log aaye.",
+      "line 1 @Leaves",
+      "run FROM @dono"
+     ],
+     [
+      "Jawab aaya. Aarav do, aur Isha zero.",
+      "run SELECT @Jawab",
+      "note bad @zero: ❌ Isha = 0 din ?!"
+     ],
+     [
+      "Barah minus das, do hota hai. Pehla din gina hi nahi.",
+      "note bad @Pehla: 12 − 10 = 2, pehla din gayab",
+      "mark bad 0 @Pehla"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name, to_date - from_date + 1 AS days",
+     "FROM leaves"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Bas plus one kar do.",
+      "line 0 @plus"
+     ],
+     [
+      "Wahi do log.",
+      "line 1 @Wahi",
+      "run FROM @do"
+     ],
+     [
+      "Ab Aarav teen, aur Isha ek!",
+      "run SELECT @Aarav",
+      "note ok+rows @ek: ✅ Dono din gine gaye"
+     ]
+    ],
+    "brk": [
+     "+ 1"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Dono din? **+ 1**",
+   "say": "Yaad rakho: pehla aur aakhri, dono din ginne hon, toh date minus date, plus one.",
+   "lines": [
+    {
+     "text": "12 − 10 = **2** ❌",
+     "at": "date"
+    },
+    {
+     "text": "12 − 10 **+ 1** = 3 ✅",
+     "at": "plus"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "2"
+    ],
+    [
+     "Isha",
+     "0"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "3"
+    ],
+    [
+     "Isha",
+     "1"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "3 din ki chhutti, SQL ne 2 gini! 🏖️",
+   "ask": "Har employee ne kitne din ki chhutti li?",
+   "points": [
+    "to_date - from_date pehla din nahi ginta",
+    "10 se 12 = 3 din, par 12 - 10 = 2",
+    "Fix: + 1 (MySQL: DATEDIFF(to_date, from_date) + 1)"
+   ],
+   "question": "Agli chhutti kab le rahe ho?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "3 din ki chhutti, SQL ne 2 gini! 🏖️ Off by One Bug | SQL Interview Question #shorts",
+  "yt_tags": "sql datediff plus 1,sql count days between dates,sql leave days query,sql date difference inclusive,sql common mistakes"
+ },
+ {
+  "id": "TYP093",
+  "type": "result_first",
+  "topic": "Name Capital Fix",
+  "sticker": "🔤",
+  "hook": {
+   "say": "Ulte pulte naam, SQL ek line mein theek!",
+   "show": "Ulte pulte naam, SQL [[theek]] karega!"
+  },
+  "tables": [
+   {
+    "name": "users",
+    "columns": [
+     "name"
+    ],
+    "rows": [
+     [
+      "aARAV"
+     ],
+     [
+      "ISHA"
+     ],
+     [
+      "rohan"
+     ]
+    ]
+   }
+  ],
+  "ask": "Pehla letter <b style='color:#FFD23F'>bada</b>, baaki chhote 🔤",
+  "task": {
+   "title": "Naam **saaf** karo 🔤",
+   "say": [
+    "Kisi ne sab bada likha, kisi ne sab chhota.",
+    "Humein pehla letter bada chahiye, baaki chhote."
+   ],
+   "rows": [
+    {
+     "name": "aARAV",
+     "city": "ulta",
+     "ok": true,
+     "badge": "Aarav",
+     "at": "pehla"
+    },
+    {
+     "name": "ISHA",
+     "city": "sab bada",
+     "ok": true,
+     "badge": "Isha",
+     "at": "pehla+"
+    },
+    {
+     "name": "rohan",
+     "city": "sab chhota",
+     "ok": true,
+     "badge": "Rohan",
+     "at": "pehla++"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "clean.sql",
+    "lines": [
+     "SELECT CONCAT(UPPER(LEFT(name, 1)), LOWER(SUBSTRING(name, 2))) AS clean_name",
+     "FROM users"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Pehla letter UPPER, baaki LOWER, aur CONCAT se jodo.",
+      "line 0 @Pehla"
+     ],
+     [
+      "Users table se teeno naam aa gaye.",
+      "line 1 @Users",
+      "run FROM @teeno"
+     ],
+     [
+      "Pehla letter bada: A. I. R.",
+      "reveal @A,I,R: UPPER(LEFT(name, 1)) | pehla"
+     ],
+     [
+      "Baaki sab chhota karke, peeche jod diya.",
+      "run SELECT @jod"
+     ],
+     [
+      "Naam ekdum saaf!",
+      "note ok+rows @saaf: ✅ Aarav, Isha, Rohan"
+     ]
+    ],
+    "brk": [
+     "LOWER",
+     "AS clean"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**UPPER + LOWER**",
+   "say": "Yaad rakho: bada karna ho toh UPPER, chhota karna ho toh LOWER. Phir CONCAT se jodo.",
+   "lines": [
+    {
+     "text": "**UPPER** = bada",
+     "at": "UPPER"
+    },
+    {
+     "text": "**LOWER** = chhota",
+     "at": "LOWER"
+    },
+    {
+     "text": "**CONCAT** = jodo ✅",
+     "at": "CONCAT"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav"
+    ],
+    [
+     "Isha"
+    ],
+    [
+     "Rohan"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Ulte pulte naam, SQL theek karega! 🔤",
+   "ask": "Har naam ka pehla letter bada, baaki chhote karo",
+   "points": [
+    "LEFT(name, 1) pehla letter, UPPER se bada",
+    "SUBSTRING(name, 2) baaki letters, LOWER se chhote",
+    "PostgreSQL mein seedha INITCAP(name)"
+   ],
+   "question": "Form mein tumhara naam kabhi galat chhapa hai?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Ulte pulte naam theek karo! 🔤 UPPER + LOWER in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql capitalize first letter,leetcode 1667,sql upper lower,sql substring,sql initcap,sql string functions"
+ },
+ {
+  "id": "TYP094",
+  "type": "junior_senior",
+  "topic": "Who Ordered List",
+  "sticker": "🍕",
+  "hook": {
+   "say": "Aarav do baar kyun aaya? Senior ka IN dekho!",
+   "show": "Order kisne kiya? Senior ka [[IN]] dekho!"
+  },
+  "tables": [
+   {
+    "name": "customers",
+    "columns": [
+     "name"
+    ],
+    "rows": [
+     [
+      "Aarav"
+     ],
+     [
+      "Isha"
+     ],
+     [
+      "Rohan"
+     ]
+    ]
+   },
+   {
+    "name": "orders",
+    "columns": [
+     "name",
+     "item"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pizza"
+     ],
+     [
+      "Aarav",
+      "Dosa"
+     ],
+     [
+      "Rohan",
+      "Burger"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Kisne order</b> kiya? 🍕",
+  "task": {
+   "title": "Naam **ek hi baar** 🍕",
+   "say": [
+    "Aarav ne do order kiye, Rohan ne ek. Isha ne kuch nahi.",
+    "Toh list mein Aarav, aur Rohan."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "2 order",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "do"
+    },
+    {
+     "name": "Isha",
+     "city": "0 order",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "kuch"
+    },
+    {
+     "name": "Rohan",
+     "city": "1 order",
+     "ok": true,
+     "badge": "✓ sahi",
+     "at": "ek"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "lines": [
+     "SELECT DISTINCT c.name",
+     "FROM customers c",
+     "JOIN orders o ON o.name = c.name"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. Naam likha, DISTINCT ke saath.",
+      "line 0 @Naam"
+     ],
+     [
+      "Customers table se teeno log aaye.",
+      "line 1 @Customers",
+      "run FROM @teeno"
+     ],
+     [
+      "Orders se JOIN kiya. Aarav do baar aa gaya!",
+      "line 2 @JOIN",
+      "run JOIN @do"
+     ],
+     [
+      "Phir DISTINCT ne ek Aarav hataya.",
+      "run SELECT @DISTINCT"
+     ],
+     [
+      "Sahi hai. Par pehle repeat banaya, phir hataya.",
+      "note gold @repeat: 👶 Pehle banao, phir hatao?"
+     ]
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "lines": [
+     "SELECT name",
+     "FROM customers",
+     "WHERE name IN (SELECT name FROM orders)"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. Customers table se teeno log.",
+      "line 0",
+      "line 1 @Customers",
+      "run FROM @teeno"
+     ],
+     [
+      "Bas ek sawaal: kya ye naam, orders mein hai?",
+      "line 2 @sawaal"
+     ],
+     [
+      "Aarav andar. Isha bahar. Rohan andar.",
+      "run WHERE @andar,bahar,andar#2"
+     ],
+     [
+      "Wahi jawab, koi repeat nahi!",
+      "note ok+rows @Wahi: 😎 Same jawab, no repeat"
+     ]
+    ],
+    "brk": [
+     "(SELECT"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Hai ya nahi? **IN**",
+   "say": "Yaad rakho: doosri table ka data nahi chahiye, bas hai ya nahi, toh IN, ya EXISTS.",
+   "lines": [
+    {
+     "text": "Data chahiye = **JOIN**",
+     "at": "data"
+    },
+    {
+     "text": "Hai ya nahi = **IN** ✅",
+     "at": "IN"
+    },
+    {
+     "text": "Ya **EXISTS**",
+     "at": "EXISTS"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav"
+    ],
+    [
+     "Rohan"
+    ]
+   ],
+   [
+    [
+     "Aarav"
+    ],
+    [
+     "Rohan"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Aarav do baar kyun aaya? Senior ka IN dekho! 🍕",
+   "ask": "Jin customers ne order kiya unke naam nikalo",
+   "points": [
+    "Junior: JOIN se Aarav 2 baar aaya, phir DISTINCT",
+    "Senior: WHERE name IN (SELECT name FROM orders)",
+    "Doosri table ka column nahi chahiye toh IN ya EXISTS"
+   ],
+   "question": "Tum JOIN lagate ya IN?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Junior vs Senior: Order kisne kiya? 🍕 JOIN vs IN | SQL Interview Question #shorts",
+  "yt_tags": "sql in vs join,sql exists vs in,sql distinct join,sql subquery in,junior vs senior developer"
+ },
+ {
+  "id": "TYP095",
+  "type": "wrong_first",
+  "topic": "Eighteen Or Not",
+  "sticker": "🪪",
+  "hook": {
+   "say": "Isha satrah ki hai, SQL ne athaarah bol diya!",
+   "show": "Isha 17 ki hai, SQL ne [[18]] bola!",
+   "teaser": "Isha = 18 ?!"
+  },
+  "tables": [
+   {
+    "name": "people",
+    "columns": [
+     "name",
+     "dob"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2008-03-10"
+     ],
+     [
+      "Isha",
+      "2009-11-25"
+     ],
+     [
+      "Rohan",
+      "2009-01-15"
+     ]
+    ]
+   }
+  ],
+  "ask": "Kaun <b style='color:#FFD23F'>18 ka ho gaya</b>? 🪪",
+  "task": {
+   "title": "Aaj: **15 March 2027** 🪪",
+   "say": [
+    "Aaj pandrah March hai. Isha ka birthday November mein aayega.",
+    "Matlab, abhi wo satrah ki hai."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "10 Mar 2008",
+     "ok": true,
+     "badge": "19",
+     "at": "Aaj"
+    },
+    {
+     "name": "Isha",
+     "city": "25 Nov 2009",
+     "ok": false,
+     "badge": "17",
+     "at": "satrah"
+    },
+    {
+     "name": "Rohan",
+     "city": "15 Jan 2009",
+     "ok": true,
+     "badge": "18",
+     "at": "satrah+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "❌ galat query",
+    "lines": [
+     "SELECT name, dob",
+     "FROM people",
+     "WHERE 2027 - YEAR(dob) >= 18"
+    ],
+    "say": [
+     [
+      "Query pehle teeno log laati hai.",
+      "line 0",
+      "line 1 @teeno",
+      "run FROM @laati"
+     ],
+     [
+      "Shart: is saal mein se, birth ka saal ghatao.",
+      "line 2 @Shart"
+     ],
+     [
+      "Aarav andar. Isha andar. Rohan andar.",
+      "run WHERE @andar,andar#2,andar#3"
+     ],
+     [
+      "Arre, Isha kaise aa gayi?",
+      "note bad @Isha: ❌ Isha abhi 17 ki hai!",
+      "mark bad 1 @Isha"
+     ],
+     [
+      "Saal toh ghataya, par birthday aaya ya nahi, ye dekha hi nahi.",
+      "note bad @birthday: 2027 − 2009 = 18, par Nov baaki"
+     ]
+    ],
+    "wrong": true
+   },
+   {
+    "file": "✅ sahi query",
+    "lines": [
+     "SELECT name, dob",
+     "FROM people",
+     "WHERE dob <= '2009-03-15'"
+    ],
+    "say": [
+     [
+      "Ilaaj aasan hai. Aaj se poore athaarah saal peeche jao. Us date tak janam hua ho.",
+      "line 2 @athaarah"
+     ],
+     [
+      "Aarav andar. Isha bahar. Rohan andar.",
+      "run WHERE @andar,bahar,andar#2"
+     ],
+     [
+      "Ab list sahi hai!",
+      "note ok+rows @sahi: ✅ Aarav aur Rohan"
+     ]
+    ],
+    "only": [
+     2
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Umar = **poori date**",
+   "say": "Yaad rakho: umar sirf saal se mat nikaalo. Poori date dekho, birthday aaya ya nahi.",
+   "lines": [
+    {
+     "text": "Saal − saal ❌",
+     "at": "saal"
+    },
+    {
+     "text": "**Poori date** dekho ✅",
+     "at": "date"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Aarav",
+     "2008-03-10"
+    ],
+    [
+     "Isha",
+     "2009-11-25"
+    ],
+    [
+     "Rohan",
+     "2009-01-15"
+    ]
+   ],
+   [
+    [
+     "Aarav",
+     "2008-03-10"
+    ],
+    [
+     "Rohan",
+     "2009-01-15"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Isha 17 ki hai, SQL ne 18 bola! 🪪",
+   "ask": "15 March 2027 ko kaun 18 saal ka ho chuka hai?",
+   "points": [
+    "2027 - YEAR(dob) sirf saal dekhta hai, birthday nahi",
+    "Fix: dob <= aaj se 18 saal pehle ki date",
+    "Asli code mein: CURRENT_DATE - INTERVAL '18 years'"
+   ],
+   "question": "18 ke hote hi sabse pehle kya kiya tha?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Isha 17 ki, SQL ne 18 bola! 🪪 Age Calculation Bug | SQL Interview Question #shorts",
+  "yt_tags": "sql calculate age,sql age from date of birth,sql 18 years old query,sql date bug,sql common mistakes"
+ },
+ {
+  "id": "TYP096",
+  "type": "result_first",
+  "topic": "Weekend Orders",
+  "sticker": "🎊",
+  "hook": {
+   "say": "Saturday Sunday ke order, SQL nikaalega!",
+   "show": "[[Weekend]] ke order SQL nikaalega!"
+  },
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "item",
+     "order_date"
+    ],
+    "rows": [
+     [
+      "Pizza",
+      "2027-03-06"
+     ],
+     [
+      "Dosa",
+      "2027-03-09"
+     ],
+     [
+      "Burger",
+      "2027-03-07"
+     ]
+    ]
+   }
+  ],
+  "ask": "Sirf <b style='color:#FFD23F'>weekend</b> ke order 🎊",
+  "task": {
+   "title": "**Sat** ya **Sun**? 🎊",
+   "say": [
+    "Pizza Saturday ko, Burger Sunday ko. Dosa Tuesday ko."
+   ],
+   "rows": [
+    {
+     "name": "Pizza",
+     "city": "6 Mar",
+     "ok": true,
+     "badge": "Sat ✓",
+     "at": "Saturday"
+    },
+    {
+     "name": "Dosa",
+     "city": "9 Mar",
+     "ok": false,
+     "badge": "Tue ✗",
+     "at": "Tuesday"
+    },
+    {
+     "name": "Burger",
+     "city": "7 Mar",
+     "ok": true,
+     "badge": "Sun ✓",
+     "at": "Sunday"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "weekend.sql",
+    "lines": [
+     "SELECT item, order_date",
+     "FROM orders",
+     "WHERE DAYNAME(order_date) IN ('Saturday', 'Sunday')"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. Item likho, aur date.",
+      "line 0 @Item"
+     ],
+     [
+      "Orders table se teeno order aa gaye.",
+      "line 1 @Orders",
+      "run FROM @teeno"
+     ],
+     [
+      "DAYNAME date se din ka naam deta hai. Saturday. Tuesday. Sunday.",
+      "reveal @Saturday,Tuesday,Sunday: DAYNAME(order_date) | din"
+     ],
+     [
+      "Shart: Saturday ho, ya Sunday.",
+      "line 2 @Shart"
+     ],
+     [
+      "Pizza andar. Dosa bahar. Burger andar.",
+      "run WHERE @andar,bahar,andar#2"
+     ],
+     [
+      "Weekend party ready!",
+      "note ok+rows @ready: 🎊 Pizza aur Burger"
+     ]
+    ],
+    "brk": [
+     "IN ("
+    ]
+   }
+  ],
+  "recap": {
+   "title": "Date se **din**",
+   "say": "Yaad rakho: date se din ka naam chahiye, toh DAYNAME. Phir IN se weekend chhaanto.",
+   "lines": [
+    {
+     "text": "**DAYNAME(date)** = din",
+     "at": "DAYNAME"
+    },
+    {
+     "text": "**IN** (Sat, Sun) ✅",
+     "at": "IN"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Pizza",
+     "2027-03-06"
+    ],
+    [
+     "Burger",
+     "2027-03-07"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Weekend ke order SQL nikaalega! 🎊",
+   "ask": "Sirf Saturday aur Sunday ke orders nikalo",
+   "points": [
+    "DAYNAME(order_date): din ka naam (MySQL)",
+    "IN ('Saturday', 'Sunday'): sirf weekend",
+    "PostgreSQL mein: EXTRACT(ISODOW FROM order_date) >= 6"
+   ],
+   "question": "Weekend par ghar ka khana ya order?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Weekend ke Order nikalo! 🎊 DAYNAME in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql weekend query,sql dayname,sql day of week,sql date functions,sql filter weekend,sql interview"
+ },
+ {
+  "id": "TYP097",
+  "type": "result_first",
+  "topic": "Triangle Check",
+  "sticker": "📐",
+  "hook": {
+   "say": "Kya ye teen lines triangle banayengi?",
+   "show": "Kya ye 3 lines [[triangle]] banayengi?"
+  },
+  "tables": [
+   {
+    "name": "shapes",
+    "columns": [
+     "shape",
+     "side_1",
+     "side_2",
+     "longest"
+    ],
+    "rows": [
+     [
+      "Red",
+      3,
+      4,
+      5
+     ],
+     [
+      "Blue",
+      2,
+      3,
+      9
+     ],
+     [
+      "Green",
+      6,
+      6,
+      8
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Triangle</b> banega ya nahi? 📐",
+  "task": {
+   "title": "Do chhoti **>** badi? 📐",
+   "say": [
+    "Do chhoti side jodo. Badi se zyada, toh triangle banega.",
+    "Do plus teen, paanch. Nau se kam. Toh nahi banega."
+   ],
+   "rows": [
+    {
+     "name": "Red",
+     "city": "3, 4, 5",
+     "ok": true,
+     "badge": "✓ banega",
+     "at": "banega"
+    },
+    {
+     "name": "Blue",
+     "city": "2, 3, 9",
+     "ok": false,
+     "badge": "✗ nahi",
+     "at": "kam"
+    },
+    {
+     "name": "Green",
+     "city": "6, 6, 8",
+     "ok": true,
+     "badge": "✓ banega",
+     "at": "banega+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "triangle.sql",
+    "lines": [
+     "SELECT shape, CASE WHEN side_1 + side_2 > longest THEN 'Yes' ELSE 'No' END AS triangle",
+     "FROM shapes"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. CASE: dono chhoti ka jod, badi se zyada ho, toh Yes.",
+      "line 0 @CASE"
+     ],
+     [
+      "Shapes table se teeno shape aa gaye.",
+      "line 1 @Shapes",
+      "run FROM @teeno"
+     ],
+     [
+      "Red ka jod saat. Blue ka paanch. Green ka barah.",
+      "reveal @saat,paanch,barah: side_1 + side_2 | jod"
+     ],
+     [
+      "Ab badi side se compare karo.",
+      "run SELECT @compare"
+     ],
+     [
+      "Do triangle ban gaye!",
+      "note ok+rows @ban: 📐 Red aur Green"
+     ]
+    ],
+    "brk": [
+     "CASE",
+     "ELSE"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**CASE** = agar, warna",
+   "say": "Yaad rakho: agar ye toh wo, warna kuch aur. SQL mein iske liye CASE hai.",
+   "lines": [
+    {
+     "text": "Agar → **WHEN**",
+     "at": "agar"
+    },
+    {
+     "text": "Warna → **ELSE** ✅",
+     "at": "warna"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Red",
+     "Yes"
+    ],
+    [
+     "Blue",
+     "No"
+    ],
+    [
+     "Green",
+     "Yes"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Kya ye 3 lines triangle banayengi? 📐",
+   "ask": "Batao kaunsi 3 sides triangle bana sakti hain",
+   "points": [
+    "Rule: do chhoti sides ka jod > sabse badi side",
+    "CASE WHEN side_1 + side_2 > longest THEN 'Yes' ELSE 'No' END",
+    "Sabse badi side pata na ho toh teeno jod check karo"
+   ],
+   "question": "School mein maths pasand thi ya nahi?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "3 lines se Triangle banega? 📐 CASE WHEN in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql triangle judgement,leetcode 610,sql case when,sql if else,sql interview question"
+ },
+ {
+  "id": "TYP098",
+  "type": "junior_senior",
+  "topic": "Quarter Finder",
+  "sticker": "🧮",
+  "hook": {
+   "say": "Kaunsa quarter? Junior maths kare, senior ek word!",
+   "show": "Kaunsa [[quarter?]] Senior ka ek word!"
+  },
+  "tables": [
+   {
+    "name": "bills",
+    "columns": [
+     "item",
+     "bill_date"
+    ],
+    "rows": [
+     [
+      "AC",
+      "2026-05-10"
+     ],
+     [
+      "Heater",
+      "2026-12-02"
+     ],
+     [
+      "Fan",
+      "2026-02-20"
+     ]
+    ]
+   }
+  ],
+  "ask": "Bill <b style='color:#FFD23F'>kis quarter</b> ka? 🧮",
+  "task": {
+   "title": "**Q1, Q2, Q3, Q4** 🧮",
+   "say": [
+    "Teen mahine ka ek quarter. May doosre mein. December chauthe mein.",
+    "February pehle mein."
+   ],
+   "rows": [
+    {
+     "name": "AC",
+     "city": "10 May",
+     "ok": true,
+     "badge": "Q2",
+     "at": "May"
+    },
+    {
+     "name": "Heater",
+     "city": "2 Dec",
+     "ok": true,
+     "badge": "Q4",
+     "at": "December"
+    },
+    {
+     "name": "Fan",
+     "city": "20 Feb",
+     "ok": true,
+     "badge": "Q1",
+     "at": "February"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "👶 junior.sql",
+    "lines": [
+     "SELECT item, CEIL(MONTH(bill_date) / 3.0) AS qtr",
+     "FROM bills"
+    ],
+    "say": [
+     [
+      "Junior ka tareeka. Mahina nikaalo, teen se bhaag karo, phir upar round karo.",
+      "line 0 @Mahina"
+     ],
+     [
+      "Bills table se teeno bill aaye.",
+      "line 1 @Bills",
+      "run FROM @teeno"
+     ],
+     [
+      "Mahine mile: paanch, barah, do.",
+      "reveal @paanch,barah,do: MONTH(bill_date) | mahina"
+     ],
+     [
+      "Hisaab sahi hai. Par padhne wala sochega, ye kya hai?",
+      "run SELECT @sahi",
+      "note gold @kya: 👶 Sahi, par samjhe kaun?"
+     ]
+    ],
+    "brk": [
+     "AS qtr"
+    ]
+   },
+   {
+    "file": "😎 senior.sql",
+    "lines": [
+     "SELECT item, QUARTER(bill_date) AS qtr",
+     "FROM bills"
+    ],
+    "say": [
+     [
+      "Ab senior ka tareeka. Bas QUARTER.",
+      "line 0 @QUARTER"
+     ],
+     [
+      "Wahi teen bill.",
+      "line 1",
+      "run FROM @teen"
+     ],
+     [
+      "Do, chaar, aur ek. Seedha mil gaya.",
+      "run SELECT @Seedha"
+     ],
+     [
+      "Wahi jawab, ek word mein!",
+      "note ok+rows @Wahi: 😎 Same jawab, bas QUARTER"
+     ]
+    ],
+    "brk": [
+     "AS qtr"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**QUARTER** yaad rakho",
+   "say": "Yaad rakho: khud maths karne se pehle dekho, SQL mein function hai ya nahi.",
+   "lines": [
+    {
+     "text": "MONTH, YEAR, **QUARTER**",
+     "at": "maths"
+    },
+    {
+     "text": "**Function** dhundho ✅",
+     "at": "function"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "AC",
+     "2"
+    ],
+    [
+     "Heater",
+     "4"
+    ],
+    [
+     "Fan",
+     "1"
+    ]
+   ],
+   [
+    [
+     "AC",
+     "2"
+    ],
+    [
+     "Heater",
+     "4"
+    ],
+    [
+     "Fan",
+     "1"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Kaunsa quarter? Senior ka ek word! 🧮",
+   "ask": "Har bill kis quarter ka hai?",
+   "points": [
+    "Junior: CEIL(MONTH(bill_date) / 3.0)",
+    "Senior: QUARTER(bill_date)",
+    "PostgreSQL mein: EXTRACT(QUARTER FROM bill_date)"
+   ],
+   "question": "India ka financial year April se: toh May kaunsa quarter hua?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Junior vs Senior: Quarter nikalo 🧮 QUARTER() in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql quarter function,sql quarter from date,sql date functions,sql month to quarter,junior vs senior developer"
+ },
+ {
+  "id": "TYP099",
+  "type": "result_first",
+  "topic": "Queue Token Number",
+  "sticker": "🎫",
+  "hook": {
+   "say": "Clinic ka token number, SQL dega!",
+   "show": "Clinic ka [[token]] number SQL dega!"
+  },
+  "tables": [
+   {
+    "name": "patients",
+    "columns": [
+     "name",
+     "came_at"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "10:20"
+     ],
+     [
+      "Isha",
+      "10:05"
+     ],
+     [
+      "Rohan",
+      "10:40"
+     ]
+    ]
+   }
+  ],
+  "ask": "Jo pehle aaya, usko <b style='color:#FFD23F'>token 1</b> 🎫",
+  "task": {
+   "title": "Kaun **pehle** aaya? 🎫",
+   "say": [
+    "Isha sabse pehle aayi, dus baj ke paanch par. Toh token one.",
+    "Phir Aarav, phir Rohan."
+   ],
+   "rows": [
+    {
+     "name": "Aarav",
+     "city": "10:20",
+     "ok": true,
+     "badge": "token 2",
+     "at": "Aarav"
+    },
+    {
+     "name": "Isha",
+     "city": "10:05",
+     "ok": true,
+     "badge": "token 1",
+     "at": "one"
+    },
+    {
+     "name": "Rohan",
+     "city": "10:40",
+     "ok": true,
+     "badge": "token 3",
+     "at": "Rohan"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "token.sql",
+    "lines": [
+     "SELECT name, ROW_NUMBER() OVER (ORDER BY came_at) AS token",
+     "FROM patients",
+     "ORDER BY token"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. ROW NUMBER likho, aane ke time ke order mein.",
+      "line 0 @ROW"
+     ],
+     [
+      "Patients table se teeno log aa gaye.",
+      "line 1 @Patients",
+      "run FROM @teeno"
+     ],
+     [
+      "Aarav ko do. Isha ko one. Rohan ko teen.",
+      "reveal @do,one,teen: ROW_NUMBER() OVER (ORDER BY came_at) | token"
+     ],
+     [
+      "Ab token ke order mein lagao. One sabse upar.",
+      "line 2 @token",
+      "run SELECT @order",
+      "run ORDER @upar"
+     ],
+     [
+      "Line lag gayi!",
+      "note ok+rows @lag: 🎫 Isha, Aarav, Rohan"
+     ]
+    ],
+    "brk": [
+     "AS token"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**ROW_NUMBER**",
+   "say": "Yaad rakho: sabko alag alag number chahiye, toh ROW NUMBER. Do log barabar hon, tab bhi alag.",
+   "lines": [
+    {
+     "text": "**1, 2, 3 …** sabko",
+     "at": "number"
+    },
+    {
+     "text": "Barabar? Phir bhi **alag** ✅",
+     "at": "barabar"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Isha",
+     "1"
+    ],
+    [
+     "Aarav",
+     "2"
+    ],
+    [
+     "Rohan",
+     "3"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Clinic ka token number SQL dega! 🎫",
+   "ask": "Patients ko aane ke time ke hisaab se token do",
+   "points": [
+    "ROW_NUMBER() har row ko alag number deta hai",
+    "OVER (ORDER BY came_at): pehle aane wala 1",
+    "RANK barabar walon ko same number deta, ROW_NUMBER nahi"
+   ],
+   "question": "Line mein sabse lamba kahan khade rahe ho?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Clinic ka Token Number! 🎫 ROW_NUMBER() in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql row_number,sql row_number over order by,sql serial number,sql window functions,sql interview question"
+ },
+ {
+  "id": "TYP100",
+  "type": "result_first",
+  "topic": "Exam Gap Days",
+  "sticker": "📖",
+  "hook": {
+   "say": "Agle paper mein kitne din? SQL batayega!",
+   "show": "Agle [[paper]] mein kitne din?"
+  },
+  "tables": [
+   {
+    "name": "exams",
+    "columns": [
+     "subject",
+     "exam_date"
+    ],
+    "rows": [
+     [
+      "Maths",
+      "2027-03-05"
+     ],
+     [
+      "Science",
+      "2027-03-08"
+     ],
+     [
+      "English",
+      "2027-03-14"
+     ]
+    ]
+   }
+  ],
+  "ask": "<b style='color:#FFD23F'>Agle paper tak</b> kitne din? 📖",
+  "task": {
+   "title": "Padhne ka **time** 📖",
+   "say": [
+    "Maths paanch ko, Science aath ko. Beech mein teen din.",
+    "Phir English chaudah ko. Chhe din."
+   ],
+   "rows": [
+    {
+     "name": "Maths",
+     "city": "5 Mar",
+     "ok": true,
+     "badge": "3 din",
+     "at": "teen"
+    },
+    {
+     "name": "Science",
+     "city": "8 Mar",
+     "ok": true,
+     "badge": "6 din",
+     "at": "Chhe"
+    },
+    {
+     "name": "English",
+     "city": "14 Mar",
+     "ok": true,
+     "badge": "🎉 khatam",
+     "at": "Chhe+"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "file": "exam.sql",
+    "lines": [
+     "SELECT subject, LEAD(exam_date) OVER (ORDER BY exam_date) - exam_date AS days",
+     "FROM exams"
+    ],
+    "say": [
+     [
+      "Ab yahi SQL se. LEAD matlab, agli row ki value.",
+      "line 0 @LEAD"
+     ],
+     [
+      "Exams table se teeno paper aa gaye.",
+      "line 1 @Exams",
+      "run FROM @teeno"
+     ],
+     [
+      "Har paper ke aage, agle ki date. Aath. Chaudah. Khaali.",
+      "reveal @Aath,Chaudah,Khaali: LEAD(exam_date) OVER (ORDER BY exam_date) | agla paper"
+     ],
+     [
+      "Agli date minus ye date, din mil gaye.",
+      "run SELECT @minus"
+     ],
+     [
+      "Science ke baad chhe din, mauj karo!",
+      "note ok+rows @mauj: 🎉 3 din, phir 6 din"
+     ]
+    ],
+    "brk": [
+     "OVER",
+     "- exam_date"
+    ]
+   }
+  ],
+  "recap": {
+   "title": "**LEAD** = agli row",
+   "say": "Yaad rakho: agli row chahiye toh LEAD. Pichhli chahiye, toh LAG.",
+   "lines": [
+    {
+     "text": "**LEAD** = agli",
+     "at": "LEAD"
+    },
+    {
+     "text": "**LAG** = pichhli ✅",
+     "at": "LAG"
+    }
+   ]
+  },
+  "results": [
+   [
+    [
+     "Maths",
+     "3"
+    ],
+    [
+     "Science",
+     "6"
+    ],
+    [
+     "English",
+     "NULL"
+    ]
+   ]
+  ],
+  "caption": {
+   "head": "Agle paper mein kitne din? 📖",
+   "ask": "Har exam ke baad agle exam tak kitne din hain?",
+   "points": [
+    "LEAD(exam_date) OVER (ORDER BY exam_date): agli date",
+    "Agli date - ye date = beech ke din",
+    "Aakhri paper ke baad kuch nahi, isliye NULL"
+   ],
+   "question": "Exam se ek raat pehle padhte the ya roz?",
+   "tags": "#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst"
+  },
+  "yt_title": "Agle Paper mein kitne din? 📖 LEAD() in SQL | SQL Interview Question #shorts",
+  "yt_tags": "sql lead function,sql next row value,sql lead vs lag,sql days between rows,sql window functions,sql interview"
  }
 ]

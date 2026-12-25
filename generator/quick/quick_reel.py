@@ -217,6 +217,7 @@ LINE_MAX = 100    # characters per query line; the editor wraps long lines (user
 MAX_LINES = 8     # query lines
 MIN_LINES = 3     # (after CTEs the main SELECT may be 2 lines)
 MAX_RES_ROWS = 4  # result rows (a CTE step of the main reel may give 6)
+MIN_RES_ROWS = 1  # type_reel.py sets 0 for a wrong query whose empty result is the point (= NULL, NOT IN + NULL)
 MAX_RES_COLS = 3  # result columns (the main reel's live table allows 4)
 MAX_COLS = 3    # columns per table (1-2 tables); the main reel's live table allows 4
 SUBQ_MAX = 130  # a line with a subquery may be this long
@@ -263,7 +264,7 @@ def check_plan(plan):
     except Exception as e:  # noqa: BLE001
         raise ValueError(f"the query does not run: {str(e).splitlines()[0][:160]}")
     rows = cur.fetchall()
-    if not 1 <= len(rows) <= MAX_RES_ROWS or len(cur.description) > MAX_RES_COLS:
+    if not MIN_RES_ROWS <= len(rows) <= MAX_RES_ROWS or len(cur.description) > MAX_RES_COLS:
         raise ValueError(f"the result must be 1-{MAX_RES_ROWS} rows and <= {MAX_RES_COLS} columns, it is {len(rows)} rows x {len(cur.description)} columns")
     return db
 
