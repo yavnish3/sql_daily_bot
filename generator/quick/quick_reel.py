@@ -341,9 +341,48 @@ def aliases(plan, lines):
 
 
 SELECT_STEP = round(1.9 * K, 2)   # the SELECT step: unasked columns leave the RESULT (SQL runs SELECT after WHERE / GROUP BY)
-COUNTDOWN = 2.4                   # "Pause & guess 3 2 1" before the last change (user 2026-12-20)
+COUNTDOWN = 3.4                   # a guess line runs 3 s under the RESULT before the last change, no blur (user 2026-12-25)
 ANSWER_HOLD = 3.4                 # the ANSWER card (answer + query + trick), then the loop back to the topic card
 LOOP = 0.7
+
+
+HAV_RE = re.compile(r"^\s*HAVING\s+((?:COUNT|SUM|AVG|MIN|MAX)\((?:[^()]|\([^()]*\))*\))\s*(>=|<=|<>|!=|=|>|<)\s*(.+?);?\s*$", re.I)
+
+
+def group_counts(db, lines, kinds, expr, gk, gmap, prows):
+    """Adds to each grouped row "n" (how many rows are in its group) and, for a simple HAVING <aggregate> <op> <value>,
+    "h" = the check the viewer sees ("5 ≥ 5 ?"). Both come from DuckDB. A SELECT that already shows COUNT gets no badge."""
+    if re.search(r"\bCOUNT\s*\(", lines[0], re.I):
+        return False
+    src = [l for l, k in zip(lines, kinds) if k in JOINISH + ("WHERE",)]
+    try:  # the group of each row, by its real key (values can look alike)
+        got = db.execute(f"{lines[0]}, {expr}\n" + "\n".join(src) + f"\nGROUP BY {expr}").fetchall()
+        w = len(prows[0]["v"]) if prows else 0
+        left, new = [([show(v) for v in r[:w]], tuple(show(v) for v in r[w:])) for r in got], []
+        for p in prows:
+            hit = next(x for x in left if x[0] == p["v"])
+            left.remove(hit)
+            new.append(gk.index(hit[1]))
+    except Exception:  # noqa: BLE001 - no safe count: no badge
+        return False
+    size = list(gmap.values())
+    for p, g in zip(prows, new):
+        p["g"], p["n"] = g, size.count(g)
+    hv = [l for l, k in zip(lines, kinds) if k == "HAVING"]
+    m = HAV_RE.match(hv[0]) if len(hv) == 1 else None
+    if not m or re.search(r"\b(AND|OR)\b", re.sub(r"\(.*\)", "", m.group(3)), re.I):
+        return False
+    try:
+        rhs = show(db.execute(f"SELECT {m.group(3)}").fetchone()[0])
+        val = {tuple(show(v) for v in r[1:]): show(r[0]) for r in db.execute(
+            f"SELECT {m.group(1)}, {expr}\n" + "\n".join(src) + f"\nGROUP BY {expr}").fetchall()}
+        sign = {">=": "≥", "<=": "≤", "<>": "≠", "!=": "≠"}.get(m.group(2), m.group(2))
+        checks = [f"{val[gk[p['g']]]} {sign} {rhs} ?" for p in prows]
+    except Exception:  # noqa: BLE001 - a HAVING that needs its row: only the row counts
+        return False
+    for p, c in zip(prows, checks):
+        p["h"] = c
+    return True
 
 
 def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur=42):
@@ -455,8 +494,9 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
             prows = [{"id": f"p{j}", "v": [show(v) for v in r],
                       "g": next((g for g, key in enumerate(gk) if all(v in [show(x) for x in r] for v in key)), -1)}
                      for j, r in enumerate(pre)]
+            hav = group_counts(db, lines, kinds, expr, gk, gmap, prows)  # "5 rows" on every group (user 2026-12-25)
             acts[i] += [(0, {"do": "step", "name": "GROUP BY"}), (0, {"do": "r_group", "groups": gmap}),
-                        (1.3 * K, {"do": "r_collapse", "cols": res_cols, "rows": prows, "groups": gmap})]
+                        (1.3 * K, {"do": "r_collapse", "cols": res_cols, "rows": prows, "groups": gmap, "hav": hav})]
             cur = prows
         elif k == "HAVING":
             _, after = run(db, [x for j, (x, kk) in enumerate(zip(lines, kinds)) if kk not in ("ORDER BY", "LIMIT") and (kk != "HAVING" or j <= i)])
@@ -702,7 +742,7 @@ def sound_events(spec):
         elif do in ("flash", "cross", "hl_select"):
             out.append((t, P["click"], 0.6))
         elif do == "countdown":
-            out += [(t + .1 + .7 * i, P["click"], 0.75) for i in range(3)]
+            out += [(t + .2 + i, P["click"], 0.75) for i in range(3)]
         elif do == "chip":
             out += [(t + .05, P["win"], 0.75)]
     if spec.get("loop"):

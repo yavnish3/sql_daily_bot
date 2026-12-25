@@ -44,9 +44,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 #intro .ih b{color:var(--gold)}
 #intro .iq{margin-top:40px;font:600 50px/1.25 var(--text);color:#E9E4FF;min-height:126px}
 #intro .ib{display:inline-block;margin-top:40px;font:700 34px var(--mono);color:#0B0716;background:var(--gold);padding:12px 26px;border-radius:16px;opacity:0}
-#cd{position:absolute;left:0;right:0;top:760px;text-align:center;opacity:0}
-#cd .cl{font:800 44px var(--mono);color:#fff;letter-spacing:.12em;background:rgba(255,79,216,.92);display:inline-block;padding:14px 30px;border-radius:18px}
-#cd .cn{font:800 220px/1 var(--head);color:var(--gold);margin-top:26px;text-shadow:0 0 60px rgba(255,200,87,.6)}
+/* user 2026-12-25: no blur - the RESULT stays readable, a guess line runs 3 s right under it, then the answer */
+#gl{position:absolute;left:70px;width:940px;text-align:center;opacity:0}
+#gl .gt{font:800 38px/1 var(--text);color:#fff}
+#gl .gb{position:relative;height:12px;margin:18px 60px 0;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
+#gl .gb i{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,var(--pink),var(--gold));transform:scaleX(0);transform-origin:left}
+/* how many rows are in a group; at HAVING the same badge shows the check */
+.gc{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 28px/1 var(--mono);color:#0B0716;background:var(--gold);border-radius:12px;padding:8px 12px;opacity:0;white-space:nowrap}
 #dim{position:absolute;inset:0;background:rgba(7,4,15,.82);opacity:0}
 #ans{position:absolute;left:70px;right:70px;top:430px;text-align:center;opacity:0;border-radius:40px;padding:46px 40px 44px;
   background:linear-gradient(160deg,#1B1233,#0F0A20);border:4px solid var(--green);box-shadow:0 0 90px rgba(92,255,176,.35),0 40px 90px rgba(0,0,0,.6)}
@@ -80,14 +84,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 .fly{position:absolute;display:flex;align-items:center;border-radius:12px;background:rgba(255,200,87,.22);border:2px solid var(--gold);font-weight:700;opacity:0;z-index:5}
 .fly span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
 #intro .lv{display:inline-block;margin-bottom:26px;font:700 30px var(--mono);padding:8px 18px;border-radius:14px;border:2px solid}
-#cd .cm{display:inline-block;margin-top:30px;font:700 38px var(--text);color:#0B0716;background:#fff;padding:12px 26px;border-radius:18px}
 </style></head><body>
 <div id="grid"></div><div id="glow"></div>
 <div id="tag"></div><div id="title"></div><div id="sub"></div>
 <div id="qt"></div><div id="qbar"></div><div id="steps"></div><div id="note"><span id="nt"></span></div>
 <div id="area"><svg id="links" width="1080" height="1700"></svg></div>
 <div id="ed"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;query.sql</div><div id="hl"></div><div id="cur"></div></div>
-<div id="cd"><div class="cl">⏸ PAUSE &amp; GUESS</div><div class="cn" id="cn">3</div><div class="cm">💬 Comment your answer 👇</div></div>
 <div id="dim"></div>
 <div id="ans"><div class="al">✅ ANSWER</div><div class="av" id="av"></div><div class="aqy" id="aqy"></div><div class="atr" id="atr"></div></div>
 <div id="intro"><div id="lvw"></div><div class="it" id="it"></div><div class="ih" id="ih"></div><div class="iq" id="iq"></div><div class="ib" id="ib">Think first… then watch 👇</div></div>
@@ -167,7 +169,7 @@ area.insertAdjacentHTML('beforeend', `<div id="res"><div class="nm">${S.res_name
 const n = S.tables.length;
 const W = n === 1 ? 900 : n === 2 ? 490 : 326, GAP = n === 1 ? 0 : n === 2 ? 30 : 26;  // user 2026-12-23: bigger source tables
 const RH = n === 1 ? 64 : n === 2 ? 58 : 50, FS = n === 1 ? 36 : n === 2 ? 30 : 26;
-const left0 = (1080 - (n * W + (n - 1) * GAP)) / 2, tTop = resH + 60;
+const left0 = (1080 - (n * W + (n - 1) * GAP)) / 2, tTop = resH + (S.events.some(e => e.do === 'countdown') ? 104 : 60);   // room for the guess line
 const isNum = v => /^-?\d+(\.\d+)?$/.test(v), isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
 const tIcon = nm => { const n = nm.toLowerCase();
   return /cust|user|people|person|friend|member/.test(n) ? '👥' : /order|sale|transact|purchase|payment|invoice/.test(n) ? '🧾' :
@@ -191,7 +193,7 @@ S.order.forEach((ti, k) => {
 });
 const tH = Math.max(...S.tables.map(t => 40 + 46 + t.rows.length * (RH + 6) + 6));
 const areaTop = edTop + edH + ((S.notes || []).length ? (S.scn ? 150 : 110) : 40), areaH = tTop + tH, avail = (S.bottom || 1920 - 310) - areaTop;
-const scale = Math.min(S.maxScale || 1.1, avail / areaH);
+const scale = Math.min(S.maxScale || (S.events.some(e => e.do === 'r_filter') ? 1 : 1.1), avail / areaH);   // at 1.1 the ✓/✗ marks would leave the screen
 area.style.top = areaTop + 'px'; area.style.transform = `scale(${scale})`;
 
 // RESULT rows: an element per (generation, row id); `el[id]` is the row now on screen for that id
@@ -201,13 +203,16 @@ const ypos = i => 8 + i * (RR + 8);
 function mkShape(e, colorOf) {
   gen += 1;
   const longest = Math.max(...e.cols.map(c => String(c).length), ...e.rows.map(r => Math.max(...r.v.map(v => String(v).length))));
-  const fs = Math.max(18, Math.min(rfs(e.cols.length), Math.floor((940 / e.cols.length - 18) / (longest * 0.62))));
-  $('#res').insertAdjacentHTML('beforeend', `<div class="rh" id="h${gen}">${e.cols.map((c, j) => `<span class="hc${j}">${esc(c)}</span>`).join('')}</div>`);
+  const badge = QUICK && e.do === 'r_collapse' ? r => r.n ? `${r.n} ${r.n === 1 ? 'row' : 'rows'}` : '' : () => '';
+  const bl = Math.max(0, ...e.rows.map(r => badge(r) ? Math.max(badge(r).length, (r.h || '').length) : 0)), bp = bl ? 14 + 24 + bl * 17 + 14 : 0;
+  const both = bp && e.cols.length === 1, padL = bp ? `padding-left:${bp}px;${both ? `padding-right:${bp}px;` : ''}` : '';   // one column stays centred
+  const fs = Math.max(18, Math.min(rfs(e.cols.length), Math.floor(((940 - bp * (both ? 2 : 1)) / e.cols.length - 18) / (longest * 0.62))));
+  $('#res').insertAdjacentHTML('beforeend', `<div class="rh" id="h${gen}" style="${padL}">${e.cols.map((c, j) => `<span class="hc${j}">${esc(c)}</span>`).join('')}</div>`);
   const ids = [];
   e.rows.forEach((r, i) => {
     const id = `g${gen}r${i}`, c = colorOf ? colorOf(r) : null;
-    $('#rb').insertAdjacentHTML('beforeend', `<div class="rr" id="${id}" style="top:${ypos(i)}px;height:${RR}px;font-size:${fs}px;${c ? `border-color:${c};background:${c}22` : ''}">` +
-      r.v.map((v, j) => `<span class="c${j}${v === 'NULL' ? ' nl' : ''}" style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}">${esc(v)}</span>`).join('') + `<i class="x"></i><b class="mk"></b></div>`);
+    $('#rb').insertAdjacentHTML('beforeend', `<div class="rr" id="${id}" style="top:${ypos(i)}px;height:${RR}px;font-size:${fs}px;${padL}${c ? `border-color:${c};background:${c}22` : ''}">` +
+      r.v.map((v, j) => `<span class="c${j}${v === 'NULL' ? ' nl' : ''}" style="${/^-?\d/.test(v) ? 'font-family:var(--mono);color:var(--cyan)' : ''}">${esc(v)}</span>`).join('') + `<i class="x"></i><b class="mk"></b>${badge(r) ? `<b class="gc" data-h="${esc(r.h || '')}">${badge(r)}</b>` : ''}</div>`);
     el[r.id] = '#' + id; ids.push(r.id);
   });
   gsap.set([`#h${gen}`, ...e.rows.map(r => el[r.id])], { opacity: 0 });
@@ -345,6 +350,8 @@ function build() {
     } else if (e.do === 'r_filter') {   // user 2026-12-22: first every row gets ✓ (stays) or ✗ (leaves), then the ✗ rows go
       curIds.forEach((id, i) => {        // 1) check each row, one by one
         const s = el[id], bad = e.gone.includes(id), at = t + i * .22;
+        const gc = document.querySelector(`${s} .gc`);
+        if (gc && gc.dataset.h) L.set(`${s} .gc`, { textContent: gc.dataset.h, background: bad ? '#FF5C7A' : '#5CFFB0' }, at);   // "5 ≥ 5 ?"
         L.set(`${s} .mk`, { textContent: bad ? '✗' : '✓', background: bad ? '#FF5C7A' : '#5CFFB0' }, at);
         L.fromTo(`${s} .mk`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2.5)' }, at);
         L.to(s, bad ? { borderColor: 'rgba(255,92,122,.9)', background: 'rgba(255,92,122,.18)', duration: .25 }
@@ -376,6 +383,7 @@ function build() {
       curIds.forEach(id => { const g = e.groups[id]; L.to(el[id], { top: ypos(firstOf[g] ?? 0), opacity: 0, duration: .55, ease: 'power2.in' }, t); });
       if (headSel) L.to(headSel, { opacity: 0, duration: .3 }, t);
       showShape(L, e, t + .55, r => r.g >= 0 ? PAL[r.g % PAL.length] : null);
+      if (QUICK) e.rows.forEach((r, i) => { if (r.n) L.fromTo(`${el[r.id]} .gc`, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2)' }, t + 1 + .15 * i); });
     } else if (e.do === 'hl_select') {   // SQL runs SELECT after WHERE / GROUP BY: point at the SELECT line again
       const si = S.sel_li || 0;   // the SELECT line (after a CTE it is not line 0)
       L.to('#hl', { top: 86 + ROW[si] * LH - 10, height: SEG[si].length * LH, duration: .3 }, t);
@@ -414,15 +422,13 @@ function build() {
       curIds = e.keep;
       place(L, curIds, t + 1.25, .5);   // the rows that stay move up
       count(L, curIds.length, t + 1.25);
-    } else if (e.do === 'countdown') {   // Pause & guess 3 2 1, the RESULT blurred
-      T0.to('#rb', { filter: 'blur(9px)', duration: .3 }, t);
-      T0.fromTo('#cd', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)', immediateRender: false }, t);
-      ['3', '2', '1'].forEach((num, i) => {
-        T0.set('#cn', { textContent: num }, t + .7 * i);
-        T0.fromTo('#cn', { scale: 1.5, opacity: .3 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2.5)', immediateRender: false }, t + .7 * i);
-      });
-      T0.to('#cd', { opacity: 0, duration: .25 }, t + 2.05);
-      T0.to('#rb', { filter: 'blur(0px)', duration: .3 }, t + 2.1);
+    } else if (e.do === 'countdown') {   // the RESULT stays clear; the guess line runs 3 s, then the last change + the answer
+      const nx = S.events.slice(k + 1).find(x => !['step', 'focus', 'flash', 'hl_select'].includes(x.do)) || {};
+      const ask = { r_filter: curIds.length === 1 ? 'Will this row stay?' : 'Which rows will stay?', r_limit: 'Which rows will stay?', r_sort: 'Which row comes first?', r_group: 'How many rows after this?', r_collapse: 'What will be left?' }[nx.do] || 'What will the result be?';
+      area.insertAdjacentHTML('beforeend', `<div id="gl" style="top:${100 + ypos(curIds.length) + 18}px"><div class="gt">🤔 ${ask}</div><div class="gb"><i></i></div></div>`);
+      T0.fromTo('#gl', { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, t);
+      T0.fromTo('#gl .gb i', { scaleX: 0 }, { scaleX: 1, duration: 3, ease: 'none', immediateRender: false }, t + .2);
+      T0.to('#gl', { opacity: 0, duration: .18 }, t + 3.2);
     } else if (e.do === 'chip') {        // the finished result glows, then the big ANSWER card (answer + query + trick)
       if ((e.rows || []).length > 1 && (e.cols || []).length > 1 || /rows$/.test(e.text)) {  // a multi-row / multi-column answer: a small table
         const fsA = e.cols.length <= 2 ? 40 : e.cols.length === 3 ? 34 : 28;
