@@ -12,7 +12,7 @@ Cues of a spoken sentence ("word#2" = the 2nd time that word is said):
     "run FROM @word"            the table change of a clause: FROM JOIN WHERE GROUP SELECT ORDER LIMIT
     "run WHERE @a,b,c"          WHERE: one word per row (its tick / cross); GROUP: one word per group, in table order
     "note bad @word: text"      a card under the query (bad / ok / gold); "+rows" after the tone also ticks the result rows
-    "mark bad 3 @word"          lights row 3 of the first table
+    "mark bad 3 @word"          lights row 3 of the first table ("mark bad 0,2 @word" = both rows)
     "flash @word"               lights the first table
     "reveal @a,b,c: CASE ... | header"   an extra column, one value per row
 """
@@ -294,17 +294,29 @@ def word_at(ws, ref):
 
 
 def live_visual(spec, q):
-    v = {"type": "query", "lines": [{"code": c, "at": "", "explain": ""} for c in q["lines"]], "tables": copy.deepcopy(spec["tables"])}
+    code = " ".join(q["lines"])  # only the tables this query reads
+    used = [t for t in spec["tables"] if re.search(rf"\b{t['name']}\b", code)]
+    v = {"type": "query", "lines": [{"code": c, "at": "", "explain": ""} for c in q["lines"]], "tables": copy.deepcopy(used)}
     sp = M.live_spec(v, min_lines=2)
     if "phases" in sp:
         raise ValueError("no CTE in these reels")
     if sp["lines"] != q["lines"]:
         raise ValueError(f"the live table splits the lines like this, write them so: {sp['lines']}")
-    seen = [str(r[0]) for t in spec["tables"] for r in t["rows"]]
+    seen = [[str(x) for x in r if str(x)[:1].isalpha()] for t in used for r in t["rows"]]
+
+    def place(vals):  # the table row a RESULT row comes from ("Aarav Sharma" -> the row of Aarav), None = not clear
+        at = [next((i for i, cells in enumerate(seen) if any(str(x) == c or str(x).startswith(c + " ") for c in cells)), None) for x in vals]
+        at = [i for i in at if i is not None]
+        nums = [float(x) if re.fullmatch(r"-?\d+(\.\d+)?", str(x)) else 0 for x in vals]  # same place: the smaller id first
+        return (max(at), at, nums) if at else None
+
     for e in sp["events"]:
         e["abs"] = True
-        if e["do"] == "r_collapse":  # groups in the table's own order (DuckDB's order changes from run to run)
-            e["rows"].sort(key=lambda r: seen.index(str(r["v"][0])) if str(r["v"][0]) in seen else 99)
+        rows = e.get("rows") or []  # always in the table's own order (DuckDB's order changes from run to run)
+        val = (lambda r: r["v"]) if e["do"] in ("r_collapse", "r_reshape") else (lambda r: r)
+        if e["do"] in ("r_collapse", "r_reshape") or e["do"] == "chip" and "ORDER BY" not in code:
+            if all(place(val(r)) for r in rows):
+                rows.sort(key=lambda r: place(val(r)))
     sp.update(notes=[], steps=[], n0=0, ask=spec["ask"], file=q["file"], brk=q.get("brk") or [], only=q.get("only"),
               wrong=bool(q.get("wrong")))
     v["live"] = {"phases": [sp]}
@@ -436,14 +448,14 @@ def live_beat(spec, q, clock, st):
             if kind == "line":
                 i = int(arg)
                 T[i] = max(ready, t - .15)
-                late.append(T[i] - t)
+                late.append((T[i] - t, f"{s} | line {i}"))
                 ready = T[i] + D[i] + .05
             elif kind == "run":
                 name = CLAUSES[arg]
                 while todo and todo[0] != name:  # a clause without a cue runs on its own, just before
                     ready = run(todo[0], ready)
                 t0 = max(ready, t)
-                late.append(t0 - t)
+                late.append((t0 - t, f"{s} | {arg}"))
                 ready = run(name, t0, when if len(when) > 1 else None)
             elif kind == "reveal":
                 expr, _, head = text.partition("|")
@@ -470,8 +482,8 @@ def live_beat(spec, q, clock, st):
                 extra.append(e)
             elif kind == "mark":
                 tone, r = arg.split()
-                extra.append({"do": "verdict", "abs": True, "t": round(t + LEAD, 3), "ok": tone != "bad", "tone": None, "rows": [], "_k": f"k{r}",
-                              "src": [{"t": 0, "r": int(r), "ok": tone != "bad"}]})
+                extra.append({"do": "verdict", "abs": True, "t": round(t + LEAD, 3), "ok": tone != "bad", "tone": None, "rows": [], "_k": [f"k{x}" for x in r.split(",")],
+                              "src": [{"t": 0, "r": int(x), "ok": tone != "bad"} for x in r.split(",")]})
     if None in T:
         raise ValueError(f"line {T.index(None)} of {q['file']} has no cue")
     while todo:
@@ -482,8 +494,10 @@ def live_beat(spec, q, clock, st):
     ids, src = [], {}
     for e in sorted(sp["events"], key=lambda e: e["t"]):
         if e["do"] in ("r_init", "r_reshape", "r_collapse"):
-            ids = [r["id"] for r in e["rows"]]
-            src = {i: i for i in ids} if e["do"] == "r_init" else {}
+            old, ids = ids, [r["id"] for r in e["rows"]]
+            same = e["do"] == "r_reshape" and len(old) == len(ids) and not re.search(r"\b(JOIN|DISTINCT|GROUP)\b", " ".join(q["lines"]))
+            back = dict(zip(old, ids)) if same else {}  # only the columns changed: row 2 is still row 2
+            src = {i: i for i in ids} if e["do"] == "r_init" else {k: back[i] for k, i in src.items() if i in back}
         elif e["do"] == "r_filter":
             ids = [i for i in ids if i not in e["gone"]]
         elif e["do"] == "r_cols":
@@ -492,9 +506,9 @@ def live_beat(spec, q, clock, st):
         elif e["do"] == "r_limit":
             ids = [i for i in ids if i in e["keep"]]
     for e in extra:
-        k = src.get(e.pop("_k", None))
-        if k in ids and e["t"] >= ready - .5 + LEAD:  # the same row in the RESULT
-            e["rows"] = [[k, e["ok"]]]
+        ks = [src.get(k) for k in e.pop("_k", [])]
+        if ks and e["t"] >= ready - .5 + LEAD:  # the same rows in the RESULT
+            e["rows"] = [[k, e["ok"]] for k in ks if k in ids]
         if e.pop("_r", False):
             e["rows"] = [[i, True] for i in ids]
             e["t"] = round(max(e["t"], ready - .4 + LEAD), 3)
@@ -503,7 +517,7 @@ def live_beat(spec, q, clock, st):
     sp["events"] = sorted([e for e in sp["events"] if e["do"] not in ("hl_select", "flash")] + extra, key=lambda e: e["t"])
     sp["t_line"] = [round(x + LEAD, 3) for x in T]
     v["jt"] = sp["t_line"]
-    return v, wall, end + .6, [{"ps": 0, "nt": [round(x, 3) for x in T]}], max(late or [0])
+    return v, wall, end + .6, [{"ps": 0, "nt": [round(x, 3) for x in T]}], max(late or [(0, "")])
 
 
 def build(spec, lens, times):
@@ -564,7 +578,7 @@ def build(spec, lens, times):
         more["target"] = {"name": "🎯 ye result chahiye", "columns": cols, "rows": rows}
     if kind == "junior_senior":
         more["versus"] = [{"name": nm, "lines": show_lines(q)} for nm, q in zip(("👶 Junior", "😎 Senior"), spec["queries"])]
-    print(f"  {tl['duration']:.1f} s | silences {clock.log} | latest cue {max(lates):.1f} s behind its word", flush=True)
+    print(f"  {tl['duration']:.1f} s | silences {clock.log} | latest cue {max(lates)[0]:.1f} s behind its word" + (f": {max(lates)[1]}" if max(lates)[0] > .4 else ""), flush=True)
     return tl, B, clock.pieces, more, max(lates)
 
 

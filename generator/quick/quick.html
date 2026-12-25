@@ -458,8 +458,8 @@ function build() {
       (e.src || []).forEach((a, i) => {
         const r = document.getElementById(`t${a.t}r${a.r}`), c = a.ok ? GRN : RED, p1 = pos(r), id = `vs${k}_${i}`;
         T0.to(`#t${a.t}`, { opacity: 1, duration: .25 }, t);
-        T0.to(`#t${a.t} .r:not(#t${a.t}r${a.r})`, { opacity: .35, duration: .25 }, t);
-        T0.to(r, { borderColor: c, background: a.ok ? 'rgba(30,80,60,.95)' : 'rgba(110,22,46,.98)', boxShadow: `0 0 40px ${c}`, scale: 1.05, duration: .3, ease: 'back.out(2)' }, t);
+        if (!i) T0.to(`#t${a.t} .r` + e.src.map(b => `:not(#t${b.t}r${b.r})`).join(''), { opacity: .35, duration: .25 }, t);
+        T0.to(r, { opacity: 1, borderColor: c, background: a.ok ? 'rgba(30,80,60,.95)' : 'rgba(110,22,46,.98)', boxShadow: `0 0 40px ${c}`, scale: 1.05, duration: .3, ease: 'back.out(2)' }, t);
       });
       (e.arcs || []).forEach((a, i) => {
         const id = `va${k}_${i}`, at = t + (a.dt || 0), c = a.ok ? GRN : RED, A = document.getElementById(`t${a.t}r${a.a}`), B2 = document.getElementById(`t${a.t}r${a.b}`);
@@ -473,7 +473,7 @@ function build() {
       });
     } else if (e.do === 'reveal') {     // one cell per row pops in on its spoken word
       curIds.forEach((id, i) => {
-        const c = `${el[id]} .c${e.col}`, node = document.querySelector(c), hit = node.textContent !== '0', at = t + e.go[i];
+        const c = `${el[id]} .c${e.col}`, node = document.querySelector(c), hit = !/^(0$|-)/.test(node.textContent), at = t + e.go[i];
         node.style.color = hit ? '#5CFFB0' : '#FF5C7A'; node.style.fontWeight = 800; gsap.set(c, { opacity: 0, scale: .3 });
         T0.to(c, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(3)' }, at);
         T0.to(el[id], { borderColor: hit ? 'rgba(92,255,176,.8)' : 'rgba(255,92,122,.8)', background: hit ? 'rgba(92,255,176,.12)' : 'rgba(255,92,122,.14)', duration: .25 }, at);
