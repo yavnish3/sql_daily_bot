@@ -1,0 +1,204 @@
+{
+ "id": "SQL207",
+ "part": 207,
+ "module": "Interview Prep",
+ "topic": "Netflix Binge Users",
+ "revisit_of": null,
+ "next": "HireHub Offer Rate",
+ "hook": "[[Netflix]] binge users ka data nikalo",
+ "cover_sticker": "🍿",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Netflix Binge [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Kaun users 2+ din binge karte hain?",
+    "Binge matlab **3+ episodes** ek din mein",
+    "Result mein name aur binge count dikhao"
+   ],
+   "note": "Socho: Pehle binge wale din filter karo, phir user-wise count.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[views]] table",
+   "sticker": "📋",
+   "columns": [
+    "user_name",
+    "view_date",
+    "episodes"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "2026-12-01",
+     "4"
+    ],
+    [
+     "Aarav",
+     "2026-12-02",
+     "3"
+    ],
+    [
+     "Isha",
+     "2026-12-01",
+     "5"
+    ],
+    [
+     "Rohan",
+     "2026-12-03",
+     "6"
+    ]
+   ],
+   "note": "Aarav ne dono din 3+ episodes dekhe, isliye wo winner hai 🎯",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Binge [[Query]]",
+   "sticker": "💻",
+   "file": "binge_users.sql",
+   "code": "WITH binge AS (\nSELECT user_name, COUNT(*) AS days\nFROM views\nWHERE episodes >= 3\nGROUP BY user_name\n)\nSELECT user_name, days\nFROM binge\nWHERE days >= 2;",
+   "note": "CTE use karne se query clean aur readable banti hai ✨",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Step-by-step [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**WHERE episodes >= 3**: Isha ka 1-episode day hat gaya",
+    "**GROUP BY**: Aarav ke dono binge rows ek saath",
+    "**COUNT(*)**: Aarav ke liye 2, Rohan ke liye 1",
+    "**WHERE days >= 2**: Final filter lagaya"
+   ],
+   "note": "Rohan ne 1 din binge kiya (6 eps), par humein 2+ din wale chahiye.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "[[binge]] CTE Dry Run",
+   "sticker": "🔄",
+   "columns": [
+    "user_name",
+    "days"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "2"
+    ],
+    [
+     "Isha",
+     "1"
+    ],
+    [
+     "Rohan",
+     "1"
+    ]
+   ],
+   "note": "Ye intermediate result hai, ab bas final filter baaki hai 🛑",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "user_name",
+    "days"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "2"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar humein latest binge date bhi chahiye ho?",
+    "a": "CTE mein **MAX(view_date)** add karo aur main SELECT mein dikhao."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT user_name FROM views WHERE episodes >= 3 AND COUNT(*) >= 2",
+   "right": "GROUP BY karke HAVING COUNT(*) >= 2 use karo ya CTE banao",
+   "why": "WHERE aggregate (COUNT) ko handle nahi kar sakta, wo pehle chalta hai ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Pehle row-level filtering (WHERE)",
+    "Phr groups banao (GROUP BY)",
+    "Aggregates calculate karo (COUNT)",
+    "Last mein result filter (HAVING/CTE)"
+   ]
+  }
+ ],
+ "caption": "Netflix binge users dhoondna hai? 🍿\n\nIs post mein:\n✅ Row-level filter vs Group filter\n✅ CTE ka use complex logic ke liye\n✅ COUNT(*) with WHERE\n✅ Binge user identification logic\n\n💬 Comment karo: Rohan ne kitne din 3 se zyada episodes dekhe?\n\nSQL Series · Part 207\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #netflixdata #sqlinterview #dataanalytics #learnsql #sqlinhindi #coding #database #sqlqueries",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Netflix Binge Users",
+  "pattern": "two-level aggregation (per day, then per user)",
+  "source": "interview guides: power users",
+  "ask": "Kaun users 2+ din 3+ episodes binge karte hain?",
+  "tables": [
+   {
+    "name": "views",
+    "columns": [
+     "user_name",
+     "view_date",
+     "episodes"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      4
+     ],
+     [
+      "Aarav",
+      "2026-12-02",
+      3
+     ],
+     [
+      "Isha",
+      "2026-12-01",
+      5
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      1
+     ],
+     [
+      "Rohan",
+      "2026-12-01",
+      3
+     ],
+     [
+      "Rohan",
+      "2026-12-03",
+      6
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH binge AS (",
+   "SELECT user_name, COUNT(*) AS binge_days",
+   "FROM views",
+   "WHERE episodes >= 3",
+   "GROUP BY user_name",
+   ")",
+   "SELECT user_name, binge_days",
+   "FROM binge",
+   "WHERE binge_days >= 2"
+  ]
+ }
+}

@@ -2192,3 +2192,37 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #sqltips #sqlinhindi #learnsql",
+SQL206,Interview Prep,Uber Busiest Driver,,Part 206 | Uber Busiest Driver,"SQL Interview Question: Uber busiest driver per city (Window Functions)
+
+Normal GROUP BY nahi. RANK() wala logic.
+
+Kaise solve karein?
+✅ COUNT(*) se aggregation nikalo
+✅ PARTITION BY se city-wise grouping karo
+✅ RANK() use karke topper fix karo
+✅ WHERE rnk = 1 se winner filter karo
+
+Bina ranking ke non-aggregated columns use mat karna, random result milega! ❌
+
+💬 Comment karo: Agar multiple drivers ke rides same hain, toh RANK kya output dega?
+
+SQL Series · Part 206
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #uber #dataanalytics #database #sqlqueries",
+SQL207,Interview Prep,Netflix Binge Users,,Part 207 | Netflix Binge Users,"SQL Interview Question: Netflix Binge Users (Step-by-step)
+
+POV: Interviewer ne Netflix binge users ka data maanga 💀
+
+✅ Row-level filtering with WHERE (3+ episodes)
+✅ GROUP BY users to aggregate binge days
+✅ Use CTE or HAVING for the final count filter
+✅ Logic walkthrough on real sample data
+
+💬 Comment karo: Aggregate results filter karne ke liye kaunsa clause use hota hai?
+
+SQL Series · Part 207
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #netflix #database #dataanalytics #interviewtips",

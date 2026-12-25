@@ -1,0 +1,1198 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[negation] <X> nahi. <Y>.",
+ "plan": "Using the INTERVIEWER ASKS format to solve the Uber busiest driver query. I will use a CTE approach as per the fixed query rules, showing how to rank drivers within city boundaries. Visuals like 'query' for the code and 'demo' for the Pune dry run make the RANK() logic easy to grasp.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Normal GROUP BY nahi. RANK() wala logic.",
+   "say": "Normal GROUP BY nahi. RANK() wala logic.",
+   "teaser": {
+    "lines": [
+     "RANK() OVER (PARTITION BY city",
+     "ORDER BY COUNT(*) DESC)",
+     "WHERE rnk = 1"
+    ],
+    "result": "Pune | Ravi | 2 ✅"
+   },
+   "cues": [
+    {
+     "word": "logic.",
+     "do": "flash"
+    },
+    {
+     "word": "RANK()",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Uber ka **Topper**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "driver_name",
+     "city"
+    ],
+    "rows": [
+     [
+      "Ravi",
+      "Pune"
+     ],
+     [
+      "Arjun",
+      "Pune"
+     ],
+     [
+      "Neha",
+      "Goa"
+     ],
+     [
+      "Vikram",
+      "Goa"
+     ]
+    ],
+    "row_at": [
+     "Ravi",
+     "Arjun",
+     "Neha",
+     "Vikram"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Uber ko har city ka busiest driver chahiye. Pune ka alag, Goa ka alag topper chuno, no cap.",
+   "say": "Uber ko har city ka busiest driver chahiye. Pune ka alag, Goa ka alag topper chuno, no cap.",
+   "cues": [
+    {
+     "word": "busiest",
+     "do": "kinetic",
+     "target": "TOP DRIVER 🚕"
+    },
+    {
+     "word": "cap.",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "topper",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Busiest **Driver** Query",
+   "visual": {
+    "type": "query",
+    "file": "uber_top.sql",
+    "lines": [
+     {
+      "code": "SELECT driver_name, city, COUNT(*) AS cnt",
+      "at": "COUNT",
+      "explain": "Pehle trips CTE start karo Har driver ki rides count karo"
+     },
+     {
+      "code": "FROM rides",
+      "at": "rides",
+      "explain": "Rides table se data uthao"
+     },
+     {
+      "code": "GROUP BY driver_name, city",
+      "at": "summary",
+      "explain": "Driver aur city wise group karo Block close karo"
+     },
+     {
+      "code": "SELECT driver_name, city, cnt, RANK() OVER (PARTITION BY city ORDER BY cnt DESC) AS rnk",
+      "at": "boundaries",
+      "explain": "Ranking wali CTE shuru karo City-wise ranking lagao"
+     },
+     {
+      "code": "FROM trips",
+      "at": "do.",
+      "explain": "Trips wala data use karo Block close"
+     },
+     {
+      "code": "SELECT city, driver_name, cnt",
+      "at": "Aakhir",
+      "explain": "Sirf final columns lo"
+     },
+     {
+      "code": "FROM ranked",
+      "at": "ranked",
+      "explain": "Ranked summary se data uthao"
+     },
+     {
+      "code": "WHERE rnk = 1",
+      "at": "sorted.",
+      "explain": "Sirf topper winner filter karo"
+     }
+    ],
+    "tables": [
+     {
+      "name": "rides",
+      "columns": [
+       "driver_name",
+       "city"
+      ],
+      "rows": [
+       [
+        "Ravi",
+        "Pune"
+       ],
+       [
+        "Ravi",
+        "Pune"
+       ],
+       [
+        "Arjun",
+        "Pune"
+       ],
+       [
+        "Neha",
+        "Goa"
+       ],
+       [
+        "Vikram",
+        "Goa"
+       ],
+       [
+        "Neha",
+        "Goa"
+       ]
+      ]
+     }
+    ],
+    "full_lines": [
+     "WITH trips AS (",
+     "SELECT driver_name, city, COUNT(*) AS cnt",
+     "FROM rides",
+     "GROUP BY driver_name, city",
+     "),",
+     "ranked AS (",
+     "SELECT driver_name, city, cnt, RANK() OVER (PARTITION BY city ORDER BY cnt DESC) AS rnk",
+     "FROM trips",
+     ")",
+     "SELECT city, driver_name, cnt",
+     "FROM ranked",
+     "WHERE rnk = 1"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT driver_name, city, COUNT(*) AS cnt",
+        "FROM rides",
+        "GROUP BY driver_name, city"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.6
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.69
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "Pehle trips CTE start karo Har driver ki rides",
+        "Rides table se data uthao",
+        "Driver aur city wise group karo Block close ka"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "driver_name",
+          "city"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Ravi",
+            "Pune"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Ravi",
+            "Pune"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Arjun",
+            "Pune"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Neha",
+            "Goa"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Vikram",
+            "Goa"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Neha",
+            "Goa"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 7.54,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 2,
+          "k4": 3,
+          "k5": 2
+         },
+         "t": 7.54,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Arjun",
+            "Pune",
+            "1"
+           ],
+           "g": 1
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Neha",
+            "Goa",
+            "2"
+           ],
+           "g": 2
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Vikram",
+            "Goa",
+            "1"
+           ],
+           "g": 3
+          },
+          {
+           "id": "p3",
+           "v": [
+            "Ravi",
+            "Pune",
+            "2"
+           ],
+           "g": 0
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 2,
+          "k4": 3,
+          "k5": 2
+         },
+         "hav": false,
+         "t": 8.84,
+         "li": 2
+        },
+        {
+         "t": 9.39,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.59,
+         "do": "chip",
+         "text": "4 rows",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt"
+         ],
+         "rows": [
+          [
+           "Ravi",
+           "Pune",
+           "2"
+          ],
+          [
+           "Arjun",
+           "Pune",
+           "1"
+          ],
+          [
+           "Neha",
+           "Goa",
+           "2"
+          ],
+          [
+           "Vikram",
+           "Goa",
+           "1"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "rides",
+         "cols": [
+          "driver_name",
+          "city"
+         ],
+         "rows": [
+          [
+           "Ravi",
+           "Pune"
+          ],
+          [
+           "Ravi",
+           "Pune"
+          ],
+          [
+           "Arjun",
+           "Pune"
+          ],
+          [
+           "Neha",
+           "Goa"
+          ],
+          [
+           "Vikram",
+           "Goa"
+          ],
+          [
+           "Neha",
+           "Goa"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH trips AS (",
+       "file": "🧩 trips AS (",
+       "res_name": "trips",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT driver_name, city, cnt, RANK() OVER (PARTITION BY city ORDER BY cnt DESC) AS rnk",
+        "FROM trips"
+       ],
+       "t_line": [
+        0.5,
+        3.55
+       ],
+       "d_line": [
+        2.6,
+        0.65
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT"
+       ],
+       "notes": [
+        "Ranking wali CTE shuru karo City-wise ranking ",
+        "Trips wala data use karo Block close"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Ravi",
+            "Pune",
+            "2"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Arjun",
+            "Pune",
+            "1"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Neha",
+            "Goa",
+            "2"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Vikram",
+            "Goa",
+            "1"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt",
+          "rnk"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Neha",
+            "Goa",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Vikram",
+            "Goa",
+            "1",
+            "2"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Ravi",
+            "Pune",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "p3",
+           "v": [
+            "Arjun",
+            "Pune",
+            "1",
+            "2"
+           ]
+          }
+         ],
+         "t": 5.95,
+         "li": 1
+        },
+        {
+         "t": 7.8,
+         "do": "chip",
+         "text": "4 rows",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt",
+          "rnk"
+         ],
+         "rows": [
+          [
+           "Neha",
+           "Goa",
+           "2",
+           "1"
+          ],
+          [
+           "Vikram",
+           "Goa",
+           "1",
+           "2"
+          ],
+          [
+           "Ravi",
+           "Pune",
+           "2",
+           "1"
+          ],
+          [
+           "Arjun",
+           "Pune",
+           "1",
+           "2"
+          ]
+         ],
+         "li": 1
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "trips",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt"
+         ],
+         "rows": [
+          [
+           "Ravi",
+           "Pune",
+           "2"
+          ],
+          [
+           "Arjun",
+           "Pune",
+           "1"
+          ],
+          [
+           "Neha",
+           "Goa",
+           "2"
+          ],
+          [
+           "Vikram",
+           "Goa",
+           "1"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH trips AS ( … ), ranked AS (",
+       "file": "🧩 ranked AS (",
+       "res_name": "ranked",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT city, driver_name, cnt",
+        "FROM ranked",
+        "WHERE rnk = 1"
+       ],
+       "t_line": [
+        0.5,
+        2.83,
+        4.95
+       ],
+       "d_line": [
+        1.885,
+        0.7150000000000001,
+        0.845
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Sirf final columns lo",
+        "Ranked summary se data uthao",
+        "Sirf topper winner filter karo"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 3.8,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 3.8,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt",
+          "rnk"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Neha",
+            "Goa",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Vikram",
+            "Goa",
+            "1",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Ravi",
+            "Pune",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Arjun",
+            "Pune",
+            "1",
+            "2"
+           ]
+          }
+         ],
+         "t": 3.95,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 6.04,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k1",
+          "k3"
+         ],
+         "marks": [
+          false,
+          true,
+          false,
+          true
+         ],
+         "t": 6.04,
+         "li": 2
+        },
+        {
+         "t": 9.99,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 9.99,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_cols",
+         "drop": [
+          3
+         ],
+         "order": [
+          1,
+          0,
+          2
+         ],
+         "remap": {
+          "k0": "p0",
+          "k2": "p1"
+         },
+         "cols": [
+          "city",
+          "driver_name",
+          "cnt"
+         ],
+         "t": 10.34,
+         "li": 2
+        },
+        {
+         "t": 12.2,
+         "do": "chip",
+         "text": "Goa Neha · Pune Ravi",
+         "cols": [
+          "city",
+          "driver_name",
+          "cnt"
+         ],
+         "rows": [
+          [
+           "Goa",
+           "Neha",
+           "2"
+          ],
+          [
+           "Pune",
+           "Ravi",
+           "2"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "ranked",
+         "cols": [
+          "driver_name",
+          "city",
+          "cnt",
+          "rnk"
+         ],
+         "rows": [
+          [
+           "Neha",
+           "Goa",
+           "2",
+           "1"
+          ],
+          [
+           "Vikram",
+           "Goa",
+           "1",
+           "2"
+          ],
+          [
+           "Ravi",
+           "Pune",
+           "2",
+           "1"
+          ],
+          [
+           "Arjun",
+           "Pune",
+           "1",
+           "2"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH trips AS ( … ), ranked AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 5
+      }
+     ]
+    }
+   },
+   "cap": "Pehle trips CTE banao aur driver aur city wise rides COUNT karke summary taiyar karo. Phir ranked CTE mein PARTITION BY city se boundaries set karke har topper ko RANK 1 do. Aakhir mein main SELECT se sirf rnk = 1 wale winners filter kar lo, scene sorted.",
+   "say": "Pehle trips CTE banao aur driver aur city wise rides COUNT karke summary taiyar karo. Phir ranked CTE mein PARTITION BY city se boundaries set karke har topper ko RANK 1 do. Aakhir mein main SELECT se sirf rnk = 1 wale winners filter kar lo, scene sorted.",
+   "cues": [
+    {
+     "word": "COUNT",
+     "do": "emoji",
+     "target": "📊"
+    },
+    {
+     "word": "boundaries",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "sorted.",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Pune **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "trips_data",
+    "columns": [
+     "driver",
+     "city",
+     "cnt"
+    ],
+    "rows": [
+     [
+      "Ravi",
+      "Pune",
+      "2"
+     ],
+     [
+      "Arjun",
+      "Pune",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rnk",
+      "values": [
+       1,
+       2
+      ],
+      "sql": "RANK() OVER(PARTITION BY city...)",
+      "at": "Ravi"
+     },
+     {
+      "op": "filter",
+      "keep": [
+       0
+      ],
+      "sql": "WHERE rnk = 1",
+      "at": "topper"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "bro."
+     }
+    ]
+   },
+   "cap": "Pune mein Ravi ne 2 trips maari toh wo rank 1 pe hai, literally topper bro.",
+   "say": "Pune mein Ravi ne 2 trips maari toh wo rank 1 pe hai, literally topper bro.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "WINNER 🥇"
+    },
+    {
+     "word": "Ravi",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "bro.",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "city",
+     "driver",
+     "cnt"
+    ],
+    "rows": [
+     [
+      "Pune",
+      "Ravi",
+      "2"
+     ],
+     [
+      "Goa",
+      "Neha",
+      "2"
+     ]
+    ],
+    "row_at": [
+     "Pune",
+     "Goa"
+    ]
+   },
+   "cap": "Goa mein Neha winner hai. Aise hi har city ka busiest driver mil jayega, ekdum chill scene.",
+   "say": "Goa mein Neha winner hai. Aise hi har city ka busiest driver mil jayega, ekdum chill scene.",
+   "cues": [
+    {
+     "word": "Goa",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Neha",
+     "do": "flash"
+    },
+    {
+     "word": "scene.",
+     "do": "kinetic",
+     "target": "CHILL 🍹"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Common **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong Way",
+     "at": "city",
+     "points": [
+      {
+       "text": "GROUP BY city",
+       "at": "city"
+      },
+      {
+       "text": "Random Driver ❌",
+       "at": "random"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right Way",
+     "at": "RANK",
+     "points": [
+      {
+       "text": "RANK() Window",
+       "at": "RANK"
+      },
+      {
+       "text": "Exact Topper ✅",
+       "at": "Exact"
+      }
+     ]
+    }
+   },
+   "cap": "Sirf GROUP BY city karke driver_name mat uthao, random data milega. Hamesha RANK() hi lagana.",
+   "say": "Sirf GROUP BY city karke driver_name mat uthao, random data milega. Hamesha RANK() hi lagana.",
+   "cues": [
+    {
+     "word": "random",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "uthao,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karke",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "**Checklist**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "COUNT rides per driver",
+      "at": "rides"
+     },
+     {
+      "text": "PARTITION BY city",
+      "at": "boundaries"
+     },
+     {
+      "text": "RANK() and WHERE rnk = 1",
+      "at": "identity"
+     }
+    ]
+   },
+   "cap": "PARTITION BY se city boundaries set karo aur RANK 1 se topper identity fix karo.",
+   "say": "PARTITION BY se city boundaries set karo aur RANK 1 se topper identity fix karo.",
+   "cues": [
+    {
+     "word": "boundaries",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "fix",
+     "do": "flash"
+    },
+    {
+     "word": "RANK",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: Uber busiest driver per city (Window Functions)\n\nNormal GROUP BY nahi. RANK() wala logic.\n\nKaise solve karein?\n✅ COUNT(*) se aggregation nikalo\n✅ PARTITION BY se city-wise grouping karo\n✅ RANK() use karke topper fix karo\n✅ WHERE rnk = 1 se winner filter karo\n\nBina ranking ke non-aggregated columns use mat karna, random result milega! ❌\n\n💬 Comment karo: Agar multiple drivers ke rides same hain, toh RANK kya output dega?\n\nSQL Series · Part 206\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #uber #dataanalytics #database #sqlqueries",
+ "beat_times": [
+  [
+   0.0,
+   3.03
+  ],
+  [
+   3.03,
+   9.38
+  ],
+  [
+   9.38,
+   47.07
+  ],
+  [
+   47.07,
+   54.07
+  ],
+  [
+   54.07,
+   59.8
+  ],
+  [
+   59.8,
+   65.94
+  ],
+  [
+   65.94,
+   70.93
+  ]
+ ],
+ "voice": "gemini"
+}

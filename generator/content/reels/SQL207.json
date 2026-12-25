@@ -1,0 +1,932 @@
+{
+ "format": "POV",
+ "hook_formula": "[story] \"POV: interviewer ne <X> pooch liya 💀\"",
+ "plan": "I will use the POV format to make the Netflix binge problem feel like a real challenge. A step-by-step query walkthrough with a CTE will show why row-level filtering happens before aggregation, which is a major interview trap.",
+ "theme": "ocean",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "POV: interviewer ne Netflix binge users pooch liya 💀",
+   "say": "POV: interviewer ne Netflix binge users pooch liya 💀",
+   "teaser": {
+    "lines": [
+     "WHERE episodes >= 3",
+     "GROUP BY user_name",
+     "HAVING COUNT(*) >= 2"
+    ],
+    "result": "Aarav ✅ (2 days)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Netflix",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "users",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Netflix **Scene**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_name",
+     "view_date",
+     "episodes"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      "4"
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      "1"
+     ],
+     [
+      "Rohan",
+      "2026-12-03",
+      "6"
+     ]
+    ],
+    "row_at": [
+     "Aarav",
+     "Isha",
+     "Rohan"
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "cap": "Netflix scene dekho: Aarav, Isha, Rohan ka data dekho, binge logic batati hoon, literally no cap!",
+   "say": "Netflix scene dekho: Aarav, Isha, Rohan ka data dekho, binge logic batati hoon, literally no cap!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🍿"
+    },
+    {
+     "word": "batati",
+     "do": "flash"
+    },
+    {
+     "word": "Aarav,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Binge **Query**",
+   "visual": {
+    "type": "query",
+    "file": "binge_users.sql",
+    "tables": [
+     {
+      "name": "views",
+      "columns": [
+       "user_name",
+       "view_date",
+       "episodes"
+      ],
+      "rows": [
+       [
+        "Aarav",
+        "2026-12-01",
+        4
+       ],
+       [
+        "Aarav",
+        "2026-12-02",
+        3
+       ],
+       [
+        "Isha",
+        "2026-12-01",
+        5
+       ],
+       [
+        "Isha",
+        "2026-12-02",
+        1
+       ],
+       [
+        "Rohan",
+        "2026-12-01",
+        3
+       ],
+       [
+        "Rohan",
+        "2026-12-03",
+        6
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT user_name, COUNT(*) AS binge_days",
+      "at": "Pehle,",
+      "explain": "CTE se query organized rakho Binge days ka count nikaalo"
+     },
+     {
+      "code": "FROM views",
+      "at": "Phir,",
+      "explain": "Main views table pick karo"
+     },
+     {
+      "code": "WHERE episodes >= 3",
+      "at": "Uske",
+      "explain": "Sirf binge wale rows rakho"
+     },
+     {
+      "code": "GROUP BY user_name",
+      "at": "Phir,",
+      "explain": "Users ke groups bana lo Binge logic yahan khatam"
+     },
+     {
+      "code": "SELECT user_name, binge_days",
+      "at": "Uske",
+      "explain": "Final columns screen pe dikhao"
+     },
+     {
+      "code": "FROM binge",
+      "at": "Phir,",
+      "explain": "CTE se filtered data uthao"
+     },
+     {
+      "code": "WHERE binge_days >= 2",
+      "at": "Aakhir",
+      "explain": "Aggregate result pe filter lagao"
+     }
+    ],
+    "full_lines": [
+     "WITH binge AS (",
+     "SELECT user_name, COUNT(*) AS binge_days",
+     "FROM views",
+     "WHERE episodes >= 3",
+     "GROUP BY user_name",
+     ")",
+     "SELECT user_name, binge_days",
+     "FROM binge",
+     "WHERE binge_days >= 2"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, COUNT(*) AS binge_days",
+        "FROM views",
+        "WHERE episodes >= 3",
+        "GROUP BY user_name"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.6,
+        11.04
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.235,
+        1.17
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "CTE se query organized rakho Binge days ka cou",
+        "Main views table pick karo",
+        "Sirf binge wale rows rakho",
+        "Users ke groups bana lo Binge logic yahan khat"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "view_date",
+          "episodes"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Aarav",
+            "2026-12-01",
+            "4"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "2026-12-02",
+            "3"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Isha",
+            "2026-12-01",
+            "5"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Isha",
+            "2026-12-02",
+            "1"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Rohan",
+            "2026-12-01",
+            "3"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Rohan",
+            "2026-12-03",
+            "6"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 7.08,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k3"
+         ],
+         "marks": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+         ],
+         "t": 7.08,
+         "li": 2
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 12.46,
+         "li": 3
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k4": 2,
+          "k5": 2
+         },
+         "t": 12.46,
+         "li": 3
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "user_name",
+          "binge_days"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Aarav",
+            "2"
+           ],
+           "g": 0
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Rohan",
+            "2"
+           ],
+           "g": 2
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Isha",
+            "1"
+           ],
+           "g": 1
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k4": 2,
+          "k5": 2
+         },
+         "hav": false,
+         "t": 13.76,
+         "li": 3
+        },
+        {
+         "t": 14.31,
+         "do": "step",
+         "name": "SELECT",
+         "li": 3
+        },
+        {
+         "t": 16.51,
+         "do": "chip",
+         "text": "Isha 1 · Aarav 2 · Rohan 2",
+         "cols": [
+          "user_name",
+          "binge_days"
+         ],
+         "rows": [
+          [
+           "Isha",
+           "1"
+          ],
+          [
+           "Aarav",
+           "2"
+          ],
+          [
+           "Rohan",
+           "2"
+          ]
+         ],
+         "li": 3
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "views",
+         "cols": [
+          "user_name",
+          "view_date",
+          "episodes"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "2026-12-01",
+           "4"
+          ],
+          [
+           "Aarav",
+           "2026-12-02",
+           "3"
+          ],
+          [
+           "Isha",
+           "2026-12-01",
+           "5"
+          ],
+          [
+           "Isha",
+           "2026-12-02",
+           "1"
+          ],
+          [
+           "Rohan",
+           "2026-12-01",
+           "3"
+          ],
+          [
+           "Rohan",
+           "2026-12-03",
+           "6"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH binge AS (",
+       "file": "🧩 binge AS (",
+       "res_name": "binge",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, binge_days",
+        "FROM binge",
+        "WHERE binge_days >= 2"
+       ],
+       "t_line": [
+        0.5,
+        2.77,
+        4.82
+       ],
+       "d_line": [
+        1.82,
+        0.65,
+        1.365
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Final columns screen pe dikhao",
+        "CTE se filtered data uthao",
+        "Aggregate result pe filter lagao"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 3.67,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 3.67,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "binge_days"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Isha",
+            "1"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Rohan",
+            "2"
+           ]
+          }
+         ],
+         "t": 3.82,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 6.44,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k0"
+         ],
+         "marks": [
+          true,
+          false,
+          false
+         ],
+         "t": 6.44,
+         "li": 2
+        },
+        {
+         "t": 10.39,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 10.39,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_cols",
+         "drop": [],
+         "order": [
+          0,
+          1
+         ],
+         "remap": {
+          "k1": "p0",
+          "k2": "p1"
+         },
+         "cols": [
+          "user_name",
+          "binge_days"
+         ],
+         "t": 10.74,
+         "li": 2
+        },
+        {
+         "t": 12.59,
+         "do": "chip",
+         "text": "Aarav 2 · Rohan 2",
+         "cols": [
+          "user_name",
+          "binge_days"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "2"
+          ],
+          [
+           "Rohan",
+           "2"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "binge",
+         "cols": [
+          "user_name",
+          "binge_days"
+         ],
+         "rows": [
+          [
+           "Isha",
+           "1"
+          ],
+          [
+           "Aarav",
+           "2"
+          ],
+          [
+           "Rohan",
+           "2"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH binge AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 4
+      }
+     ]
+    }
+   },
+   "cap": "Pehle, CTE se query organized rakho Binge days ka count nikaalo. Phir, main views table pick karo. Uske baad, sirf binge wale rows rakho. Phir, users ke groups bana lo Binge logic yahan khatam. Uske baad, final columns screen pe dikhao. Phir, CTE se filtered data uthao. Aakhir mein, aggregate result pe filter lagao.",
+   "say": "Pehle, CTE se query organized rakho Binge days ka count nikaalo. Phir, main views table pick karo. Uske baad, sirf binge wale rows rakho. Phir, users ke groups bana lo Binge logic yahan khatam. Uske baad, final columns screen pe dikhao. Phir, CTE se filtered data uthao. Aakhir mein, aggregate result pe filter lagao.",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "logic",
+     "do": "kinetic",
+     "target": "LOGIC 🧠"
+    },
+    {
+     "word": "karo.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Data **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "views",
+    "columns": [
+     "user_name",
+     "eps"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "4"
+     ],
+     [
+      "Aarav",
+      "3"
+     ],
+     [
+      "Isha",
+      "1"
+     ],
+     [
+      "Rohan",
+      "6"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1,
+       3
+      ],
+      "sql": "WHERE episodes >= 3",
+      "note": "Isha ka ek day hat gaya",
+      "at": "gaya"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       1
+      ],
+      "sql": "COUNT(*)",
+      "note": "Aarav ke 2 binge days hain",
+      "at": "2"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "ekdum"
+     }
+    ]
+   },
+   "cap": "Isha ka ek day WHERE se gaya, par Aarav-Rohan ne 2 din binge kiya, ekdum chill scene hai.",
+   "say": "Isha ka ek day WHERE se gaya, par Aarav-Rohan ne 2 din binge kiya, ekdum chill scene hai.",
+   "cues": [
+    {
+     "word": "gaya",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "chill",
+     "do": "emoji",
+     "target": "❄️"
+    },
+    {
+     "word": "kiya,",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_name",
+     "binge_days"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2"
+     ]
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "cap": "Main SELECT ne binge_days filter kiya, toh dono winners screen pe dikh rahe hain. No cap, query sorted!",
+   "say": "Main SELECT ne binge_days filter kiya, toh dono winners screen pe dikh rahe hain. No cap, query sorted!",
+   "cues": [
+    {
+     "word": "winners",
+     "do": "kinetic",
+     "target": "WINNERS 🏆"
+    },
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**WHERE** Trap",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "WHERE",
+     "points": [
+      {
+       "text": "WHERE COUNT(*) >= 2",
+       "at": "chalte"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "Hamesha",
+     "points": [
+      {
+       "text": "HAVING COUNT(*) >= 2",
+       "at": "use"
+      }
+     ]
+    }
+   },
+   "cap": "Aggregate functions WHERE mein nahi chalte, bro. Hamesha HAVING ya CTE use karo, sach mein.",
+   "say": "Aggregate functions WHERE mein nahi chalte, bro. Hamesha HAVING ya CTE use karo, sach mein.",
+   "cues": [
+    {
+     "word": "chalte",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "flash"
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Binge **Checklist**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "WHERE: Row-level filter",
+      "at": "filter"
+     },
+     {
+      "text": "GROUP BY: Combine users",
+      "at": "grouping"
+     },
+     {
+      "text": "COUNT: Binge tally",
+      "at": "aggregate"
+     },
+     {
+      "text": "CTE: Final result filter",
+      "at": "final"
+     }
+    ]
+   },
+   "cap": "Pehle filter, grouping, aggregate, aur phir final result. Interview sorted!",
+   "say": "Pehle filter, grouping, aggregate, aur phir final result. Interview sorted!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "kinetic",
+     "target": "HIRED! 👔"
+    },
+    {
+     "word": "Interview",
+     "do": "emoji",
+     "target": "✅"
+    },
+    {
+     "word": "grouping,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: Netflix Binge Users (Step-by-step)\n\nPOV: Interviewer ne Netflix binge users ka data maanga 💀\n\n✅ Row-level filtering with WHERE (3+ episodes)\n✅ GROUP BY users to aggregate binge days\n✅ Use CTE or HAVING for the final count filter\n✅ Logic walkthrough on real sample data\n\n💬 Comment karo: Aggregate results filter karne ke liye kaunsa clause use hota hai?\n\nSQL Series · Part 207\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #netflix #database #dataanalytics #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   4.39
+  ],
+  [
+   4.39,
+   8.0
+  ],
+  [
+   8.0,
+   40.08
+  ],
+  [
+   40.08,
+   47.08
+  ],
+  [
+   47.08,
+   53.21
+  ],
+  [
+   53.21,
+   59.9
+  ],
+  [
+   59.9,
+   66.15
+  ]
+ ],
+ "voice": "gemini"
+}
