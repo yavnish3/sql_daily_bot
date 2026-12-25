@@ -373,11 +373,22 @@ def is_scenario(post):
         return False
 
 
+def word_limits(post):
+    """(min, max, target text) for the words of the whole script. user 2026-12-25: the bank's CTE queries need more words
+    (SQL206, 12 lines, was rejected 8 times at 135 words); the reel is then ~65-75 s."""
+    if not is_scenario(post):
+        return 80, 165, "90-110"
+    bank = post_bank(post)
+    if not bank:
+        return 65, 135, SCENARIO_WORDS[4]
+    return 65, 170, "110-140" if len(bank["lines"]) >= 10 else SCENARIO_WORDS[4]
+
+
 def style(post=None):
     w = WORDS[ENGINE]
     scen = is_scenario(post)
     if scen:
-        w = SCENARIO_WORDS
+        w = SCENARIO_WORDS[:4] + (word_limits(post)[2],)
     tone = os.environ.get("REEL_TONE", "").strip()
     base = STYLE
     if tone:
@@ -1143,8 +1154,7 @@ def check_script(sc, post):
     if "quiz" in kinds:
         raise ValueError('no quiz: use that beat to SHOW the query working on the rows (a live "demo")')
     total = sum(len(b["cap"].split()) for b in beats)
-    lo, hi = (65, 135) if is_scenario(post) else (80, 165)  # scenario reels: ~35-45 s (user 2026-12-24)
-    aim = "85-105" if is_scenario(post) else "90-110"
+    lo, hi, aim = word_limits(post)
     if ENGINE == "gemini" and total > hi:  # target 30-45 s; user allows ~10-15 s more (<= ~60 s)
         raise ValueError(f"the script is {total} words (~{total // 3} s); cut it to {aim} words - shorter lines, "
                          "keep only what teaches the topic")

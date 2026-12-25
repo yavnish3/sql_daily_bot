@@ -91,13 +91,14 @@ Tables (name, columns, rows): __T__
 FAMOUS = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
           "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
           "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students",
-          # user 2026-12-24: the most famous / most searched first (the famous ones got the most views)
-          "Department Top 3 Salaries", "Running Total", "Game Play: First Login", "Repeat Customers", "Median Salary",
-          "Exchange Seats", "Year Over Year Growth", "Gaps And Islands", "Top Category Per Month", "Big Countries",
-          "Not Boring Movies", "Biggest Single Number", "Confirmation Rate", "Average Selling Price",
-          "Immediate Food Delivery", "Monthly Transactions", "Students And Exams", "Count Salary Categories",
-          "Friend With Most Friends", "Last Person In The Bus", "Product Price On A Date", "Project Employees Avg Exp",
-          "Trips And Users", "Pivot Rows To Columns"]
+          # user 2026-12-25: famous AND simple first (one JOIN / GROUP BY); quick reels stay simple
+          "Repeat Customers", "Game Play: First Login", "Big Countries", "Not Boring Movies", "Project Employees Avg Exp",
+          "Average Selling Price", "Students And Exams", "Friend With Most Friends", "Monthly Transactions",
+          "Confirmation Rate", "Immediate Food Delivery", "Biggest Single Number", "Running Total",
+          # need a window function, a long subquery or several steps: last
+          "Exchange Seats", "Count Salary Categories", "Product Price On A Date", "Last Person In The Bus",
+          "Top Category Per Month", "Department Top 3 Salaries", "Median Salary", "Year Over Year Growth",
+          "Trips And Users", "Pivot Rows To Columns", "Gaps And Islands"]
 
 
 # LeetCode problem numbers of the classics (shown on the topic card only when known for sure)
@@ -798,6 +799,21 @@ def tie_break(plan, db, ref, err):
     print("  plan agrees with Gemini (2 of 3): the reference solution was wrong - accepted", flush=True)
 
 
+def tidy_lines(plan):
+    """user 2026-12-25: put back together what the AI split - a subquery over several lines, "ON ..." on its own line -
+    and split two clauses written on one line, like the main reels do. Each joined line keeps its first note."""
+    from make_reel import merge_open_lines, split_clauses
+    lines = [str(x) for x in plan.get("lines") or [] if str(x).strip()]
+    notes = plan.get("notes") or []
+    paired = len(notes) == len(lines)
+    v = {"lines": [{"code": c, "note": notes[i] if paired else None} for i, c in enumerate(lines)]}
+    merge_open_lines(v, drop_alias=False)
+    out = split_clauses(v["lines"])
+    plan["lines"] = [l["code"] for l in out]
+    if paired and all(l.get("note") for l in out):
+        plan["notes"] = [l["note"] for l in out]
+
+
 def ask_plan(item, tries=3):
     """item = {"qid": "QUK001", "n": 1, "topic": "Consecutive Numbers"}"""
     from generate import ask_writer
@@ -811,6 +827,7 @@ def ask_plan(item, tries=3):
             if not plan.get("question"):
                 raise ValueError('add "question": the exact interview question')
             check_trick(plan)
+            tidy_lines(plan)
             db = check_plan(plan)
             notes = plan.get("notes") or []
             if len(notes) != len(plan["lines"]) or any(not str(x).strip() or len(clean(x)) > 46 for x in notes):
