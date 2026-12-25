@@ -1123,5 +1123,1136 @@
    "FROM cat_rate c",
    "JOIN overall o ON c.rate > o.rate"
   ]
+ },
+ {
+  "topic": "Zerodha Biggest Jump",
+  "pattern": "day over day change (LAG) + top 1",
+  "source": "classic: stock price change",
+  "ask": "Share kis din sabse zyada badha, aur kitna?",
+  "tables": [
+   {
+    "name": "prices",
+    "columns": [
+     "trade_date",
+     "close_price"
+    ],
+    "rows": [
+     [
+      "2026-12-14",
+      420
+     ],
+     [
+      "2026-12-15",
+      435
+     ],
+     [
+      "2026-12-16",
+      428
+     ],
+     [
+      "2026-12-17",
+      470
+     ],
+     [
+      "2026-12-18",
+      482
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH moves AS (",
+   "SELECT trade_date, close_price - LAG(close_price) OVER (ORDER BY trade_date) AS jump",
+   "FROM prices",
+   ")",
+   "SELECT trade_date, jump",
+   "FROM moves",
+   "WHERE jump > 0",
+   "ORDER BY jump DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "BookMyShow Empty Seats",
+  "pattern": "capacity minus bookings (LEFT JOIN + COALESCE)",
+  "source": "classic: seats left",
+  "ask": "Har movie show mein kitni seats khaali hain?",
+  "tables": [
+   {
+    "name": "shows",
+    "columns": [
+     "show_id",
+     "movie",
+     "seats"
+    ],
+    "rows": [
+     [
+      1,
+      "Space War",
+      100
+     ],
+     [
+      2,
+      "Love Trip",
+      80
+     ],
+     [
+      3,
+      "Ghost House",
+      60
+     ]
+    ]
+   },
+   {
+    "name": "bookings",
+    "columns": [
+     "show_id",
+     "tickets"
+    ],
+    "rows": [
+     [
+      1,
+      40
+     ],
+     [
+      1,
+      35
+     ],
+     [
+      2,
+      80
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH sold AS (",
+   "SELECT show_id, SUM(tickets) AS sold_seats",
+   "FROM bookings",
+   "GROUP BY show_id",
+   ")",
+   "SELECT s.movie, s.seats - COALESCE(b.sold_seats, 0) AS empty_seats",
+   "FROM shows s",
+   "LEFT JOIN sold b ON b.show_id = s.show_id",
+   "ORDER BY empty_seats DESC"
+  ]
+ },
+ {
+  "topic": "IndiGo Two Way Routes",
+  "pattern": "pairs in both directions (self join)",
+  "source": "classic: two way relation",
+  "ask": "Kaunse routes par flight dono taraf chalti hai?",
+  "tables": [
+   {
+    "name": "flights",
+    "columns": [
+     "from_city",
+     "to_city"
+    ],
+    "rows": [
+     [
+      "Delhi",
+      "Mumbai"
+     ],
+     [
+      "Mumbai",
+      "Delhi"
+     ],
+     [
+      "Delhi",
+      "Goa"
+     ],
+     [
+      "Pune",
+      "Jaipur"
+     ],
+     [
+      "Jaipur",
+      "Pune"
+     ],
+     [
+      "Delhi",
+      "Mumbai"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH routes AS (",
+   "SELECT DISTINCT from_city, to_city",
+   "FROM flights",
+   ")",
+   "SELECT a.from_city, a.to_city",
+   "FROM routes a",
+   "JOIN routes b ON b.from_city = a.to_city AND b.to_city = a.from_city",
+   "WHERE a.from_city < a.to_city",
+   "ORDER BY a.from_city"
+  ]
+ },
+ {
+  "topic": "Duolingo Next Day Return",
+  "pattern": "day 1 retention",
+  "source": "LeetCode 550 pattern (next day login)",
+  "ask": "Kitne % naye users agle din wapas aaye?",
+  "tables": [
+   {
+    "name": "logins",
+    "columns": [
+     "user_name",
+     "login_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-02"
+     ],
+     [
+      "Isha",
+      "2026-12-01"
+     ],
+     [
+      "Isha",
+      "2026-12-05"
+     ],
+     [
+      "Rohan",
+      "2026-12-03"
+     ],
+     [
+      "Rohan",
+      "2026-12-04"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH firsts AS (",
+   "SELECT user_name, MIN(login_date) AS first_day",
+   "FROM logins",
+   "GROUP BY user_name",
+   ")",
+   "SELECT ROUND(100.0 * COUNT(l.user_name) / COUNT(*)) AS return_pct",
+   "FROM firsts f",
+   "LEFT JOIN logins l ON l.user_name = f.user_name AND l.login_date = f.first_day + 1"
+  ]
+ },
+ {
+  "topic": "WhatsApp Pending Reply",
+  "pattern": "latest row per group (ROW_NUMBER)",
+  "source": "classic: last message per chat",
+  "ask": "Kin customers ko abhi tak reply nahi mila?",
+  "tables": [
+   {
+    "name": "messages",
+    "columns": [
+     "customer",
+     "sender",
+     "sent_at"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "customer",
+      "10:05"
+     ],
+     [
+      "Aarav",
+      "support",
+      "10:12"
+     ],
+     [
+      "Isha",
+      "support",
+      "10:20"
+     ],
+     [
+      "Isha",
+      "customer",
+      "10:31"
+     ],
+     [
+      "Rohan",
+      "customer",
+      "10:40"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH latest AS (",
+   "SELECT customer, sender, sent_at, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY sent_at DESC) AS rn",
+   "FROM messages",
+   ")",
+   "SELECT customer, sent_at",
+   "FROM latest",
+   "WHERE rn = 1 AND sender = 'customer'",
+   "ORDER BY sent_at"
+  ]
+ },
+ {
+  "topic": "Jio Plan Downgrade",
+  "pattern": "compare with the previous row (LAG)",
+  "source": "classic: plan downgrade",
+  "ask": "Kin users ne pehle se sasta plan le liya?",
+  "tables": [
+   {
+    "name": "recharges",
+    "columns": [
+     "user_name",
+     "recharge_date",
+     "plan_price"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-10-05",
+      399
+     ],
+     [
+      "Aarav",
+      "2026-11-04",
+      299
+     ],
+     [
+      "Isha",
+      "2026-10-10",
+      199
+     ],
+     [
+      "Isha",
+      "2026-11-09",
+      299
+     ],
+     [
+      "Rohan",
+      "2026-10-12",
+      666
+     ],
+     [
+      "Rohan",
+      "2026-12-30",
+      399
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH history AS (",
+   "SELECT user_name, plan_price, LAG(plan_price) OVER (PARTITION BY user_name ORDER BY recharge_date) AS old_price",
+   "FROM recharges",
+   ")",
+   "SELECT user_name, old_price, plan_price",
+   "FROM history",
+   "WHERE plan_price < old_price",
+   "ORDER BY user_name"
+  ]
+ },
+ {
+  "topic": "Dream11 Top Team",
+  "pattern": "weighted total (captain x 2) + JOIN",
+  "source": "classic: weighted score",
+  "ask": "Captain ke points double, toh kaunsi team jeeti?",
+  "tables": [
+   {
+    "name": "team_players",
+    "columns": [
+     "team_name",
+     "player",
+     "role"
+    ],
+    "rows": [
+     [
+      "Aarav XI",
+      "Virat",
+      "captain"
+     ],
+     [
+      "Aarav XI",
+      "Bumrah",
+      "player"
+     ],
+     [
+      "Isha XI",
+      "Rohit",
+      "captain"
+     ],
+     [
+      "Isha XI",
+      "Virat",
+      "player"
+     ]
+    ]
+   },
+   {
+    "name": "points",
+    "columns": [
+     "player",
+     "score"
+    ],
+    "rows": [
+     [
+      "Virat",
+      60
+     ],
+     [
+      "Bumrah",
+      45
+     ],
+     [
+      "Rohit",
+      40
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH team_score AS (",
+   "SELECT t.team_name, SUM(CASE WHEN t.role = 'captain' THEN p.score * 2 ELSE p.score END) AS total",
+   "FROM team_players t",
+   "JOIN points p ON p.player = t.player",
+   "GROUP BY t.team_name",
+   ")",
+   "SELECT team_name, total",
+   "FROM team_score",
+   "ORDER BY total DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "Meesho 80% Sellers",
+  "pattern": "pareto: running total vs grand total",
+  "source": "classic: 80/20 rule",
+  "ask": "Kaunse top sellers milkar 80% sales laate hain?",
+  "tables": [
+   {
+    "name": "sellers",
+    "columns": [
+     "seller",
+     "sales"
+    ],
+    "rows": [
+     [
+      "Pooja Sarees",
+      50000
+     ],
+     [
+      "Kurti Hub",
+      30000
+     ],
+     [
+      "Toy World",
+      12000
+     ],
+     [
+      "Home Mart",
+      8000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH running AS (",
+   "SELECT seller, sales, SUM(sales) OVER (ORDER BY sales DESC) AS run_total, SUM(sales) OVER () AS total",
+   "FROM sellers",
+   ")",
+   "SELECT seller, ROUND(100.0 * run_total / total) AS run_pct",
+   "FROM running",
+   "WHERE run_total - sales < 0.8 * total",
+   "ORDER BY run_total"
+  ]
+ },
+ {
+  "topic": "BigBasket Item Pairs",
+  "pattern": "items bought together (self join)",
+  "source": "classic: frequently bought together",
+  "ask": "Kaunse 2 items sabse zyada saath mein bikte hain?",
+  "tables": [
+   {
+    "name": "order_items",
+    "columns": [
+     "order_id",
+     "item"
+    ],
+    "rows": [
+     [
+      101,
+      "Bread"
+     ],
+     [
+      101,
+      "Butter"
+     ],
+     [
+      102,
+      "Bread"
+     ],
+     [
+      102,
+      "Butter"
+     ],
+     [
+      103,
+      "Bread"
+     ],
+     [
+      103,
+      "Milk"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH pairs AS (",
+   "SELECT a.item AS item_1, b.item AS item_2",
+   "FROM order_items a",
+   "JOIN order_items b ON b.order_id = a.order_id AND a.item < b.item",
+   ")",
+   "SELECT item_1, item_2, COUNT(*) AS times",
+   "FROM pairs",
+   "GROUP BY item_1, item_2",
+   "ORDER BY times DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "Rapido Peak Hour",
+  "pattern": "max of a count, with ties",
+  "source": "classic: busiest hour",
+  "ask": "Sabse zyada rides kis ghante mein hoti hain?",
+  "tables": [
+   {
+    "name": "rides",
+    "columns": [
+     "ride_id",
+     "ride_hour"
+    ],
+    "rows": [
+     [
+      501,
+      9
+     ],
+     [
+      502,
+      9
+     ],
+     [
+      503,
+      14
+     ],
+     [
+      504,
+      18
+     ],
+     [
+      505,
+      18
+     ],
+     [
+      506,
+      21
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH hourly AS (",
+   "SELECT ride_hour, COUNT(*) AS total_rides",
+   "FROM rides",
+   "GROUP BY ride_hour",
+   ")",
+   "SELECT ride_hour, total_rides",
+   "FROM hourly",
+   "WHERE total_rides = (SELECT MAX(total_rides) FROM hourly)",
+   "ORDER BY ride_hour"
+  ]
+ },
+ {
+  "topic": "Coursera Course Progress",
+  "pattern": "done / total percent (JOIN on a count)",
+  "source": "classic: completion rate",
+  "ask": "Kis student ne course ka kitna % poora kiya?",
+  "tables": [
+   {
+    "name": "courses",
+    "columns": [
+     "course",
+     "lessons"
+    ],
+    "rows": [
+     [
+      "SQL",
+      4
+     ],
+     [
+      "Python",
+      5
+     ]
+    ]
+   },
+   {
+    "name": "watched",
+    "columns": [
+     "student",
+     "course",
+     "lesson_no"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "SQL",
+      1
+     ],
+     [
+      "Aarav",
+      "SQL",
+      2
+     ],
+     [
+      "Aarav",
+      "SQL",
+      3
+     ],
+     [
+      "Isha",
+      "Python",
+      1
+     ],
+     [
+      "Isha",
+      "Python",
+      2
+     ],
+     [
+      "Rohan",
+      "SQL",
+      1
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH done AS (",
+   "SELECT student, course, COUNT(*) AS finished",
+   "FROM watched",
+   "GROUP BY student, course",
+   ")",
+   "SELECT d.student, d.course, ROUND(100.0 * d.finished / c.lessons) AS progress_pct",
+   "FROM done d",
+   "JOIN courses c ON c.course = d.course",
+   "ORDER BY progress_pct DESC"
+  ]
+ },
+ {
+  "topic": "Urban Company Rating Dip",
+  "pattern": "latest value vs own average",
+  "source": "classic: latest vs average",
+  "ask": "Kis worker ki latest rating uske average se kam hai?",
+  "tables": [
+   {
+    "name": "jobs",
+    "columns": [
+     "worker",
+     "job_date",
+     "rating"
+    ],
+    "rows": [
+     [
+      "Rakesh",
+      "2026-12-01",
+      5
+     ],
+     [
+      "Rakesh",
+      "2026-12-08",
+      5
+     ],
+     [
+      "Rakesh",
+      "2026-12-15",
+      2
+     ],
+     [
+      "Sunita",
+      "2026-12-02",
+      3
+     ],
+     [
+      "Sunita",
+      "2026-12-16",
+      5
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH latest AS (",
+   "SELECT worker, rating, ROW_NUMBER() OVER (PARTITION BY worker ORDER BY job_date DESC) AS rn",
+   "FROM jobs",
+   "),",
+   "averages AS (",
+   "SELECT worker, AVG(rating) AS avg_rating",
+   "FROM jobs",
+   "GROUP BY worker",
+   ")",
+   "SELECT l.worker, l.rating, a.avg_rating",
+   "FROM latest l",
+   "JOIN averages a ON a.worker = l.worker",
+   "WHERE l.rn = 1 AND l.rating < a.avg_rating"
+  ]
+ },
+ {
+  "topic": "Zepto Stock Left",
+  "pattern": "ledger balance (SUM CASE in / out)",
+  "source": "classic: inventory balance",
+  "ask": "Kis item ka stock 10 se kam bacha hai?",
+  "tables": [
+   {
+    "name": "stock_moves",
+    "columns": [
+     "item",
+     "move_type",
+     "qty"
+    ],
+    "rows": [
+     [
+      "Milk",
+      "in",
+      50
+     ],
+     [
+      "Milk",
+      "out",
+      44
+     ],
+     [
+      "Bread",
+      "in",
+      30
+     ],
+     [
+      "Bread",
+      "out",
+      12
+     ],
+     [
+      "Eggs",
+      "in",
+      60
+     ],
+     [
+      "Eggs",
+      "out",
+      57
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH balance AS (",
+   "SELECT item, SUM(CASE WHEN move_type = 'in' THEN qty ELSE -qty END) AS qty_left",
+   "FROM stock_moves",
+   "GROUP BY item",
+   ")",
+   "SELECT item, qty_left",
+   "FROM balance",
+   "WHERE qty_left < 10",
+   "ORDER BY qty_left"
+  ]
+ },
+ {
+  "topic": "Apple iPhone No AirPods",
+  "pattern": "bought A but not B (anti join)",
+  "source": "classic: bought A not B",
+  "ask": "Kisne iPhone liya par AirPods nahi liye?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "customer_name",
+     "product"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "iPhone"
+     ],
+     [
+      "Aarav",
+      "AirPods"
+     ],
+     [
+      "Isha",
+      "iPhone"
+     ],
+     [
+      "Rohan",
+      "MacBook"
+     ],
+     [
+      "Neha",
+      "iPhone"
+     ],
+     [
+      "Neha",
+      "MacBook"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH phone_buyers AS (",
+   "SELECT DISTINCT customer_name",
+   "FROM orders",
+   "WHERE product = 'iPhone'",
+   "),",
+   "pod_buyers AS (",
+   "SELECT DISTINCT customer_name",
+   "FROM orders",
+   "WHERE product = 'AirPods'",
+   ")",
+   "SELECT p.customer_name",
+   "FROM phone_buyers p",
+   "LEFT JOIN pod_buyers a ON a.customer_name = p.customer_name",
+   "WHERE a.customer_name IS NULL",
+   "ORDER BY p.customer_name"
+  ]
+ },
+ {
+  "topic": "Twitter Tweet Histogram",
+  "pattern": "count of counts (GROUP BY twice)",
+  "source": "DataLemur pattern: histogram of tweets",
+  "ask": "1 tweet wale kitne users, 2 tweet wale kitne?",
+  "tables": [
+   {
+    "name": "tweets",
+    "columns": [
+     "tweet_id",
+     "user_name"
+    ],
+    "rows": [
+     [
+      1,
+      "Aarav"
+     ],
+     [
+      2,
+      "Aarav"
+     ],
+     [
+      3,
+      "Isha"
+     ],
+     [
+      4,
+      "Rohan"
+     ],
+     [
+      5,
+      "Neha"
+     ],
+     [
+      6,
+      "Neha"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH per_user AS (",
+   "SELECT user_name, COUNT(*) AS tweet_count",
+   "FROM tweets",
+   "GROUP BY user_name",
+   ")",
+   "SELECT tweet_count, COUNT(*) AS users",
+   "FROM per_user",
+   "GROUP BY tweet_count",
+   "ORDER BY tweet_count"
+  ]
+ },
+ {
+  "topic": "DMart Average Bill",
+  "pattern": "average of totals (SUM, then AVG)",
+  "source": "classic: average order value",
+  "ask": "Har city ka average bill kitne ka hai?",
+  "tables": [
+   {
+    "name": "bill_items",
+    "columns": [
+     "bill_no",
+     "city",
+     "amount"
+    ],
+    "rows": [
+     [
+      11,
+      "Pune",
+      300
+     ],
+     [
+      11,
+      "Pune",
+      500
+     ],
+     [
+      12,
+      "Pune",
+      400
+     ],
+     [
+      13,
+      "Surat",
+      250
+     ],
+     [
+      13,
+      "Surat",
+      350
+     ],
+     [
+      14,
+      "Surat",
+      200
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH bills AS (",
+   "SELECT bill_no, city, SUM(amount) AS bill_total",
+   "FROM bill_items",
+   "GROUP BY bill_no, city",
+   ")",
+   "SELECT city, AVG(bill_total) AS avg_bill",
+   "FROM bills",
+   "GROUP BY city",
+   "ORDER BY avg_bill DESC"
+  ]
+ },
+ {
+  "topic": "Groww Missed SIP",
+  "pattern": "gap between dates (LAG)",
+  "source": "classic: missed payment",
+  "ask": "Kis investor ne beech mein SIP miss ki?",
+  "tables": [
+   {
+    "name": "sip_payments",
+    "columns": [
+     "investor",
+     "pay_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-09-05"
+     ],
+     [
+      "Aarav",
+      "2026-10-05"
+     ],
+     [
+      "Aarav",
+      "2026-11-05"
+     ],
+     [
+      "Isha",
+      "2026-09-10"
+     ],
+     [
+      "Isha",
+      "2026-11-10"
+     ],
+     [
+      "Rohan",
+      "2026-10-07"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH gaps AS (",
+   "SELECT investor, pay_date, LAG(pay_date) OVER (PARTITION BY investor ORDER BY pay_date) AS last_date",
+   "FROM sip_payments",
+   ")",
+   "SELECT investor, last_date, pay_date",
+   "FROM gaps",
+   "WHERE pay_date - last_date > 31"
+  ]
+ },
+ {
+  "topic": "Cricbuzz Strike Rate",
+  "pattern": "ratio of sums + minimum balls",
+  "source": "classic: rate with a minimum count",
+  "ask": "30+ balls khelne walon mein sabse tez batsman?",
+  "tables": [
+   {
+    "name": "innings",
+    "columns": [
+     "player",
+     "runs",
+     "balls"
+    ],
+    "rows": [
+     [
+      "Virat",
+      50,
+      40
+     ],
+     [
+      "Virat",
+      40,
+      20
+     ],
+     [
+      "Rohit",
+      36,
+      30
+     ],
+     [
+      "Rohit",
+      12,
+      10
+     ],
+     [
+      "Hardik",
+      24,
+      8
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH totals AS (",
+   "SELECT player, SUM(runs) AS total_runs, SUM(balls) AS total_balls",
+   "FROM innings",
+   "GROUP BY player",
+   ")",
+   "SELECT player, 100 * total_runs / total_balls AS strike_rate",
+   "FROM totals",
+   "WHERE total_balls >= 30",
+   "ORDER BY strike_rate DESC",
+   "LIMIT 1"
+  ]
+ },
+ {
+  "topic": "Truecaller Spam Number",
+  "pattern": "COUNT DISTINCT per group with a limit",
+  "source": "classic: distinct reporters",
+  "ask": "Kis number ko 3 alag logon ne spam bola?",
+  "tables": [
+   {
+    "name": "reports",
+    "columns": [
+     "phone",
+     "reported_by"
+    ],
+    "rows": [
+     [
+      "98201-11",
+      "Aarav"
+     ],
+     [
+      "98201-11",
+      "Isha"
+     ],
+     [
+      "98201-11",
+      "Rohan"
+     ],
+     [
+      "99305-42",
+      "Neha"
+     ],
+     [
+      "99305-42",
+      "Neha"
+     ],
+     [
+      "99305-42",
+      "Neha"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH spam AS (",
+   "SELECT phone, COUNT(*) AS reports_cnt, COUNT(DISTINCT reported_by) AS people",
+   "FROM reports",
+   "GROUP BY phone",
+   ")",
+   "SELECT phone, people",
+   "FROM spam",
+   "WHERE people >= 3"
+  ]
+ },
+ {
+  "topic": "Naukri Skill Match",
+  "pattern": "has every needed skill (JOIN + count)",
+  "source": "DataLemur pattern: matching skills",
+  "ask": "Kis candidate ke paas job ki saari skills hain?",
+  "tables": [
+   {
+    "name": "job_skills",
+    "columns": [
+     "skill"
+    ],
+    "rows": [
+     [
+      "SQL"
+     ],
+     [
+      "Python"
+     ]
+    ]
+   },
+   {
+    "name": "candidates",
+    "columns": [
+     "cand_name",
+     "skill"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "SQL"
+     ],
+     [
+      "Aarav",
+      "Python"
+     ],
+     [
+      "Isha",
+      "SQL"
+     ],
+     [
+      "Isha",
+      "Excel"
+     ],
+     [
+      "Rohan",
+      "Python"
+     ],
+     [
+      "Rohan",
+      "SQL"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH matched AS (",
+   "SELECT c.cand_name, COUNT(*) AS skill_cnt",
+   "FROM candidates c",
+   "JOIN job_skills j ON j.skill = c.skill",
+   "GROUP BY c.cand_name",
+   ")",
+   "SELECT cand_name, skill_cnt",
+   "FROM matched",
+   "WHERE skill_cnt = (SELECT COUNT(*) FROM job_skills)",
+   "ORDER BY cand_name"
+  ]
  }
 ]

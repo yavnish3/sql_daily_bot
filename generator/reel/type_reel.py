@@ -10,7 +10,7 @@ query line and table change on its word, renders, and checks the finished video'
 Cues of a spoken sentence ("word#2" = the 2nd time that word is said):
     "line 0 @word"              line 0 of the query starts typing
     "run FROM @word"            the table change of a clause: FROM JOIN WHERE GROUP SELECT ORDER LIMIT
-    "run WHERE @a,b,c"          WHERE: one word per row (its tick / cross); GROUP: one word per group, in table order
+    "run WHERE @a,b,c"          WHERE (HAVING): one word per row (group), its tick / cross; GROUP: one word per group, in table order
     "note bad @word: text"      a card under the query (bad / ok / gold); "+rows" after the tone also ticks the result rows
     "mark bad 3 @word"          lights row 3 of the first table ("mark bad 0,2 @word" = both rows)
     "flash @word"               lights the first table
@@ -308,7 +308,7 @@ def live_visual(spec, q):
         at = [next((i for i, cells in enumerate(seen) if any(str(x) == c or str(x).startswith(c + " ") for c in cells)), None) for x in vals]
         at = [i for i in at if i is not None]
         nums = [float(x) if re.fullmatch(r"-?\d+(\.\d+)?", str(x)) else 0 for x in vals]  # same place: the smaller id first
-        return (max(at), at, nums) if at else None
+        return (0 if re.search(r"\b(LEFT|CROSS) JOIN\b", code) else max(at), at, nums) if at else None  # these JOINs: the first table's order
 
     for e in sp["events"]:
         e["abs"] = True
@@ -331,6 +331,7 @@ def result_of(sp):
 def blocks(sp):
     """Clause name -> its table changes (times relative to the clause start)."""
     out, cur = {}, None
+    having = any(e["do"] == "step" and e["name"] == "HAVING" for e in sp["events"])  # it checks the groups: they must be built first
     for e in sorted((e for e in sp["events"] if e["do"] != "hl_select"), key=lambda e: e["t"]):
         if e["do"] == "step":
             cur = e["name"]
@@ -340,7 +341,7 @@ def blocks(sp):
         elif e["do"] == "flash":
             continue
         else:
-            name = "SELECT" if e["do"] == "r_collapse" else cur
+            name = "SELECT" if e["do"] == "r_collapse" and not having else cur
             out.setdefault(name, []).append(e)
     return out
 
@@ -385,7 +386,7 @@ def live_beat(spec, q, clock, st):
     def run(name, t, marks=None):
         """Start one clause at t -> when its animation is done."""
         todo.remove(name)
-        done = t + 1.0
+        done, draw = t + 1.0, 0  # (a CROSS JOIN draws no links)
         for e in B[name]:
             d = e["do"]
             put(e, t + (.1 if d == "r_init" else 0))
@@ -417,7 +418,9 @@ def live_beat(spec, q, clock, st):
                         e["go"][k] = round(max(m, t) - t, 3)
                 done = t + (max(e["go"]) if marks else .45 * g * K) + .6
             elif d == "r_collapse":
-                done = t + 1.6
+                t1 = done if name == "GROUP BY" else t  # with HAVING: right after the groups got their colours
+                put(e, t1)
+                done = t1 + 1.6
             elif d == "r_limit":
                 done = t + 1.5
             elif d == "r_cols" and not e["drop"]:
