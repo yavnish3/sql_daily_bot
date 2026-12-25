@@ -204,3 +204,4 @@ SQL202,Interview Prep,Consecutive Numbers,"LEAD() function se aage ki rows dekho
 SQL203,Interview Prep,Swiggy Top per City,"Pehle GROUP BY se MAX nikalo, Subquery ko IN clause mein daalo, Multiple columns match karna safe hai, Result mein sirf winners aayenge",
 SQL204,Interview Prep,Flipkart No Orders,"LEFT JOIN se unmatched rows safe rehti hain 🛡️, IS NULL filter se gaps dhoondna easy hai 🔍, Right table ka Primary Key check karo 🔑, Marketing team ke liye aalsi users dhoondna simple funda 📉",
 SQL205,Interview Prep,PhonePe Failed Txns,"SUM(CASE): Conditional counting ke liye best weapon hai., CTE: Complex logic ko saaf aur readable banata hai., GROUP BY: Har user ka alag bucket banane ke liye., Math: failed * 2 calculation safer hai than divisions.",
+SQL206,Interview Prep,Uber Busiest Driver,"Pehle COUNT(*) se aggregations nikalo, PARTITION BY se city boundaries set karo, RANK() se topper identity fix karo, WHERE rnk = 1 se winner filter",

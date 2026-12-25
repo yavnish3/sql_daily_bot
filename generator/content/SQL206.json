@@ -1,0 +1,206 @@
+{
+ "id": "SQL206",
+ "part": 206,
+ "module": "Interview Prep",
+ "topic": "Uber Busiest Driver",
+ "next": "Netflix Binge Users",
+ "hook": "Uber ko har city ka [[Busiest Driver]] chahiye?",
+ "cover_sticker": "🚕",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Uber ka [[Topper]] Driver",
+   "sticker": "🏆",
+   "points": [
+    "Har city mein **sabse zyada** rides kisne li?",
+    "Pehle Driver + City wise **trips count** karo.",
+    "Phir city-wise **ranking** lagao.",
+    "Rank 1 wala hi hai **busiest driver**."
+   ],
+   "note": "Socho: Pune ka topper alag aur Goa ka topper alag dikhna chahiye",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "rides ka [[Sample]] Data",
+   "sticker": "📋",
+   "columns": [
+    "driver_name",
+    "city"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "Pune"
+    ],
+    [
+     "Ravi",
+     "Pune"
+    ],
+    [
+     "Neha",
+     "Goa"
+    ],
+    [
+     "Neha",
+     "Goa"
+    ]
+   ],
+   "note": "Ravi ki 2 Pune rides aur Neha ki 2 Goa rides count hongi",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Busiest [[Driver]] Query",
+   "sticker": "💻",
+   "file": "uber_top.sql",
+   "code": "WITH trips AS (\n  SELECT driver_name, city,\n  COUNT(*) cnt FROM rides\n  GROUP BY driver_name, city\n), ranked AS (\n  SELECT *, RANK() OVER(PARTITION\n  BY city ORDER BY cnt DESC) rnk\n  FROM trips\n) SELECT city, driver_name, cnt\nFROM ranked WHERE rnk = 1;",
+   "note": "CTE use karke query ekdum readable aur clean ho gayi!",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**WITH trips**: Ravi (Pune) -> 2 count kiya.",
+    "**PARTITION BY city**: Goa aur Pune alag kiye.",
+    "**ORDER BY cnt DESC**: Topper ko 1st rank di.",
+    "**WHERE rnk = 1**: Sirf winners filter kiye."
+   ],
+   "note": "Ravi ko Pune mein Rank 1 mila kyunki uski trips 2 hain",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "ranked ka [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "driver_name",
+    "city",
+    "cnt",
+    "rnk"
+   ],
+   "rows": [
+    [
+     "Ravi",
+     "Pune",
+     "2",
+     "1"
+    ],
+    [
+     "Neha",
+     "Goa",
+     "2",
+     "1"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "note": "Har city ka result 'rnk 1' se start hota hai Partitioning mein",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🎯",
+   "columns": [
+    "city",
+    "driver_name",
+    "cnt"
+   ],
+   "rows": [
+    [
+     "Pune",
+     "Ravi",
+     "2"
+    ],
+    [
+     "Goa",
+     "Neha",
+     "2"
+    ]
+   ],
+   "followup": {
+    "q": "Agar tie ho jaye to?",
+    "a": "**RANK** dono ko 1 rank dega, isliye result mein multiple winners dikhenge."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "GROUP BY city karke seedha driver_name select karna",
+   "right": "RANK() window function use karke topper chuno",
+   "why": "Bina ranking ke non-aggregated columns galat/random data de sakte hain ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Pehle **COUNT(*)** se aggregations nikalo",
+    "**PARTITION BY** se city boundaries set karo",
+    "**RANK()** se topper identity fix karo",
+    "**WHERE rnk = 1** se winner filter"
+   ]
+  }
+ ],
+ "caption": "Uber ko har city ka Busiest Driver chahiye? 🚕\n\nIs post mein:\n✅ Total trips counting logic\n✅ RANK() over Partitioning\n✅ CTE readability sequence\n✅ Interview ready approach\n\n💬 Comment karo: Kya RANK ki jagah DENSE_RANK yahan chalega?\n\nSQL Series · Part 206\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #windowfunctions #sqlinterview #sqlinhindi #dataanalyst #coding #datascience #mysql #uber",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Uber Busiest Driver",
+  "pattern": "count then top-1 per group",
+  "source": "classic: top performer per group",
+  "ask": "Har city ka sabse zyada trips wala driver",
+  "tables": [
+   {
+    "name": "rides",
+    "columns": [
+     "driver_name",
+     "city"
+    ],
+    "rows": [
+     [
+      "Ravi",
+      "Pune"
+     ],
+     [
+      "Ravi",
+      "Pune"
+     ],
+     [
+      "Arjun",
+      "Pune"
+     ],
+     [
+      "Neha",
+      "Goa"
+     ],
+     [
+      "Vikram",
+      "Goa"
+     ],
+     [
+      "Neha",
+      "Goa"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH trips AS (",
+   "SELECT driver_name, city, COUNT(*) AS cnt",
+   "FROM rides",
+   "GROUP BY driver_name, city",
+   "),",
+   "ranked AS (",
+   "SELECT driver_name, city, cnt, RANK() OVER (PARTITION BY city ORDER BY cnt DESC) AS rnk",
+   "FROM trips",
+   ")",
+   "SELECT city, driver_name, cnt",
+   "FROM ranked",
+   "WHERE rnk = 1"
+  ]
+ }
+}
