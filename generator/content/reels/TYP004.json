@@ -1,0 +1,89 @@
+{
+ "format": "wrong_first",
+ "voice": "gemini",
+ "caption": "Veg maanga, SQL ne chicken de diya! 🍗\n\nSQL interview question: Pune ya Goa ke sirf veg restaurant nikalo\n\n✅ SQL pehle AND chalata hai, OR baad mein\n✅ Isliye Veg ki shart sirf Goa par lagi\n✅ Fix: (city = 'Pune' OR city = 'Goa') AND type = 'Veg'\n\n💬 Comment karo: Tum bracket lagana bhoolte ho ya nahi?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Veg maanga, SQL ne chicken de diya!"
+  },
+  {
+   "id": "b1",
+   "say": "Dost ko veg restaurant chahiye. Pune mein ho, ya Goa mein."
+  },
+  {
+   "id": "b1",
+   "say": "Toh sirf do sahi hain. Dosa Point, aur Green Thali."
+  },
+  {
+   "id": "b2",
+   "say": "Query pehle chaaron restaurant laati hai."
+  },
+  {
+   "id": "b2",
+   "say": "Phir shart: city Pune ho, ya Goa ho, aur type Veg ho."
+  },
+  {
+   "id": "b2",
+   "say": "Dosa Point theek. Chicken Hub bhi theek. Green Thali theek. Fish Shack bahar."
+  },
+  {
+   "id": "b2",
+   "say": "Arre, chicken wala andar kaise aa gaya?"
+  },
+  {
+   "id": "b2",
+   "say": "Kyunki SQL pehle AND jodta hai. Toh Veg ki shart sirf Goa par lagi, Pune par nahi."
+  },
+  {
+   "id": "b3",
+   "say": "Ilaaj aasan hai. Dono city ko bracket mein daal do."
+  },
+  {
+   "id": "b3",
+   "say": "Ab dobara check. Dosa Point theek. Chicken Hub bahar. Green Thali theek. Fish Shack bahar."
+  },
+  {
+   "id": "b3",
+   "say": "Ab sirf veg restaurant bache!"
+  },
+  {
+   "id": "recap",
+   "say": "Yaad rakho: OR aur AND saath aaye, toh bracket zaroor lagao."
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT name, city, type",
+     "FROM restaurants",
+     "WHERE (city = 'Pune' OR city = 'Goa')",
+     "  AND type = 'Veg'"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   2.693
+  ],
+  [
+   2.693,
+   10.876
+  ],
+  [
+   10.876,
+   31.035
+  ],
+  [
+   31.035,
+   42.141
+  ],
+  [
+   42.141,
+   46.641
+  ]
+ ]
+}

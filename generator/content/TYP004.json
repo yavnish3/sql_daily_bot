@@ -1,0 +1,23 @@
+{
+ "id": "TYP004",
+ "part": null,
+ "type": "wrong_first",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Veg Restaurant List",
+ "hook": "Veg maanga, SQL ne [[chicken]] de diya!",
+ "cover_sticker": "🍗",
+ "caption": "Veg maanga, SQL ne chicken de diya! 🍗\n\nSQL interview question: Pune ya Goa ke sirf veg restaurant nikalo\n\n✅ SQL pehle AND chalata hai, OR baad mein\n✅ Isliye Veg ki shart sirf Goa par lagi\n✅ Fix: (city = 'Pune' OR city = 'Goa') AND type = 'Veg'\n\n💬 Comment karo: Tum bracket lagana bhoolte ho ya nahi?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT name, city, type\nFROM restaurants\nWHERE (city = 'Pune' OR city = 'Goa') AND type = 'Veg'"
+  }
+ ],
+ "yt": {
+  "id": "TYP004",
+  "title": "Veg maanga, SQL ne chicken de diya! 🍗 AND vs OR Trap | SQL Interview Question #shorts",
+  "description": "Veg maanga, SQL ne chicken de diya! 🍗\nSQL interview question: Pune ya Goa ke sirf veg restaurant nikalo\n\nIs Short mein seekho:\n✅ SQL pehle AND chalata hai, OR baad mein\n✅ Isliye Veg ki shart sirf Goa par lagi\n✅ Fix: (city = 'Pune' OR city = 'Goa') AND type = 'Veg'\n\n💻 Query:\nSELECT name, city, type\nFROM restaurants\nWHERE (city = 'Pune' OR city = 'Goa')\n  AND type = 'Veg'\n\n💬 Comment karo: Tum bracket lagana bhoolte ho ya nahi?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql and or precedence,sql where clause,sql brackets,sql operator precedence,sql common mistakes,sql and or,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}

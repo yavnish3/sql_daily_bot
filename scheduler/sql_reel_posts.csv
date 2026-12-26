@@ -2236,3 +2236,17 @@ Ek galat logic ne poori hiring report bigaad di 💀
 SQL Series · Part 208
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #dataanalytics #interviewtips #dbms #sqlqueries",
+TYP004,Interview Prep,Veg Restaurant List,,"Veg Restaurant List | Veg maanga, SQL ne chicken de diya! 🍗","Veg maanga, SQL ne chicken de diya! 🍗
+
+SQL interview question: Pune ya Goa ke sirf veg restaurant nikalo
+
+✅ SQL pehle AND chalata hai, OR baad mein
+✅ Isliye Veg ki shart sirf Goa par lagi
+✅ Fix: (city = 'Pune' OR city = 'Goa') AND type = 'Veg'
+
+💬 Comment karo: Tum bracket lagana bhoolte ho ya nahi?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
