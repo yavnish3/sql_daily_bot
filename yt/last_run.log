@@ -1,35 +1,34 @@
-run at 2026-12-26 15:30 UTC
+run at 2026-12-26 19:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK015-quick
+TYP004: added to yt_videos.csv
+Next: TYP004
 {
  "snippet": {
-  "title": "5 SQL Mistakes Beginners Make (and How to Fix Them) #shorts",
+  "title": "Veg maanga, SQL ne chicken de diya! 🍗 AND vs OR Trap | SQL Interview Question #shorts",
   "tags": [
    "SQL",
-   "SQL mistakes",
-   "common SQL mistakes",
-   "SQL for beginners",
-   "learn SQL",
+   "SQL interview questions",
+   "SQL in Hindi",
    "SQL tutorial",
-   "SQL tips",
-   "IS NULL",
-   "HAVING vs WHERE",
-   "LEFT JOIN",
-   "SQL joins",
-   "DELETE without WHERE",
-   "data analyst",
-   "SQL interview",
-   "database",
+   "learn SQL",
+   "SQL for beginners",
+   "sql and or precedence",
+   "sql where clause",
+   "sql brackets",
+   "sql operator precedence",
+   "sql common mistakes",
+   "sql and or",
+   "data analyst interview",
+   "SQL practice",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts",
-   "coding"
+   "SQL shorts"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -38,8 +37,8 @@ Next: QUK015-quick
  }
 }
 Cover intro added (1s)
-Downloaded 3.2 MB, uploading to YouTube…
+Downloaded 15.0 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK015-quick: https://youtube.com/shorts/YQbNXA6bSek  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded TYP004: https://youtube.com/shorts/i1Fc2LLHCMY  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []

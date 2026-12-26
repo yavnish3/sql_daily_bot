@@ -6122,3 +6122,24 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #13 #sql #joins #database #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP004,"Veg maanga, SQL ne chicken de diya! 🍗 AND vs OR Trap | SQL Interview Question #shorts","Veg maanga, SQL ne chicken de diya! 🍗
+SQL interview question: Pune ya Goa ke sirf veg restaurant nikalo
+
+Is Short mein seekho:
+✅ SQL pehle AND chalata hai, OR baad mein
+✅ Isliye Veg ki shart sirf Goa par lagi
+✅ Fix: (city = 'Pune' OR city = 'Goa') AND type = 'Veg'
+
+💻 Query:
+SELECT name, city, type
+FROM restaurants
+WHERE (city = 'Pune' OR city = 'Goa')
+  AND type = 'Veg'
+
+💬 Comment karo: Tum bracket lagana bhoolte ho ya nahi?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql and or precedence,sql where clause,sql brackets,sql operator precedence,sql common mistakes,sql and or,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
