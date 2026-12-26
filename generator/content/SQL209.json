@@ -1,0 +1,229 @@
+{
+ "id": "SQL209",
+ "part": 209,
+ "module": "Interview Prep",
+ "topic": "Instagram Silent Users",
+ "next": "Amazon MoM Growth",
+ "hook": "Instagram ke [[silent users]]? 🤫",
+ "cover_sticker": "🕵️",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Aaj ka [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Sawaal: Dec mein kisne post nahi kiya?",
+    "Socho: Pehle Dec ke active posters chuno",
+    "Phir: Users se match karke gaps dhoondo",
+    "Logic: Jiska match nahi mila = Silent 🤫"
+   ],
+   "note": "Aadhaar link na hone jaisa logic: jahan record missing hai, wahi answer hai.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[Posts]] Table",
+   "sticker": "📋",
+   "columns": [
+    "post_id",
+    "user_id",
+    "post_date"
+   ],
+   "rows": [
+    [
+     101,
+     1,
+     "2026-12-02"
+    ],
+    [
+     102,
+     3,
+     "2026-11-28"
+    ],
+    [
+     103,
+     1,
+     "2026-12-10"
+    ],
+    [
+     104,
+     4,
+     "2026-12-15"
+    ]
+   ],
+   "note": "Rohan (3) ne post toh kiya, par Nov mein. Dec mein nahi!",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Silent Users [[Query]]",
+   "sticker": "💻",
+   "file": "silent_users.sql",
+   "code": "WITH dec_posts AS (\n  SELECT DISTINCT user_id\n  FROM posts\n  WHERE post_date >= '2026-12-01'\n)\nSELECT u.user_name\nFROM users u\nLEFT JOIN dec_posts d \n  ON d.user_id = u.user_id\nWHERE d.user_id IS NULL;",
+   "note": "LEFT JOIN + IS NULL is the [[anti-join]] pattern 🛡️",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**dec_posts**: Dec ke active IDs (1, 4)",
+    "**LEFT JOIN**: Saare users ko check kiya",
+    "**IS NULL**: Jinka Dec entry nahi mili 🎯"
+   ],
+   "note": "Isha (2) aur Rohan (3) ka koi record Dec filter mein nahi aaya.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Join [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "user_name",
+    "dec_user_id"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "1"
+    ],
+    [
+     "Isha",
+     "NULL"
+    ],
+    [
+     "Rohan",
+     "NULL"
+    ],
+    [
+     "Meera",
+     "4"
+    ]
+   ],
+   "highlight": [
+    1,
+    2
+   ],
+   "note": "Aarav aur Meera ke IDs mil gaye, baaki dono NULL reh gaye.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "user_name"
+   ],
+   "rows": [
+    [
+     "Isha"
+    ],
+    [
+     "Rohan"
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Isme NOT IN use kar sakte hain?",
+    "a": "**NOT IN** bhi chalta hai, par agar subquery mein NULL ho toh result khali aayega. NOT EXISTS hamesha safe hai."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT user_name FROM users WHERE post_date != '2026-12-01'",
+   "right": "LEFT JOIN dec_posts d ON ... WHERE d.user_id IS NULL",
+   "why": "WHERE != sirf ek row check karega, poore month ka gap check karne ke liye join zaroori hai. ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Anti-join = jiska data nahi hai wo dhoondo",
+    "CTE se code saaf aur readable banta hai",
+    "LEFT JOIN NULL values identify karta hai",
+    "Result: Isha aur Rohan dec mein silent the"
+   ]
+  }
+ ],
+ "caption": "Instagram ke [[silent users]]? Chalo dhoondte hain 🤫\n\nIs post mein:\n✅ Business logic: December silent users\n✅ Anti-Join pattern explained\n✅ LEFT JOIN + IS NULL ka use\n✅ Step-by-step Dry Run\n\n💬 Comment karo: Is query mein total kitne users output mein aayenge?\n\nSQL Series · Part 209\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #instagramdata #sqlqueries #learnsql #sqlinhindi #dataanalyst #coding #sqlinterview #datascience #database",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Instagram Silent Users",
+  "pattern": "anti-join (LEFT JOIN + IS NULL) after a filter CTE",
+  "source": "LeetCode 183 Customers Who Never Order pattern",
+  "ask": "Kaun users ne December mein ek bhi post nahi kiya?",
+  "tables": [
+   {
+    "name": "users",
+    "columns": [
+     "user_id",
+     "user_name"
+    ],
+    "rows": [
+     [
+      1,
+      "Aarav"
+     ],
+     [
+      2,
+      "Isha"
+     ],
+     [
+      3,
+      "Rohan"
+     ],
+     [
+      4,
+      "Meera"
+     ]
+    ]
+   },
+   {
+    "name": "posts",
+    "columns": [
+     "post_id",
+     "user_id",
+     "post_date"
+    ],
+    "rows": [
+     [
+      101,
+      1,
+      "2026-12-02"
+     ],
+     [
+      102,
+      3,
+      "2026-11-28"
+     ],
+     [
+      103,
+      1,
+      "2026-12-10"
+     ],
+     [
+      104,
+      4,
+      "2026-12-15"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH dec_posts AS (",
+   "SELECT DISTINCT user_id",
+   "FROM posts",
+   "WHERE post_date >= '2026-12-01'",
+   ")",
+   "SELECT u.user_name",
+   "FROM users u",
+   "LEFT JOIN dec_posts d ON d.user_id = u.user_id",
+   "WHERE d.user_id IS NULL"
+  ]
+ }
+}

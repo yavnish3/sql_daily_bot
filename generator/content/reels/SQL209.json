@@ -1,0 +1,956 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[curiosity] \"<topic> ke baare mein ye koi nahi batata\"",
+ "plan": "I will use the INTERVIEWER ASKS format to solve the Instagram silent users problem. The walkthrough will highlight how a CTE keeps code readable while the LEFT JOIN pattern identifies gaps in data through NULL values.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Silent users ke baare mein ye koi nahi batata",
+   "cap": "Silent users ke baare mein ye koi nahi batata",
+   "teaser": {
+    "lines": [
+     "LEFT JOIN dec_posts d",
+     "ON d.user_id = u.user_id",
+     "WHERE d.user_id IS NULL"
+    ],
+    "result": "Isha, Rohan ✅",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Silent",
+     "do": "emoji",
+     "target": "🤫"
+    },
+    {
+     "word": "batata",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Silent **User** Trap",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_id",
+     "user_name"
+    ],
+    "rows": [
+     [
+      1,
+      "Aarav"
+     ],
+     [
+      2,
+      "Isha"
+     ],
+     [
+      3,
+      "Rohan"
+     ],
+     [
+      4,
+      "Meera"
+     ]
+    ],
+    "row_at": [
+     "Aarav",
+     "Isha",
+     "Rohan",
+     "Meera"
+    ]
+   },
+   "say": "Interviewer ne poocha: Dec ke silent users dhoondo. Isha aur Rohan missing hain, scene kya hai samjhati hoon!",
+   "cap": "Interviewer ne poocha: Dec ke silent users dhoondo. Isha aur Rohan missing hain, scene kya hai samjhati hoon!",
+   "cues": [
+    {
+     "word": "missing",
+     "do": "kinetic",
+     "target": "MISSING 🔍"
+    },
+    {
+     "word": "Rohan",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "users",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Anti-Join **Query**",
+   "visual": {
+    "type": "query",
+    "file": "silent_users.sql",
+    "tables": [
+     {
+      "name": "users",
+      "columns": [
+       "user_id",
+       "user_name"
+      ],
+      "rows": [
+       [
+        1,
+        "Aarav"
+       ],
+       [
+        2,
+        "Isha"
+       ],
+       [
+        3,
+        "Rohan"
+       ],
+       [
+        4,
+        "Meera"
+       ]
+      ]
+     },
+     {
+      "name": "posts",
+      "columns": [
+       "post_id",
+       "user_id",
+       "post_date"
+      ],
+      "rows": [
+       [
+        101,
+        1,
+        "2026-12-02"
+       ],
+       [
+        102,
+        3,
+        "2026-11-28"
+       ],
+       [
+        103,
+        1,
+        "2026-12-10"
+       ],
+       [
+        104,
+        4,
+        "2026-12-15"
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT DISTINCT user_id",
+      "at": "Pehle,",
+      "explain": "CTE se code readable banta hai Unique user IDs chune"
+     },
+     {
+      "code": "FROM posts",
+      "at": "Phir,",
+      "explain": "Source table select kiya"
+     },
+     {
+      "code": "WHERE post_date >= '2026-12-01'",
+      "at": "Uske",
+      "explain": "December ke active posters filter kiye CTE yahan bundle ho gaya"
+     },
+     {
+      "code": "SELECT u.user_name",
+      "at": "Phir,",
+      "explain": "Humein silent users ke naam chahiye"
+     },
+     {
+      "code": "FROM users u",
+      "at": "Uske",
+      "explain": "Users table ko base mana"
+     },
+     {
+      "code": "LEFT JOIN dec_posts d ON d.user_id = u.user_id",
+      "at": "Phir,",
+      "explain": "Dono tables ke gaps dhoondhe"
+     },
+     {
+      "code": "WHERE d.user_id IS NULL",
+      "at": "Aakhir",
+      "explain": "Jiska record nahi mila wo silent hai"
+     }
+    ],
+    "full_lines": [
+     "WITH dec_posts AS (",
+     "SELECT DISTINCT user_id",
+     "FROM posts",
+     "WHERE post_date >= '2026-12-01'",
+     ")",
+     "SELECT u.user_name",
+     "FROM users u",
+     "LEFT JOIN dec_posts d ON d.user_id = u.user_id",
+     "WHERE d.user_id IS NULL"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT DISTINCT user_id",
+        "FROM posts",
+        "WHERE post_date >= '2026-12-01'"
+       ],
+       "t_line": [
+        0.5,
+        2.45,
+        4.5
+       ],
+       "d_line": [
+        1.495,
+        0.65,
+        2.015
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "CTE se code readable banta hai Unique user IDs",
+        "Source table select kiya",
+        "December ke active posters filter kiye CTE yah"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 3.35,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 3.35,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "post_id",
+          "user_id",
+          "post_date"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "101",
+            "1",
+            "2026-12-02"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "102",
+            "3",
+            "2026-11-28"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "103",
+            "1",
+            "2026-12-10"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "104",
+            "4",
+            "2026-12-15"
+           ]
+          }
+         ],
+         "t": 3.5,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 6.76,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k1"
+         ],
+         "marks": [
+          false,
+          true,
+          false,
+          false
+         ],
+         "t": 6.76,
+         "li": 2
+        },
+        {
+         "t": 10.71,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 10.71,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "user_id"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "1"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "4"
+           ]
+          }
+         ],
+         "t": 11.06,
+         "li": 2
+        },
+        {
+         "t": 12.91,
+         "do": "chip",
+         "text": "4 · 1",
+         "cols": [
+          "user_id"
+         ],
+         "rows": [
+          [
+           "4"
+          ],
+          [
+           "1"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "posts",
+         "cols": [
+          "post_id",
+          "user_id",
+          "post_date"
+         ],
+         "rows": [
+          [
+           "101",
+           "1",
+           "2026-12-02"
+          ],
+          [
+           "102",
+           "3",
+           "2026-11-28"
+          ],
+          [
+           "103",
+           "1",
+           "2026-12-10"
+          ],
+          [
+           "104",
+           "4",
+           "2026-12-15"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH dec_posts AS (",
+       "file": "🧩 dec_posts AS (",
+       "res_name": "dec_posts",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        1,
+        0
+       ],
+       "lines": [
+        "SELECT u.user_name",
+        "FROM users u",
+        "LEFT JOIN dec_posts d ON d.user_id = u.user_id",
+        "WHERE d.user_id IS NULL"
+       ],
+       "t_line": [
+        0.5,
+        2.12,
+        4.3,
+        10.1
+       ],
+       "d_line": [
+        1.17,
+        0.78,
+        2.6,
+        1.495
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "JOIN",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Humein silent users ke naam chahiye",
+        "Users table ko base mana",
+        "Dono tables ke gaps dhoondhe",
+        "Jiska record nahi mila wo silent hai"
+       ],
+       "base": 1,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 3.15,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 1,
+         "t": 3.15,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "u.user_id",
+          "user_name"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "1",
+            "Aarav"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "2",
+            "Isha"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "3",
+            "Rohan"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "4",
+            "Meera"
+           ]
+          }
+         ],
+         "t": 3.3,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "JOIN",
+         "t": 7.15,
+         "li": 2
+        },
+        {
+         "do": "links",
+         "a": 1,
+         "b": 0,
+         "pairs": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           1
+          ]
+         ],
+         "unmatched": [
+          1,
+          2
+         ],
+         "t": 7.15,
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "u.user_id",
+          "user_name",
+          "d.user_id"
+         ],
+         "rows": [
+          {
+           "id": "k0_0",
+           "v": [
+            "1",
+            "Aarav",
+            "1"
+           ]
+          },
+          {
+           "id": "k1_n",
+           "v": [
+            "2",
+            "Isha",
+            "NULL"
+           ]
+          },
+          {
+           "id": "k2_n",
+           "v": [
+            "3",
+            "Rohan",
+            "NULL"
+           ]
+          },
+          {
+           "id": "k3_1",
+           "v": [
+            "4",
+            "Meera",
+            "4"
+           ]
+          }
+         ],
+         "t": 8.75,
+         "li": 2
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 11.85,
+         "li": 3
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k0_0",
+          "k3_1"
+         ],
+         "marks": [
+          true,
+          false,
+          false,
+          true
+         ],
+         "t": 11.85,
+         "li": 3
+        },
+        {
+         "t": 15.8,
+         "do": "step",
+         "name": "SELECT",
+         "li": 3
+        },
+        {
+         "t": 15.8,
+         "do": "hl_select",
+         "li": 3
+        },
+        {
+         "do": "r_cols",
+         "drop": [
+          0,
+          2
+         ],
+         "order": [
+          1
+         ],
+         "remap": {
+          "k1_n": "p0",
+          "k2_n": "p1"
+         },
+         "cols": [
+          "user_name"
+         ],
+         "t": 16.15,
+         "li": 3
+        },
+        {
+         "t": 18.0,
+         "do": "chip",
+         "text": "Isha · Rohan",
+         "cols": [
+          "user_name"
+         ],
+         "rows": [
+          [
+           "Isha"
+          ],
+          [
+           "Rohan"
+          ]
+         ],
+         "li": 3
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "dec_posts",
+         "cols": [
+          "user_id"
+         ],
+         "rows": [
+          [
+           "1"
+          ],
+          [
+           "4"
+          ]
+         ]
+        },
+        {
+         "name": "users",
+         "cols": [
+          "user_id",
+          "user_name"
+         ],
+         "rows": [
+          [
+           "1",
+           "Aarav"
+          ],
+          [
+           "2",
+           "Isha"
+          ],
+          [
+           "3",
+           "Rohan"
+          ],
+          [
+           "4",
+           "Meera"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH dec_posts AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      }
+     ]
+    }
+   },
+   "say": "Pehle, CTE se code readable banta hai Unique user IDs chune. Phir, source table select kiya. Uske baad, december ke active posters filter kiye CTE yahan bundle ho gaya. Phir, humein silent users ke naam chahiye. Uske baad, users table ko base mana. Phir, dono tables ke gaps dhoondhe. Aakhir mein, jiska record nahi mila wo silent hai.",
+   "cap": "Pehle, CTE se code readable banta hai Unique user IDs chune. Phir, source table select kiya. Uske baad, december ke active posters filter kiye CTE yahan bundle ho gaya. Phir, humein silent users ke naam chahiye. Uske baad, users table ko base mana. Phir, dono tables ke gaps dhoondhe. Aakhir mein, jiska record nahi mila wo silent hai.",
+   "cues": [
+    {
+     "word": "gaps",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "baad,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "chahiye.",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Live **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "silent_list",
+    "columns": [
+     "user",
+     "dec_id"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "1"
+     ],
+     [
+      "Isha",
+      "NULL"
+     ],
+     [
+      "Rohan",
+      "NULL"
+     ],
+     [
+      "Meera",
+      "4"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       1,
+       2
+      ],
+      "at": "NULL",
+      "sql": "WHERE d.user_id IS NULL",
+      "note": "Silent users found!"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "literally"
+     }
+    ]
+   },
+   "say": "Dry run dekho, Isha aur Rohan ke aage NULL aaya kyunki unka record literally missing tha!",
+   "cap": "Dry run dekho, Isha aur Rohan ke aage NULL aaya kyunki unka record literally missing tha!",
+   "cues": [
+    {
+     "word": "NULL",
+     "do": "emoji",
+     "target": "👻"
+    },
+    {
+     "word": "literally",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "aage",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Anti-join **Logic**",
+   "visual": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "LEFT JOIN",
+      "at": "identify"
+     },
+     {
+      "text": "Find NULLs",
+      "at": "gaps"
+     },
+     {
+      "text": "Silent Users",
+      "at": "logic"
+     }
+    ]
+   },
+   "say": "Isse kehte hain Anti-join. Jab data missing ho, tab LEFT JOIN gaps identify karta hai, full on logic!",
+   "cap": "Isse kehte hain Anti-join. Jab data missing ho, tab LEFT JOIN gaps identify karta hai, full on logic!",
+   "cues": [
+    {
+     "word": "identify",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Anti-join",
+     "do": "kinetic",
+     "target": "ANTI-JOIN 🛡️"
+    },
+    {
+     "word": "JOIN",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Query **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat",
+     "at": "fail",
+     "points": [
+      {
+       "text": "WHERE date != Dec",
+       "at": "fail"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi",
+     "at": "mein",
+     "points": [
+      {
+       "text": "Anti-join Pattern",
+       "at": "mein"
+      }
+     ]
+    }
+   },
+   "say": "WHERE date != Dec mat likhna, logic fail ho jayega, sach mein!",
+   "cap": "WHERE date != Dec mat likhna, logic fail ho jayega, sach mein!",
+   "cues": [
+    {
+     "word": "fail",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "sach",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "likhna,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Final **Takeaway**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CTE for clean code",
+      "at": "gaps"
+     },
+     {
+      "text": "Anti-join for Gaps",
+      "at": "clear"
+     }
+    ]
+   },
+   "say": "CTE readability ke liye aur Anti-join gaps ke liye best hai. Ekdum clear!",
+   "cap": "CTE readability ke liye aur Anti-join gaps ke liye best hai. Ekdum clear!",
+   "cues": [
+    {
+     "word": "clear",
+     "do": "flash"
+    },
+    {
+     "word": "gaps",
+     "do": "kinetic",
+     "target": "GAP CHECK 🔍"
+    },
+    {
+     "word": "Anti-join",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: find silent users in December (Instagram)\n\nSilent users ke baare mein ye koi nahi batata 🤫\n\n✅ CTE makes your code clean and readable\n✅ LEFT JOIN identifies gaps where data is missing\n✅ WHERE IS NULL filters the specific silent users\n✅ Result: Isha and Rohan were silent in Dec\n\n💬 Comment karo: Kya NOT EXISTS isse better hai?\n\nSQL Series · Part 209\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #database #dataanalytics #sqlinterview #the30secdev",
+ "beat_times": [
+  [
+   0.0,
+   3.52
+  ],
+  [
+   3.52,
+   9.9
+  ],
+  [
+   9.9,
+   44.2
+  ],
+  [
+   44.2,
+   51.2
+  ],
+  [
+   51.2,
+   57.8
+  ],
+  [
+   57.8,
+   62.27
+  ],
+  [
+   62.27,
+   67.16
+  ]
+ ],
+ "voice": "gemini"
+}

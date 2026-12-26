@@ -207,3 +207,4 @@ SQL205,Interview Prep,PhonePe Failed Txns,"SUM(CASE): Conditional counting ke li
 SQL206,Interview Prep,Uber Busiest Driver,"Pehle COUNT(*) se aggregations nikalo, PARTITION BY se city boundaries set karo, RANK() se topper identity fix karo, WHERE rnk = 1 se winner filter",
 SQL207,Interview Prep,Netflix Binge Users,"Pehle row-level filtering (WHERE), Phr groups banao (GROUP BY), Aggregates calculate karo (COUNT), Last mein result filter (HAVING/CTE)",
 SQL208,Interview Prep,HireHub Offer Rate,"SUM(CASE) specific category count karne ka shortcut hai, CTE use karke query complexity kam karo, 100.0 multiply karke precision safe rakho, ROUND results ko report-friendly banata hai",
+SQL209,Interview Prep,Instagram Silent Users,"Anti-join = jiska data nahi hai wo dhoondo, CTE se code saaf aur readable banta hai, LEFT JOIN NULL values identify karta hai, Result: Isha aur Rohan dec mein silent the",

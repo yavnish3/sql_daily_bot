@@ -2250,3 +2250,19 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+SQL209,Interview Prep,Instagram Silent Users,,Part 209 | Instagram Silent Users,"SQL Interview Question: find silent users in December (Instagram)
+
+Silent users ke baare mein ye koi nahi batata 🤫
+
+✅ CTE makes your code clean and readable
+✅ LEFT JOIN identifies gaps where data is missing
+✅ WHERE IS NULL filters the specific silent users
+✅ Result: Isha and Rohan were silent in Dec
+
+💬 Comment karo: Kya NOT EXISTS isse better hai?
+
+SQL Series · Part 209
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #database #dataanalytics #sqlinterview #the30secdev",
