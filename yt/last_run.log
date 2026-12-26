@@ -1,35 +1,33 @@
-run at 2026-12-26 05:31 UTC
+run at 2026-12-26 10:34 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK014-quick
+Next: TYP003
 {
  "snippet": {
-  "title": "Fastest Way to Learn SQL: 5 Steps (SQL Roadmap for Beginners) #shorts",
+  "title": "Junior vs Senior: Pass Percentage in SQL 😎 AVG + CASE WHEN | SQL Interview Question #shorts",
   "tags": [
    "SQL",
-   "learn SQL",
-   "SQL roadmap",
-   "how to learn SQL",
-   "SQL for beginners",
+   "SQL interview questions",
+   "SQL in Hindi",
    "SQL tutorial",
-   "fastest way to learn SQL",
-   "SQL basics",
-   "SQL joins",
-   "SQL group by",
-   "CTE",
-   "window functions",
-   "data analyst",
-   "data analyst roadmap",
-   "database",
+   "learn SQL",
+   "SQL for beginners",
+   "sql case when",
+   "sql avg case when",
+   "sql percentage",
+   "junior vs senior developer",
+   "sql subquery",
+   "sql query optimization",
+   "data analyst interview",
+   "SQL practice",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts",
-   "coding"
+   "SQL shorts"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -38,8 +36,8 @@ Next: QUK014-quick
  }
 }
 Cover intro added (1s)
-Downloaded 2.2 MB, uploading to YouTube…
+Downloaded 16.8 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK014-quick: https://youtube.com/shorts/R9qbqPHGCbE  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded TYP003: https://youtube.com/shorts/80deo8bQNpM  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []
