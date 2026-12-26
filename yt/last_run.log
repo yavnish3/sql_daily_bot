@@ -1,33 +1,35 @@
-run at 2026-12-26 00:30 UTC
+run at 2026-12-26 05:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: TYP002
+Next: QUK014-quick
 {
  "snippet": {
-  "title": "Cricket ka Points Table SQL se banao! 🏏 GROUP BY + COUNT | SQL Interview Question #shorts",
+  "title": "Fastest Way to Learn SQL: 5 Steps (SQL Roadmap for Beginners) #shorts",
   "tags": [
    "SQL",
-   "SQL interview questions",
-   "SQL in Hindi",
-   "SQL tutorial",
    "learn SQL",
+   "SQL roadmap",
+   "how to learn SQL",
    "SQL for beginners",
-   "sql group by",
-   "sql count",
-   "cricket points table sql",
-   "sql group by order by",
-   "sql aggregate functions",
-   "sql project",
-   "data analyst interview",
-   "SQL practice",
+   "SQL tutorial",
+   "fastest way to learn SQL",
+   "SQL basics",
+   "SQL joins",
+   "SQL group by",
+   "CTE",
+   "window functions",
+   "data analyst",
+   "data analyst roadmap",
+   "database",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts"
+   "SQL shorts",
+   "coding"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -36,8 +38,8 @@ Next: TYP002
  }
 }
 Cover intro added (1s)
-Downloaded 12.1 MB, uploading to YouTube…
+Downloaded 2.2 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP002: https://youtube.com/shorts/Rjp2ZrQQvhE  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded QUK014-quick: https://youtube.com/shorts/R9qbqPHGCbE  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
