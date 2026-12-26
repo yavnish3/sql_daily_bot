@@ -1,16 +1,16 @@
-# Watchdog report - 2026-12-26 15:03 IST
+# Watchdog report - 2026-12-26 20:03 IST
 
 **1 problem(s), 0 auto-fix(es), 15 ok**
 
 ## Needs attention
-- Cloudinary credits 23.35/25.0
+- Cloudinary credits 23.46/25.0
 
 ## OK
 - no loops to check: runs are started by cron-job.org (posting freshness is checked below)
 - no failed runs in the last 24 h
-- last reel 6.0 h ago (182 posted)
-- last carousel 16.0 h ago (168 posted)
-- last YouTube Short 4.0 h ago (169 uploaded)
+- last reel 11.0 h ago (182 posted)
+- last carousel 21.0 h ago (168 posted)
+- last YouTube Short 4.0 h ago (170 uploaded)
 - next reels have videos (43 queued)
 - next carousels have slides (31 queued)
 - next quick reels have videos (3 queued)
