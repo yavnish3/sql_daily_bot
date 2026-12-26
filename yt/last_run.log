@@ -1,36 +1,33 @@
-run at 2026-12-25 19:31 UTC
+run at 2026-12-26 00:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK013-quick
+Next: TYP002
 {
  "snippet": {
-  "title": "Join Three Tables - SQL Interview Question in 30 sec #shorts",
+  "title": "Cricket ka Points Table SQL se banao! 🏏 GROUP BY + COUNT | SQL Interview Question #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL query",
+   "SQL in Hindi",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
+   "sql group by",
+   "sql count",
+   "cricket points table sql",
+   "sql group by order by",
+   "sql aggregate functions",
+   "sql project",
    "data analyst interview",
    "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "MySQL",
+   "PostgreSQL",
+   "SQL shorts"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -39,8 +36,8 @@ Next: QUK013-quick
  }
 }
 Cover intro added (1s)
-Downloaded 3.1 MB, uploading to YouTube…
+Downloaded 12.1 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK013-quick: https://youtube.com/shorts/c_pevw9V3iA  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded TYP002: https://youtube.com/shorts/Rjp2ZrQQvhE  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []
