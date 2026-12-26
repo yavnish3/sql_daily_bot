@@ -318,7 +318,10 @@ def same_answer(plan, ref_sql, tries=5):
         except Exception as e:  # noqa: BLE001
             raise ValueError("use the SAME table and column names as the carousel query, so I can check your query "
                              f"against it (the carousel query does not run on your tables: {str(e).splitlines()[0][:100]})")
-        got = rows_of(db, mine)
+        try:
+            got = rows_of(db, mine)
+        except Exception as e:  # noqa: BLE001 - a rejected plan, not a crashed run
+            raise ValueError(f"your query does not run on other data with the same columns: {str(e).splitlines()[0][:100]}")
         if got != want:
             where = "your tables" if k == 0 else "other data with the same columns"
             raise ValueError(f"on {where} your query returns {got[:4]} but the real answer (carousel query) returns "
@@ -817,6 +820,9 @@ def reference_sql(plan, db, attempts=(3, 4, 1)):
         try:
             ans = ask_writer(prompt, attempt)
             if ans and ans.get("sql"):
+                # a solution our database cannot run proves nothing (PERCENTILE_CONT(salary, 0.5), Median Salary,
+                # 2026-12-26: a correct plan was lost to it): ask the next writer
+                db.execute(re.sub(r";\s*$", "", ans["sql"].strip())).fetchall()
                 return ans["sql"]
         except Exception as e:  # noqa: BLE001
             print(f"  reference writer {attempt} failed ({e})", flush=True)
