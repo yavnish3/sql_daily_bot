@@ -45,7 +45,7 @@ bottom; the tables above change at every line, so the viewer SEES what each clau
 {"title": "<= 24 letters (the [[ ]] brackets do not count; never cut a word): the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
  "sub": "<= 30 chars English teaser, no emoji, e.g. 'Watch the table change'",
  "ask": "<= 70 chars: the question in simple English, shown big at the start, e.g. 'Who earns the 2nd highest salary in each dept?'",
- "question": "the exact interview question in English, <= 200 chars, unambiguous (what to return, ties, order)",
+ "question": "the exact interview question in English, <= 200 chars, unambiguous (what to return, ties, order; a rate / share says 'as a percentage (0-100)' or 'as a fraction (0-1)' and its decimals, exactly as your query returns it)",
  "tables": [{"name": "employees", "columns": ["name", "dept", "salary"], "rows": [["Aarav", "IT", 92000], ...]}],
  "lines": ["SELECT ...", "FROM ...", "WHERE ...", ...],
  "notes": ["<= 40 chars, plain English: what THIS line does to the data", ...one per line, e.g. "Start with every weather row", "Keep days warmer than the day before"],
@@ -69,6 +69,8 @@ Rules:
   NEVER drop a condition of the real answer (e.g. Consecutive Numbers needs BOTH l1.num = l2.num AND l2.num = l3.num).
   A JOIN line holds its ON condition, a HAVING / WHERE line holds its whole subquery on the SAME line
   (e.g. "HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products)", such a line may be up to 125 characters). Never break one line into two yourself.
+  The SELECT is ONE line too, with all its columns and any CASE. Count the characters of every line: a CASE line only fits
+  with short column names and aliases (e.g. "trip_date AS day", "AS rate"), so choose short ones and no needless prefixes.
   Short table aliases (o, c, p). Standard SQL that runs in DuckDB.
 - No CTE and no subquery in FROM. A subquery in WHERE / HAVING only when the question needs it (on one line). A window
   function only when it is THE classic answer (e.g. Running Total: SUM(amount) OVER (ORDER BY sale_date) AS total), only
@@ -89,7 +91,7 @@ Rules:
 
 REF_PROMPT = """Write the correct SQL (DuckDB dialect) for this interview question on exactly these tables.
 Return ONLY JSON {"sql": "..."}. The result must have exactly these columns, in this order: __COLS__.
-Do not hard-code values that the data decides. Question: __Q__
+Do not hard-code values that the data decides. Question: __Q__ __UNIT__
 Tables (name, columns, rows): __T__
 """
 
@@ -245,7 +247,8 @@ def check_plan(plan):
         if not kind(l):
             raise ValueError(f'line "{l}" must start with SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT')
         if len(l) > (SUBQ_MAX if "(SELECT" in l.upper().replace("( SELECT", "(SELECT") else LINE_MAX):
-            raise ValueError(f'line "{l}" is too long ({LINE_MAX - 2} characters, {SUBQ_MAX - 2} with a subquery)')
+            raise ValueError(f'line "{l}" is too long: {len(l)} characters, the limit is {LINE_MAX - 2} ({SUBQ_MAX - 2} with a '
+                             'subquery). Keep it on ONE line and use shorter column names / aliases and no needless table prefixes')
         if l.count("(") != l.count(")"):
             raise ValueError(f'line "{l}": keep a subquery / function call on ONE line (brackets must close on the same line)')
     for a, b in zip(lines, lines[1:]):
@@ -809,12 +812,25 @@ def render(spec, wd, name):
     return out
 
 
+def rate_unit(plan):
+    """0.5 or 50? When the question does not say it, the checking writer is told which one the query returns - the same
+    rate in the other unit is no mistake (Trips And Users, 2026-12-26). When the question says it, it is not told."""
+    q, sel = plan.get("question", plan.get("title", "")), plan["lines"][0]
+    if re.search(r"%|percent|\bpct\b|fraction|decimal between|\b0(\.0+)? ?(-|to|and) ?1", q, re.I):
+        return ""
+    if re.search(r"\b100(\.0+)?\b", sel) and re.search(r"/|\bAVG\(", sel, re.I):
+        return "(give the rate as a percentage, 0-100)"
+    if re.search(r"AVG\(\s*CASE\b|/\s*(COUNT|SUM|NULLIF)\(", sel, re.I):
+        return "(give the rate as a fraction, 0-1, not a percentage)"
+    return ""
+
+
 def reference_sql(plan, db, attempts=(3, 4, 1)):
     """An independent solution from a DIFFERENT AI writer (Groq first), for the random-data answer check."""
     from generate import ask_writer
     cols = [d[0] for d in db.execute("\n".join(plan["lines"])).description]
     tables = [{"name": t["name"], "columns": t["columns"], "rows": t["rows"]} for t in plan["tables"]]
-    prompt = (REF_PROMPT.replace("__COLS__", ", ".join(cols)).replace("__Q__", plan.get("question", plan.get("title", "")))
+    prompt = (REF_PROMPT.replace("__COLS__", ", ".join(cols)).replace("__Q__", plan.get("question", plan.get("title", ""))).replace("__UNIT__", rate_unit(plan))
               .replace("__T__", json.dumps(tables, ensure_ascii=False)))
     for attempt in attempts:  # default: Groq, GitHub Models, then Gemini
         try:
@@ -865,7 +881,7 @@ def tie_break(plan, db, ref, err):
 
 
 def tidy_lines(plan):
-    """user 2026-12-25: put back together what the AI split - a subquery over several lines, "ON ..." on its own line -
+    """user 2026-12-25: put back together what the AI split - a subquery or the SELECT columns over several lines, "ON ..." on its own line -
     and split two clauses written on one line, like the main reels do. Each joined line keeps its first note."""
     from make_reel import merge_open_lines, split_clauses
     lines = [str(x) for x in plan.get("lines") or [] if str(x).strip()]
@@ -873,7 +889,16 @@ def tidy_lines(plan):
     paired = len(notes) == len(lines)
     v = {"lines": [{"code": c, "note": notes[i] if paired else None} for i, c in enumerate(lines)]}
     merge_open_lines(v, drop_alias=False)
-    out = split_clauses(v["lines"])
+    joined = []
+    for l in v["lines"]:  # "SELECT day," + "ROUND(AVG(...)) AS rate" -> one line (Trips And Users, 2026-12-26)
+        prev, k = (joined[-1]["code"] if joined else ""), kind(l["code"])
+        if prev and not re.match(r"(WITH|UNION|EXCEPT|INTERSECT|OFFSET)\b", l["code"], re.I) and (
+                k is None and (kind(prev) == "SELECT" or prev.endswith(","))
+                or k in ("AND", "OR") and kind(prev) == "SELECT"):
+            joined[-1] = {**joined[-1], "code": prev + " " + l["code"]}
+        else:
+            joined.append(l)
+    out = split_clauses(joined)
     plan["lines"] = [l["code"] for l in out]
     if paired and all(l.get("note") for l in out):
         plan["notes"] = [l["note"] for l in out]
