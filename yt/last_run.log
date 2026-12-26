@@ -1,33 +1,35 @@
-run at 2026-12-26 10:34 UTC
+run at 2026-12-26 15:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: TYP003
+Next: QUK015-quick
 {
  "snippet": {
-  "title": "Junior vs Senior: Pass Percentage in SQL 😎 AVG + CASE WHEN | SQL Interview Question #shorts",
+  "title": "5 SQL Mistakes Beginners Make (and How to Fix Them) #shorts",
   "tags": [
    "SQL",
-   "SQL interview questions",
-   "SQL in Hindi",
-   "SQL tutorial",
-   "learn SQL",
+   "SQL mistakes",
+   "common SQL mistakes",
    "SQL for beginners",
-   "sql case when",
-   "sql avg case when",
-   "sql percentage",
-   "junior vs senior developer",
-   "sql subquery",
-   "sql query optimization",
-   "data analyst interview",
-   "SQL practice",
+   "learn SQL",
+   "SQL tutorial",
+   "SQL tips",
+   "IS NULL",
+   "HAVING vs WHERE",
+   "LEFT JOIN",
+   "SQL joins",
+   "DELETE without WHERE",
+   "data analyst",
+   "SQL interview",
+   "database",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts"
+   "SQL shorts",
+   "coding"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -36,8 +38,8 @@ Next: TYP003
  }
 }
 Cover intro added (1s)
-Downloaded 16.8 MB, uploading to YouTube…
+Downloaded 3.2 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP003: https://youtube.com/shorts/80deo8bQNpM  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded QUK015-quick: https://youtube.com/shorts/YQbNXA6bSek  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
