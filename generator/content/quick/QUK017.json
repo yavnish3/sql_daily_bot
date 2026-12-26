@@ -1,0 +1,65 @@
+{
+ "title": "The [[Median]] Salary",
+ "sub": "Find the middle value",
+ "ask": "What is the median salary of all employees?",
+ "question": "Find the median salary of all employees. If there is an even number of rows, return the average of the two middle values. Format the result to 1 decimal place.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "IT",
+     62000
+    ],
+    [
+     "Priya",
+     "HR",
+     71000
+    ],
+    [
+     "Rohan",
+     "IT",
+     85000
+    ],
+    [
+     "Meera",
+     "HR",
+     92000
+    ],
+    [
+     "John",
+     "IT",
+     108000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT ROUND(AVG(salary), 1) AS median",
+  "FROM employees e",
+  "WHERE (SELECT COUNT(*) FROM employees) / 2.0 >= (SELECT COUNT(*) FROM employees WHERE salary < e.salary)",
+  "AND (SELECT COUNT(*) FROM employees) / 2.0 <= (SELECT COUNT(*) FROM employees WHERE salary <= e.salary)"
+ ],
+ "notes": [
+  "Prepare the rounded average result",
+  "Look at the employee records",
+  "Check if middle is above lower count",
+  "And middle is below the upper count"
+ ],
+ "level": "Hard",
+ "trick": "The middle index falls inside the median",
+ "caption": "SQL Interview Question: Median Salary\nFinding the true middle is tricky! 🎯\nFind the median salary of all employees.\n💬 Comment: Is Median affected by outliers?\nQuick SQL #17 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #analytics #coding #interview",
+ "qid": "QUK017",
+ "n": 17,
+ "topic": "Median Salary",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 33.69,
+ "uploaded": true
+}
