@@ -252,6 +252,23 @@ def people(b, k, pair="BP"):
     return "".join(x for x in "XMBPK" if x in ids and not (x == "B" and "X" in ids))
 
 
+def label(b):
+    """The step a line belongs to, shown on the code window ("tag" in the script's v overrides it)."""
+    v, c = b["v"], b["v"].get("code") or {}
+    if v.get("tag"):
+        return v["tag"]
+    if c.get("err") or c.get("bad"):
+        return "GALTI"
+    if "?" in b["say"] and b["who"] != "N" and (v.get("bub") or b["say"].endswith("?")):
+        return "SAWAAL"
+    return "MATLAB" if re.search(r"\b(matlab|yaani)\b", b["say"], re.I) and not c.get("out") else "CODE"
+
+
+def next_label(n):
+    p = f"{H}/scripts/PYT{n + 1:03d}.json"
+    return json.load(open(p, encoding="utf-8"))["label"] if os.path.exists(p) else ""
+
+
 def timeline(r, lens, times):
     t, S = .05, []
     pair = cast(r)
@@ -264,12 +281,12 @@ def timeline(r, lens, times):
         at = when(S[-1], busy.get("at"), r["id"]) if busy.get("at") else 0
         t = max(t + d + (.32 if b["say"][-1] in "!?" else .22), at + (.9 if busy.get("out") or busy.get("err") else 0))
     for k, (b, s) in enumerate(zip(r["talk"], S)):
-        s["v"] = resolve(b["v"], s, r["id"])
+        s["v"] = {**resolve(b["v"], s, r["id"]), "tag": label(b)}
     last = S[-1]                                    # the end card: on the narrator's last line, or for 2.2 s after the last joke
     end = last["t0"] if last["who"] == "N" else round(last["end"] + .3, 3)
     dur = round(last["end"] + (1.1 if last["who"] == "N" else 2.6), 2)
     hook = r["hook"]
-    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "pair": pair, "s": S, "dur": dur, "endAt": end}
+    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "next": next_label(r["n"]), "pair": pair, "s": S, "dur": dur, "endAt": end}
 
 
 def when(s, ref, pid):
