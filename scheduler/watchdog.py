@@ -629,7 +629,7 @@ def check_stock():
     generator/interview_bank.json (main reels are made only from that list)."""
     gen = os.path.join(HERE, "..", "generator")
     posted = {r["id"] for r in read_csv(os.path.join(HERE, "posted.csv"))}
-    left = [r["id"] for r in read_csv(os.path.join(HERE, "sql_reel_posts.csv")) if r["id"] not in posted and not r["id"].startswith("PYT")]
+    left = [r["id"] for r in read_csv(os.path.join(HERE, "sql_reel_posts.csv")) if r["id"] not in posted]
     if not left:
         bad("Main reel stock is EMPTY: the 09:00 / 23:00 slots upload nothing until new main reels are made "
             "(add questions to generator/interview_bank.json)")

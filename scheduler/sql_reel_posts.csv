@@ -2296,24 +2296,3 @@ SQL Series · Part 210
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #amazon #dataanalytics #interviewprep #codinghinglish",
-PYT001,Python for Data,Data mein Python kyun?,,Data mein Python kyun? | 12 files. 3 line. Kaam khatam!,"12 files. 3 line. Kaam khatam! 😮🐍
-
-Boss ko poore saal ki sales ek table mein chahiye, abhi ke abhi. Copy-paste mein ghanton lagte hain, aur ek galti se poori report galat 😵
-
-Python mein:
-✅ pandas = table ka tool
-✅ glob = saari files dhoondhta hai
-✅ read_csv + concat = sab padho, sab jodo
-✅ groupby = kis city ki sales sabse zyada
-
-import pandas as pd
-from glob import glob
-df = pd.concat(map(pd.read_csv, glob(""*.csv"")))
-df.groupby(""city"")[""amount""].sum()
-
-Python for Data · Part 1
-
-💬 Comment karo: tum abhi bhi copy-paste karte ho ya Python?
-Save karo 📌 · Follow karo @the30secdev
-
-#python #pythonforbeginners #dataanalyst #pandas #learnpython #pythoninhindi #dataanalytics #excel",

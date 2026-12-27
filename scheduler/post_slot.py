@@ -1,6 +1,6 @@
 """One posting slot, then exit (started by an outside timer, e.g. cron-job.org; no sleeping or self-restarting runs).
 
-Slots (IST): 07:00 quick, 09:00 full reel + its carousel, 21:00 Python reel (PYTxxx) when one waits, else quick, 23:00 full reel + its carousel
+Slots (IST): 07:00 quick, 09:00 full reel + its carousel, 21:00 quick (not on a day with a Python reel, see python_series/), 23:00 full reel + its carousel
 (user 2026-12-24, from the insights: best hours 06-09 and 21-24). A quick slot with no quick reel ready posts a full reel. Safe to trigger twice: a reel slot is
 skipped when a reel (full or quick) went up in the last 1.5 h, and a carousel only follows its own posted reel.
 
@@ -65,8 +65,19 @@ def waiting(kind):
 MORNING = (3, 30)  # 09:00 IST: the new-type main reels (TYPxxx) go here, one a day; 23:00 keeps the SQLxxx stock (user 2026-12-25)
 
 
-PYTHON = (15, 30)  # 21:00 IST: a waiting Python reel (PYTxxx) goes here, else the quick reel (user 2026-12-27)
-PYTHON_FROM = "2026-12-28"  # the first Python reel goes up on this day
+EVENING = (15, 30)  # 21:00 IST
+
+
+def python_day(at):
+    """The Python series runs on its own (python_series/, its own cron job): on a day with a Python reel it takes the
+    21:00 slot, so no quick reel goes up then (user 2026-12-27)."""
+    try:
+        sys.path.insert(0, os.path.join(HERE, "..", "python_series"))
+        import post as python_series
+        return python_series.busy(at)
+    except Exception as e:  # noqa: BLE001 - a problem there must never stop the SQL posts
+        print(f"Python series not readable ({type(e).__name__}: {e})")
+        return False
 
 
 def post(kind, *extra):
@@ -94,19 +105,18 @@ def main():
     if not kind:
         print(f"{now:%H:%M} UTC is not near a posting slot: nothing to post")
     else:
+        if not force and (at.hour, at.minute) == EVENING and python_day(at):
+            print("21:00 belongs to the Python reel today: nothing to post here")
+            sys.exit(0)
         last = max(list(posted("reel").values()) + list(posted("quick").values()), default=None)
         if last and now - last < MIN_GAP:
             print(f"A reel went up at {last:%H:%M} UTC (< 2.5 h ago): this slot is already done")
         else:
-            python = (kind == "quick" and not force and (at.hour, at.minute) == PYTHON and f"{at:%Y-%m-%d}" >= PYTHON_FROM
-                      and any(i.startswith("PYT") for i in waiting("reel")))
-            if python:
-                kind = "reel"
-            elif kind == "quick" and not waiting("quick"):
+            if kind == "quick" and not waiting("quick"):
                 print("No quick reel ready: posting a full reel in this quick slot")
                 kind = "reel"
             morning = kind == "reel" and not force and (at.hour, at.minute) == MORNING
-            ok = post(kind, *(["--morning"] if morning else ["--python"] if python else []))
+            ok = post(kind, *(["--morning"] if morning else []))
     pid = carousel_due()
     if pid:
         time.sleep(120)  # the carousel follows its reel a couple of minutes later, like before

@@ -39,25 +39,18 @@ def queue():
     resp = requests.get(QUEUE_URL, timeout=30)
     resp.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(resp.content.decode("utf-8-sig"))))
-    try:
-        with open(os.path.join(HERE, "..", "scheduler", "posted.csv"), encoding="utf-8") as f:
-            on_ig = {r["id"] for r in csv.DictReader(f)}
-    except OSError:
-        on_ig = set()
-    # Python reels (PYTxxx, user 2026-12-27) first, but only after Instagram; then the new-type reels (TYPxxx), then the SQLxxx stock
-    rows = [r for r in rows if not r["id"].startswith("PYT") or r["id"] in on_ig]
-    order = {"PYT": 0, "TYP": 1}
-    return sorted(rows, key=lambda r: (order.get(r["id"][:3], 2), r["id"]))
+    # the new-type reels (TYPxxx, user 2026-12-25) go before the older SQLxxx stock
+    return sorted(rows, key=lambda r: (not r["id"].startswith("TYP"), r["id"]))
 
 
 VIDEOS = os.path.join(HERE, "yt_videos.csv")
 
 
 def type_row(pid):
-    """New-type reels (TYPxxx) and Python reels (PYTxxx): title / description / tags are hand-written with the question."""
+    """New-type reels (TYPxxx): title / description / tags are hand-written with the question."""
     try:
         with open(os.path.join(HERE, "..", "generator", "content", f"{pid}.json"), encoding="utf-8") as f:
-            return json.load(f).get("yt") if pid.startswith(("TYP", "PYT")) else None
+            return json.load(f).get("yt") if pid.startswith("TYP") else None
     except (OSError, ValueError):
         return None
 
@@ -214,9 +207,9 @@ def upload(token, path, meta):
     sys.exit("YouTube upload failed")
 
 
-def set_thumbnail(token, vid, media, pid):
+def set_thumbnail(token, vid, media, pid, folder="insta/thumbnails"):
     try:
-        img = requests.get(f"{media}/image/upload/insta/thumbnails/{pid}.jpg", timeout=60)
+        img = requests.get(f"{media}/image/upload/{folder}/{pid}.jpg", timeout=60)
         if not img.ok:
             print(f"No thumbnail on Cloudinary for {pid} ({img.status_code}): YouTube picks a frame")
             return
@@ -284,10 +277,10 @@ def delete_from_cloudinary(media):
             print(f"Warning: could not delete from Cloudinary ({folder}): {e}")
 
 
-def add_cover(path, media, pid, secs=1.0):
+def add_cover(path, media, pid, secs=1.0, folder="insta/thumbnails"):
     """YouTube copy only: hold the cover for the first second, so the Shorts tab is more likely to show it."""
     try:
-        img = requests.get(f"{media}/image/upload/insta/thumbnails/{pid}.jpg", timeout=60)
+        img = requests.get(f"{media}/image/upload/{folder}/{pid}.jpg", timeout=60)
         if not img.ok or not shutil.which("ffmpeg"):
             return print("Cover intro skipped (no cover or no ffmpeg)")
         cover, out = path + ".cover.jpg", path + ".yt.mp4"

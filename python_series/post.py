@@ -1,0 +1,146 @@
+"""Python series (PYT001, ...): its own queue, records, Cloudinary folder (python/), workflow and cron job, apart from the SQL reels
+(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 21:00 and 22:00 IST; no sleeping, no self-restart):
+the next reel goes to Instagram (one a day, evening), any other run uploads a reel that is already on Instagram to YouTube.
+
+    python post.py [--dry-run]
+
+reels.csv = the queue (not_before = first day it may go up), content/PYTxxx.json = caption, code, YouTube text.
+"""
+import csv
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IST = timezone(timedelta(hours=5, minutes=30))
+IG, YT = os.path.join(HERE, "posted_instagram.csv"), os.path.join(HERE, "posted_youtube.csv")
+
+
+def rows(path):
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def day(at):
+    return f"{at.astimezone(IST):%Y-%m-%d}"
+
+
+def posted_on(at):
+    return any(day(datetime.fromisoformat(r["posted_at"])) == day(at) for r in rows(IG))
+
+
+def waiting(at):
+    done = {r["id"] for r in rows(IG)}
+    return [r["id"] for r in rows(os.path.join(HERE, "reels.csv")) if r["id"] not in done and r["not_before"] <= day(at)]
+
+
+def busy(at):
+    """A Python reel goes up (or went up) on this day: the SQL bot leaves its 21:00 slot free."""
+    return posted_on(at) or bool(waiting(at))
+
+
+def job(now):
+    """("instagram" | "youtube", id) or (None, None)."""
+    todo, evening = waiting(now), 20 * 60 + 45 <= now.astimezone(IST).hour * 60 + now.astimezone(IST).minute
+    if todo and evening and not posted_on(now):
+        return "instagram", todo[0]
+    on_yt = {r["id"] for r in rows(YT)}
+    left = [r["id"] for r in rows(IG) if r["id"] not in on_yt]
+    return ("youtube", left[0]) if left else (None, None)
+
+
+def mark(path, *values):
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow([*values, datetime.now(timezone.utc).isoformat(timespec="seconds")])
+
+
+def media_urls(pid):
+    base = os.environ["MEDIA_BASE_URL"].rstrip("/")
+    return base, f"{base}/video/upload/python/reel/{pid}.mp4", f"{base}/image/upload/python/thumbnails/{pid}.jpg"
+
+
+def instagram(pid, post):
+    import requests
+    import post_next as N
+    _, video, cover = media_urls(pid)
+    if not N.reachable(video):
+        raise SystemExit(f"Video not found on Cloudinary: {video}")
+    user, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    base = N.graph_host(token)
+    for attempt in range(1, 4):
+        try:
+            box = N.create_container(base, user, token, post["caption"], video_url=video, cover_url=cover if N.reachable(cover) else None)
+            N.wait_until_ready(base, box, token)
+            media_id = N.publish(base, user, token, box)
+            break
+        except RuntimeError as e:
+            if attempt == 3:
+                raise
+            print(f"{pid} failed ({e}). Retrying in 120s (attempt {attempt + 1}/3)...", flush=True)
+            time.sleep(120)
+    mark(IG, pid, media_id)
+    print(f"Posted {pid} on Instagram")
+    ask = next((l for l in post["caption"].splitlines() if l.startswith("💬")), "")
+    ask = re.sub(r"^💬\s*Comment karo\s*:\s*", "", ask) or "Tum kaise likhte? Comment mein batao 👇"
+    try:  # our own first comment = the full code + the question; a problem here never breaks the post
+        r = requests.post(f"{base}/{media_id}/comments", timeout=60, data={
+            "message": "🐍 Poora code 👇\n\n" + "\n".join(post["code"]) + f"\n\n💬 {ask}", "access_token": token})
+        print("First comment", "posted" if r.ok else f"failed: {r.text[:200]}")
+    except requests.RequestException as e:
+        print(f"First comment skipped ({type(e).__name__})")
+
+
+def youtube(pid, post):
+    import upload_next as Y
+    media, video, _ = media_urls(pid)
+    yt, clean = post["yt"], lambda t: t.replace("<", "‹").replace(">", "›")
+    meta = {"snippet": {"title": clean(yt["title"])[:100], "description": clean(yt["description"])[:4900],
+                        "tags": [t.strip() for t in yt["tags"].split(",") if t.strip()], "categoryId": "27",
+                        "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+            "status": {"privacyStatus": os.environ.get("YT_PRIVACY") or "public", "selfDeclaredMadeForKids": False, "embeddable": True}}
+    token = Y.access_token()
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, f"{pid}.mp4")
+        Y.download(video, path)
+        Y.add_cover(path, media, pid, folder="python/thumbnails")
+        vid = Y.upload(token, path, meta)["id"]
+    mark(YT, pid, vid)
+    print(f"Uploaded {pid}: https://youtube.com/shorts/{vid}")
+    Y.set_thumbnail(token, vid, media, pid, folder="python/thumbnails")
+    delete_media(pid, media)
+
+
+def delete_media(pid, media):
+    """On Instagram and YouTube now: free the Cloudinary space."""
+    import requests
+    auth = (os.environ.get("CLOUDINARY_API_KEY"), os.environ.get("CLOUDINARY_API_SECRET"))
+    for kind, folder in (("video", "python/reel"), ("image", "python/thumbnails")):
+        try:
+            r = requests.delete(f"https://api.cloudinary.com/v1_1/{media.rsplit('/', 1)[-1]}/resources/{kind}/upload",
+                                params=[("public_ids[]", f"{folder}/{pid}")], auth=auth, timeout=60)
+            print(f"Cloudinary {folder}/{pid}: {r.json().get('deleted')}")
+        except (requests.RequestException, ValueError) as e:
+            print(f"Warning: {folder}/{pid} not deleted ({type(e).__name__})")
+
+
+def main():
+    for d in ("scheduler", "yt"):
+        sys.path.insert(0, os.path.join(HERE, "..", d))
+    what, pid = job(datetime.now(timezone.utc))
+    print(f"Python series: {what or 'nothing to do now'} {pid or ''}".rstrip(), flush=True)
+    if not what:
+        return
+    with open(os.path.join(HERE, "content", f"{pid}.json"), encoding="utf-8") as f:
+        post = json.load(f)
+    if "--dry-run" in sys.argv:
+        print(post["caption"] if what == "instagram" else post["yt"]["title"])
+        return
+    (instagram if what == "instagram" else youtube)(pid, post)
+
+
+if __name__ == "__main__":
+    main()
