@@ -7,30 +7,24 @@
   {
    "who": "B",
    "mood": "playful",
-   "say": "Pinky, chal dil badal lete hain, tera mujhe, mera tujhe!",
-   "show": "Bunty aankh maarta hai, do dil haath mein, Pinky aankhein ghumati hai",
+   "say": "Pinky, mera samosa tu le le, apni chai mujhe de de.",
+   "show": "Bunty samosa aage karta hai, Pinky ke haath mein chai",
    "v": {
     "bub": 1,
     "m": {
-     "B": "wink",
-     "P": "roll"
+     "B": "blush",
+     "P": "o"
     },
     "pr": {
-     "B": "💝"
-    },
-    "em": [
-     [
-      "❤️",
-      "hearts",
-      null
-     ]
-    ]
+     "B": "🥟",
+     "P": "☕"
+    }
    }
   },
   {
    "who": "P",
    "mood": "teasing",
-   "say": "Pehle chai aur samosa swap karke dikha, hero!",
+   "say": "Ruk, pehle Python mein dono ki value swap karke dikha.",
    "show": "Do dabbe: bunty mein samosa, pinky mein chai",
    "v": {
     "code": {
@@ -58,7 +52,7 @@
    "who": "B",
    "mood": "confident",
    "say": "Easy hai, pehle tera mujhe, phir mera tujhe.",
-   "show": "Code type hota hai: bunty = pinky, phir pinky = bunty",
+   "show": "bunty = pinky, phir pinky = bunty",
    "v": {
     "code": {
      "l": [
@@ -78,14 +72,17 @@
       "pinky",
       "☕ Chai"
      ]
-    ]
+    ],
+    "m": {
+     "P": "smirk"
+    }
    }
   },
   {
    "who": "N",
    "mood": "excited",
    "say": "Arre, dono ke paas chai! Samosa kahan gaya?",
-   "show": "Result: Chai Chai, samosa hawa mein gayab, Bunty ka muh khula",
+   "show": "Result: Chai Chai",
    "v": {
     "code": {
      "l": [
@@ -119,8 +116,8 @@
   {
    "who": "P",
    "mood": "confident",
-   "say": "Pehli line mein hi teri purani value mit gayi, buddhu.",
-   "show": "Pehli line jalti hai, bunty ke dabbe mein chai samosa ko dhakka deti hai",
+   "say": "Pehli line mein hi bunty ki purani value mit gayi, buddhu.",
+   "show": "bunty = pinky laal, samosa mit gaya",
    "v": {
     "code": {
      "l": [
@@ -162,10 +159,32 @@
    }
   },
   {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Toh apne beech teesra dabba laana padega?",
+   "show": "Bunty sar khujaata hai",
+   "v": {
+    "code": "=",
+    "box": [
+     [
+      "bunty",
+      "☕ Chai"
+     ],
+     [
+      "pinky",
+      "☕ Chai"
+     ]
+    ],
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
    "who": "P",
-   "mood": "energetic",
-   "say": "Ek hi line likh, bunty comma pinky, equal to, pinky comma bunty.",
-   "show": "Code: bunty, pinky = pinky, bunty",
+   "mood": "playful",
+   "say": "Nahi, beech mein teesra koi nahi. Likh, bunty comma pinky, equal to, pinky comma bunty.",
+   "show": "Ek line: bunty, pinky = pinky, bunty",
    "v": {
     "code": {
      "l": [
@@ -184,14 +203,18 @@
       "pinky",
       "☕ Chai"
      ]
-    ]
+    ],
+    "m": {
+     "P": "smirk",
+     "B": "blush"
+    }
    }
   },
   {
    "who": "N",
    "mood": "energetic",
    "say": "Python pehle right side ki dono value uthata hai, phir baant deta hai.",
-   "show": "Dono cheez ek saath upar uthti hain, cross hokar doosre dabbe mein",
+   "show": "Right side par roshni, phir left par, dabbon ki value badal jaati hai",
    "v": {
     "code": {
      "l": [
@@ -227,9 +250,9 @@
   },
   {
    "who": "B",
-   "mood": "playful",
-   "say": "Swap ho gaya! Toh ab dil wala swap?",
-   "show": "Result: Chai Samosa. Bunty phir dil aage karta hai",
+   "mood": "excited",
+   "say": "Swap ho gaya! Samosa tera, chai meri.",
+   "show": "Result: Chai Samosa",
    "v": {
     "code": {
      "l": [
@@ -243,38 +266,31 @@
      ],
      "at": "swap"
     },
-    "bub": 1,
-    "m": {
-     "B": "wink",
-     "P": "flat"
-    },
-    "pr": {
-     "B": "💝"
-    }
-   }
-  },
-  {
-   "who": "P",
-   "mood": "playful",
-   "say": "Uske liye do variable chahiye, mera wala available nahi hai!",
-   "show": "Pinky samosa khaate hue muskurati hai, Bunty ka dil tootta hai",
-   "v": {
-    "bub": 1,
-    "m": {
-     "B": "tear",
-     "P": "blush"
-    },
-    "pr": {
-     "P": "🥟"
-    },
+    "box": [
+     [
+      "bunty",
+      "☕ Chai"
+     ],
+     [
+      "pinky",
+      "🥟 Samosa"
+     ]
+    ],
     "em": [
      [
-      "💔",
-      "one",
-      "available"
+      "🎉",
+      "burst",
+      "swap"
      ]
     ]
    }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Yaad rakho, do line mein value mitegi, ek line mein swap hogi!",
+   "show": "Aakhri card",
+   "v": {}
   }
  ],
  "flirt": true,

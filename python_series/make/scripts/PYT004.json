@@ -2,84 +2,58 @@
  "id": "PYT004",
  "topic": "print aur variable",
  "kind": "Samjho",
- "hook": "Bunty ka dil, ek variable mein 💘",
+ "hook": "Bunty ne seat kiske liye rakhi? 👀",
  "talk": [
   {
    "who": "N",
    "mood": "playful",
-   "say": "Bunty ne apna dil ek variable mein daal diya!",
-   "show": "Dabba jis par naam 'dil', usme dhadakta dil girta hai",
+   "say": "Bunty ne paas wali seat kiske liye rakhi hai?",
+   "show": "Dabba jis par naam seat, Bunty idhar udhar dekh raha hai",
    "v": {
     "box": [
      [
-      "dil",
-      "❤️"
+      "seat",
+      "🪑"
      ]
     ],
-    "ba": "daal",
     "m": {
+     "B": "blush",
      "P": "flat"
     }
-   }
-  },
-  {
-   "who": "B",
-   "mood": "teasing",
-   "say": "Pinky, mere dil ke variable mein sirf tera naam hai.",
-   "show": "dil = \"Pinky\" type hota hai. Bunty aankh maarta hai, gulaab, udte dil. Pinky aankhein ghumati hai",
-   "v": {
-    "code": {
-     "l": [
-      "dil = \"Pinky\""
-     ]
-    },
-    "bub": 1,
-    "m": {
-     "B": "wink",
-     "P": "roll"
-    },
-    "pr": {
-     "B": "🌹"
-    },
-    "em": [
-     [
-      "❤️",
-      "hearts",
-      null
-     ]
-    ]
    }
   },
   {
    "who": "P",
    "mood": "curious",
-   "say": "Pehle ye bata, variable hota kya hai?",
-   "show": "Pinky haath baandh kar dekhti hai, dil hawa mein ruk jaate hain",
+   "say": "Bunty, seat equal to Pinky? Ye kya likha hai?",
+   "show": "seat = \"Pinky\" screen par",
    "v": {
-    "code": "=",
+    "code": {
+     "l": [
+      "seat = \"Pinky\""
+     ]
+    },
     "bub": 1,
     "m": {
-     "P": "flat"
-    },
-    "pr": {
-     "B": "🌹"
+     "P": "o",
+     "B": "o"
     }
    }
   },
   {
    "who": "B",
-   "mood": "confident",
-   "say": "Naam wala dabba. Left mein naam, right mein value.",
-   "show": "dil par teer 'naam', \"Pinky\" par teer 'value'; dabbe par tag dil, andar Pinky",
+   "mood": "playful",
+   "say": "Variable matlab naam wala dabba. Left mein naam seat, right mein value, yaani tu.",
+   "show": "seat par roshni, phir \"Pinky\" par; dabbe par tag seat, andar Pinky",
    "v": {
     "code": {
      "l": [
-      "dil = \"Pinky\""
+      "seat = \"Pinky\""
      ],
      "tok": [
       [
        0,
-       "dil",
+       "seat",
        "left"
       ],
       [
@@ -91,22 +65,56 @@
     },
     "box": [
      [
-      "dil",
+      "seat",
       "Pinky"
      ]
-    ]
+    ],
+    "m": {
+     "B": "blush",
+     "P": "smirk"
+    }
    }
   },
   {
    "who": "B",
-   "mood": "confident",
-   "say": "Print likho, toh andar ki value screen par aati hai.",
-   "show": "print(dil) chalta hai, dabba khulta hai, neeche 'Pinky'",
+   "mood": "teasing",
+   "say": "Aur equal to matlab barabar nahi, matlab seat par Pinky ko bitha do.",
+   "show": "= par roshni",
    "v": {
     "code": {
      "l": [
-      "dil = \"Pinky\"",
-      "print(dil)"
+      "seat = \"Pinky\""
+     ],
+     "tok": [
+      [
+       0,
+       "=",
+       "equal"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "seat",
+      "Pinky"
+     ]
+    ],
+    "m": {
+     "B": "wink",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Print likho, toh value screen par aati hai. Dekh, tera naam!",
+   "show": "print(seat) chalta hai, neeche Pinky",
+   "v": {
+    "code": {
+     "l": [
+      "seat = \"Pinky\"",
+      "print(seat)"
      ],
      "out": [
       "Pinky"
@@ -115,7 +123,66 @@
     },
     "box": [
      [
-      "dil",
+      "seat",
+      "Pinky"
+     ]
+    ],
+    "m": {
+     "P": "blush"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Aur print mein quotes laga diye toh?",
+   "show": "print(\"seat\") type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "seat = \"Pinky\"",
+      "print(\"seat\")"
+     ],
+     "tok": [
+      [
+       1,
+       "\"seat\"",
+       "quotes"
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Phir tu nahi dikhegi, sirf seat likha aayega. Quotes matlab sirf text.",
+   "show": "Result: seat",
+   "v": {
+    "code": {
+     "l": [
+      "seat = \"Pinky\"",
+      "print(\"seat\")"
+     ],
+     "out": [
+      "seat"
+     ],
+     "at": "aayega",
+     "tok": [
+      [
+       1,
+       "\"seat\"",
+       "quotes"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "seat",
       "Pinky"
      ]
     ]
@@ -123,26 +190,26 @@
   },
   {
    "who": "P",
-   "mood": "playful",
-   "say": "Achha? Toh main value badal deti hoon. Dil equal to chai!",
-   "show": "Pinky dil = \"Chai\" type karti hai, muskurati hai. Bunty ka muh khula",
+   "mood": "teasing",
+   "say": "Achha, ab main value badalti hoon. Seat equal to Boss!",
+   "show": "Pinky seat = \"Boss\" likhti hai",
    "v": {
     "code": {
      "l": [
-      "dil = \"Pinky\"",
-      "dil = \"Chai\""
+      "seat = \"Pinky\"",
+      "seat = \"Boss\""
      ],
      "go": "value"
     },
     "box": [
      [
-      "dil",
-      "☕ Chai"
+      "seat",
+      "😎 Boss"
      ]
     ],
-    "ba": "chai",
+    "ba": "boss",
     "m": {
-     "P": "blush",
+     "P": "smirk",
      "B": "o"
     }
    }
@@ -150,56 +217,19 @@
   {
    "who": "B",
    "mood": "nervous",
-   "say": "Arre, ab print kiya toh chai aa rahi hai!",
-   "show": "Dabbe se Pinky ka naam bahar, chai ka cup andar; output 'Chai'; dil tootta hai",
+   "say": "Arre! Nayi value aayi, toh purani gayab. Pinky kahan gayi?",
+   "show": "Result: Boss, purani line kat jaati hai",
    "v": {
     "code": {
      "l": [
-      "dil = \"Pinky\"",
-      "dil = \"Chai\"",
-      "print(dil)"
+      "seat = \"Pinky\"",
+      "seat = \"Boss\"",
+      "print(seat)"
      ],
      "out": [
-      "Chai"
+      "Boss"
      ],
-     "at": "chai"
-    },
-    "box": [
-     [
-      "dil",
-      "☕ Chai"
-     ]
-    ],
-    "m": {
-     "B": "tear"
-    },
-    "em": [
-     [
-      "💔",
-      "one",
-      "chai"
-     ]
-    ],
-    "pr": {
-     "P": "☕"
-    }
-   }
-  },
-  {
-   "who": "P",
-   "mood": "confident",
-   "say": "Nayi value aayi, toh purani gayab, lallu!",
-   "show": "Pinky aaram se chai peeti hai, purani value dhuan ban jaati hai",
-   "v": {
-    "code": {
-     "l": [
-      "dil = \"Pinky\"",
-      "dil = \"Chai\"",
-      "print(dil)"
-     ],
-     "out": [
-      "Chai"
-     ],
+     "at": "aayi",
      "dead": [
       [
        0,
@@ -209,15 +239,12 @@
     },
     "box": [
      [
-      "dil",
-      "☕ Chai"
+      "seat",
+      "😎 Boss"
      ]
     ],
     "m": {
-     "B": "tear"
-    },
-    "pr": {
-     "P": "☕"
+     "B": "sad"
     }
    }
   },
@@ -225,49 +252,22 @@
    "who": "N",
    "mood": "energetic",
    "say": "Yahi hai variable. Naam wahi, value jab chaho badlo.",
-   "show": "Dabbe par tag dil wahi, andar value do baar badalti hai",
-   "v": {
-    "ct": "Naam wahi, value nayi",
-    "box": [
-     [
-      "dil",
-      "🥟 Samosa"
-     ]
-    ],
-    "ba": "badlo",
-    "pr": {
-     "P": "☕"
-    }
-   }
-  },
-  {
-   "who": "B",
-   "mood": "playful",
-   "say": "Theek hai Pinky, ab ek cutting chai toh pila de!",
-   "show": "Bunty ka aansu, Pinky use bhi ek cup deti hai, dono hanste hain",
-   "v": {
-    "bub": 1,
-    "m": {
-     "B": "tear",
-     "P": "blush"
-    },
-    "pr": {
-     "P": "☕",
-     "B": "☕"
-    }
-   }
+   "show": "Aakhri card",
+   "v": {}
   }
  ],
  "flirt": true,
  "code": [
-  "dil = \"Pinky\"\nprint(dil)",
-  "dil = \"Pinky\"\ndil = \"Chai\"\nprint(dil)"
+  "seat = \"Pinky\"\nprint(seat)",
+  "seat = \"Pinky\"\nprint(\"seat\")",
+  "seat = \"Pinky\"\nseat = \"Boss\"\nprint(seat)"
  ],
  "out": [
   "Pinky",
-  "Chai"
+  "seat",
+  "Boss"
  ],
- "tip": "print(dil) mein quote mat lagao. print(\"dil\") likha to value nahi, sirf dil chhapega.",
+ "tip": "= ka matlab \"barabar\" nahi, \"value rakh do\" hai. Barabar check karna ho to == likhte hain.",
  "label": "Variable",
  "learn": "Variable = naam wala dabba, value jab chaho badlo",
  "pts": [
@@ -275,5 +275,5 @@
   "print(naam) se value screen par",
   "Nayi value do, purani gayab"
  ],
- "ask": "Tumhare dil ke variable mein kya hai?"
+ "ask": "Tumhari paas wali seat ki value kya hai?"
 }
