@@ -1,0 +1,88 @@
+{
+ "format": "junior_senior",
+ "voice": "gemini",
+ "caption": "Senior ne poori CASE ek word se hata di! 🤯\n\nSQL interview question: Har phone ka sabse sasta price nikalo (sample data)\n\n✅ Junior: CASE WHEN ... THEN ... ELSE ... END\n✅ Senior: LEAST(amazon, flipkart)\n✅ Sabse bada chahiye toh GREATEST()\n\n💬 Comment karo: LEAST pehle se pata tha ya aaj pata chala?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqltips #sqlinhindi #learnsql",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Senior ne poori CASE ek word se hata di!"
+  },
+  {
+   "id": "b1",
+   "say": "Teen phone hain. Amazon aur Flipkart, dono par price alag."
+  },
+  {
+   "id": "b1",
+   "say": "Humein har phone ka sabse sasta price chahiye."
+  },
+  {
+   "id": "b2",
+   "say": "Junior ka tareeka. Lambi CASE. Amazon sasta ho toh wahi lo, warna Flipkart."
+  },
+  {
+   "id": "b2",
+   "say": "Prices table se teeno phone aa gaye."
+  },
+  {
+   "id": "b2",
+   "say": "iPhone Flipkart par sasta. OnePlus Amazon par. Redmi Flipkart par."
+  },
+  {
+   "id": "b2",
+   "say": "Jawab sahi hai, par query lambi."
+  },
+  {
+   "id": "b3",
+   "say": "Ab senior ka tareeka. Bas ek word, LEAST. Matlab, sabse chhota."
+  },
+  {
+   "id": "b3",
+   "say": "Wahi teen phone, wahi price."
+  },
+  {
+   "id": "b3",
+   "say": "LEAST khud sabse sasta chun leta hai."
+  },
+  {
+   "id": "b3",
+   "say": "Wahi jawab, sirf ek word mein!"
+  },
+  {
+   "id": "recap",
+   "say": "Yaad rakho: sabse chhota chahiye toh LEAST, sabse bada chahiye toh GREATEST."
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT phone,",
+     "  LEAST(amazon, flipkart) AS best",
+     "FROM prices"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   3.029
+  ],
+  [
+   3.029,
+   10.015
+  ],
+  [
+   10.015,
+   24.317
+  ],
+  [
+   24.317,
+   36.245
+  ],
+  [
+   36.245,
+   41.079
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "TYP006",
+ "part": null,
+ "type": "junior_senior",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Lowest Price Finder",
+ "hook": "Senior ne poori CASE [[ek word]] se hata di!",
+ "cover_sticker": "🤯",
+ "caption": "Senior ne poori CASE ek word se hata di! 🤯\n\nSQL interview question: Har phone ka sabse sasta price nikalo (sample data)\n\n✅ Junior: CASE WHEN ... THEN ... ELSE ... END\n✅ Senior: LEAST(amazon, flipkart)\n✅ Sabse bada chahiye toh GREATEST()\n\n💬 Comment karo: LEAST pehle se pata tha ya aaj pata chala?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqltips #sqlinhindi #learnsql",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT phone, LEAST(amazon, flipkart) AS best\nFROM prices"
+  }
+ ],
+ "yt": {
+  "id": "TYP006",
+  "title": "LEAST in SQL | SQL Interview Question in Hindi #shorts",
+  "description": "Senior ne poori CASE ek word se hata di! 🤯\nSQL interview question: Har phone ka sabse sasta price nikalo (sample data)\n\nIs Short mein seekho:\n✅ Junior: CASE WHEN ... THEN ... ELSE ... END\n✅ Senior: LEAST(amazon, flipkart)\n✅ Sabse bada chahiye toh GREATEST()\n\n💻 Query:\nSELECT phone,\n  LEAST(amazon, flipkart) AS best\nFROM prices\n\n💬 Comment karo: LEAST pehle se pata tha ya aaj pata chala?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqltips #sqlinhindi #learnsql #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql least function,sql greatest,sql case when,junior vs senior developer,sql tips and tricks,sql compare two columns,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}

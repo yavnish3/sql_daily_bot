@@ -2296,3 +2296,17 @@ SQL Series · Part 210
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #amazon #dataanalytics #interviewprep #codinghinglish",
+TYP006,Interview Prep,Lowest Price Finder,,Lowest Price Finder | Senior ne poori CASE ek word se hata di! 🤯,"Senior ne poori CASE ek word se hata di! 🤯
+
+SQL interview question: Har phone ka sabse sasta price nikalo (sample data)
+
+✅ Junior: CASE WHEN ... THEN ... ELSE ... END
+✅ Senior: LEAST(amazon, flipkart)
+✅ Sabse bada chahiye toh GREATEST()
+
+💬 Comment karo: LEAST pehle se pata tha ya aaj pata chala?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqltips #sqlinhindi #learnsql",
