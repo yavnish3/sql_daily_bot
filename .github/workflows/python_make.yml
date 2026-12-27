@@ -56,6 +56,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}      # the video link in the mail (user agreed 2026-12-28: issues are public)
         run: python python_series/ok_mail.py ask
       - name: Few scripts left? (one mail)
         if: ${{ !cancelled() }}
