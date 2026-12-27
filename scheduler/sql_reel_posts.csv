@@ -2266,3 +2266,17 @@ SQL Series · Part 209
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #database #dataanalytics #sqlinterview #the30secdev",
+TYP005,Interview Prep,Restaurant Bill,,Restaurant Bill | Restaurant ka ye bill SQL se banao! 🧾,"Restaurant ka ye bill SQL se banao! 🧾
+
+SQL interview question: Har item ka total = qty × price (do table se)
+
+✅ qty orders table mein, price menu table mein
+✅ JOIN ... ON item se dono table jude
+✅ o.qty * m.price = har item ka total
+
+💬 Comment karo: Tumhara favourite kya hai, Dosa ya Idli?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqljoins #sqlinhindi #learnsql",

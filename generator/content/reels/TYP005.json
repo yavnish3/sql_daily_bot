@@ -1,0 +1,73 @@
+{
+ "format": "result_first",
+ "voice": "gemini",
+ "caption": "Restaurant ka ye bill SQL se banao! 🧾\n\nSQL interview question: Har item ka total = qty × price (do table se)\n\n✅ qty orders table mein, price menu table mein\n✅ JOIN ... ON item se dono table jude\n✅ o.qty * m.price = har item ka total\n\n💬 Comment karo: Tumhara favourite kya hai, Dosa ya Idli?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqljoins #sqlinhindi #learnsql",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Restaurant ka ye bill, SQL se banao!"
+  },
+  {
+   "id": "b1",
+   "say": "Do Dosa, assi rupaye ka ek. Matlab ek sau saath."
+  },
+  {
+   "id": "b1",
+   "say": "Isi tarah Idli, aur Coffee."
+  },
+  {
+   "id": "b2",
+   "say": "Ab yahi SQL se. Pehle likho: item, aur ginti guna price."
+  },
+  {
+   "id": "b2",
+   "say": "Orders table se teen item aa gaye."
+  },
+  {
+   "id": "b2",
+   "say": "Par price toh menu table mein hai. Isliye JOIN. Dosa se Dosa milao, Idli se Idli."
+  },
+  {
+   "id": "b2",
+   "say": "Ab har item ke saath uska price aa gaya."
+  },
+  {
+   "id": "b2",
+   "say": "Bas guna karo, aur bill taiyaar!"
+  },
+  {
+   "id": "recap",
+   "say": "Yaad rakho: data do table mein ho, toh JOIN karo, phir guna."
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT o.item,",
+     "  o.qty * m.price AS total",
+     "FROM orders o",
+     "JOIN menu m ON o.item = m.item"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   2.468
+  ],
+  [
+   2.468,
+   9.606
+  ],
+  [
+   9.606,
+   26.336
+  ],
+  [
+   26.336,
+   30.836
+  ]
+ ]
+}

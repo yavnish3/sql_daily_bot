@@ -1,0 +1,23 @@
+{
+ "id": "TYP005",
+ "part": null,
+ "type": "result_first",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Restaurant Bill",
+ "hook": "Restaurant ka [[bill]] SQL se banao!",
+ "cover_sticker": "🧾",
+ "caption": "Restaurant ka ye bill SQL se banao! 🧾\n\nSQL interview question: Har item ka total = qty × price (do table se)\n\n✅ qty orders table mein, price menu table mein\n✅ JOIN ... ON item se dono table jude\n✅ o.qty * m.price = har item ka total\n\n💬 Comment karo: Tumhara favourite kya hai, Dosa ya Idli?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqljoins #sqlinhindi #learnsql",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT o.item, o.qty * m.price AS total\nFROM orders o\nJOIN menu m ON o.item = m.item"
+  }
+ ],
+ "yt": {
+  "id": "TYP005",
+  "title": "Restaurant ka Bill SQL se banao! 🧾 JOIN + Multiply | SQL Interview Question #shorts",
+  "description": "Restaurant ka ye bill SQL se banao! 🧾\nSQL interview question: Har item ka total = qty × price (do table se)\n\nIs Short mein seekho:\n✅ qty orders table mein, price menu table mein\n✅ JOIN ... ON item se dono table jude\n✅ o.qty * m.price = har item ka total\n\n💻 Query:\nSELECT o.item,\n  o.qty * m.price AS total\nFROM orders o\nJOIN menu m ON o.item = m.item\n\n💬 Comment karo: Tumhara favourite kya hai, Dosa ya Idli?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqljoins #sqlinhindi #learnsql #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql join,sql inner join example,sql multiply columns,sql join two tables,sql project,sql join in hindi,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}
