@@ -4,3 +4,4 @@ __pycache__/
 generator/out/
 *.mp4
 client_secret*.json
+python_series/make/out/

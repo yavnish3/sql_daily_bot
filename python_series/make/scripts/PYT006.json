@@ -1,0 +1,212 @@
+{
+ "id": "PYT006",
+ "topic": "Variable naam ke rule",
+ "kind": "Galti",
+ "hook": "Naam galat, code band 🚫",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Variable ka naam galat rakha, aur Python ne code chalane se mana kar diya!",
+   "show": "Editor mein 2sale = 500, Run dabta hai, laal SyntaxError. Upar hook",
+   "v": {
+    "code": {
+     "l": [
+      "2sale = 500"
+     ],
+     "err": "SyntaxError: invalid decimal literal",
+     "at": "mana",
+     "bad": [
+      [
+       0,
+       "mana"
+      ]
+     ]
+    },
+    "m": {
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "nervous",
+   "say": "Bunty, bas do sale hi toh likha tha!",
+   "show": "Pinky pareshan, 2sale par laal gol ghera",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Akal ghaas charne gayi thi? Python ka bouncer gate par naam check karta hai.",
+   "show": "Club ka gate, saanp bouncer, naam wale card line mein khade",
+   "v": {
+    "ct": "🚪 Python ka gate",
+    "cards": [
+     [
+      "2sale",
+      ""
+     ],
+     [
+      "total sale",
+      ""
+     ],
+     [
+      "class",
+      ""
+     ]
+    ],
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Rule ek, naam number se shuru nahi hoga.",
+   "show": "Card 2sale ko gate par laal cross; sale2 ko hara tick",
+   "v": {
+    "ct": "1️⃣ Number se shuru nahi",
+    "cards": [
+     [
+      "2sale",
+      "x",
+      "shuru"
+     ],
+     [
+      "sale2",
+      "ok",
+      "nahi"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Rule do, beech mein space nahi, underscore lagao.",
+   "show": "Card 'total sale' ruk jaata hai, beech mein _ aata hai, total_sale andar",
+   "v": {
+    "ct": "2️⃣ Beech mein space nahi",
+    "cards": [
+     [
+      "total sale",
+      "x",
+      "space"
+     ],
+     [
+      "total_sale",
+      "ok",
+      "underscore"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Rule teen, class jaise shabd Python ke apne hain, unhe mat chhedo.",
+   "show": "Card 'class' par RESERVED ki muhar, wapas bheja; class_name andar",
+   "v": {
+    "ct": "3️⃣ Python ke apne shabd nahi",
+    "cards": [
+     [
+      "class",
+      "x",
+      "apne"
+     ],
+     [
+      "class_name",
+      "ok",
+      "mat"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Aur chhota Sale, bada Sale, dono ek hi hain?",
+   "show": "Do card: sale aur Sale, beech mein sawaal ka nishaan",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 500",
+      "Sale = 900"
+     ]
+    },
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "teasing",
+   "say": "Bilkul nahi, Python ke liye dono alag insaan hain.",
+   "show": "Code chalta hai: sale 500, Sale 900, do alag dabbe",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 500",
+      "Sale = 900",
+      "print(sale, Sale)"
+     ],
+     "out": [
+      "500 900"
+     ],
+     "at": "alag"
+    },
+    "box": [
+     [
+      "sale",
+      "500"
+     ],
+     [
+      "Sale",
+      "900"
+     ]
+    ],
+    "ba": "alag"
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Naam aisa rakho ki padhte hi samajh aaye, aur gate seedha khul jaaye!",
+   "show": "total_sale card, gate khulta hai, Pinky aur Bunty andar",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "2sale = 500",
+  "total sale = 500",
+  "class = 10",
+  "sale2 = 500\ntotal_sale = 900\nprint(sale2, total_sale)",
+  "sale = 500\nSale = 900\nprint(sale, Sale)"
+ ],
+ "out": [
+  "SyntaxError: invalid decimal literal",
+  "SyntaxError: invalid syntax",
+  "SyntaxError: invalid syntax",
+  "500 900",
+  "500 900"
+ ],
+ "tip": "Naam mein letter, number aur _ chalte hain, par shuruaat number se nahi.",
+ "label": "Variable ke naam",
+ "learn": "Number se shuru nahi, space nahi, reserved shabd nahi",
+ "pts": [
+  "Naam number se shuru nahi hota",
+  "Space nahi, underscore lagao: total_sale",
+  "class, if jaise shabd Python ke apne hain"
+ ],
+ "ask": "Tumhara sabse ajeeb variable naam kya tha?"
+}

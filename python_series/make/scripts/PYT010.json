@@ -1,0 +1,298 @@
+{
+ "id": "PYT010",
+ "topic": "Indentation",
+ "kind": "Galti",
+ "hook": "1 space zyada, poora code band 😵",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Ek space. Sirf ek space, aur poora code band!",
+   "show": "Code ki ek line dhakka kha kar 1 space aage khisakti hai, screen laal. Upar hook",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "     print(\"Thank you\")"
+     ],
+     "dots": 1,
+     "bad": [
+      [
+       3,
+       "band"
+      ]
+     ]
+    },
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Pinky! Free delivery wala code kyun nahi chal raha? Murga banna hai?",
+   "show": "Boss bubble ke saath, delivery ka dabba atka hua",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "     print(\"Thank you\")"
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "X": "angry",
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "nervous",
+   "say": "Boss, sab sahi likha hai! Error bolta hai, unexpected indent.",
+   "show": "Code 1 aur neeche laal error line, Pinky pareshan",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "     print(\"Thank you\")"
+     ],
+     "err": "IndentationError: unexpected indent",
+     "at": "unexpected",
+     "bad": [
+      [
+       3,
+       "unexpected"
+      ]
+     ]
+    },
+    "on": "XP",
+    "m": {
+     "P": "sad",
+     "X": "angry"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Ruk, detective Bunty aa gaya. Doosri print ke aage dekh.",
+   "show": "Bunty magnifying glass 🔍 ke saath, line 4 jalti hai",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "     print(\"Thank you\")"
+     ],
+     "hl": [
+      [
+       3,
+       "doosri"
+      ]
+     ]
+    },
+    "m": {
+     "B": "smirk"
+    },
+    "pr": {
+     "B": "🔍"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Pehli print chaar space andar, doosri paanch. Yahin pakdi gayi!",
+   "show": "Dono line ke aage space ke dabbe gine jaate hain: 4 aur 5, paanchva laal",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "     print(\"Thank you\")"
+     ],
+     "dots": 1,
+     "bad": [
+      [
+       3,
+       "paanch"
+      ]
+     ],
+     "hl": [
+      [
+       2,
+       "pehli"
+      ],
+      [
+       3,
+       "doosri"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "4 space",
+      "ok",
+      "chaar"
+     ],
+     [
+      "5 space",
+      "x",
+      "paanch"
+     ]
+    ],
+    "pr": {
+     "B": "🔍"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Bas ek space? Python itna strict kyun hai?",
+   "show": "Pinky aankhein badi karke dabbe ko dekhti hai",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "     print(\"Thank you\")"
+     ],
+     "dots": 1,
+     "bad": [
+      [
+       3,
+       null
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Ise indentation bolte hain. Space batata hai, if ke andar kya hai.",
+   "show": "if ke neeche dono line ek hare dabbe mein ghir jaati hain",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "    print(\"Thank you\")"
+     ],
+     "dots": 1,
+     "hl": [
+      [
+       1,
+       "space"
+      ],
+      [
+       2,
+       "andar"
+      ],
+      [
+       3,
+       "kya"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Andar ki har line barabar khadi ho, school assembly jaisi!",
+   "show": "Dono line ek seedh mein aati hain, seeti 📣",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "    print(\"Thank you\")"
+     ],
+     "dots": 1
+    },
+    "em": [
+     [
+      "📣",
+      "burst",
+      "assembly"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "excited",
+   "say": "Extra space hataya, aur code chal pada!",
+   "show": "Laal dabba udta hai, Code 2 RUN: Free delivery / Thank you, delivery nikal padi 🛵",
+   "v": {
+    "code": {
+     "l": [
+      "total = 500",
+      "if total > 100:",
+      "    print(\"Free delivery\")",
+      "    print(\"Thank you\")"
+     ],
+     "out": [
+      "Free delivery",
+      "Thank you"
+     ],
+     "at": "chal"
+    },
+    "m": {
+     "P": "blush"
+    },
+    "em": [
+     [
+      "🛵",
+      "burst",
+      "chal"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Unexpected indent dikhe, toh pehle line ke aage ki khaali jagah dekh!",
+   "show": "Sahi aur galat code aas-paas, sahi par hara tick",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "total = 500\nif total > 100:\n    print(\"Free delivery\")\n     print(\"Thank you\")",
+  "total = 500\nif total > 100:\n    print(\"Free delivery\")\n    print(\"Thank you\")"
+ ],
+ "out": [
+  "IndentationError: unexpected indent",
+  "Free delivery\nThank you"
+ ],
+ "tip": "Har level par 4 space rakho, aur Tab aur space ko kabhi mix mat karo.",
+ "label": "Indentation",
+ "learn": "Ek block ki har line mein barabar space",
+ "pts": [
+  "if ke andar ki har line barabar space par",
+  "1 space zyada = IndentationError",
+  "4 space rakho, Tab aur space mix mat karo"
+ ],
+ "ask": "Space ki galti ne tumhara kitna time khaya?"
+}

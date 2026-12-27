@@ -1,0 +1,238 @@
+{
+ "id": "PYT003",
+ "topic": "Python install aur pehla code",
+ "kind": "Samjho",
+ "hook": "Pehla Python code, abhi ke abhi 🚀",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Pinky ne pehla code likha, aur Python ne turant jawab diya!",
+   "show": "Result pehle: screen par bada 'Namaste', confetti, Pinky khush",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Namaste\")"
+     ],
+     "out": [
+      "Namaste"
+     ],
+     "at": "jawab"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "jawab"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Pehle python dot org khol, download kar, install maar.",
+   "show": "Browser: python.org, Download button dabta hai, install bar bharti hai",
+   "v": {
+    "ct": "💻 Ek baar ka kaam",
+    "cards": [
+     [
+      "python.org",
+      "",
+      null
+     ],
+     [
+      "⬇ Download",
+      "ok",
+      "download"
+     ],
+     [
+      "⚙ Install",
+      "ok",
+      "install"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Bas itna? Main toh mehngi class join karne wali thi!",
+   "show": "Pinky ke haath se fees ka parcha ud jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "blush"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Ab file bana, print Namaste likh, aur Run daba.",
+   "show": "Code 1 type hota hai, Run dabta hai, neeche 'Namaste'",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Namaste\")"
+     ],
+     "out": [
+      "Namaste"
+     ],
+     "at": "run",
+     "go": "print"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Par andar hua kya?",
+   "show": "Pinky screen ke paas jhuk kar dekhti hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Python code upar se neeche chalata hai, ek ek line karke.",
+   "show": "Chhota saanp line 1 par, phir line 2 par jaata hai, line jalti hai",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Namaste\")",
+      "print(\"Main Pinky\")"
+     ],
+     "hl": [
+      [
+       0,
+       "upar"
+      ],
+      [
+       1,
+       "neeche"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "teasing",
+   "say": "Arre budbak, doosri line mein print ki spelling toh dekh!",
+   "show": "Code 2: doosri line mein pritn laal",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Namaste\")",
+      "pritn(\"Main Pinky\")"
+     ],
+     "bad": [
+      [
+       1,
+       "spelling"
+      ]
+     ],
+     "tok": [
+      [
+       1,
+       "pritn",
+       "spelling"
+      ]
+     ]
+    },
+    "m": {
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "excited",
+   "say": "Arre, pehli line phir bhi chal gayi!",
+   "show": "Output mein 'Namaste' hara, uske neeche NameError laal",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Namaste\")",
+      "pritn(\"Main Pinky\")"
+     ],
+     "bad": [
+      [
+       1,
+       null
+      ]
+     ],
+     "out": [
+      "Namaste"
+     ],
+     "at": "chal"
+    },
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Haan, error doosri par aaya, toh wahin ruk gaya.",
+   "show": "Saanp line 2 par ruk kar sir pakadta hai",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Namaste\")",
+      "pritn(\"Main Pinky\")"
+     ],
+     "bad": [
+      [
+       1,
+       null
+      ]
+     ],
+     "out": [
+      "Namaste"
+     ],
+     "err": "NameError: name 'pritn' is not defined. Did you mean: 'print'?",
+     "at": "error",
+     "hl": [
+      [
+       1,
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Toh error se dar mat. Line dekh, spelling theek kar, phir se Run!",
+   "show": "pritn theek hokar print, dono line hari, Bunty-Pinky hi-five",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(\"Namaste\")",
+  "print(\"Namaste\")\npritn(\"Main Pinky\")"
+ ],
+ "out": [
+  "Namaste",
+  "Namaste\nNameError: name 'pritn' is not defined. Did you mean: 'print'?"
+ ],
+ "tip": "Error ki aakhri line pehle padho. Python aksar sahi spelling bhi bata deta hai.",
+ "label": "Pehla Python code",
+ "learn": "Python upar se neeche, ek ek line chalata hai",
+ "pts": [
+  "python.org se Python install karo",
+  "print se screen par kuch bhi dikhao",
+  "Error aaye to line number dekho"
+ ],
+ "ask": "Tumne pehla code kab likha tha?"
+}

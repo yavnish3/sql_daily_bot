@@ -1,0 +1,281 @@
+{
+ "id": "PYT009",
+ "topic": "input()",
+ "kind": "Galti",
+ "hook": "5 ka double 10 nahi, 55 aaya 😳",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Pinky, sach bata, das mein se mujhe kitne number degi?",
+   "show": "Bunty gulaab chhupa kar khada hai, Pinky ke saamne laptop. Upar hook",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "wink",
+     "P": "flat"
+    },
+    "pr": {
+     "B": "🌹"
+    },
+    "em": [
+     [
+      "❤️",
+      "hearts",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Tere program mein hi daal deti hoon. Le, paanch.",
+   "show": "Code 1 khula, input ke dabbe mein Pinky 5 type karti hai",
+   "v": {
+    "code": {
+     "l": [
+      "rating = input()"
+     ]
+    },
+    "box": [
+     [
+      "rating",
+      "5"
+     ]
+    ],
+    "ba": "paanch",
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Ab double karta hoon. Pachpan! Itna pyaar, Pinky?",
+   "show": "RUN, output 55 bada aata hai. Bunty ke upar dil udte hain",
+   "v": {
+    "code": {
+     "l": [
+      "rating = input()",
+      "print(rating * 2)"
+     ],
+     "out": [
+      "55"
+     ],
+     "at": "pachpan"
+    },
+    "box": [
+     [
+      "rating",
+      "5"
+     ]
+    ],
+    "m": {
+     "B": "blush",
+     "P": "flat"
+    },
+    "em": [
+     [
+      "❤️",
+      "hearts",
+      "pachpan"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Udd mat, budbak. Ye pyaar nahi, input ki aadat hai.",
+   "show": "Pinky aankhein ghumati hai, saare dil phut se phoot jaate hain",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Input jo bhi leta hai, usko text bana deta hai.",
+   "show": "5 dabbe mein jaata hai, bahar \"5\" nikalta hai, quotes laal chamakte hain",
+   "v": {
+    "code": {
+     "l": [
+      "rating = input()",
+      "print(rating * 2)"
+     ],
+     "tok": [
+      [
+       0,
+       "input()",
+       "input"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "rating",
+      "\"5\""
+     ]
+    ],
+    "ba": "text"
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Text wala paanch do baar chhapa, isliye pachpan.",
+   "show": "\"5\" ke do tile judte hain: \"55\"",
+   "v": {
+    "code": {
+     "l": [
+      "rating = input()",
+      "print(rating * 2)"
+     ],
+     "out": [
+      "55"
+     ],
+     "at": "pachpan"
+    },
+    "cards": [
+     [
+      "\"5\"",
+      "",
+      "text"
+     ],
+     [
+      "\"5\"",
+      "",
+      "baar"
+     ],
+     [
+      "= \"55\"",
+      "",
+      "pachpan"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Achha, toh asli number kaise banega?",
+   "show": "Bunty sar khujaata hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Input ke bahar int laga de, bas.",
+   "show": "Code 2: int( ) type hota hai aur chamakta hai, quotes gir jaate hain",
+   "v": {
+    "code": {
+     "l": [
+      "rating = int(input())",
+      "print(rating * 2)"
+     ],
+     "tok": [
+      [
+       0,
+       "int(",
+       "int"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "rating",
+      "5"
+     ]
+    ],
+    "ba": "laga"
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Double kiya, das! Matlab das mein se das!",
+   "show": "RUN, output 10. Bunty naachta hai, gulaab bahar",
+   "v": {
+    "code": {
+     "l": [
+      "rating = int(input())",
+      "print(rating * 2)"
+     ],
+     "out": [
+      "10"
+     ],
+     "at": "das"
+    },
+    "m": {
+     "B": "blush",
+     "P": "roll"
+    },
+    "pr": {
+     "B": "🌹"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "das"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Double tune kiya hai, hero. Maine toh paanch hi diye the.",
+   "show": "Pinky 5/10 ka card dikhati hai, gulaab murjha jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "tear",
+     "P": "blush"
+    },
+    "pr": {
+     "B": "🥀"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Number chahiye, toh input par int lagana mat bhoolna!",
+   "show": "int(input()) bade akshar mein, dono neeche",
+   "v": {}
+  }
+ ],
+ "flirt": true,
+ "stdin": "5\n",
+ "code": [
+  "rating = input()\nprint(rating * 2)",
+  "rating = int(input())\nprint(rating * 2)"
+ ],
+ "out": [
+  "55",
+  "10"
+ ],
+ "tip": "input() hamesha text deta hai. Poora number chahiye to int(input()), point wala chahiye to float(input()).",
+ "label": "input()",
+ "learn": "input() text deta hai, number ke liye int() lagao",
+ "pts": [
+  "input() hamesha text deta hai",
+  "\"5\" * 2 = \"55\", kyunki text do baar likha jaata hai",
+  "int(input()) se asli number milta hai"
+ ],
+ "ask": "Tum Bunty ko 10 mein se kitne doge?"
+}

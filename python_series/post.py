@@ -4,7 +4,7 @@ the next reel goes to Instagram (one a day, evening), any other run uploads a re
 
     python post.py [--dry-run]
 
-reels.csv = the queue (not_before = first day it may go up), content/PYTxxx.json = caption, code, YouTube text.
+reels.csv = the queue (not_before = first day it may go up; ok = no: waits until the user has seen it), content/PYTxxx.json = caption, code, YouTube text.
 """
 import csv
 import json
@@ -35,7 +35,8 @@ def posted_on(at):
 
 def waiting(at):
     done = {r["id"] for r in rows(IG)}
-    return [r["id"] for r in rows(os.path.join(HERE, "reels.csv")) if r["id"] not in done and r["not_before"] <= day(at)]
+    return [r["id"] for r in rows(os.path.join(HERE, "reels.csv"))
+            if r["id"] not in done and r["not_before"] <= day(at) and r.get("ok") != "no"]
 
 
 def job(now):
@@ -83,7 +84,7 @@ def instagram(pid, post):
     ask = re.sub(r"^💬\s*Comment karo\s*:\s*", "", ask) or "Tum kaise likhte? Comment mein batao 👇"
     try:  # our own first comment = the full code + the question; a problem here never breaks the post
         r = requests.post(f"{base}/{media_id}/comments", timeout=60, data={
-            "message": "🐍 Poora code 👇\n\n" + "\n".join(post["code"]) + f"\n\n💬 {ask}", "access_token": token})
+            "message": ("🐍 Poora code 👇" if post.get("has_code", True) else "🗺️ Poora raasta 👇") + "\n\n" + "\n".join(post["code"]) + f"\n\n💬 {ask}", "access_token": token})
         print("First comment", "posted" if r.ok else f"failed: {r.text[:200]}")
     except requests.RequestException as e:
         print(f"First comment skipped ({type(e).__name__})")

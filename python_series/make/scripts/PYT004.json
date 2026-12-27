@@ -1,0 +1,279 @@
+{
+ "id": "PYT004",
+ "topic": "print aur variable",
+ "kind": "Samjho",
+ "hook": "Bunty ka dil, ek variable mein 💘",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "playful",
+   "say": "Bunty ne apna dil ek variable mein daal diya!",
+   "show": "Dabba jis par naam 'dil', usme dhadakta dil girta hai",
+   "v": {
+    "box": [
+     [
+      "dil",
+      "❤️"
+     ]
+    ],
+    "ba": "daal",
+    "m": {
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "teasing",
+   "say": "Pinky, mere dil ke variable mein sirf tera naam hai.",
+   "show": "dil = \"Pinky\" type hota hai. Bunty aankh maarta hai, gulaab, udte dil. Pinky aankhein ghumati hai",
+   "v": {
+    "code": {
+     "l": [
+      "dil = \"Pinky\""
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "B": "wink",
+     "P": "roll"
+    },
+    "pr": {
+     "B": "🌹"
+    },
+    "em": [
+     [
+      "❤️",
+      "hearts",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Pehle ye bata, variable hota kya hai?",
+   "show": "Pinky haath baandh kar dekhti hai, dil hawa mein ruk jaate hain",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "flat"
+    },
+    "pr": {
+     "B": "🌹"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Naam wala dabba. Left mein naam, right mein value.",
+   "show": "dil par teer 'naam', \"Pinky\" par teer 'value'; dabbe par tag dil, andar Pinky",
+   "v": {
+    "code": {
+     "l": [
+      "dil = \"Pinky\""
+     ],
+     "tok": [
+      [
+       0,
+       "dil",
+       "left"
+      ],
+      [
+       0,
+       "\"Pinky\"",
+       "right"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "dil",
+      "Pinky"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Print likho, toh andar ki value screen par aati hai.",
+   "show": "print(dil) chalta hai, dabba khulta hai, neeche 'Pinky'",
+   "v": {
+    "code": {
+     "l": [
+      "dil = \"Pinky\"",
+      "print(dil)"
+     ],
+     "out": [
+      "Pinky"
+     ],
+     "at": "value"
+    },
+    "box": [
+     [
+      "dil",
+      "Pinky"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Achha? Toh main value badal deti hoon. Dil equal to chai!",
+   "show": "Pinky dil = \"Chai\" type karti hai, muskurati hai. Bunty ka muh khula",
+   "v": {
+    "code": {
+     "l": [
+      "dil = \"Pinky\"",
+      "dil = \"Chai\""
+     ],
+     "go": "value"
+    },
+    "box": [
+     [
+      "dil",
+      "☕ Chai"
+     ]
+    ],
+    "ba": "chai",
+    "m": {
+     "P": "blush",
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Arre, ab print kiya toh chai aa rahi hai!",
+   "show": "Dabbe se Pinky ka naam bahar, chai ka cup andar; output 'Chai'; dil tootta hai",
+   "v": {
+    "code": {
+     "l": [
+      "dil = \"Pinky\"",
+      "dil = \"Chai\"",
+      "print(dil)"
+     ],
+     "out": [
+      "Chai"
+     ],
+     "at": "chai"
+    },
+    "box": [
+     [
+      "dil",
+      "☕ Chai"
+     ]
+    ],
+    "m": {
+     "B": "tear"
+    },
+    "em": [
+     [
+      "💔",
+      "one",
+      "chai"
+     ]
+    ],
+    "pr": {
+     "P": "☕"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Nayi value aayi, toh purani gayab, lallu!",
+   "show": "Pinky aaram se chai peeti hai, purani value dhuan ban jaati hai",
+   "v": {
+    "code": {
+     "l": [
+      "dil = \"Pinky\"",
+      "dil = \"Chai\"",
+      "print(dil)"
+     ],
+     "out": [
+      "Chai"
+     ],
+     "dead": [
+      [
+       0,
+       "purani"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "dil",
+      "☕ Chai"
+     ]
+    ],
+    "m": {
+     "B": "tear"
+    },
+    "pr": {
+     "P": "☕"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Yahi hai variable. Naam wahi, value jab chaho badlo.",
+   "show": "Dabbe par tag dil wahi, andar value do baar badalti hai",
+   "v": {
+    "ct": "Naam wahi, value nayi",
+    "box": [
+     [
+      "dil",
+      "🥟 Samosa"
+     ]
+    ],
+    "ba": "badlo",
+    "pr": {
+     "P": "☕"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Theek hai Pinky, ab ek cutting chai toh pila de!",
+   "show": "Bunty ka aansu, Pinky use bhi ek cup deti hai, dono hanste hain",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "tear",
+     "P": "blush"
+    },
+    "pr": {
+     "P": "☕",
+     "B": "☕"
+    }
+   }
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "dil = \"Pinky\"\nprint(dil)",
+  "dil = \"Pinky\"\ndil = \"Chai\"\nprint(dil)"
+ ],
+ "out": [
+  "Pinky",
+  "Chai"
+ ],
+ "tip": "print(dil) mein quote mat lagao. print(\"dil\") likha to value nahi, sirf dil chhapega.",
+ "label": "Variable",
+ "learn": "Variable = naam wala dabba, value jab chaho badlo",
+ "pts": [
+  "Left mein naam, right mein value",
+  "print(naam) se value screen par",
+  "Nayi value do, purani gayab"
+ ],
+ "ask": "Tumhare dil ke variable mein kya hai?"
+}

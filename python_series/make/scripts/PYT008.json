@@ -1,0 +1,242 @@
+{
+ "id": "PYT008",
+ "topic": "print ke sep aur end",
+ "kind": "Jaadu",
+ "hook": "print ke 2 chhupe button 🎛️",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Print ke andar do chhupe button hain, kisi ne bataya nahi na?",
+   "show": "Bada print() dabba, do button jalte hain: sep aur end. Upar hook",
+   "v": {
+    "ct": "print( ) ke andar",
+    "cards": [
+     [
+      "sep",
+      "ok",
+      "chhupe"
+     ],
+     [
+      "end",
+      "ok",
+      "button"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Pinky, aankhein ghar bhool aayi? Date mein space nahi, dash chahiye!",
+   "show": "Boss, report par 27 12 2026, space par laal nishaan",
+   "v": {
+    "code": {
+     "l": [
+      "print(27, 12, 2026)"
+     ],
+     "out": [
+      "27 12 2026"
+     ],
+     "at": "date"
+    },
+    "bub": 1,
+    "m": {
+     "X": "angry",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "nervous",
+   "say": "Bunty, comma lagaya toh Python khud space daal deta hai!",
+   "show": "Code: print(27, 12, 2026), result 27 12 2026",
+   "v": {
+    "code": {
+     "l": [
+      "print(27, 12, 2026)"
+     ],
+     "out": [
+      "27 12 2026"
+     ],
+     "tok": [
+      [
+       0,
+       ",",
+       "comma"
+      ]
+     ]
+    },
+    "m": {
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Pehla button, sep. Matlab do cheezon ke beech kya aaye.",
+   "show": "sep button dabta hai, chip: sep = beech mein kya",
+   "v": {
+    "code": {
+     "l": [
+      "print(27, 12, 2026, sep=\"-\")"
+     ],
+     "tok": [
+      [
+       0,
+       "sep=\"-\"",
+       "sep"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "sep = beech mein kya",
+      "",
+      "beech"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Sep mein dash daal, aur date ekdum set.",
+   "show": "sep=\"-\" jalta hai, space ki jagah dash girte hain: 27-12-2026",
+   "v": {
+    "code": {
+     "l": [
+      "print(27, 12, 2026, sep=\"-\")"
+     ],
+     "out": [
+      "27-12-2026"
+     ],
+     "at": "date",
+     "tok": [
+      [
+       0,
+       "sep=\"-\"",
+       "sep"
+      ]
+     ]
+    },
+    "em": [
+     [
+      "✨",
+      "burst",
+      "set"
+     ]
+    ],
+    "m": {
+     "P": "blush"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Aur ye har print nayi line par kyun bhaagta hai?",
+   "show": "Do print, result do alag line mein",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Loading\")",
+      "print(\"Done\")"
+     ],
+     "out": [
+      "Loading",
+      "Done"
+     ],
+     "at": "nayi"
+    },
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Doosra button, end. Print khatam hone par kya lage, ye wahi batata hai.",
+   "show": "end button dabta hai, chip: end = aakhir mein kya",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Loading\", end=\"...\")",
+      "print(\"Done\")"
+     ],
+     "tok": [
+      [
+       0,
+       "end=\"...\"",
+       "end"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "end = aakhir mein kya",
+      "",
+      "khatam"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Isme teen dot daale, toh agla print usi line mein chipak gaya.",
+   "show": "end=\"...\" jalta hai, Done upar khisak kar: Loading...Done",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Loading\", end=\"...\")",
+      "print(\"Done\")"
+     ],
+     "out": [
+      "Loading...Done"
+     ],
+     "at": "chipak",
+     "tok": [
+      [
+       0,
+       "\"...\"",
+       "teen"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Yaad rakhna, sep beech ka, end aakhir ka!",
+   "show": "27-12-2026 mein dash jalte hain (sep), Loading...Done mein dots (end), Boss thumbs up",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(27, 12, 2026)",
+  "print(27, 12, 2026, sep=\"-\")",
+  "print(\"Loading\")\nprint(\"Done\")",
+  "print(\"Loading\", end=\"...\")\nprint(\"Done\")"
+ ],
+ "out": [
+  "27 12 2026",
+  "27-12-2026",
+  "Loading\nDone",
+  "Loading...Done"
+ ],
+ "tip": "Kuch na likho to sep = space, aur end = nayi line.",
+ "label": "print: sep aur end",
+ "learn": "sep = beech mein kya, end = aakhir mein kya",
+ "pts": [
+  "sep = cheezon ke beech mein kya aaye",
+  "end = print khatam hone par kya lage",
+  "Kuch na likho to space aur nayi line"
+ ],
+ "ask": "Tumhe sep aur end pehle se pata the?"
+}

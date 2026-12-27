@@ -1,0 +1,381 @@
+"""Makes the next Python reel on GitHub (user 2026-12-27: made on GitHub, never on the Mac). The scripts (scripts/PYTxxx.json) are
+hand-written, no AI text: "talk" = who says what + "v" = what the screen shows (words in "v" are the spoken words it waits for).
+
+    python make.py                 the next script that is not in reels.csv: voice, video, cover, checks, upload, queue
+    python make.py --check         no AI: every code block is run, every script is laid out with a guessed voice and checked
+    python make.py --stills ID     no AI: a sheet of pictures in out/ID/
+
+One Gemini voice request a reel (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss, Pinky a little higher, Boss lower).
+A reel whose voice or picture is not right is not queued; the next run tries again."""
+import array, asyncio, base64, csv, json, os, re, subprocess, sys, wave
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); GEN = os.path.join(ROOT, "generator")
+sys.path[:0] = [os.path.join(GEN, "reel"), GEN, os.path.join(GEN, "quick")]
+import make_reel as M
+import type_reel as T
+OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
+FEMALE, MALE = "Narrator", "Bunty"
+PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86}
+TEMPO, READY = 1.14, 3                     # READY: enough reels waiting = make nothing
+OWN_OK = 3                                 # the first reels wait for the user's OK (column ok = no in reels.csv)
+M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
+norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
+
+
+def scripts():
+    return sorted(f[:-5] for f in os.listdir(H + "/scripts") if f.endswith(".json"))
+
+
+def load(pid):
+    r = json.load(open(f"{H}/scripts/{pid}.json", encoding="utf-8"))
+    r["n"] = int(pid[3:])
+    for a, b in zip(r["talk"], r["talk"][1:]):      # "=" : the same code as the line before
+        if b["v"].get("code") == "=":
+            b["v"]["code"] = {k: v for k, v in a["v"]["code"].items() if k not in ("go", "hl", "tok")}
+            for k in ("bad", "dim", "dead"):
+                if k in b["v"]["code"]:
+                    b["v"]["code"][k] = [[q[0], None] for q in b["v"]["code"][k]]
+            if "at" in b["v"]["code"]:
+                b["v"]["code"]["at"] = None
+    return r
+
+
+def run_code(r):
+    """Every code block in a fresh Python: the printed text must be exactly what the reel shows."""
+    for code, want in zip(r["code"], r["out"]):
+        q = subprocess.run([sys.executable, "-I", "-c", code], input=r.get("stdin", ""), capture_output=True, text=True, timeout=20)
+        got = (q.stdout + (q.stderr.strip().split("\n")[-1] if q.returncode else "")).rstrip("\n")
+        if got != want:
+            raise RuntimeError(f"{r['id']}: the code prints {got!r}, the script says {want!r}")
+    blocks = dict(zip(r["code"], r["out"]))
+    for i, t in enumerate(r["talk"]):               # what the screen shows must be one of the blocks that were run
+        c = t["v"].get("code")
+        if c and (c.get("out") or c.get("err")):
+            shown = "\n".join(c.get("out", []) + ([c["err"]] if c.get("err") else []))
+            real = blocks.get("\n".join(c["l"]))
+            if real is None or not (shown == real or (c.get("bad") and real.startswith(shown))):
+                raise RuntimeError(f"{r['id']} line {i}: the screen shows {shown!r}, not checked ({real!r})")
+
+
+# ---------------------------------------------------------------- voice
+
+def speak(r, wav, tags=True):
+    import requests
+    from generate import gemini_keys
+    who = lambda w: FEMALE if w in "NP" else MALE
+    text = "\n".join(f"{who(t['who'])}: {('[' + t['mood'] + '] ') if tags else ''}{t['say']}" for t in r["talk"])
+    cfg = [{"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in ((FEMALE, "Laomedeia"), (MALE, "Puck"))]
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": cfg}}}}
+    for model in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"):
+        for k, key in enumerate(gemini_keys()):
+            try:
+                q = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key}, timeout=180, json=body)
+                print(f"  voice: {model} key {k + 1}: {q.status_code}", flush=True)
+                pcm = base64.b64decode(q.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            except (requests.RequestException, KeyError, IndexError, ValueError):
+                continue
+            with wave.open(wav, "wb") as f:
+                f.setnchannels(1), f.setsampwidth(2), f.setframerate(24000), f.writeframes(pcm)
+            return
+    raise RuntimeError("no Gemini voice now (quota): the next run tries again")
+
+
+def pcm(path, sr=16000):
+    return array.array("h", subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                                           capture_output=True, check=True).stdout)
+
+
+def pitch(path):
+    """Median voice pitch in Hz: Gemini sometimes gives a line to the other speaker."""
+    x, out = pcm(path, 8000), []
+    for a in range(0, len(x) - 640, 800):
+        w = x[a:a + 640]
+        if sum(v * v for v in w) < 640 * 900 ** 2:
+            continue
+        best = max(range(20, 107), key=lambda lag: sum(w[i] * w[i + lag] for i in range(0, 533, 2)))
+        out.append(8000 / best)
+    return round(sorted(out)[len(out) // 2]) if out else 0
+
+
+def record(r, wd):
+    """-> (lens, word times). Every sentence must be heard as written and by the right voice."""
+    says, full, why = [t["say"] for t in r["talk"]], wd + "/voice/full.wav", ""
+    for take in range(3):
+        speak(r, full, tags=take < 2)
+        leak = M.leaked_tags(full, " ".join(says))
+        got = None if leak else T.cut_voice(full, says, wd)
+        if not got:
+            why = f"tag words spoken {leak}" if leak else "could not cut it"
+        else:
+            hz = [pitch(f"{wd}/voice/beat_{i}.mp3") for i in range(len(says))]
+            print("  match", [round(x, 2) for x in got[2]], "\n  pitch", [(t["who"], h) for t, h in zip(r["talk"], hz)], flush=True)
+            low = [h for t, h in zip(r["talk"], hz) if t["who"] in "BX"]
+            high = [h for t, h in zip(r["talk"], hz) if t["who"] in "NP"]
+            mid = (sorted(low)[len(low) // 2] * sorted(high)[len(high) // 2]) ** .5
+            swapped = [i for i, (t, h) in enumerate(zip(r["talk"], hz)) if h and (h > mid * 1.12 if t["who"] in "BX" else h < mid / 1.12)]
+            wrong = [i for i, x in enumerate(got[2]) if x < T.OK_SCORE]
+            if sorted(high)[len(high) // 2] > 1.2 * sorted(low)[len(low) // 2] and not swapped and not wrong:
+                return got[0], got[1]
+            why = f"sentences not as written {wrong}, wrong speaker {swapped}"
+        print(f"  take {take + 1} not used: {why}", flush=True)
+    raise RuntimeError(f"voice not right after 3 takes ({why})")
+
+
+def finish(r, wd):
+    """Tempo and pitch of each speaker; loudness of every frame for the lips."""
+    env = []
+    for i, t in enumerate(r["talk"]):
+        out, p = f"{wd}/mix/voice/beat_{i}.mp3", PITCH[t["who"]]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{wd}/voice/beat_{i}.mp3", "-af",
+                        f"aresample=44100,asetrate={int(44100 * p)},aresample=44100,atempo={TEMPO / p}", out], check=True)
+        x = pcm(out)
+        f = [(sum(v * v for v in x[a:a + 533]) / 533) ** .5 for a in range(0, len(x) - 532, 533)]
+        top = sorted(f)[int(len(f) * .95)] or 1
+        env.append([round(min(1, v / top), 2) for v in f])
+    return env
+
+
+# ---------------------------------------------------------------- timeline
+
+def timeline(r, lens, times):
+    t, S = .05, []
+    for k, (b, d, ws) in enumerate(zip(r["talk"], lens, times)):
+        d, ws = d / TEMPO, [w / TEMPO for w in ws]
+        words = [{"w": w, "t": round(t + x, 3)} for w, x in zip(b["say"].split(), ws)]
+        S.append({"who": b["who"], "t0": round(max(0, t - .08) if k else 0, 3), "start": round(t, 3), "end": round(t + d, 3), "words": words,
+                  "on": b["v"].get("on") or ("XP" if b["who"] == "X" else "BP")})
+        busy = b["v"].get("code") or {}
+        at = when(S[-1], busy.get("at"), r["id"]) if busy.get("at") else 0
+        t = max(t + d + (.32 if b["say"][-1] in "!?" else .22), at + (.9 if busy.get("out") or busy.get("err") else 0))
+    for k, (b, s) in enumerate(zip(r["talk"], S)):
+        s["v"] = resolve(b["v"], s, r["id"])
+    last = S[-1]                                    # the end card: on the narrator's last line, or for 2.2 s after the last joke
+    end = last["t0"] if last["who"] == "N" else round(last["end"] + .3, 3)
+    dur = round(last["end"] + (1.1 if last["who"] == "N" else 2.6), 2)
+    hook = r["hook"]
+    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "s": S, "dur": dur, "endAt": end}
+
+
+def when(s, ref, pid):
+    if ref is None:
+        return s["t0"]
+    w = [x["t"] for x in s["words"] if norm(x["w"]) == ref]
+    if not w:
+        raise RuntimeError(f'{pid}: the word "{ref}" is not in "{" ".join(x["w"] for x in s["words"])}"')
+    return w[0]
+
+
+def resolve(v, s, pid):
+    f, v = lambda ref: when(s, ref, pid), json.loads(json.dumps(v))
+    c = v.get("code")
+    if c:
+        if "at" in c:
+            c["at"] = f(c["at"])
+        if "go" in c:
+            c["go"] = f(c["go"])
+        for k in ("hl", "bad", "tok", "dim", "dead"):
+            for q in c.get(k, []):
+                q[-1] = f(q[-1])
+    if "ba" in v:
+        v["ba"] = f(v["ba"])
+    for k in ("cards", "em", "map", "scan"):
+        for q in ([v[k]] if k == "scan" and v.get(k) else v.get(k) or []):
+            if k == "scan" and len(q) < 3:
+                q.append(None)
+            if k == "cards" and len(q) < 3:
+                q.append(None)
+            if not (k == "map" and q[-1] is None):
+                q[-1] = f(q[-1])
+    return v
+
+
+def sounds(d):
+    ev, S = [], d["s"]
+    add = lambda t, n, g: ev.append((round(max(0, t), 3), n, g))
+    add(.02, "party-popper-pop-with-air-rush", .35)
+    for i, s in enumerate(S):
+        v, p = s["v"], S[i - 1]["v"] if i else {}
+        c, pc, nxt = v.get("code"), p.get("code"), S[i + 1]["t0"] if i + 1 < len(S) else d["dur"]
+        if i and s["on"] != S[i - 1]["on"]:
+            add(s["t0"], "space-swoosh", .5)
+        if c:
+            same = pc and pc["l"][0] == c["l"][0]
+            n = sum(len(l.strip()) for k, l in enumerate(c["l"]) if not (same and k < len(pc["l"]) and pc["l"][k] == l)) if i else 0
+            a, z = c.get("go", s["t0"] + .1), (c["at"] - .25 if c.get("at") and (c.get("out") or c.get("err")) else s["end"])
+            step = min(.045, max(.012, (z - a) / max(1, n)))
+            for k in range(0, n, max(1, round(.075 / step))):
+                add(a + k * step, "mechanical-keyboard-keystroke@" + str([.94, 1.0, 1.07, .97, 1.04][k % 5]), .28)
+            fresh = not (same and (pc.get("out"), pc.get("err")) == (c.get("out"), c.get("err")))
+            if fresh and (c.get("out") or c.get("err")):
+                add(c["at"] - .12, "retro-menu-click", .4)
+                add(c["at"] + .05, "glitchy-impact" if c.get("err") else "crisp-mouth-pop", .6)
+            for k in ("hl", "tok", "bad"):
+                for q in c.get(k, []):
+                    if q[-1] > s["t0"] + .05:
+                        add(q[-1], "clean-mouth-pop", .3)
+        for q in v.get("cards", []):
+            if q[1] or q[2] > s["t0"] + .05:
+                add(q[2], {"ok": "crisp-mouth-pop", "x": "sci-fi-glitch-blip"}.get(q[1], "short-pop"), .5)
+        if "ba" in v:
+            add(v["ba"], "fast-cloth-swish", .45), add(v["ba"] + .25, "plop-2", .5)
+        for n, w in v.get("map", []):
+            if w:
+                add(w, "quick-air-whoosh", .5), add(w + .4, "crisp-mouth-pop", .5)
+        if v.get("scan") and v["scan"][0]:
+            add(*((v["scan"][2], "level-complete-stinger", .22) if v["scan"][1] else (s["t0"] + .05, "swipe-ui-transition", .45)))
+        for e, kind, w in v.get("em", []):
+            add(w, {"burst": "party-popper-pop-with-air-rush", "rain": "cartoon-pop-up-appearance", "one": "cartoon-balloon-pop"}.get(kind, "cute-pop-up-zip"), .42)
+        if v.get("bub"):
+            add(s["t0"] + .03, "short-pop", .4)
+    add(d["endAt"], "uplifting-success-stinger", .5)
+    return sorted(ev)
+
+
+# ---------------------------------------------------------------- picture
+
+def scene(d, wd):
+    p = wd + "/scene.html"
+    open(p, "w", encoding="utf-8").write(open(H + "/scene.html", encoding="utf-8").read().replace("__D__", json.dumps(d, ensure_ascii=False)))
+    return p
+
+
+async def look(p, d, wd, sheet=False, cover=None):
+    """Opens the scene at many moments: nothing may be cut, overlap or fail. Returns the problems; can save a sheet and the cover."""
+    from playwright.async_api import async_playwright
+    errors, bad, fs = [], [], []
+    ts = sorted({round(x, 2) for s, z in zip(d["s"], [*[q["t0"] for q in d["s"][1:]], d["endAt"] if d["endAt"] > d["s"][-1]["t0"] else d["dur"]])
+                 for x in (s["t0"] + .45, (s["t0"] + z) / 2, z - .06)} | {0, d["dur"] - .1})
+    async with async_playwright() as pw:
+        b, pg = await T.open_page(pw, p, errors)
+        for x in ts:
+            await pg.evaluate(f"renderFrame({x})")
+            bad += [f"{x}: {q}" for q in await pg.evaluate("checkFrame()")]
+            if sheet:
+                fs.append(f"{wd}/still_{len(fs):02}.jpg")
+                await pg.screenshot(path=fs[-1], type="jpeg", quality=80)
+        if cover:
+            await pg.evaluate("renderCover()")
+            await pg.wait_for_timeout(300)
+            await pg.screenshot(path=cover, type="jpeg", quality=92)
+        await b.close()
+    if fs:
+        n, c = len(fs), 9
+        lay = "|".join(f"{(i % c) * 324}_{(i // c) * 576}" for i in range(n))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *[a for f in fs for a in ("-i", f)], "-filter_complex",
+                        "".join(f"[{i}]scale=324:576[s{i}];" for i in range(n)) + "".join(f"[s{i}]" for i in range(n)) + f"xstack=inputs={n}:layout={lay}:fill=black",
+                        wd + "/sheet.jpg"], check=True)
+        [os.remove(f) for f in fs]
+    return [f"page error {e[:200]}" for e in errors] + bad
+
+
+def guess(r):
+    lens = [len(t["say"].split()) / 2.5 + .3 for t in r["talk"]]
+    return lens, [[w["t"] for w in M.spread_words(t["say"], 0, d)] for t, d in zip(r["talk"], lens)]
+
+
+def preview(pid, sheet=True):
+    r, wd = load(pid), f"{OUT}/{pid}"
+    os.makedirs(wd, exist_ok=True)
+    run_code(r)
+    d = timeline(r, *guess(r))
+    d["env"] = [[.6 if (k // 3) % 2 else .2 for k in range(int((s["end"] - s["start"]) * 30))] for s in d["s"]]
+    sounds(d)
+    return d["dur"], asyncio.run(look(scene(d, wd), d, wd, sheet, wd + "/cover.jpg"))
+
+
+# ---------------------------------------------------------------- the texts
+
+def post_of(r):
+    n, code = r["n"], r["code"][-1].split("\n") if r["code"] else ["Basic → List, Dict → NumPy → Pandas → SQL + Excel → Report"]
+    if r["code"]:                                   # the block that works, not the one that shows the mistake
+        good = [c for c, o in zip(r["code"], r["out"]) if "Error" not in o]
+        code = (good or r["code"])[-1].split("\n")
+    body = "\n".join("✅ " + p for p in r["pts"])
+    tags = "#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics"
+    cap = (f"{r['hook']}\n\nTopic: {r['label']} 🐍\n\n{body}\n\n💡 Bunty ki tip: {r['tip']}\n\nPython for Data · Part {n}\n\n"
+           f"💬 Comment karo: {r['ask']}\nSave karo 📌 · Follow karo @the30secdev\n\n{tags}")
+    title = f"{r['hook']} | {r['label']} | Python for Data #{n} #shorts"
+    if len(title) > 100:
+        title = f"{r['hook']} | Python #{n} #shorts"[:100]
+    codetxt = "\n\n💻 Code:\n" + "\n".join(code) if r["code"] else ""
+    desc = (f"{r['hook']}\nAaj ka topic: {r['label']}\n\nIs Short mein seekho:\n{body}\n💡 {r['tip']}{codetxt}\n\n💬 Comment karo: {r['ask']}\n\n"
+            "🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n"
+            "#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts")
+    base = "Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+    clean = re.sub(r"[^\w\s().]", "", r["label"]).strip()
+    return {"id": r["id"], "module": "Python for Data", "topic": r["topic"], "hook": r["hook"], "caption": cap, "code": code, "has_code": bool(r["code"]),
+            "yt": {"id": r["id"], "title": title, "description": desc, "tags": f"{clean},Python {clean},{base}"}}
+
+
+# ---------------------------------------------------------------- the run
+
+def rows(path):
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def make(pid):
+    from generate import upload
+    r, wd = load(pid), f"{OUT}/{pid}"
+    for x in ("voice", "mix/voice"):
+        os.makedirs(f"{wd}/{x}", exist_ok=True)
+    run_code(r)
+    lens, times = record(r, wd)
+    d = timeline(r, lens, times)
+    d["env"] = finish(r, wd)
+    p = scene(d, wd)
+    bad = asyncio.run(look(p, d, wd, cover=wd + "/cover.jpg"))
+    if bad:
+        raise RuntimeError("picture not right: " + "; ".join(bad[:5]))
+    print(f"  {d['dur']} s, picture checked, rendering", flush=True)
+    asyncio.run(T.render(p, d["dur"], wd))
+    mp4 = f"{wd}/{pid}.mp4"
+    M.mix(wd + "/mix", {"duration": d["dur"], "beats": [{"voice_start": s["start"]} for s in d["s"]], "live_sfx": sounds(d)}, wd + "/silent.mp4", mp4)
+    if abs(M.duration(mp4) - d["dur"]) > .5:
+        raise RuntimeError(f"the video is {M.duration(mp4)} s, expected {d['dur']}")
+    sentences, T.sentences = T.sentences, lambda _: [("", t["say"]) for t in r["talk"]]
+    try:
+        T.check_final(None, mp4)
+    finally:
+        T.sentences = sentences
+    upload(mp4, f"python/reel/{pid}", "python/reel", "video")
+    upload(wd + "/cover.jpg", f"python/thumbnails/{pid}", "python/thumbnails", "image")
+    json.dump(post_of(r), open(f"{H}/../content/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    made = sum(1 for q in rows(QUEUE) if q["id"] != "PYT001")
+    with open(QUEUE, "a", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow([pid, r["topic"], "2026-12-29", "no" if made < OWN_OK else "yes"])
+    base = os.environ["MEDIA_BASE_URL"].rstrip("/")
+    print(f"Made {pid} ({d['dur']} s){' - waits for the OK' if made < OWN_OK else ''}\n{base}/video/upload/python/reel/{pid}.mp4\n{base}/image/upload/python/thumbnails/{pid}.jpg")
+
+
+def main():
+    if "--stills" in sys.argv:
+        print(preview(sys.argv[sys.argv.index("--stills") + 1]))
+        return
+    if "--check" in sys.argv:
+        wrong = 0
+        for pid in scripts():
+            try:
+                dur, bad = preview(pid, sheet="--sheet" in sys.argv)
+            except RuntimeError as e:
+                dur, bad = 0, [str(e)]
+            wrong += bool(bad)
+            print(pid, dur, "s", "OK" if not bad else "\n   " + "\n   ".join(sorted(set(bad))[:12]), flush=True)
+        sys.exit(1 if wrong else 0)
+    done = {q["id"] for q in rows(QUEUE)}
+    posted = {q["id"] for q in rows(os.path.join(H, "..", "posted_instagram.csv"))}
+    waiting, todo = len(done - posted), [p for p in scripts() if p not in done]
+    print(f"Python reels: {waiting} ready, {len(todo)} scripts left", flush=True)
+    if waiting >= READY + 1 or not todo:
+        return print("Nothing to make now")
+    try:
+        make(todo[0])
+    except RuntimeError as e:
+        print(f"{todo[0]} not made: {e}", flush=True)
+        if "quota" not in str(e) or waiting < 2:    # a red run = GitHub mails the owner
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

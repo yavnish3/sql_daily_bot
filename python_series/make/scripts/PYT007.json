@@ -1,0 +1,298 @@
+{
+ "id": "PYT007",
+ "topic": "Do variable ek line mein (swap)",
+ "kind": "Junior vs Senior",
+ "hook": "Chai do, samosa lo: 1 line ka swap 🔁",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Pinky, chal dil badal lete hain, tera mujhe, mera tujhe!",
+   "show": "Bunty aankh maarta hai, do dil haath mein, Pinky aankhein ghumati hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "wink",
+     "P": "roll"
+    },
+    "pr": {
+     "B": "💝"
+    },
+    "em": [
+     [
+      "❤️",
+      "hearts",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Pehle chai aur samosa swap karke dikha, hero!",
+   "show": "Do dabbe: bunty mein samosa, pinky mein chai",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\""
+     ]
+    },
+    "box": [
+     [
+      "bunty",
+      "🥟 Samosa"
+     ],
+     [
+      "pinky",
+      "☕ Chai"
+     ]
+    ],
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Easy hai, pehle tera mujhe, phir mera tujhe.",
+   "show": "Code type hota hai: bunty = pinky, phir pinky = bunty",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\"",
+      "bunty = pinky",
+      "pinky = bunty"
+     ],
+     "go": "pehle"
+    },
+    "box": [
+     [
+      "bunty",
+      "🥟 Samosa"
+     ],
+     [
+      "pinky",
+      "☕ Chai"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Arre, dono ke paas chai! Samosa kahan gaya?",
+   "show": "Result: Chai Chai, samosa hawa mein gayab, Bunty ka muh khula",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\"",
+      "bunty = pinky",
+      "pinky = bunty",
+      "print(bunty, pinky)"
+     ],
+     "out": [
+      "Chai Chai"
+     ],
+     "at": "chai"
+    },
+    "box": [
+     [
+      "bunty",
+      "☕ Chai"
+     ],
+     [
+      "pinky",
+      "☕ Chai"
+     ]
+    ],
+    "ba": "paas",
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Pehli line mein hi teri purani value mit gayi, buddhu.",
+   "show": "Pehli line jalti hai, bunty ke dabbe mein chai samosa ko dhakka deti hai",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\"",
+      "bunty = pinky",
+      "pinky = bunty",
+      "print(bunty, pinky)"
+     ],
+     "out": [
+      "Chai Chai"
+     ],
+     "hl": [
+      [
+       2,
+       "pehli"
+      ]
+     ],
+     "bad": [
+      [
+       2,
+       "mit"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "bunty",
+      "☕ Chai"
+     ],
+     [
+      "pinky",
+      "☕ Chai"
+     ]
+    ],
+    "m": {
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Ek hi line likh, bunty comma pinky, equal to, pinky comma bunty.",
+   "show": "Code: bunty, pinky = pinky, bunty",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\"",
+      "bunty, pinky = pinky, bunty"
+     ],
+     "go": "bunty"
+    },
+    "box": [
+     [
+      "bunty",
+      "🥟 Samosa"
+     ],
+     [
+      "pinky",
+      "☕ Chai"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Python pehle right side ki dono value uthata hai, phir baant deta hai.",
+   "show": "Dono cheez ek saath upar uthti hain, cross hokar doosre dabbe mein",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\"",
+      "bunty, pinky = pinky, bunty"
+     ],
+     "tok": [
+      [
+       2,
+       "pinky, bunty",
+       "right"
+      ],
+      [
+       2,
+       "bunty, pinky",
+       "baant"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "bunty",
+      "☕ Chai"
+     ],
+     [
+      "pinky",
+      "🥟 Samosa"
+     ]
+    ],
+    "ba": "baant"
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Swap ho gaya! Toh ab dil wala swap?",
+   "show": "Result: Chai Samosa. Bunty phir dil aage karta hai",
+   "v": {
+    "code": {
+     "l": [
+      "bunty = \"Samosa\"",
+      "pinky = \"Chai\"",
+      "bunty, pinky = pinky, bunty",
+      "print(bunty, pinky)"
+     ],
+     "out": [
+      "Chai Samosa"
+     ],
+     "at": "swap"
+    },
+    "bub": 1,
+    "m": {
+     "B": "wink",
+     "P": "flat"
+    },
+    "pr": {
+     "B": "💝"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Uske liye do variable chahiye, mera wala available nahi hai!",
+   "show": "Pinky samosa khaate hue muskurati hai, Bunty ka dil tootta hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "tear",
+     "P": "blush"
+    },
+    "pr": {
+     "P": "🥟"
+    },
+    "em": [
+     [
+      "💔",
+      "one",
+      "available"
+     ]
+    ]
+   }
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "bunty = \"Samosa\"\npinky = \"Chai\"\nbunty = pinky\npinky = bunty\nprint(bunty, pinky)",
+  "bunty = \"Samosa\"\npinky = \"Chai\"\nbunty, pinky = pinky, bunty\nprint(bunty, pinky)"
+ ],
+ "out": [
+  "Chai Chai",
+  "Chai Samosa"
+ ],
+ "tip": "a, b = b, a likho, teesre variable ki zaroorat nahi.",
+ "label": "Swap",
+ "learn": "a, b = b, a se do value badal jaati hain",
+ "pts": [
+  "Do line wale swap mein purani value mit jaati hai",
+  "a, b = b, a se dono ek saath badalte hain",
+  "Teesra variable nahi chahiye"
+ ],
+ "ask": "Chai ya samosa, tum kya nahi badloge?"
+}

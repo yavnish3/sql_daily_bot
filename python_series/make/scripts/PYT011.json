@@ -1,0 +1,220 @@
+{
+ "id": "PYT011",
+ "topic": "Data types",
+ "kind": "Samjho",
+ "hook": "Ye scanner har value ka type pakad leta hai 🔍",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Python ke paas ek scanner hai, har cheez ka data type pakad leta hai!",
+   "show": "Airport jaisa scanner, upar type() likha. Upar hook",
+   "v": {
+    "scan": [
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Achha? Toh daal meri umar, chaubees.",
+   "show": "Card 24 belt par jaata hai",
+   "v": {
+    "scan": [
+     "24",
+     ""
+    ],
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Beep! Poora number, matlab int.",
+   "show": "Scanner hara, card par muhar: int",
+   "v": {
+    "scan": [
+     "24",
+     "int",
+     "int"
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Height, paanch point paanch.",
+   "show": "Card 5.5 belt par",
+   "v": {
+    "scan": [
+     "5.5",
+     ""
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Beep! Point wala number, matlab float.",
+   "show": "Muhar: float",
+   "v": {
+    "scan": [
+     "5.5",
+     "float",
+     "float"
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ye mera naam, quotes ke andar.",
+   "show": "Card \"Pinky\", dono quotes chamakte hain",
+   "v": {
+    "scan": [
+     "\"Pinky\"",
+     ""
+    ],
+    "m": {
+     "P": "blush"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Quotes mein jo bhi ho, wo string hai.",
+   "show": "Muhar: str",
+   "v": {
+    "scan": [
+     "\"Pinky\"",
+     "str",
+     "string"
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "excited",
+   "say": "Aur kal chhutti hai? True!",
+   "show": "Card True, Pinky khushi se uchhalti hai 🏖️",
+   "v": {
+    "scan": [
+     "True",
+     ""
+    ],
+    "m": {
+     "P": "blush"
+    },
+    "em": [
+     [
+      "🏖️",
+      "burst",
+      "chhutti"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Sirf True ya False, toh bool. Chaaron pakde gaye!",
+   "show": "Muhar: bool. Code 1 RUN, chaar line ka output",
+   "v": {
+    "code": {
+     "l": [
+      "print(type(24))",
+      "print(type(5.5))",
+      "print(type(\"Pinky\"))",
+      "print(type(True))"
+     ],
+     "out": [
+      "<class 'int'>",
+      "<class 'float'>",
+      "<class 'str'>",
+      "<class 'bool'>"
+     ],
+     "inl": 1,
+     "at": "chaaron"
+    },
+    "hist": [
+     "True",
+     "bool"
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Ab bata pandit ji, quotes mein chaubees, int ya string?",
+   "show": "Card \"24\" nakli moonch lagaye belt par khada hai",
+   "v": {
+    "scan": [
+     "\"24\"",
+     ""
+    ],
+    "m": {
+     "P": "smirk",
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Int! Arre nahi, scanner bola string. Quotes ne phansa diya!",
+   "show": "Code 2 RUN: str. Moonch girti hai, Pinky hansti hai",
+   "v": {
+    "code": {
+     "l": [
+      "print(type(\"24\"))"
+     ],
+     "out": [
+      "<class 'str'>"
+     ],
+     "at": "scanner"
+    },
+    "m": {
+     "B": "o",
+     "P": "blush"
+    },
+    "em": [
+     [
+      "😂",
+      "burst",
+      "phansa"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Doubt ho, toh type se pooch lo, andaaza mat lagao!",
+   "show": "type(x) bada, Bunty-Pinky dono neeche",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(type(24))\nprint(type(5.5))\nprint(type(\"Pinky\"))\nprint(type(True))",
+  "print(type(\"24\"))"
+ ],
+ "out": [
+  "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
+  "<class 'str'>"
+ ],
+ "tip": "Hisaab galat aaye to pehle type() se dekho, number quotes mein to nahi hai.",
+ "label": "Data types",
+ "learn": "int, float, str, bool. Doubt ho to type()",
+ "pts": [
+  "int = poora number, float = point wala",
+  "str = quotes mein jo bhi ho",
+  "bool = sirf True ya False"
+ ],
+ "ask": "\"24\" int hai ya string? Comment mein batao"
+}

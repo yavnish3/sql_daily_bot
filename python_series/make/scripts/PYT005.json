@@ -1,0 +1,200 @@
+{
+ "id": "PYT005",
+ "topic": "Comment",
+ "kind": "Galti pehle",
+ "hook": "Apna hi code, samajh hi nahi aaya 😵",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "angry",
+   "say": "Ye bekaar code kisne likha hai? Kuch samajh nahi aa raha!",
+   "show": "Code 1 badi screen par, Pinky gusse mein, sir par sawaal ke nishaan",
+   "v": {
+    "code": {
+     "l": [
+      "x = 1000 * 1.18",
+      "print(x)"
+     ]
+    },
+    "m": {
+     "P": "angry",
+     "B": "smirk"
+    },
+    "em": [
+     [
+      "❓",
+      "burst",
+      "samajh"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "teasing",
+   "say": "Tune hi likha hai, bhulakkad! Pichhle hafte.",
+   "show": "Bunty file ka naam dikhata hai: pinky_code.py. Pinky jam jaati hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "o",
+     "B": "smirk"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "playful",
+   "say": "Har coder ki kahani. Saat din baad apna hi code paraya lagta hai.",
+   "show": "Calendar ke 7 panne udte hain, code dhundhla hota hai",
+   "v": {
+    "big": [
+     "7 din baad",
+     "ye kisne likha? 🤯"
+    ],
+    "m": {
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Ilaaj hai comment. Line ke aage hash laga, aur apna note likh.",
+   "show": "Code 2: upar # wali line type hoti hai, x ki jagah bill",
+   "v": {
+    "code": {
+     "l": [
+      "# 18% GST jod kar final bill",
+      "bill = 1000 * 1.18",
+      "print(bill)"
+     ],
+     "tok": [
+      [
+       0,
+       "#",
+       "hash"
+      ]
+     ],
+     "go": "line"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Python hash ke baad ka text chhod deta hai.",
+   "show": "Chhota saanp # wali line ke upar se kood kar agli line par jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "# 18% GST jod kar final bill",
+      "bill = 1000 * 1.18",
+      "print(bill)"
+     ],
+     "dim": [
+      [
+       0,
+       "hash"
+      ]
+     ],
+     "hl": [
+      [
+       1,
+       "chhod"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "excited",
+   "say": "Matlab jawab wahi, par ab sab samajh aa gaya!",
+   "show": "Dono code saath mein, dono ka jawab 1180.0, comment wala chamakta hai",
+   "v": {
+    "code": {
+     "l": [
+      "# 18% GST jod kar final bill",
+      "bill = 1000 * 1.18",
+      "print(bill)"
+     ],
+     "out": [
+      "1180.0"
+     ],
+     "at": "jawab"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Toh ye Boss wali line bhi hash se chhupa doon?",
+   "show": "Code 3: 'Boss kanjoos hai' wali line ke aage # lagta hai, line grey, output se gayab",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Bill bhej do\")",
+      "# print(\"Boss kanjoos hai\")"
+     ],
+     "out": [
+      "Bill bhej do"
+     ],
+     "at": "chhupa",
+     "dim": [
+      [
+       1,
+       "chhupa"
+      ]
+     ]
+    },
+    "m": {
+     "P": "smirk",
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Nalayak! Hash Python se chhupata hai, mujhse nahi!",
+   "show": "Boss peeche se screen padh raha hai, Pinky ka paseena",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "X": "angry",
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Aaj do shabd ka note likh do, kal poora ghanta bachega.",
+   "show": "Pinky jaldi se line mitati hai, saaf comment wala code bacha rehta hai",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "x = 1000 * 1.18\nprint(x)",
+  "# 18% GST jod kar final bill\nbill = 1000 * 1.18\nprint(bill)",
+  "print(\"Bill bhej do\")\n# print(\"Boss kanjoos hai\")"
+ ],
+ "out": [
+  "1180.0",
+  "1180.0",
+  "Bill bhej do"
+ ],
+ "tip": "Comment mein 'kya' nahi, 'kyun' likho. Kya ho raha hai, woh code khud bata deta hai.",
+ "label": "Comment #",
+ "learn": "# ke baad ka text Python chhod deta hai",
+ "pts": [
+  "# ke baad ka text Python chhod deta hai",
+  "Comment mein likho ki code kyun likha",
+  "Kisi line ko band karna ho to aage # lagao"
+ ],
+ "ask": "Apna purana code samajh aata hai ya nahi?"
+}

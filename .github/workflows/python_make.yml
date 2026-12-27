@@ -1,0 +1,69 @@
+name: Python make
+
+# Makes the next Python reel from its hand-written script (python_series/make/scripts): voice, video, cover, checks, upload, queue.
+# Started only by its own cron-job.org job; one short run, then exit. Nothing to do when 4 reels are waiting. No sleeping, no self-restart.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: python-make
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji ffmpeg
+          pip install -q requests playwright edge-tts duckdb
+          python -m playwright install --with-deps chromium
+      - name: Make the next reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: python -u python_series/make/make.py
+      - name: Save
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add python_series/reels.csv python_series/content
+          git diff --cached --quiet && exit 0
+          git commit -m "Python reel made"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
+      - name: Few scripts left? (one mail)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(python - <<'PY'
+          import csv, os
+          done = {r["id"] for r in csv.DictReader(open("python_series/reels.csv", encoding="utf-8"))}
+          print(sum(f[:-5] not in done for f in os.listdir("python_series/make/scripts") if f.endswith(".json")))
+          PY
+          )
+          echo "scripts left: $left"
+          [ "$left" -gt 3 ] && exit 0
+          title="Python reels: scripts are running out"
+          [ -n "$(gh issue list --state open --search "$title in:title" --json number --jq '.[].number')" ] && exit 0
+          gh issue create --title "$title" --body "Only $left Python scripts are left to make. Ask Claude to write the next ones."

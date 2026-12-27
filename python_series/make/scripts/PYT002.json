@@ -1,0 +1,191 @@
+{
+ "id": "PYT002",
+ "topic": "Data analyst ke liye Python: poora raasta",
+ "kind": "Roadmap",
+ "hook": "Python seekhna hai? Raasta ye raha 🗺️",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Data analyst banna hai? Poora Python raasta, ek hi map mein!",
+   "show": "Metro map: 6 station, sab band. Upar hook",
+   "v": {
+    "map": [
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "nervous",
+   "say": "Bunty, itna saara Python! Shuru kahan se karun?",
+   "show": "Pinky ke upar kitaabein girti hain",
+   "v": {
+    "map": [
+     [
+      0,
+      null
+     ]
+    ],
+    "m": {
+     "P": "sad"
+    },
+    "em": [
+     [
+      "📚",
+      "rain",
+      "saara"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Arre pagli, seedha metro pakad. Pehla station, Basic. Variable, if else, loop.",
+   "show": "Metro chalti hai, station 1 jalta hai: Basic",
+   "v": {
+    "map": [
+     [
+      1,
+      "pehla"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Doosra, list aur dictionary. Data yahin baithta hai.",
+   "show": "Station 2: List, Dict",
+   "v": {
+    "map": [
+     [
+      2,
+      "doosra"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Teesra, NumPy. Hazaaron number, ek jhatke mein.",
+   "show": "Station 3: NumPy, number ka grid ek saath badalta hai",
+   "v": {
+    "map": [
+     [
+      3,
+      "teesra"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Chautha, Pandas! Bhai, asli kaam yahin hota hai.",
+   "show": "Station 4 sabse bada: Pandas, gandi table saaf hoti hai",
+   "v": {
+    "map": [
+     [
+      4,
+      "chautha"
+     ]
+    ],
+    "em": [
+     [
+      "🐼",
+      "burst",
+      "pandas"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Phir SQL aur Excel se data uthao, aur aakhri station, report apne aap.",
+   "show": "Station 5: SQL + Excel, station 6: Report 📊",
+   "v": {
+    "map": [
+     [
+      5,
+      "sql"
+     ],
+     [
+      6,
+      "report"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "X",
+   "mood": "curious",
+   "say": "Aur Pinky, seedha aakhri station utar gayi toh?",
+   "show": "Boss train ki khidki se jhaankta hai",
+   "v": {
+    "map": [
+     [
+      6,
+      null
+     ]
+    ],
+    "bub": 1,
+    "m": {
+     "X": "smirk",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Boss, bina Basic ke Pandas, matlab bina ticket safar!",
+   "show": "Ticket checker emoji, 'BINA TICKET' laal",
+   "v": {
+    "map": [
+     [
+      6,
+      null
+     ]
+    ],
+    "on": "XP",
+    "bub": 1,
+    "m": {
+     "X": "o"
+    },
+    "em": [
+     [
+      "🎫",
+      "burst",
+      "ticket"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Har station par ek chhota project bana, phir agli metro pakad!",
+   "show": "Poora map hara, 6 tick",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [],
+ "out": [],
+ "tip": "Har station par ek chhota project banao, tabhi aage badho.",
+ "label": "Python ka raasta",
+ "learn": "Basic → List → NumPy → Pandas → SQL → Report",
+ "pts": [
+  "Pehle Basic: variable, if else, loop",
+  "Phir list, dictionary, NumPy, Pandas",
+  "Aakhir mein SQL, Excel aur report apne aap"
+ ],
+ "ask": "Tum abhi kaunse station par ho?"
+}
