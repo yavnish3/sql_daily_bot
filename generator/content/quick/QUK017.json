@@ -61,5 +61,7 @@
  "cover_at": 1.1,
  "has_cover": true,
  "dur": 33.69,
- "uploaded": true
+ "uploaded": true,
+ "hold": true,
+ "hold_reason": "user 2026-12-27: not on Instagram (hard; AVG(salary) is wrong when salaries repeat). Already on YouTube."
 }

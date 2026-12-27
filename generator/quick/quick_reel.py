@@ -40,7 +40,7 @@ RESULT_AFTER = round(RESULT_AFTER * K, 2)
 KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|AND|OR)\b"
 
 PROMPT = """You plan a QUICK REEL (15-40 s, NO voice, only music) for the Instagram series "Quick SQL" by @the30secdev:
-every day one FAMOUS SQL interview question, solved on screen. EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
+every day one FAMOUS and SIMPLE SQL interview question, solved on screen (a beginner must follow it at first sight). EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
 bottom; the tables above change at every line, so the viewer SEES what each clause does. Return ONLY JSON:
 {"title": "<= 24 letters (the [[ ]] brackets do not count; never cut a word): the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
  "sub": "<= 30 chars English teaser, no emoji, e.g. 'Watch the table change'",
@@ -53,32 +53,24 @@ bottom; the tables above change at every line, so the viewer SEES what each clau
  "trick": "<= 40 chars: the one-line trick to remember, using the query's own keywords, e.g. 'LEFT JOIN + IS NULL = no match'",
  "caption": "..."}
 Rules:
-- The FEWEST tables the question needs (1, 2 or at most 3).
+- The FEWEST tables the question needs (1, at most 2).
 - REALISTIC data, like a real company database (user 2026-12-22), never toy data:
   full table names in lowercase snake_case, 4-12 chars (customers, orders, employees, departments, weather, products);
   full column names in snake_case, 2-12 chars (customer_id, order_date, salary, email, city) - never cut names like cid, sal, did;
   real first names (a mix of Indian and international: Aarav, Priya, Rohan, Meera, Sara, John), realistic numbers
   (salaries like 65000 or 92000, prices like 499 or 1299, order ids like 101, 102), real dates as 'YYYY-MM-DD' whenever
   the question has days or dates (never day = 1, 2, 3), real cities / products / short emails. No placeholders (A, B, x1, Ana, Bob).
-  1 table: <= 3 columns, 4-6 rows. 2 tables: <= 3 columns each, 3-6 rows. 3 tables: <= 2 columns each, 3-5 rows.
+  1 table: <= 3 columns, 4-6 rows. 2 tables: <= 3 columns each, 3-6 rows.
   Cell values <= 12 characters; numbers as plain numbers (92000, 1299); NULL as null.
-- The query: 3-8 lines (as long as the real answer needs), ONE clause per line, each line <= 40 characters if it can be (a hard
-  question may have ONE or TWO longer lines, up to 95 characters: the screen wraps them), starting with exactly one of
-  SELECT / FROM / JOIN / LEFT JOIN / CROSS JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first),
+- The query: 3-5 lines, SIMPLE and short, ONE clause per line, each line <= 40 characters if it can be (never more than 80),
+  starting with exactly one of SELECT / FROM / JOIN / LEFT JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT (SELECT first),
   or AND / OR to continue the WHERE / HAVING / ON condition of the line above (one condition per line).
-  NEVER drop a condition of the real answer (e.g. Consecutive Numbers needs BOTH l1.num = l2.num AND l2.num = l3.num).
-  A JOIN line holds its ON condition, a HAVING / WHERE line holds its whole subquery on the SAME line
-  (e.g. "HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products)", such a line may be up to 125 characters). Never break one line into two yourself.
+  NEVER drop a condition of the real answer. A JOIN line holds its ON condition. Never break one line into two yourself.
   The SELECT is ONE line too, with all its columns and any CASE. Count the characters of every line: a CASE line only fits
   with short column names and aliases (e.g. "trip_date AS day", "AS rate"), so choose short ones and no needless prefixes.
   Short table aliases (o, c, p). Standard SQL that runs in DuckDB.
-- No CTE and no subquery in FROM. A subquery in WHERE / HAVING only when the question needs it (on one line). A window
-  function only when it is THE classic answer (e.g. Running Total: SUM(amount) OVER (ORDER BY sale_date) AS total), only
-  inside the SELECT line. Classic patterns for hard questions: top N per group -> WHERE (SELECT COUNT(DISTINCT x.salary)
-  FROM employees x WHERE x.dept = e.dept AND x.salary > e.salary) < 3; year over year -> self JOIN on year - 1; a rate ->
-  ROUND(AVG(CASE WHEN ... THEN 1 ELSE 0 END), 2). Dates in one table are all different.
-- Use the classic interview answer. Never hard-code a number the answer must compute (e.g. "= 2" instead of
-  "= (SELECT COUNT(*) FROM products)"). Your query is checked against an independent solution on random data.
+- NO subquery anywhere, no CTE, no window function (OVER), at most 2 tables.
+- Use the classic interview answer. Never hard-code a number the answer must compute. Your query is checked against an independent solution on random data.
 - The result: 1-4 rows, <= 3 columns, and it must answer the question.
 - Choose the data so every line visibly changes something: a WHERE removes 1-2 rows, a LEFT JOIN has 1 unmatched row,
   a GROUP BY makes 2-3 groups, an ORDER BY really reorders, a LIMIT really cuts.
@@ -95,19 +87,51 @@ Do not hard-code values that the data decides. Question: __Q__ __UNIT__
 Tables (name, columns, rows): __T__
 """
 
-# the classics, asked again and again (LeetCode SQL 50 / top interview lists); taken in order, then the AI picks
-FAMOUS = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
-          "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
-          "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students",
-          # user 2026-12-25: famous AND hard first
-          "Running Total", "Department Top 3 Salaries", "Median Salary", "Trips And Users", "Year Over Year Growth",
-          "Exchange Seats", "Last Person In The Bus", "Pivot Rows To Columns", "Confirmation Rate", "Monthly Transactions",
-          "Immediate Food Delivery", "Average Selling Price", "Biggest Single Number", "Friend With Most Friends",
-          "Students And Exams", "Repeat Customers", "Game Play: First Login", "Project Employees Avg Exp",
-          "Big Countries", "Not Boring Movies",
-          # need several nested steps (more than one quick query can show): last
-          "Top Category Per Month", "Product Price On A Date", "Count Salary Categories", "Gaps And Islands"]
-
+# user 2026-12-27: quick reels = famous AND SIMPLE questions (no more "hard first": Median Salary / Trips And Users were
+# hard to follow and failed the answer check). Taken in order, then the AI picks simple ones by the same rule.
+# topic -> the exact question + tables, so both AI writers solve the same thing. The first 13 are already done.
+DONE_BEFORE = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
+               "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
+               "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students", "Running Total",
+               "Department Top 3 Salaries"]
+SIMPLE = {
+    "Combine Two Tables": "Tables persons (person_id, name) and addresses (person_id, city). Return the name and city of every person; "
+                          "city is NULL when the person has no address. 4 persons, one without an address.",
+    "Employees Per Department": "One table employees (name, dept, salary). Return each dept and its number of employees as total, most employees first.",
+    "Big Countries": "One table countries (name, area, population). A country is big if its area is at least 3000000 OR its population is at "
+                     "least 100000000. Return the name and population of the big countries. Show both rules at work.",
+    "Top 3 Highest Paid": "One table employees (name, dept, salary), all salaries different. Return the name and salary of the 3 highest paid "
+                          "employees, highest first (ORDER BY + LIMIT 3).",
+    "Repeat Customers": "One table orders (order_id, customer, amount). Return each customer who placed more than 1 order, with the number of orders as total_orders.",
+    "Employees Without Manager": "One table employees (name, role, manager_id). Return the name and role of the employees whose manager_id is NULL.",
+    "Total Sales Per Product": "Tables products (product_id, name) and sales (product_id, amount). Return each product name with the sum of its sales "
+                               "amounts as total_sales, highest first. Group by the product name.",
+    "Pass Or Fail": "One table results (student, marks) with exactly 4 students. Return each student and a column result: 'Pass' when marks are "
+                    "at least 40, otherwise 'Fail', highest marks first (CASE WHEN in the SELECT line).",
+    "Customer With Most Orders": "One table orders (order_id, customer, amount). Return the customer with the most orders and the number of orders "
+                                 "as total_orders; exactly one customer is on top (ORDER BY COUNT(*) DESC, LIMIT 1).",
+    "Not Boring Movies": "One table movies (id, description, rating). Return id, description and rating of the movies with an odd id whose description is not "
+                         "'boring', highest rating first. All ratings different.",
+    "First Login Date": "One table logins (player, login_date). Return each player and their first login date as first_login.",
+    "Daily Active Users": "One table activity (user_id, activity_date). Return each activity_date with the number of different users on that day as "
+                          "active_users. One user is active twice on the same day.",
+    "Find Customer Referee": "One table customers (name, referee_id). Return the names of the customers NOT referred by the customer with id 2, "
+                             "including those with no referee (referee_id is NULL). The trap: != 2 alone loses the NULL rows.",
+    "Names Starting With A": "One table customers (name, city). Return the name and city of the customers whose name starts with the capital letter A (LIKE).",
+    "Employee Bonus": "Tables employees (emp_id, name) and bonuses (emp_id, bonus). Return the name and bonus of every employee whose bonus is less "
+                      "than 1000 or who has no bonus row at all (NULL).",
+    "Subjects Per Teacher": "One table classes (teacher, subject, section). Return each teacher with the number of different subjects they teach as "
+                            "subjects. One teacher teaches the same subject in two sections.",
+    "Project Average Experience": "Tables projects (project_id, emp_id) and employees (emp_id, exp_years). Return each project_id with the average "
+                                  "exp_years of its employees as avg_exp, rounded to 2 decimals.",
+    "Invalid Tweets": "One table tweets (tweet_id, content), content at most 12 characters. A tweet is invalid when its content has more than 8 characters. "
+                      "Return tweet_id and content of the invalid tweets (LENGTH).",
+    "Average Salary By Dept": "One table employees (name, dept, salary). Return each dept whose average salary is above 70000, with that average as "
+                              "avg_salary, rounded to a whole number (HAVING).",
+    "Orders Between Dates": "One table orders (order_id, customer, order_date). Return order_id, customer and order_date of the orders placed from "
+                            "2026-01-01 to 2026-01-31, both days included (BETWEEN).",
+}
+FAMOUS = DONE_BEFORE + list(SIMPLE)
 
 # LeetCode problem numbers of the classics (shown on the topic card only when known for sure)
 LEETCODE = {"second highest salary": 176, "duplicate emails": 182, "customers who never order": 183,
@@ -118,7 +142,9 @@ LEETCODE = {"second highest salary": 176, "duplicate emails": 182, "customers wh
             "average selling price": 1251, "project employees avg exp": 1075, "immediate food delivery": 1174,
             "monthly transactions": 1193, "students and exams": 1280, "count salary categories": 1907,
             "friend with most friends": 602, "last person in the bus": 1204, "product price on a date": 1164,
-            "exchange seats": 626, "median salary": 569, "department top 3 salaries": 185, "trips and users": 262}
+            "exchange seats": 626, "median salary": 569, "department top 3 salaries": 185, "trips and users": 262, "combine two tables": 175,
+            "customer with most orders": 586, "first login date": 511, "find customer referee": 584, "employee bonus": 577,
+            "subjects per teacher": 2356, "project average experience": 1075}
 
 
 STOP = {"find", "get", "the", "a", "an", "of", "in", "who", "with", "and", "sql", "query", "using", "per", "by", "all"}
@@ -151,8 +177,9 @@ def pick_topic(covered, failed):
         return nxt
     from generate import ask_writer
     for attempt in range(1, 4):
-        ans = ask_writer("Name ONE famous, frequently asked SQL interview QUERY question (a classic from LeetCode SQL 50 / "
-                         "top interview lists) that is NOT in this list (also not a renamed copy of one): "
+        ans = ask_writer("Name ONE famous, frequently asked but SIMPLE (Easy level) SQL interview QUERY question (a classic from LeetCode "
+                         "SQL 50 / top interview lists), solved in 3-5 short lines on 1-2 tables without a subquery, CTE or window "
+                         "function, that is NOT in this list (also not a renamed copy of one): "
                          + json.dumps(sorted(set(done))) + '. Return ONLY JSON {"topic": "<= 26 chars title"}', attempt)
         t = str(ans.get("topic", "")).strip()[:26]
         if t and not is_repeat(t, done):
@@ -479,6 +506,11 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
         elif k == "WHERE":
             if not cont[i]:
                 acts[i].append((0, {"do": "step", "name": "WHERE"}))
+            end = i  # last line of this WHERE; with an OR in it the rows are checked once, when the whole condition is
+            while end + 1 < len(lines) and cont[end + 1] and kinds[end + 1] == "WHERE":  # typed: a row that fails the
+                end += 1  # first half can still pass the OR half (user's simple questions, 2026-12-27: it never came back)
+            if any(kind(x) == "OR" for x in lines[i + 1:end + 1]):
+                continue
             heads, rows = state(present, where_lines(i))
             if len(present) > 0:
                 keep = {r["id"] for r in rows}
@@ -830,7 +862,10 @@ def reference_sql(plan, db, attempts=(3, 4, 1)):
     from generate import ask_writer
     cols = [d[0] for d in db.execute("\n".join(plan["lines"])).description]
     tables = [{"name": t["name"], "columns": t["columns"], "rows": t["rows"]} for t in plan["tables"]]
-    prompt = (REF_PROMPT.replace("__COLS__", ", ".join(cols)).replace("__Q__", plan.get("question", plan.get("title", ""))).replace("__UNIT__", rate_unit(plan))
+    question = plan.get("question", plan.get("title", ""))
+    if str(plan.get("qid", "")).startswith("QUK") and plan.get("topic") in SIMPLE:
+        question += f" (In detail: {SIMPLE[plan['topic']]})"
+    prompt = (REF_PROMPT.replace("__COLS__", ", ".join(cols)).replace("__Q__", question).replace("__UNIT__", rate_unit(plan))
               .replace("__T__", json.dumps(tables, ensure_ascii=False)))
     for attempt in attempts:  # default: Groq, GitHub Models, then Gemini
         try:
@@ -908,6 +943,8 @@ def ask_plan(item, tries=3):
     """item = {"qid": "QUK001", "n": 1, "topic": "Consecutive Numbers"}"""
     from generate import ask_writer
     prompt = PROMPT + f"\nThe question for Quick SQL #{item['n']}: {item['topic']}\n"
+    if item["topic"] in SIMPLE:
+        prompt += f"Use exactly this question and these tables (you choose the data): {SIMPLE[item['topic']]}\n"
     last = None
     for attempt in range(1, tries + 1):
         p = prompt + (f"\n\nYour last plan was rejected: {last[0]}\nFix it. Last plan: {json.dumps(last[1], ensure_ascii=False)}" if last else "")
@@ -919,6 +956,7 @@ def ask_plan(item, tries=3):
             check_trick(plan)
             tidy_lines(plan)
             db = check_plan(plan)
+            check_simple(plan)
             notes = plan.get("notes") or []
             if len(notes) != len(plan["lines"]) or any(not str(x).strip() or len(clean(x)) > 46 for x in notes):
                 raise ValueError(f'"notes" needs exactly one short English note (<= 40 chars) per query line '
@@ -940,6 +978,23 @@ def ask_plan(item, tries=3):
             print(f"  quick plan rejected (attempt {attempt}): {e}", flush=True)
             last = (str(e) or type(e).__name__, plan)
     raise ValueError("no usable quick-reel plan")
+
+
+SIMPLE_LINES, SIMPLE_LINE_MAX, SIMPLE_TABLES = 5, 80, 2
+
+
+def check_simple(plan):
+    """user 2026-12-27: a quick reel shows a simple query. Only for new quick reels (the main reels share check_plan)."""
+    lines, q = plan["lines"], " ".join(plan["lines"])
+    if len(lines) > SIMPLE_LINES:
+        raise ValueError(f"the query has {len(lines)} lines: a quick reel needs a SIMPLE query of 3-{SIMPLE_LINES} lines")
+    if re.search(r"\(\s*SELECT\b", q, re.I) or re.search(r"\bOVER\s*\(", q, re.I):
+        raise ValueError("no subquery and no window function: a quick reel needs a SIMPLE query")
+    if len(plan["tables"]) > SIMPLE_TABLES:
+        raise ValueError(f"use at most {SIMPLE_TABLES} tables")
+    for l in lines:
+        if len(l) > SIMPLE_LINE_MAX:
+            raise ValueError(f'line "{l}" is too long: {len(l)} characters, the limit is {SIMPLE_LINE_MAX}. Keep it on ONE line and use shorter names')
 
 
 def quick_cover(plan, out_jpg):

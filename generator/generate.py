@@ -846,7 +846,7 @@ QUICK_DIR = os.path.join(CONTENT, "quick")
 
 def sync_quick_csv():
     """quick_posts.csv = every uploaded quick reel in generator/content/quick/ (so a run that could not save the
-    CSV loses nothing: the next run rebuilds the missing rows)."""
+    CSV loses nothing: the next run rebuilds the missing rows). "hold": true in the JSON = never on Instagram."""
     rows, have = [], set()
     if os.path.exists(QUICK_CSV):
         with open(QUICK_CSV, encoding="utf-8-sig") as f:
@@ -857,7 +857,7 @@ def sync_quick_csv():
         if not re.fullmatch(r"QUK\d{3}\.json", name) or qid in have:
             continue
         plan = json.load(open(os.path.join(QUICK_DIR, name), encoding="utf-8"))
-        if plan.get("uploaded") and plan.get("caption"):
+        if plan.get("uploaded") and plan.get("caption") and not plan.get("hold"):
             rows.append({"id": qid, "topic": plan.get("topic", ""), "caption": plan["caption"], "dur": plan.get("dur", 12),
                          "cover": plan.get("cover_at", 2.5)})
     with open(QUICK_CSV, "w", newline="", encoding="utf-8") as f:

@@ -197,7 +197,7 @@ S.order.forEach((ti, k) => {
 });
 const tH = Math.max(...S.tables.map(t => 40 + 46 + t.rows.length * (RH + 6) + 6));
 const areaTop = edTop + edH + ((S.notes || []).length ? (S.scn ? 150 : 110) : S.ask ? 150 : 40), areaH = tTop + tH, avail = (S.bottom || 1920 - 310) - areaTop;
-const scale = Math.min(S.maxScale || (S.events.some(e => e.do === 'r_filter') ? 1 : 1.1), avail / areaH);   // at 1.1 the ✓/✗ marks would leave the screen
+const scale = Math.min(S.maxScale || (n > 1 || S.events.some(e => e.do === 'r_filter') ? 1 : 1.1), avail / areaH);   // at 1.1 the ✓/✗ marks and two side-by-side tables would leave the screen
 area.style.top = areaTop + 'px'; area.style.transform = `scale(${scale})`;
 
 // RESULT rows: an element per (generation, row id); `el[id]` is the row now on screen for that id
