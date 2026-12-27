@@ -1,5 +1,5 @@
 """Python series (PYT001, ...): its own queue, records, Cloudinary folder (python/), workflow and cron job, apart from the SQL reels
-(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 21:00 and 22:00 IST; no sleeping, no self-restart):
+(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 22:00 and 23:00 IST; no sleeping, no self-restart):
 the next reel goes to Instagram (one a day, evening), any other run uploads a reel that is already on Instagram to YouTube.
 
     python post.py [--dry-run]
@@ -38,14 +38,9 @@ def waiting(at):
     return [r["id"] for r in rows(os.path.join(HERE, "reels.csv")) if r["id"] not in done and r["not_before"] <= day(at)]
 
 
-def busy(at):
-    """A Python reel goes up (or went up) on this day: the SQL bot leaves its 21:00 slot free."""
-    return posted_on(at) or bool(waiting(at))
-
-
 def job(now):
     """("instagram" | "youtube", id) or (None, None)."""
-    todo, evening = waiting(now), 20 * 60 + 45 <= now.astimezone(IST).hour * 60 + now.astimezone(IST).minute
+    todo, evening = waiting(now), 21 * 60 + 45 <= now.astimezone(IST).hour * 60 + now.astimezone(IST).minute
     if todo and evening and not posted_on(now):
         return "instagram", todo[0]
     on_yt = {r["id"] for r in rows(YT)}
