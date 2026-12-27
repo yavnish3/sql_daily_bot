@@ -797,12 +797,12 @@ def make_reel_for(c):
         return False
 
 
-TYPE_BANK, TYPE_STOCK = os.path.join(HERE, "type_bank.json"), 3
+TYPE_BANK, TYPE_STOCK = os.path.join(HERE, "type_bank.json"), int(os.environ.get("TYPE_STOCK", "3"))
 
 
 def make_next_type():
     """user 2026-12-25: the 09:00 slot gets a new-type reel (TYPxxx) every day. The next hand-written entry of
-    type_bank.json is made while fewer than 3 are waiting. True when one was made; any problem -> False (a normal reel instead)."""
+    type_bank.json is made while fewer than TYPE_STOCK are waiting (generate.yml: 4 at 05:00, else 3). True when one was made; any problem -> False (a normal reel instead)."""
     try:
         read = lambda p: {r["id"] for r in csv.DictReader(open(p, encoding="utf-8-sig"))}
         have, posted = read(REELS_CSV), read(os.path.join(SCHED, "posted.csv"))
