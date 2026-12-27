@@ -1,15 +1,20 @@
-"""The user's OK from the phone (2026-12-28). A new reel that waits (ok = no in reels.csv) opens one GitHub issue = one mail with a
-link that opens "OK PYTxxx" already written; sending it, or answering the mail with "ha", sets ok = yes.
+"""The user's word on a new Python reel from the phone (2026-12-28). The column ok in reels.csv: ask = the user got a mail, the reel goes up in its
+turn if nothing is said; yes = OK; no = stopped by the user, it and the reels after it wait. For every "ask" one GitHub issue is opened = one mail
+with links that open "OK PYTxxx" / "NAHI PYTxxx" already written; sending one, or answering the mail with "ha" / "nahi", sets the column.
+Issues are public: no video link in them.
 
-    ok_mail.py ask     after Python make: one issue for every reel that waits and was not asked yet
-    ok_mail.py mark    in python_ok.yml: ok = yes in reels.csv, only for the owner of the repo; prints what happened to $GITHUB_OUTPUT
+    ok_mail.py ask     after Python make: one issue for every reel with ok = ask that has none yet
+    ok_mail.py mark    in python_ok.yml: sets the column, only for the owner of the repo; writes what happened to $GITHUB_OUTPUT
     ok_mail.py tell    after the push: answers and closes the issues
 The owner can open an issue "MAIL PYTxxx" to get the mail of a reel (again)."""
 import csv, json, os, re, sys
+from datetime import datetime, timedelta, timezone
 import requests
 HERE = os.path.dirname(os.path.abspath(__file__)); QUEUE = os.path.join(HERE, "reels.csv")
 REPO = os.environ.get("GITHUB_REPOSITORY", "yavnish3/sql_daily_bot"); OWNER = REPO.split("/")[0]
 YES = {"ha", "haa", "han", "haan", "ok", "okay", "yes", "👍", "✅"}
+NO = {"nahi", "nhi", "nahin", "nai", "na", "nah", "no", "roko", "ruko", "rok", "stop", "mat", "👎", "❌"}
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 def api(method, path, **data):
@@ -19,9 +24,29 @@ def api(method, path, **data):
     return r.json()
 
 
-def rows():
-    with open(QUEUE, encoding="utf-8") as f:
+def rows(path=QUEUE):
+    with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def posted():
+    return {r["id"]: r["posted_at"] for r in rows(os.path.join(HERE, "posted_instagram.csv"))}
+
+
+def turn(pid, now=None):
+    """The day the reel goes up if all goes well (one a day at 22:00 IST), e.g. "30 Dec"."""
+    now, up = now or datetime.now(IST), posted()
+    today = now.date()
+    if now.hour >= 23 or any(datetime.fromisoformat(t).astimezone(IST).date() == today for t in up.values()):
+        today += timedelta(days=1)
+    for r in rows():
+        if r["id"] in up:
+            continue
+        today = max(today, datetime.strptime(r["not_before"], "%Y-%m-%d").date())
+        if r["id"] == pid:
+            break
+        today += timedelta(days=1)
+    return f"{today.day} {today:%b}"
 
 
 def asked(state):
@@ -35,58 +60,66 @@ def asked(state):
 
 
 def ask(only=None):
-    todo = [r for r in rows() if (r["id"] == only if only else r["ok"] == "no")]
+    todo = [r for r in rows() if (r["id"] == only if only else r["ok"] == "ask")]
     done = asked("all") if todo and not only else {}
     base = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")     # issues are public: the video link is only there when the workflow passes this
     for r in todo:
         p = r["id"]
         if p in done:
             continue
-        link = f"https://github.com/{REPO}/issues/new?title=OK%20{p}&body=ha"
+        link = lambda w: f"https://github.com/{REPO}/issues/new?title={w}%20{p}&body={'ha' if w == 'OK' else 'nahi'}"
+        first = "nayi Python reel taiyaar hai." if r["ok"] == "ask" else f"ye {p} ka mail dobara hai."
         api("POST", "issues", title=f"🐍 {p} ban gayi: {r['topic']}", body=(
-            f"@{OWNER} " + ("nayi Python reel taiyaar hai." if r["ok"] == "no" else f"ye test mail hai ({p} pehle se OK hai, dabane se kuch nahi badlega).") + "\n\n" + (f"## ▶️ [Video dekho]({base}/video/upload/python/reel/{p}.mp4)\n\n" if base else "") +
-            f"## ✅ [Sahi hai, OK karo]({link})\n\nOK wale link mein sab pehle se likha hai, bas neeche ka hara button (**Create**) dabao. "
-            f"Ya is mail ke reply mein sirf **ha** likh kar bhej do.\n\nPasand nahi aayi to kuch mat karo: OK ke bina ye post nahi hogi."))
+            f"@{OWNER} {first}\n\n## ✅ [Sahi hai, OK karo]({link('OK')})\n\n## ❌ [Pasand nahi, rok do]({link('NAHI')})\n\n"
+            f"Dono mein sab pehle se likha hai, bas hara button (**Create**) dabao. Ya is mail ke reply mein sirf **ha** ya **nahi** likh kar bhej do.\n\n"
+            f"Kuch nahi kiya to ye **{turn(p)} raat 10 baje** Instagram par khud chali jayegi."))
         print("asked for", p)
 
 
 def wanted(ev):
-    """The reel the owner says yes to, or None."""
+    """(reel, "yes" | "no" | "mail") that the owner asks for, or (None, None)."""
     if ev["sender"]["login"] != OWNER:
-        return None
+        return None, None
     title = ev["issue"]["title"]
     if "comment" in ev:
         m = re.match(r"🐍 (PYT\d{3}) ", title)
         first = (ev["comment"]["body"].strip().split() or [""])[0].lower().strip(".,!*_ ")
-        return m[1] if m and first in YES else None
-    m = re.fullmatch(r"\s*(?:ok|mail)\s+(PYT\d{3})\s*", title, re.I)
-    return m[1].upper() if m else None
+        word = "yes" if first in YES else "no" if first in NO else None
+        return (m[1], word) if m and word else (None, None)
+    m = re.fullmatch(r"\s*(ok|nahi|mail)\s+(PYT\d{3})\s*", title, re.I)
+    return (m[2].upper(), {"ok": "yes", "nahi": "no", "mail": "mail"}[m[1].lower()]) if m else (None, None)
 
 
 def mark():
-    ev = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
-    p, state = wanted(ev), "none"
-    if p and "comment" not in ev and ev["issue"]["title"].strip().lower().startswith("mail"):
-        state = "mail" if p in {r["id"] for r in rows()} else "missing"
-    elif p:
-        b = open(QUEUE, "rb").read()
-        new, n = re.subn(rb"(?m)^(%s,.*,)no(\r?)$" % p.encode(), rb"\1yes\2", b)
-        state = "changed" if n else "already" if p in {r["id"] for r in rows()} else "missing"
-        if n:
+    (p, word), state = wanted(json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))), "none"
+    if p:
+        now = {r["id"]: r["ok"] for r in rows()}.get(p)
+        state = "missing" if now is None else "mail" if word == "mail" else "posted" if p in posted() else "already" if now == word else "changed"
+        if state == "changed":
+            b = open(QUEUE, "rb").read()
+            new, n = re.subn(rb"(?m)^(%s,.*,)(?:ask|yes|no)(\r?)$" % p.encode(), rb"\g<1>%s\2" % word.encode(), b)
+            assert n == 1, "row not found"
             open(QUEUE, "wb").write(new)
-    print(p, state)
+    print(p, word, state)
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:
-        f.write(f"reel={p or ''}\nstate={state}\n")
+        f.write(f"reel={p or ''}\nword={word or ''}\nstate={state}\n")
 
 
 def tell():
-    p, state, n = os.environ["REEL"], os.environ["STATE"], json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))["issue"]["number"]
+    p, word, state = os.environ["REEL"], os.environ["WORD"], os.environ["STATE"]
+    n = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))["issue"]["number"]
     if state == "mail":
         ask(p)
         return api("PATCH", f"issues/{n}", state="closed")
-    text = {"changed": f"✅ {p} OK ho gayi. Apni baari par raat 10 baje Instagram par aur 11 baje YouTube par jayegi.",
-            "already": f"✅ {p} pehle se OK hai, kuch karne ki zarurat nahi.",
-            "missing": f"⚠️ {p} abhi bani hi nahi hai. Banne par mail aayega."}[state]
+    if state == "missing":
+        text = f"⚠️ {p} abhi bani hi nahi hai. Banne par mail aayega."
+    elif state == "posted":
+        text = f"ℹ️ {p} Instagram par ja chuki hai, ab yahan se kuch nahi badlega."
+    elif word == "yes":
+        text = f"✅ {p} {'pehle se OK hai' if state == 'already' else 'OK ho gayi'}. {turn(p)} raat 10 baje Instagram par jayegi, 11 baje YouTube par."
+    else:
+        text = (f"🛑 {p} {'pehle se ruki hui hai' if state == 'already' else 'rok di'}. Ye post nahi hogi, aur iske baad wali Python reels bhi iska wait karengi. "
+                f"Claude ko batao kya theek karna hai. Mann badle to reply mein **ha** likho.")
     api("POST", f"issues/{n}/comments", body=text)
     for k in {n} | ({asked("open").get(p, n)} if state != "missing" else set()):
         api("PATCH", f"issues/{k}", state="closed")

@@ -1,6 +1,6 @@
 name: Python OK
 
-# The user's OK for a new Python reel, from the phone: runs only when the owner of the repo opens an issue "OK PYTxxx" or answers "ha" in the reel's own issue.
+# The user's OK for a new Python reel, from the phone: runs only when the owner of the repo opens an issue "OK PYTxxx" / "NAHI PYTxxx" or answers "ha" / "nahi" in the reel's own issue.
 # One short run (seconds), then exit. Nothing is started from here.
 on:
   issues:
@@ -25,7 +25,7 @@ jobs:
         with:
           ref: main
       - run: pip install -q requests
-      - name: Set ok = yes
+      - name: Set the column ok
         id: mark
         run: python python_series/ok_mail.py mark
       - name: Save
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Python reel approved by the user"
+          git commit -am "Python reel: the user's OK / stop"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done
           exit 1
       - name: Answer and close
@@ -41,5 +41,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REEL: ${{ steps.mark.outputs.reel }}
+          WORD: ${{ steps.mark.outputs.word }}
           STATE: ${{ steps.mark.outputs.state }}
         run: python python_series/ok_mail.py tell

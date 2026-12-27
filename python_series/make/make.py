@@ -17,7 +17,7 @@ OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
 FEMALE, MALE = "Narrator", "Bunty"
 PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86, "M": .83, "K": 1.17}     # N narrator, P Pinky, B Bunty, X Boss, M Masterji, K Golu
 TEMPO, A_DAY = 1.14, 2                     # user 2026-12-27: 2 reels a day; the third run of the day only makes up for a failed one
-OWN_OK = 3                                 # the first reels wait for the user's OK (column ok = no in reels.csv)
+OWN_OK = 3                                 # for the first reels the user gets a mail (ok = ask, ../ok_mail.py): "nahi" stops one, no answer = it goes up
 M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
 norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
 today = lambda: datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()     # the day in India
@@ -471,9 +471,9 @@ def make(pid):
     json.dump({**post_of(r), "made": today()}, open(f"{H}/../content/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     made = sum(1 for q in rows(QUEUE) if q["id"] != "PYT001")
     with open(QUEUE, "a", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow([pid, r["topic"], "2026-12-29", "no" if made < OWN_OK else "yes"])
+        csv.writer(f).writerow([pid, r["topic"], "2026-12-29", "ask" if made < OWN_OK else "yes"])
     base = os.environ["MEDIA_BASE_URL"].rstrip("/")
-    print(f"Made {pid} ({d['dur']} s){' - waits for the OK' if made < OWN_OK else ''}\n{base}/video/upload/python/reel/{pid}.mp4\n{base}/image/upload/python/thumbnails/{pid}.jpg")
+    print(f"Made {pid} ({d['dur']} s){' - the user gets a mail' if made < OWN_OK else ''}\n{base}/video/upload/python/reel/{pid}.mp4\n{base}/image/upload/python/thumbnails/{pid}.jpg")
 
 
 def made_on(day):

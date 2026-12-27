@@ -4,7 +4,7 @@ the next reel goes to Instagram (one a day, evening), any other run uploads a re
 
     python post.py [--dry-run]
 
-reels.csv = the queue (not_before = first day it may go up; ok = no: waits until the user has seen it), content/PYTxxx.json = caption, code, YouTube text.
+reels.csv = the queue (not_before = first day it may go up; ok = no: stopped by the user, see ok_mail.py; ask / yes: goes up in its turn), content/PYTxxx.json = caption, code, YouTube text.
 """
 import csv
 import json
@@ -40,7 +40,7 @@ def waiting(at):
         if r["id"] in done:
             continue
         if r["not_before"] > day(at) or r.get("ok") == "no":
-            break                       # the order is fixed (user): a reel that waits for the OK is never jumped over
+            break                       # the order is fixed (user): a reel that the user stopped is never jumped over
         out.append(r["id"])
     return out
 
