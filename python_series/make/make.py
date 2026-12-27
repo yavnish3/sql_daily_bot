@@ -5,9 +5,9 @@ hand-written, no AI text: "talk" = who says what + "v" = what the screen shows (
     python make.py --check         no AI: every code block is run, every script is laid out with a guessed voice and checked
     python make.py --stills ID     no AI: a sheet of pictures in out/ID/
 
-One Gemini voice request a reel (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss + Masterji, Pinky and the boy Golu higher, Boss and Masterji lower).
+One Gemini voice request a reel, a wrong line is recorded alone (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss + Masterji, Pinky and the boy Golu higher, Boss and Masterji lower).
 A reel whose voice or picture is not right is not queued; the next run tries again."""
-import array, asyncio, base64, csv, json, os, re, subprocess, sys, wave
+import array, asyncio, base64, csv, json, os, re, shutil, subprocess, sys, wave
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); GEN = os.path.join(ROOT, "generator")
 sys.path[:0] = [os.path.join(GEN, "reel"), GEN, os.path.join(GEN, "quick")]
 import make_reel as M
@@ -58,14 +58,57 @@ def run_code(r):
 
 # ---------------------------------------------------------------- voice
 
-def speak(r, wav, tags=True):
+def groq_text(path, models=("whisper-large-v3", "whisper-large-v3-turbo")):
+    """What Whisper hears in Hindi mode, the whole file in one go."""
+    import requests
+    clip = path + ".hi.mp3"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip], check=True)
+    try:
+        for mdl in models:
+            with open(clip, "rb") as f:
+                q = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
+                                  headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
+                                  files={"file": ("voice.mp3", f, "audio/mpeg")}, data={"model": mdl, "language": "hi"})
+            if q.ok:
+                return q.json()["text"]
+        raise RuntimeError(f"Whisper did not answer ({q.status_code})")
+    finally:
+        os.remove(clip)
+
+
+HINDI = {"angry": "एंग्री|ऐंग्री|एंगरी|एँग्री", "nervous": "नर्वस", "curious": "क्यूरियस|क्युरियस", "excited": "एक्साइटेड|एक्साइटिड",
+         "playful": "प्लेफुल|प्लेफ़ुल", "energetic": "एनर्जेटिक|एनर्जैटिक", "teasing": "टीज़िंग|टीजिंग",
+         "confident": "कॉन्फिडेंट|कॉन्फ़िडेंट|कॉनफिडेंट", "laughs": "लाफ्स|लाफ़्स", "narrator": "नैरेटर|नरेटर"}
+
+
+def leaked(wav, script):
+    """Tag words that were really spoken. English mode sometimes TRANSLATES ("Python bhi gussa" -> "Python is also angry"),
+    so a word only counts when Hindi mode hears it too."""
+    leak = M.leaked_tags(wav, script)
+    if not leak:
+        return []
+    try:
+        text = groq_text(wav).lower()
+    except Exception as e:  # noqa: BLE001 - no second opinion: stay strict
+        print(f"  no second listen ({type(e).__name__})", flush=True)
+        return leak
+    real = [w for w in leak if re.search(w + "|" + HINDI.get(w, w), text)]
+    print(f"  tag words {leak}: Hindi mode hears {real or 'none, it was a translation'}", flush=True)
+    return real
+
+
+def speak(lines, wav, tags=True):
+    """One Gemini request: the whole talk with two voices, or a single line with its own voice."""
     import requests
     from generate import gemini_keys
     who = lambda w: FEMALE if w in "NPK" else MALE
-    text = "\n".join(f"{who(t['who'])}: {('[' + t['mood'] + '] ') if tags else ''}{t['say']}" for t in r["talk"])
-    cfg = [{"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in ((FEMALE, "Laomedeia"), (MALE, "Puck"))]
-    body = {"contents": [{"parts": [{"text": text}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": cfg}}}}
+    voice = lambda n: {"prebuiltVoiceConfig": {"voiceName": {FEMALE: "Laomedeia", MALE: "Puck"}[n]}}
+    used = sorted({who(t["who"]) for t in lines})
+    two = len(used) == 2
+    text = "\n".join((who(t["who"]) + ": " if two else "") + (f"[{t['mood']}] " if tags else "") + t["say"] for t in lines)
+    conf = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": n, "voiceConfig": voice(n)} for n in (FEMALE, MALE)]}} \
+        if two else {"voiceConfig": voice(used[0])}
+    body = {"contents": [{"parts": [{"text": text}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": conf}}
     for model in ("gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"):
         for k, key in enumerate(gemini_keys()):
             try:
@@ -98,28 +141,78 @@ def pitch(path):
     return round(sorted(out)[len(out) // 2]) if out else 0
 
 
+def alone(t, i, wd):
+    """One line again with its own voice -> (len, word times) or None."""
+    d = wd + "/voice/one"
+    os.makedirs(d + "/voice", exist_ok=True)
+    wav = f"{d}/line_{i}.wav"
+    speak([t], wav)
+    if leaked(wav, t["say"]):
+        return None
+    got = T.cut_voice(wav, [t["say"]], d)
+    if not got or got[2][0] < T.OK_SCORE:
+        return None
+    shutil.copy(d + "/voice/beat_0.mp3", f"{wd}/voice/beat_{i}.mp3")
+    return got[0][0], got[1][0]
+
+
 def record(r, wd):
-    """-> (lens, word times). Every sentence must be heard as written and by the right voice."""
-    says, full, why = [t["say"] for t in r["talk"]], wd + "/voice/full.wav", ""
+    """-> (lens, word times). Every sentence must be heard as written and by the right voice; one or two wrong lines are recorded alone."""
+    talk, full, why = r["talk"], wd + "/voice/full.wav", ""
+    says = [t["say"] for t in talk]
     for take in range(3):
-        speak(r, full, tags=take < 2)
-        leak = M.leaked_tags(full, " ".join(says))
+        speak(talk, full, tags=take < 2)
+        leak = leaked(full, " ".join(says))
         got = None if leak else T.cut_voice(full, says, wd)
         if not got:
             why = f"tag words spoken {leak}" if leak else "could not cut it"
         else:
+            lens, times, score = got
             hz = [pitch(f"{wd}/voice/beat_{i}.mp3") for i in range(len(says))]
-            print("  match", [round(x, 2) for x in got[2]], "\n  pitch", [(t["who"], h) for t, h in zip(r["talk"], hz)], flush=True)
-            low = [h for t, h in zip(r["talk"], hz) if t["who"] in "BXM"]
-            high = [h for t, h in zip(r["talk"], hz) if t["who"] in "NPK"]
-            mid = (sorted(low)[len(low) // 2] * sorted(high)[len(high) // 2]) ** .5
-            swapped = [i for i, (t, h) in enumerate(zip(r["talk"], hz)) if h and (h > mid * 1.12 if t["who"] in "BXM" else h < mid / 1.12)]
-            wrong = [i for i, x in enumerate(got[2]) if x < T.OK_SCORE]
-            if sorted(high)[len(high) // 2] > 1.2 * sorted(low)[len(low) // 2] and not swapped and not wrong:
-                return got[0], got[1]
-            why = f"sentences not as written {wrong}, wrong speaker {swapped}"
+            print("  match", [round(x, 2) for x in score], "\n  pitch", [(t["who"], h) for t, h in zip(talk, hz)], flush=True)
+            low = sorted(h for t, h in zip(talk, hz) if t["who"] in "BXM")
+            high = sorted(h for t, h in zip(talk, hz) if t["who"] in "NPK")
+            low, high = low[len(low) // 2], high[len(high) // 2]
+            mid = (low * high) ** .5
+            bad = [i for i, (t, h) in enumerate(zip(talk, hz))
+                   if score[i] < T.OK_SCORE or h and (h > mid * 1.12 if t["who"] in "BXM" else h < mid / 1.12)]
+            why = f"lines {bad} not as written or by the wrong speaker, voices {low} / {high} Hz"
+            if high > 1.2 * low and len(bad) <= 2:
+                for i in list(bad):
+                    print(f"  line {i} is recorded alone: {says[i]}", flush=True)
+                    one = alone(talk[i], i, wd)
+                    if not one:
+                        break
+                    lens[i], times[i] = one
+                    bad.remove(i)
+                if not bad:
+                    return lens, times
         print(f"  take {take + 1} not used: {why}", flush=True)
     raise RuntimeError(f"voice not right after 3 takes ({why})")
+
+
+def final_voice(r, mp4):
+    """Listen to the finished video. In short pieces Whisper sometimes stops after one sentence: then once more, all in one go."""
+    says = [t["say"] for t in r["talk"]]
+    sentences, T.sentences = T.sentences, lambda _: [("", s) for s in says]
+    try:
+        return T.check_final(None, mp4)
+    except RuntimeError as e:
+        first = e
+    finally:
+        T.sentences = sentences
+    try:
+        heard = [{"w": w} for w in groq_text(mp4).split()]
+    except Exception:  # noqa: BLE001 - no second opinion: stay strict
+        raise first
+    hit, k, per = T.align([w for s in says for w in s.split()], heard), 0, []
+    for s in says:
+        n = len(s.split())
+        per.append(T.score(s.split(), {x - k for x in hit if k <= x < k + n}))
+        k += n
+    print("  second listen, all in one go: " + " ".join(f"{x:.2f}" for x in per), flush=True)
+    if sum(x < .4 for x in per) > 1 or sum(per) / len(per) < .7:
+        raise first
 
 
 def finish(r, wd):
@@ -354,11 +447,7 @@ def make(pid):
     M.mix(wd + "/mix", {"duration": d["dur"], "beats": [{"voice_start": s["start"]} for s in d["s"]], "live_sfx": sounds(d)}, wd + "/silent.mp4", mp4)
     if abs(M.duration(mp4) - d["dur"]) > .5:
         raise RuntimeError(f"the video is {M.duration(mp4)} s, expected {d['dur']}")
-    sentences, T.sentences = T.sentences, lambda _: [("", t["say"]) for t in r["talk"]]
-    try:
-        T.check_final(None, mp4)
-    finally:
-        T.sentences = sentences
+    final_voice(r, mp4)
     upload(mp4, f"python/reel/{pid}", "python/reel", "video")
     upload(wd + "/cover.jpg", f"python/thumbnails/{pid}", "python/thumbnails", "image")
     json.dump(post_of(r), open(f"{H}/../content/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
