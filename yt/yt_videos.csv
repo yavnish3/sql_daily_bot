@@ -6156,3 +6156,24 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #16 #sql #dataengineering #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP005,Restaurant ka Bill SQL se banao! 🧾 JOIN + Multiply | SQL Interview Question #shorts,"Restaurant ka ye bill SQL se banao! 🧾
+SQL interview question: Har item ka total = qty × price (do table se)
+
+Is Short mein seekho:
+✅ qty orders table mein, price menu table mein
+✅ JOIN ... ON item se dono table jude
+✅ o.qty * m.price = har item ka total
+
+💻 Query:
+SELECT o.item,
+  o.qty * m.price AS total
+FROM orders o
+JOIN menu m ON o.item = m.item
+
+💬 Comment karo: Tumhara favourite kya hai, Dosa ya Idli?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqljoins #sqlinhindi #learnsql #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql join,sql inner join example,sql multiply columns,sql join two tables,sql project,sql join in hindi,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
