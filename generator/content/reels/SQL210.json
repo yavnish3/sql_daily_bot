@@ -1,0 +1,1099 @@
+{
+ "format": "INTERVIEWER ASKS",
+ "hook_formula": "[curiosity] \"Interviewer ka favourite trap: <X>\"",
+ "plan": "MoM Growth is a high-stakes interview pattern. I use the 12-line multi-CTE query walkthrough to show structured thinking and a live demo to visualize how LAG() physically shifts data for comparison.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Interviewer ka favourite trap: Amazon MoM Growth",
+   "say": "Interviewer ka favourite trap: Amazon MoM Growth",
+   "teaser": {
+    "lines": [
+     "LAG(total) OVER",
+     "(ORDER BY order_month)"
+    ],
+    "result": "Growth: 20.0%",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "trap",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "Growth",
+     "do": "flash"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Amazon **Growth** Sawaal",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "order_month",
+     "revenue"
+    ],
+    "rows": [
+     [
+      "2026-09",
+      4000
+     ],
+     [
+      "2026-09",
+      6000
+     ],
+     [
+      "2026-10",
+      7000
+     ],
+     [
+      "2026-10",
+      5000
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "MoM",
+     "logic",
+     "cap"
+    ],
+    "highlight": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "cap": "Amit ko Amazon sales table se growth nikalni hai. MoM matlab month-over-month logic, literally pichhle mahine se comparison, no cap!",
+   "say": "Amit ko Amazon sales table se growth nikalni hai. MoM matlab month-over-month logic, literally pichhle mahine se comparison, no cap!",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "kinetic",
+     "target": "REVENUE 📈"
+    },
+    {
+     "word": "comparison",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "table",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "MoM **Growth** Query",
+   "visual": {
+    "type": "query",
+    "file": "amazon_growth.sql",
+    "tables": [
+     {
+      "name": "sales",
+      "columns": [
+       "order_month",
+       "revenue"
+      ],
+      "rows": [
+       [
+        "2026-09",
+        4000
+       ],
+       [
+        "2026-09",
+        6000
+       ],
+       [
+        "2026-10",
+        7000
+       ],
+       [
+        "2026-10",
+        5000
+       ],
+       [
+        "2026-11",
+        9000
+       ],
+       [
+        "2026-11",
+        6000
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT order_month, SUM(revenue) AS total",
+      "at": "sum",
+      "explain": "Query ko readable banane ke liye Har mahine ka revenue joda"
+     },
+     {
+      "code": "FROM sales",
+      "at": "sales",
+      "explain": "Base sales table se"
+     },
+     {
+      "code": "GROUP BY order_month",
+      "at": "groups",
+      "explain": "Month wise groups banaye Pehla step khatam"
+     },
+     {
+      "code": "SELECT order_month, total, LAG(total) OVER (ORDER BY order_month) AS prev",
+      "at": "hero",
+      "explain": "Doosra CTE growth ke liye LAG pichhla data lane ka hero"
+     },
+     {
+      "code": "FROM monthly",
+      "at": "pichhle",
+      "explain": "Pehle CTE ka result use kiya CTE logic complete"
+     },
+     {
+      "code": "SELECT order_month, ROUND(100.0 * (total - prev) / prev, 1) AS growth_pct",
+      "at": "change",
+      "explain": "Growth hamesha change par nikalti hoon"
+     },
+     {
+      "code": "FROM growth",
+      "at": "final",
+      "explain": "Growth CTE se result uthaya"
+     },
+     {
+      "code": "WHERE prev IS NOT NULL",
+      "at": "handle",
+      "explain": "Pehli row ka NULL handle kiya"
+     }
+    ],
+    "full_lines": [
+     "WITH monthly AS (",
+     "SELECT order_month, SUM(revenue) AS total",
+     "FROM sales",
+     "GROUP BY order_month",
+     "),",
+     "growth AS (",
+     "SELECT order_month, total, LAG(total) OVER (ORDER BY order_month) AS prev",
+     "FROM monthly",
+     ")",
+     "SELECT order_month, ROUND(100.0 * (total - prev) / prev, 1) AS growth_pct",
+     "FROM growth",
+     "WHERE prev IS NOT NULL"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT order_month, SUM(revenue) AS total",
+        "FROM sales",
+        "GROUP BY order_month"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.6
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.3
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "Query ko readable banane ke liye Har mahine ka",
+        "Base sales table se",
+        "Month wise groups banaye Pehla step khatam"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "order_month",
+          "revenue"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "2026-09",
+            "4000"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "2026-09",
+            "6000"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "2026-10",
+            "7000"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "2026-10",
+            "5000"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "2026-11",
+            "9000"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "2026-11",
+            "6000"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 7.15,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 1,
+          "k4": 2,
+          "k5": 2
+         },
+         "t": 7.15,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "order_month",
+          "total"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "2026-09",
+            "10000"
+           ],
+           "g": 0,
+           "n": 2
+          },
+          {
+           "id": "p1",
+           "v": [
+            "2026-10",
+            "12000"
+           ],
+           "g": 1,
+           "n": 2
+          },
+          {
+           "id": "p2",
+           "v": [
+            "2026-11",
+            "15000"
+           ],
+           "g": 2,
+           "n": 2
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 1,
+          "k4": 2,
+          "k5": 2
+         },
+         "hav": false,
+         "t": 8.45,
+         "li": 2
+        },
+        {
+         "t": 9.0,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.2,
+         "do": "chip",
+         "text": "3 rows",
+         "cols": [
+          "order_month",
+          "total"
+         ],
+         "rows": [
+          [
+           "2026-09",
+           "10000"
+          ],
+          [
+           "2026-10",
+           "12000"
+          ],
+          [
+           "2026-11",
+           "15000"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "sales",
+         "cols": [
+          "order_month",
+          "revenue"
+         ],
+         "rows": [
+          [
+           "2026-09",
+           "4000"
+          ],
+          [
+           "2026-09",
+           "6000"
+          ],
+          [
+           "2026-10",
+           "7000"
+          ],
+          [
+           "2026-10",
+           "5000"
+          ],
+          [
+           "2026-11",
+           "9000"
+          ],
+          [
+           "2026-11",
+           "6000"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH monthly AS (",
+       "file": "🧩 monthly AS (",
+       "res_name": "monthly",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT order_month, total, LAG(total) OVER (ORDER BY order_month) AS prev",
+        "FROM monthly"
+       ],
+       "t_line": [
+        0.5,
+        3.55
+       ],
+       "d_line": [
+        2.6,
+        0.78
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT"
+       ],
+       "notes": [
+        "Doosra CTE growth ke liye LAG pichhla data lan",
+        "Pehle CTE ka result use kiya CTE logic complet"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.58,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.58,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "order_month",
+          "total"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "2026-09",
+            "10000"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "2026-10",
+            "12000"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "2026-11",
+            "15000"
+           ]
+          }
+         ],
+         "t": 4.73,
+         "li": 1
+        },
+        {
+         "t": 5.73,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.73,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "order_month",
+          "total",
+          "prev"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "2026-09",
+            "10000",
+            "NULL"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "2026-10",
+            "12000",
+            "10000"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "2026-11",
+            "15000",
+            "12000"
+           ]
+          }
+         ],
+         "t": 6.08,
+         "li": 1
+        },
+        {
+         "t": 7.93,
+         "do": "chip",
+         "text": "3 rows",
+         "cols": [
+          "order_month",
+          "total",
+          "prev"
+         ],
+         "rows": [
+          [
+           "2026-09",
+           "10000",
+           "NULL"
+          ],
+          [
+           "2026-10",
+           "12000",
+           "10000"
+          ],
+          [
+           "2026-11",
+           "15000",
+           "12000"
+          ]
+         ],
+         "li": 1
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "monthly",
+         "cols": [
+          "order_month",
+          "total"
+         ],
+         "rows": [
+          [
+           "2026-09",
+           "10000"
+          ],
+          [
+           "2026-10",
+           "12000"
+          ],
+          [
+           "2026-11",
+           "15000"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH monthly AS ( … ), growth AS (",
+       "file": "🧩 growth AS (",
+       "res_name": "growth",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT order_month, ROUND(100.0 * (total - prev) / prev, 1) AS growth_pct",
+        "FROM growth",
+        "WHERE prev IS NOT NULL"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.67
+       ],
+       "d_line": [
+        2.6,
+        0.7150000000000001,
+        1.4300000000000002
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Growth hamesha change par nikalti hoon",
+        "Growth CTE se result uthaya",
+        "Pehli row ka NULL handle kiya"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.52,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.52,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "order_month",
+          "total",
+          "prev"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "2026-09",
+            "10000",
+            "NULL"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "2026-10",
+            "12000",
+            "10000"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "2026-11",
+            "15000",
+            "12000"
+           ]
+          }
+         ],
+         "t": 4.67,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 7.35,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k0"
+         ],
+         "marks": [
+          true,
+          false,
+          false
+         ],
+         "t": 7.35,
+         "li": 2
+        },
+        {
+         "t": 11.3,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.3,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "order_month",
+          "growth_pct"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "2026-10",
+            "20"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "2026-11",
+            "25"
+           ]
+          }
+         ],
+         "t": 11.65,
+         "li": 2
+        },
+        {
+         "t": 13.5,
+         "do": "chip",
+         "text": "2026-10 20 · 2026-11 25",
+         "cols": [
+          "order_month",
+          "growth_pct"
+         ],
+         "rows": [
+          [
+           "2026-10",
+           "20"
+          ],
+          [
+           "2026-11",
+           "25"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "growth",
+         "cols": [
+          "order_month",
+          "total",
+          "prev"
+         ],
+         "rows": [
+          [
+           "2026-09",
+           "10000",
+           "NULL"
+          ],
+          [
+           "2026-10",
+           "12000",
+           "10000"
+          ],
+          [
+           "2026-11",
+           "15000",
+           "12000"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH monthly AS ( … ), growth AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 5
+      }
+     ]
+    }
+   },
+   "cap": "Pehle monthly CTE se query readable banai aur revenue sum kiya. Phir growth CTE mein LAG function lagaya, jo pichhla data lane ka hero hai. Final SELECT mein growth formula lagakar WHERE se pehli row ka NULL handle kiya, no cap!",
+   "say": "Pehle monthly CTE se query readable banai aur revenue sum kiya. Phir growth CTE mein LAG function lagaya, jo pichhla data lane ka hero hai. Final SELECT mein growth formula lagakar WHERE se pehli row ka NULL handle kiya, no cap!",
+   "cues": [
+    {
+     "word": "hero",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "readable",
+     "do": "flash"
+    },
+    {
+     "word": "handle",
+     "do": "kinetic",
+     "target": "SKIP NULL 🚫"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "LAG() **Magic**",
+   "visual": {
+    "type": "demo",
+    "name": "growth_table",
+    "columns": [
+     "order_month",
+     "total",
+     "prev"
+    ],
+    "rows": [
+     [
+      "2026-09",
+      10000,
+      "NULL"
+     ],
+     [
+      "2026-10",
+      12000,
+      "NULL"
+     ]
+    ],
+    "link": "🔄 SHIFT",
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "magic",
+      "sql": "LAG(total) OVER...",
+      "note": "Sep ka 10,000 mil gaya"
+     },
+     {
+      "op": "update",
+      "row_index": 1,
+      "col": 2,
+      "value": "10000",
+      "at": "daal",
+      "sql": "LAG(total) -- row 2",
+      "note": "Pichhla data row 2 mein"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "genius!"
+     }
+    ]
+   },
+   "cap": "LAG ka magic dekho bro, Sep ka ten thousand utha kar Oct ki row mein daal diya, literally genius!",
+   "say": "LAG ka magic dekho bro, Sep ka ten thousand utha kar Oct ki row mein daal diya, literally genius!",
+   "cues": [
+    {
+     "word": "genius",
+     "do": "kinetic",
+     "target": "ROW OFFSET ⚡"
+    },
+    {
+     "word": "magic",
+     "do": "flash"
+    },
+    {
+     "word": "thousand",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "order_month",
+     "growth_pct"
+    ],
+    "rows": [
+     [
+      "2026-10",
+      "20.0"
+     ]
+    ],
+    "highlight": [
+     0
+    ],
+    "row_at": [
+     "Oct"
+    ]
+   },
+   "cap": "Output mein sirf Oct aayega kyunki Sep ke liye prev NULL tha. Percentage exact twenty point zero hai, full on chill scene!",
+   "say": "Output mein sirf Oct aayega kyunki Sep ke liye prev NULL tha. Percentage exact twenty point zero hai, full on chill scene!",
+   "cues": [
+    {
+     "word": "twenty",
+     "do": "flash"
+    },
+    {
+     "word": "chill",
+     "do": "kinetic",
+     "target": "GROWTH ✅"
+    },
+    {
+     "word": "kyunki",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Formula **Trap**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "GALAT ❌",
+     "at": "divide",
+     "points": [
+      {
+       "text": "100 * (total/prev)",
+       "at": "divide"
+      }
+     ]
+    },
+    "right": {
+     "label": "SAHI ✅",
+     "at": "accuracy",
+     "points": [
+      {
+       "text": "(total-prev)/prev",
+       "at": "accuracy"
+      }
+     ]
+    }
+   },
+   "cap": "Galat formula mat lagana, growth hamesha change par nikalti hoon, literally accuracy matters!",
+   "say": "Galat formula mat lagana, growth hamesha change par nikalti hoon, literally accuracy matters!",
+   "cues": [
+    {
+     "word": "accuracy",
+     "do": "zoom",
+     "target": 2
+    },
+    {
+     "word": "growth",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "nikalti",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Cheat **Sheet**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "MoM = Month-over-Month",
+      "at": "MoM"
+     },
+     {
+      "text": "LAG() fetches previous data",
+      "at": "LAG"
+     },
+     {
+      "text": "CTE for query readability",
+      "at": "CTE"
+     }
+    ]
+   },
+   "cap": "MoM matlab month-over-month logic, LAG pichhla data lata hai, Amazon interview sorted hai, no cap!",
+   "say": "MoM matlab month-over-month logic, LAG pichhla data lata hai, Amazon interview sorted hai, no cap!",
+   "cues": [
+    {
+     "word": "Amazon",
+     "do": "kinetic",
+     "target": "SELECTED 💼"
+    },
+    {
+     "word": "sorted",
+     "do": "flash"
+    },
+    {
+     "word": "logic,",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: Month-over-Month Growth (Amazon)\n\nInterviewer ka favourite trap: Amazon MoM Growth! 🧮\n\n✅ MoM = Month-over-Month comparison logic\n✅ LAG() = Pichhla data current row mein lane ka hero\n✅ CTE = Query ko readable aur structured banana\n✅ Growth Formula = 100.0 * (Current - Prev) / Prev\n\n💬 Comment karo: LAG() ka alternative kya hai?\n\nSQL Series · Part 210\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #amazon #dataanalytics #interviewprep #codinghinglish",
+ "beat_times": [
+  [
+   0.0,
+   3.41
+  ],
+  [
+   3.41,
+   8.88
+  ],
+  [
+   8.88,
+   47.48
+  ],
+  [
+   47.48,
+   54.48
+  ],
+  [
+   54.48,
+   65.79
+  ],
+  [
+   65.79,
+   70.08
+  ],
+  [
+   70.08,
+   75.91
+  ]
+ ],
+ "voice": "gemini"
+}

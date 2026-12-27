@@ -2280,3 +2280,19 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #sqljoins #sqlinhindi #learnsql",
+SQL210,Interview Prep,Amazon MoM Growth,,Part 210 | Amazon MoM Growth,"SQL Interview Question: Month-over-Month Growth (Amazon)
+
+Interviewer ka favourite trap: Amazon MoM Growth! 🧮
+
+✅ MoM = Month-over-Month comparison logic
+✅ LAG() = Pichhla data current row mein lane ka hero
+✅ CTE = Query ko readable aur structured banana
+✅ Growth Formula = 100.0 * (Current - Prev) / Prev
+
+💬 Comment karo: LAG() ka alternative kya hai?
+
+SQL Series · Part 210
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #amazon #dataanalytics #interviewprep #codinghinglish",
