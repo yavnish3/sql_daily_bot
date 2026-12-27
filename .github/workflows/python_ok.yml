@@ -40,7 +40,6 @@ jobs:
         if: ${{ steps.mark.outputs.reel != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
           REEL: ${{ steps.mark.outputs.reel }}
           STATE: ${{ steps.mark.outputs.state }}
         run: python python_series/ok_mail.py tell
