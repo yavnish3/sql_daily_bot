@@ -1,0 +1,264 @@
+{
+ "id": "PYT031",
+ "topic": "Rupaye wala text number banao",
+ "kind": "Galti",
+ "hook": "\"₹1,200\" Python ke liye number hai hi nahi 🤯",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Kurti barah sau ki, jhumke teen sau ke. Bunty, total nikaal!",
+   "show": "price = \"₹1,200\", Pinky ke haath mein shopping bag",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\""
+     ]
+    },
+    "pr": {
+     "P": "🛍️"
+    },
+    "m": {
+     "P": "smile",
+     "B": "flat"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Int lagaya, teen sau jode. Arre, seedha error!",
+   "show": "Laal error",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\"",
+      "print(int(price) + 300)"
+     ],
+     "err": "ValueError: invalid literal for int() with base 10: '₹1,200'",
+     "at": "error",
+     "bad": [
+      [
+       1,
+       "error"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Int ko saaf digit chahiye, lallu. Rupaye ka nishaan aur comma usse nahi pachte.",
+   "show": "₹ aur comma par laal cross",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\"",
+      "print(int(price) + 300)"
+     ]
+    },
+    "ct": "int() ko ye nahi chahiye",
+    "cards": [
+     [
+      "₹",
+      "x",
+      "nishaan"
+     ],
+     [
+      ",",
+      "x",
+      "comma"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Toh in dono ko mitaun kaise?",
+   "show": "Bunty sar khujaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\""
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Replace se. Pehle nishaan pakdo, aur badle mein khaali quotes do.",
+   "show": "₹ gayab, dabbe mein 1,200",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\"",
+      "price = price.replace(\"₹\", \"\")"
+     ],
+     "tok": [
+      [
+       1,
+       "\"₹\"",
+       "nishaan"
+      ],
+      [
+       1,
+       "\"\"",
+       "khaali"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "price",
+      "\"1,200\""
+     ]
+    ],
+    "ba": "khaali"
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Yahi kaam comma ke saath. Ab bache sirf digit.",
+   "show": "Comma gayab, dabbe mein 1200",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\"",
+      "price = price.replace(\"₹\", \"\")",
+      "price = price.replace(\",\", \"\")"
+     ],
+     "tok": [
+      [
+       2,
+       "\",\"",
+       "comma"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "price",
+      "\"1200\""
+     ]
+    ],
+    "ba": "bache"
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Ab int maan gaya! Total poore pandrah sau.",
+   "show": "Result 1500",
+   "v": {
+    "code": {
+     "l": [
+      "price = \"₹1,200\"",
+      "price = price.replace(\"₹\", \"\")",
+      "price = price.replace(\",\", \"\")",
+      "print(int(price) + 300)"
+     ],
+     "out": [
+      "1500"
+     ],
+     "at": "pandrah",
+     "tok": [
+      [
+       3,
+       "int(price)",
+       "int"
+      ]
+     ]
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "pandrah"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Mere bill mein pachaas paise bhi hain, wo kaun ginega?",
+   "show": "Boss apna bill dikhata hai",
+   "v": {
+    "code": {
+     "l": [
+      "bill = \"1200.50\""
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "X": "angry",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Paise hon, toh int nahi, float lagta hai, Boss.",
+   "show": "Result 1200.5",
+   "v": {
+    "code": {
+     "l": [
+      "bill = \"1200.50\"",
+      "print(float(bill))"
+     ],
+     "out": [
+      "1200.5"
+     ],
+     "at": "float",
+     "tok": [
+      [
+       1,
+       "float",
+       "float"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Excel se amount aaye, toh pehle safai, phir hisaab!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "price = \"₹1,200\"\nprint(int(price) + 300)",
+  "bill = \"1200.50\"\nprint(float(bill))",
+  "price = \"₹1,200\"\nprice = price.replace(\"₹\", \"\")\nprice = price.replace(\",\", \"\")\nprint(int(price) + 300)"
+ ],
+ "out": [
+  "ValueError: invalid literal for int() with base 10: '₹1,200'",
+  "1200.5",
+  "1500"
+ ],
+ "tip": "Dono replace ek line mein bhi chalte hain: price.replace(\"₹\", \"\").replace(\",\", \"\")",
+ "label": "₹ text se number",
+ "learn": "₹ aur comma replace se hatao, phir int() lagao",
+ "pts": [
+  "int() ko ₹ aur comma samajh nahi aate",
+  "replace(\"₹\", \"\") se nishaan gayab",
+  "Paise hon to int nahi, float lagao"
+ ],
+ "ask": "\"₹2,500\" mein se kya kya hataoge?"
+}

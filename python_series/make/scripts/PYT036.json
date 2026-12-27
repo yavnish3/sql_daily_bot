@@ -1,0 +1,301 @@
+{
+ "id": "PYT036",
+ "topic": "and, or, not",
+ "kind": "Samjho",
+ "hook": "Ticket hai, time nahi. Movie jaayein? 🎬",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Pinky, movie ka ticket hai mere paas. Chalegi?",
+   "show": "Bunty ticket dikhata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "smile",
+     "P": "flat"
+    },
+    "pr": {
+     "B": "🎟️"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Tera ticket True, par mera time False.",
+   "show": "ticket = True, time = False likha jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "ticket = True",
+      "time = False"
+     ],
+     "hl": [
+      [
+       0,
+       "ticket"
+      ],
+      [
+       1,
+       "time"
+      ]
+     ]
+    },
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "And ko dono True chahiye. Ek bhi False, toh movie cancel!",
+   "show": "ticket and time ka result: False",
+   "v": {
+    "code": {
+     "l": [
+      "ticket = True",
+      "time = False",
+      "print(ticket and time)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false",
+     "tok": [
+      [
+       2,
+       "and",
+       "and"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "ticket",
+      "ok",
+      "dono"
+     ],
+     [
+      "time",
+      "x",
+      "false"
+     ]
+    ],
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Arre yaar! Chai ya coffee toh pila de.",
+   "show": "Bunty ka muh latak jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "sad",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Chai khatam, par coffee hai. Or ko bas ek True kaafi hai.",
+   "show": "chai or coffee ka result: True",
+   "v": {
+    "code": {
+     "l": [
+      "chai = False",
+      "coffee = True",
+      "print(chai or coffee)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       2,
+       "or",
+       "or"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "chai",
+      "x",
+      "khatam"
+     ],
+     [
+      "coffee",
+      "ok",
+      "coffee"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Achha, and mein dono, or mein koi bhi ek.",
+   "show": "Do card: and = dono, or = koi ek",
+   "v": {
+    "cards": [
+     [
+      "and = dono",
+      "ok",
+      "dono"
+     ],
+     [
+      "or = koi ek",
+      "ok",
+      "koi"
+     ]
+    ],
+    "m": {
+     "B": "smile",
+     "P": "smile"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Aur not ulta karta hai. Busy False, toh not busy True!",
+   "show": "not busy ka result: True",
+   "v": {
+    "code": {
+     "l": [
+      "busy = False",
+      "print(not busy)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       1,
+       "not",
+       "not"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "not False",
+      "",
+      null
+     ],
+     [
+      "= True",
+      "",
+      "true"
+     ]
+    ],
+    "m": {
+     "P": "wink"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Matlab tu free hai! Time bhi True kar de.",
+   "show": "Bunty uchhal padta hai, time = True ho jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "ticket = True",
+      "time = True"
+     ],
+     "hl": [
+      [
+       1,
+       "time"
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Ticket True, time bhi True. Chal, movie pakki!",
+   "show": "ticket and time ka result ab True, popcorn",
+   "v": {
+    "code": {
+     "l": [
+      "ticket = True",
+      "time = True",
+      "print(ticket and time)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "pakki",
+     "hl": [
+      [
+       0,
+       "ticket"
+      ],
+      [
+       1,
+       "time"
+      ]
+     ]
+    },
+    "m": {
+     "P": "smile",
+     "B": "smile"
+    },
+    "em": [
+     [
+      "🍿",
+      "burst",
+      "pakki"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Shart jodni ho, toh and, or, not. Teen chhote shabd, poora kaam!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "chai = False\ncoffee = True\nprint(chai or coffee)",
+  "busy = False\nprint(not busy)",
+  "ticket = True\ntime = False\nprint(ticket and time)",
+  "ticket = True\ntime = True\nprint(ticket and time)"
+ ],
+ "out": [
+  "True",
+  "True",
+  "False",
+  "True"
+ ],
+ "tip": "Ek line mein and aur or dono hon, to bracket lagao: Python pehle and dekhta hai, phir or.",
+ "label": "and, or, not",
+ "learn": "and ko dono chahiye, or ko koi ek, not ulta karta hai",
+ "pts": [
+  "and: dono True, tabhi True",
+  "or: ek bhi True, to True",
+  "not: True ko False, False ko True"
+ ],
+ "ask": "Movie ke liye kya zyada mushkil: ticket ya time?"
+}

@@ -1,0 +1,319 @@
+{
+ "id": "PYT041",
+ "topic": "if ke andar if",
+ "kind": "Samjho",
+ "hook": "Ticket hai, phir bhi entry nahi 🎢",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Bhaiya, ye mere chhote bhai ka ticket. Jhoole par jaane do!",
+   "show": "Pinky ticket dikhati hai, gate par Bunty khada hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smile",
+     "B": "o"
+    },
+    "pr": {
+     "P": "🎟️"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Bhaiya? Hmm. Pehle umar batao, ticket baad mein.",
+   "show": "Bunty ka muh latka hua hai",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 15, True",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "B": "sad",
+     "P": "smile"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Pandrah saal? Pehla if hi False, entry nahi!",
+   "show": "age >= 18 par cross",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 15, True",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ],
+     "hl": [
+      [
+       1,
+       "pehla"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "15 >= 18",
+      "x",
+      "false"
+     ]
+    ],
+    "m": {
+     "B": "flat"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "angry",
+   "say": "Arre, par ticket toh dekho!",
+   "show": "Pinky gusse mein",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 15, True",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "P": "angry",
+     "B": "flat"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Nahi dekhunga. Bahar wala if True ho, tabhi andar wala chalta hai.",
+   "show": "Andar wali dono line grey",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 15, True",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ],
+     "hl": [
+      [
+       1,
+       "bahar"
+      ]
+     ],
+     "dim": [
+      [
+       2,
+       "andar"
+      ],
+      [
+       3,
+       "andar"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "umar",
+      "x",
+      "bahar"
+     ],
+     [
+      "ticket: poochha nahi",
+      "",
+      "andar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Achha, main chaubees ki hoon. Par mera ticket kahan gaya?",
+   "show": "age 24, ticket False",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 24, False",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "P": "o",
+     "B": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Umar sahi, toh andar wala if chala. Ticket False, phir bhi nahi!",
+   "show": "Pehla if hara, doosre par cross",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 24, False",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ],
+     "hl": [
+      [
+       1,
+       "umar"
+      ],
+      [
+       2,
+       "andar"
+      ]
+     ],
+     "dim": [
+      [
+       3,
+       "false"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "umar",
+      "ok",
+      "sahi"
+     ],
+     [
+      "ticket",
+      "x",
+      "false"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "excited",
+   "say": "Mil gaya! Ab dono True.",
+   "show": "Result: Entry!",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 24, True",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ],
+     "out": [
+      "Entry!"
+     ],
+     "at": "dono"
+    },
+    "m": {
+     "P": "smile"
+    },
+    "em": [
+     [
+      "🎢",
+      "burst",
+      "dono"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Aage ke space dekho, wahi batate hain kaunsa if andar hai.",
+   "show": "0, 4, 8 khaane: if ke andar if",
+   "v": {
+    "code": {
+     "l": [
+      "age, ticket = 24, True",
+      "if age >= 18:",
+      "    if ticket:",
+      "        print(\"Entry!\")"
+     ],
+     "out": [
+      "Entry!"
+     ],
+     "at": null,
+     "hl": [
+      [
+       1,
+       "space"
+      ],
+      [
+       2,
+       "kaunsa"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "bahar: 0",
+      "",
+      "space"
+     ],
+     [
+      "andar: 4 space",
+      "",
+      "andar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Samajh gayi. Thank you, bhaiya!",
+   "show": "Pinky jhoole ki taraf, Bunty ka chehra dekhne layak",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smile",
+     "B": "tear"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "playful",
+   "say": "Pehla gate khula, tabhi doosre ka sawaal!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "age, ticket = 15, True\nif age >= 18:\n    if ticket:\n        print(\"Entry!\")",
+  "age, ticket = 24, False\nif age >= 18:\n    if ticket:\n        print(\"Entry!\")",
+  "age, ticket = 24, True\nif age >= 18:\n    if ticket:\n        print(\"Entry!\")"
+ ],
+ "out": [
+  "",
+  "",
+  "Entry!"
+ ],
+ "tip": "Beech mein koi aur kaam na ho to ek hi line kaafi hai: if age >= 18 and ticket:",
+ "label": "if ke andar if",
+ "learn": "Bahar wala if True, tabhi andar wala chalta hai",
+ "pts": [
+  "Pehle bahar wala if poochha jaata hai",
+  "Wo False ho to andar wala chalta hi nahi",
+  "4 space andar = if ke andar if"
+ ],
+ "ask": "Tumhe kabhi umar ki wajah se jhoole se roka gaya?"
+}

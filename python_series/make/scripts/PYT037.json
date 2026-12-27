@@ -1,0 +1,321 @@
+{
+ "id": "PYT037",
+ "topic": "18 < age < 60",
+ "kind": "Jaadu",
+ "hook": "18 < age < 60 Python mein chalta hai! 🤯",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Maths wali ye line Python mein seedhi chalti hai!",
+   "show": "print(18 < age < 60) ka result: True",
+   "v": {
+    "code": {
+     "l": [
+      "age = 25",
+      "print(18 < age < 60)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "chalti"
+    },
+    "m": {
+     "P": "o",
+     "B": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Main toh and laga kar do shart likhti hoon.",
+   "show": "Lambi line: age > 18 and age < 60, jawab wahi True",
+   "v": {
+    "code": {
+     "l": [
+      "age = 25",
+      "print(18 < age < 60)",
+      "print(age > 18 and age < 60)"
+     ],
+     "out": [
+      "True",
+      "True"
+     ],
+     "at": "likhti",
+     "tok": [
+      [
+       2,
+       "and",
+       "and"
+      ]
+     ]
+    },
+    "m": {
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Age do baar kyun? Beech mein ek baar daal.",
+   "show": "Lambi line mein dono age par roshni, phir wo kat jaati hai, chhoti line bachti hai",
+   "v": {
+    "code": {
+     "l": [
+      "age = 25",
+      "print(18 < age < 60)",
+      "print(age > 18 and age < 60)"
+     ],
+     "tok": [
+      [
+       2,
+       "age > 18",
+       "age"
+      ],
+      [
+       2,
+       "age < 60",
+       "baar"
+      ],
+      [
+       1,
+       "age",
+       "ek"
+      ]
+     ],
+     "dead": [
+      [
+       2,
+       "beech"
+      ]
+     ]
+    },
+    "m": {
+     "B": "smirk",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Eighteen se bada, aur sixty se chhota. Dono sahi, toh True.",
+   "show": "18 < age aur age < 60 par ek ek karke tick, result True",
+   "v": {
+    "code": {
+     "l": [
+      "age = 25",
+      "print(18 < age < 60)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       1,
+       "18 < age",
+       "eighteen"
+      ],
+      [
+       1,
+       "age < 60",
+       "sixty"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "18 < 25",
+      "ok",
+      "bada"
+     ],
+     [
+      "25 < 60",
+      "ok",
+      "chhota"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Achha? Tera bhai aaj hi eighteen ka hua, check kar.",
+   "show": "age = 18 likha jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "age = 18",
+      "print(18 < age < 60)"
+     ],
+     "hl": [
+      [
+       0,
+       "eighteen"
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "smile"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Arre, False! Mere bhai ko bahar kyun nikala?",
+   "show": "Result: False, Bunty hairaan",
+   "v": {
+    "code": {
+     "l": [
+      "age = 18",
+      "print(18 < age < 60)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false"
+    },
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Kyunki eighteen khud eighteen se bada nahi hota, buddhu!",
+   "show": "18 < 18 par cross",
+   "v": {
+    "code": {
+     "l": [
+      "age = 18",
+      "print(18 < age < 60)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": null,
+     "tok": [
+      [
+       1,
+       "18 < age",
+       "khud"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "18 < 18",
+      "x",
+      "bada"
+     ]
+    ],
+    "m": {
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Use bhi lena hai, toh less than ke saath equal laga.",
+   "show": "< ki jagah <= likha jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "age = 18",
+      "print(18 <= age < 60)"
+     ],
+     "tok": [
+      [
+       1,
+       "<=",
+       "equal"
+      ]
+     ],
+     "go": "bhi"
+    },
+    "cards": [
+     [
+      "18 <= 18",
+      "ok",
+      "equal"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Equal laga, aur bhai andar! Party wahi dega.",
+   "show": "Result: True, party",
+   "v": {
+    "code": {
+     "l": [
+      "age = 18",
+      "print(18 <= age < 60)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "andar",
+     "tok": [
+      [
+       1,
+       "<=",
+       "equal"
+      ]
+     ]
+    },
+    "m": {
+     "B": "smile",
+     "P": "smile"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "andar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Kinare wala number bhi ginna ho, toh equal lagana.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "age = 25\nprint(18 < age < 60)\nprint(age > 18 and age < 60)",
+  "age = 18\nprint(18 < age < 60)",
+  "age = 18\nprint(18 <= age < 60)",
+  "age = 25\nprint(18 < age < 60)"
+ ],
+ "out": [
+  "True\nTrue",
+  "False",
+  "True",
+  "True"
+ ],
+ "tip": "Dono kinare chahiye to dono taraf <= lagao: 18 <= age <= 60.",
+ "label": "Do shart, ek line",
+ "learn": "18 < age < 60: 18 bahar. Andar chahiye to 18 <= age",
+ "pts": [
+  "18 < age < 60 = age > 18 and age < 60",
+  "Beech wali value ek hi baar likho",
+  "18 khud bahar hai, andar lena ho to <="
+ ],
+ "ask": "Tumne ye line pehle kabhi Python mein likhi thi?"
+}

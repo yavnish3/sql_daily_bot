@@ -1,0 +1,280 @@
+{
+ "id": "PYT014",
+ "topic": "Truthy aur Falsy",
+ "kind": "Samjho",
+ "hook": "Golu ki copy khaali, Python bola False 📓",
+ "talk": [
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Golu! Homework ki copy toh bilkul khaali hai!",
+   "show": "Masterji khaali copy dekh kar gusse mein",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "angry",
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "Khaali hai Masterji, par copy toh hai!",
+   "show": "copy = \"\" blackboard par",
+   "v": {
+    "code": {
+     "l": [
+      "copy = \"\""
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "K": "scared",
+     "M": "stern"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Nalayak! Python se pooch, bool laga kar.",
+   "show": "print(bool(copy)) type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "copy = \"\"",
+      "print(bool(copy))"
+     ],
+     "tok": [
+      [
+       1,
+       "bool(copy)",
+       "bool"
+      ]
+     ]
+    },
+    "m": {
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "False! Python ne bhi pakad liya.",
+   "show": "Result False",
+   "v": {
+    "code": {
+     "l": [
+      "copy = \"\"",
+      "print(bool(copy))"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false"
+    },
+    "m": {
+     "K": "sad"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Khaali text, zero, khaali list. Teeno False, inhe falsy bolte hain.",
+   "show": "Teen line, teeno ke aage False",
+   "v": {
+    "code": {
+     "l": [
+      "print(bool(\"\"))",
+      "print(bool(0))",
+      "print(bool([]))"
+     ],
+     "out": [
+      "False",
+      "False",
+      "False"
+     ],
+     "at": "teeno",
+     "inl": 1,
+     "hl": [
+      [
+       0,
+       "text"
+      ],
+      [
+       1,
+       "zero"
+      ],
+      [
+       2,
+       "list"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Baaki jisme kuch bhi ho, wo truthy, yaani True.",
+   "show": "\"Golu\" aur 5, dono True",
+   "v": {
+    "code": {
+     "l": [
+      "print(bool(\"Golu\"))",
+      "print(bool(5))"
+     ],
+     "out": [
+      "True",
+      "True"
+     ],
+     "at": "true",
+     "inl": 1
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Ab bata, quotes mein zero kya hoga?",
+   "show": "print(bool(\"0\")) screen par",
+   "v": {
+    "code": {
+     "l": [
+      "print(bool(\"0\"))"
+     ],
+     "tok": [
+      [
+       0,
+       "\"0\"",
+       "quotes"
+      ]
+     ]
+    },
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "excited",
+   "say": "Zero hai, toh False!",
+   "show": "Golu fatafat jawab deta hai",
+   "v": {
+    "code": {
+     "l": [
+      "print(bool(\"0\"))"
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "K": "smile",
+     "M": "stern"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Budbak! Quotes mein kuch likha hai, toh text khaali nahi. True!",
+   "show": "Result True",
+   "v": {
+    "code": {
+     "l": [
+      "print(bool(\"0\"))"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       0,
+       "\"0\"",
+       "quotes"
+      ]
+     ]
+    },
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "excited",
+   "say": "Toh copy mein ek space daal doon? Khaali nahi rahegi!",
+   "show": "copy = \" \" ka result True",
+   "v": {
+    "code": {
+     "l": [
+      "copy = \" \"",
+      "print(bool(copy))"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "nahi",
+     "tok": [
+      [
+       0,
+       "\" \"",
+       "space"
+      ]
+     ]
+    },
+    "m": {
+     "K": "smile"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Chalaak! Space se marks nahi milte!",
+   "show": "Golu ka muh utar jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "tear"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Zero aur khaali cheez False, baaki sab True!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "copy = \"\"\nprint(bool(copy))",
+  "print(bool(\"\"))\nprint(bool(0))\nprint(bool([]))",
+  "print(bool(\"Golu\"))\nprint(bool(5))",
+  "print(bool(\"0\"))",
+  "copy = \" \"\nprint(bool(copy))"
+ ],
+ "out": [
+  "False",
+  "False\nFalse\nFalse",
+  "True\nTrue",
+  "True",
+  "True"
+ ],
+ "tip": "if naam: likhne ka matlab hai \"agar naam khaali nahi hai\". None aur 0.0 bhi False maane jaate hain.",
+ "label": "Truthy aur Falsy",
+ "learn": "Khaali ya 0 = False, baaki sab True",
+ "pts": [
+  "\"\" , 0 aur [] = False (falsy)",
+  "Jisme kuch ho = True (truthy)",
+  "\"0\" aur \" \" bhi True, kyunki text khaali nahi"
+ ],
+ "ask": "bool(\"False\") kya dega, True ya False?"
+}

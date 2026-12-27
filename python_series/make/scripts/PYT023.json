@@ -1,0 +1,263 @@
+{
+ "id": "PYT023",
+ "topic": "Quotes aur \\n",
+ "kind": "Galti",
+ "hook": "Ek ' ne poora code tod diya ✂️",
+ "talk": [
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Golu, dictation! English mein likh, Golu ka pen!",
+   "show": "Masterji board ki taraf ishaara karte hain",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "stern",
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "Likh diya Masterji, single quotes ke andar.",
+   "show": "print('Golu's pen')",
+   "v": {
+    "code": {
+     "l": [
+      "print('Golu's pen')"
+     ]
+    },
+    "m": {
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Aur error kaun dekhega, tera chacha?",
+   "show": "Laal SyntaxError",
+   "v": {
+    "code": {
+     "l": [
+      "print('Golu's pen')"
+     ],
+     "err": "SyntaxError: unterminated string literal (detected at line 1)",
+     "at": "error",
+     "bad": [
+      [
+       0,
+       "error"
+      ]
+     ]
+    },
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Pehla quote text kholta hai, agla waisa hi quote band karta hai.",
+   "show": "'Golu' tak hi text",
+   "v": {
+    "code": {
+     "l": [
+      "print('Golu's pen')"
+     ],
+     "tok": [
+      [
+       0,
+       "'Golu'",
+       "agla"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "'Golu'",
+      "",
+      "band"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "curious",
+   "say": "Matlab Python ne text Golu par khatam samjha!",
+   "show": "Baaki tukda bahar reh gaya",
+   "v": {
+    "code": {
+     "l": [
+      "print('Golu's pen')"
+     ],
+     "tok": [
+      [
+       0,
+       "'Golu'",
+       "text"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "'Golu'",
+      "ok",
+      null
+     ],
+     [
+      "s pen')",
+      "x",
+      "khatam"
+     ]
+    ],
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Haan. Andar single quote hai, toh bahar double laga.",
+   "show": "print(\"Golu's pen\") chalta hai",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Golu's pen\")"
+     ],
+     "out": [
+      "Golu's pen"
+     ],
+     "at": "laga",
+     "tok": [
+      [
+       0,
+       "'",
+       "single"
+      ],
+      [
+       0,
+       "\"",
+       "double"
+      ]
+     ]
+    },
+    "m": {
+     "K": "smile"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "curious",
+   "say": "Masterji, naam ke neeche roll number likhna hai.",
+   "show": "Golu copy dikhata hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Text ke andar backslash n daal, matlab nayi line.",
+   "show": "\\n par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Golu\\nRoll 7\")"
+     ],
+     "tok": [
+      [
+       0,
+       "\\n",
+       "backslash"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "\\n = nayi line",
+      "ok",
+      "nayi"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "excited",
+   "say": "Ek print, do line! Backslash n dikha bhi nahi.",
+   "show": "Golu upar, Roll 7 neeche",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Golu\\nRoll 7\")"
+     ],
+     "out": [
+      "Golu",
+      "Roll 7"
+     ],
+     "at": "do"
+    },
+    "m": {
+     "K": "smile"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "line"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Khush hai? Tu bhi nayi line mein, sabse peeche!",
+   "show": "Golu peeche jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "tear"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Andar ek quote, bahar doosra. Nayi line, toh backslash n.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print('Golu's pen')",
+  "print(\"Golu's pen\")",
+  "print(\"Golu\\nRoll 7\")"
+ ],
+ "out": [
+  "SyntaxError: unterminated string literal (detected at line 1)",
+  "Golu's pen",
+  "Golu\nRoll 7"
+ ],
+ "tip": "Ulta bhi chalta hai: text ke andar \" ho, to bahar ' lagao.",
+ "label": "Quotes aur \\n",
+ "learn": "Andar ' ho to bahar \" lagao, \\n se nayi line",
+ "pts": [
+  "Text wahin khatam, jahan wahi quote dobara aaye",
+  "Andar ' ho to bahar \" lagao",
+  "\\n se text nayi line par jaata hai"
+ ],
+ "ask": "Ye quote wala error tumhe kab mila tha?"
+}

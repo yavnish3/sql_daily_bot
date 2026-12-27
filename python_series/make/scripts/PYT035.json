@@ -1,0 +1,260 @@
+{
+ "id": "PYT035",
+ "topic": "= vs ==",
+ "kind": "Galti",
+ "hook": "Ek = kam, aur Masterji garam 😤",
+ "talk": [
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Golu! Ye kya likha hai? Poora code atak gaya!",
+   "show": "if marks = 90: laal, SyntaxError",
+   "v": {
+    "code": {
+     "l": [
+      "marks = 90",
+      "if marks = 90:",
+      "    print(\"Shabaash\")"
+     ],
+     "bad": [
+      [
+       1,
+       "atak"
+      ]
+     ]
+    },
+    "m": {
+     "M": "angry",
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "Masterji, main toh bas pooch raha tha, marks nabbe hain kya?",
+   "show": "Golu kaanpte hue bolta hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "K": "scared",
+     "M": "stern"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Poocha kahan, nalayak? Ek equal poochta nahi, value rakhta hai!",
+   "show": "= par roshni, dabbe mein 90",
+   "v": {
+    "code": {
+     "l": [
+      "marks = 90"
+     ],
+     "tok": [
+      [
+       0,
+       "=",
+       "equal"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "90"
+     ]
+    ],
+    "ba": "rakhta"
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Poochna ho toh do equal. Matlab, kya dono taraf barabar hain?",
+   "show": "== par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "marks = 90",
+      "print(marks == 90)"
+     ],
+     "tok": [
+      [
+       1,
+       "==",
+       "equal"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "90"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "curious",
+   "say": "Do equal lagaya Masterji. Jawab True!",
+   "show": "Result True",
+   "v": {
+    "code": {
+     "l": [
+      "marks = 90",
+      "print(marks == 90)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true"
+    },
+    "box": [
+     [
+      "marks",
+      "90"
+     ]
+    ],
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Ab sau se pooch. False! Aur marks wahi ke wahi, nabbe.",
+   "show": "Result False, dabbe mein 90 hi hai",
+   "v": {
+    "code": {
+     "l": [
+      "marks = 90",
+      "print(marks == 100)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false"
+    },
+    "box": [
+     [
+      "marks",
+      "90"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "excited",
+   "say": "Matlab if ke saath do equal. Chal gaya Masterji!",
+   "show": "Result Shabaash",
+   "v": {
+    "code": {
+     "l": [
+      "marks = 90",
+      "if marks == 90:",
+      "    print(\"Shabaash\")"
+     ],
+     "out": [
+      "Shabaash"
+     ],
+     "at": "chal",
+     "tok": [
+      [
+       1,
+       "==",
+       "do"
+      ]
+     ]
+    },
+    "m": {
+     "K": "smile"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "chal"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "playful",
+   "say": "Ab aap bhi shabaash bol do na!",
+   "show": "Golu ummeed se dekhta hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "K": "blush",
+     "M": "stern"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Golu equal to nalayak. Ye sawaal nahi hai, value rakh di!",
+   "show": "golu = \"nalayak\" board par",
+   "v": {
+    "code": {
+     "l": [
+      "golu = \"nalayak\""
+     ],
+     "tok": [
+      [
+       0,
+       "=",
+       "equal"
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "tear"
+    },
+    "em": [
+     [
+      "😂",
+      "burst",
+      "value"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Ek equal matlab rakh do, do equal matlab pooch lo.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "marks = 90\nprint(marks == 90)",
+  "marks = 90\nprint(marks == 100)",
+  "marks = 90\nif marks == 90:\n    print(\"Shabaash\")"
+ ],
+ "out": [
+  "True",
+  "False",
+  "Shabaash"
+ ],
+ "tip": "Barabar nahi hai, ye poochna ho to != likho: marks != 90.",
+ "label": "= vs ==",
+ "learn": "= value rakhta hai, == sawaal poochta hai",
+ "pts": [
+  "marks = 90 matlab value rakh do",
+  "marks == 90 ka jawab True ya False",
+  "if mein ek = likha to SyntaxError"
+ ],
+ "ask": "5 == \"5\" ka jawab True hoga ya False?"
+}

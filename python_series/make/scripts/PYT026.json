@@ -1,0 +1,254 @@
+{
+ "id": "PYT026",
+ "topic": "Ulta karo [::-1]",
+ "kind": "Jaadu",
+ "hook": "naman ko ulta karo, phir bhi naman 🤯",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Dekh jaadu! Ek line, aur Boss ulta!",
+   "show": "Result: ssoB",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Boss\"",
+      "print(name[::-1])"
+     ],
+     "out": [
+      "ssoB"
+     ],
+     "at": "ulta"
+    },
+    "m": {
+     "B": "wink",
+     "P": "o"
+    },
+    "pr": {
+     "B": "🪄"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "nervous",
+   "say": "Dheere bol pagle, Boss sun lenge! Hua kaise?",
+   "show": "Pinky idhar udhar dekhti hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "o",
+     "B": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Slicing mein teen cheezein hoti hain. Start, stop, aur step.",
+   "show": "name[start:stop:step], teen card",
+   "v": {
+    "ct": "name[start:stop:step]",
+    "cards": [
+     [
+      "start",
+      "",
+      "start"
+     ],
+     [
+      "stop",
+      "",
+      "stop"
+     ],
+     [
+      "step",
+      "",
+      "step"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Start aur stop khaali chhodo, matlab poora text chahiye.",
+   "show": "Do colon par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Boss\"",
+      "print(name[::-1])"
+     ],
+     "tok": [
+      [
+       1,
+       "::",
+       "khaali"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Step minus ek, matlab peeche se chalo, ek ek letter karke.",
+   "show": "-1 par roshni, neeche s, s, o, B ek ek karke",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Boss\"",
+      "print(name[::-1])"
+     ],
+     "out": [
+      "ssoB"
+     ],
+     "at": "karke",
+     "tok": [
+      [
+       1,
+       "-1",
+       "minus"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "s",
+      "",
+      "peeche"
+     ],
+     [
+      "s",
+      "",
+      "se"
+     ],
+     [
+      "o",
+      "",
+      "chalo"
+     ],
+     [
+      "B",
+      "",
+      "letter"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Iska koi asli kaam bhi hai, jaadugar?",
+   "show": "Pinky haath baandh kar poochti hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "roll",
+     "B": "smile"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Haan! Naman ko ulta kar. Dekh, phir bhi naman!",
+   "show": "Result: naman",
+   "v": {
+    "code": {
+     "l": [
+      "word = \"naman\"",
+      "print(word[::-1])"
+     ],
+     "out": [
+      "naman"
+     ],
+     "at": "phir"
+    },
+    "em": [
+     [
+      "✨",
+      "burst",
+      "phir"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ulta seedha same, toh wo palindrome. Nitin bhi, madam bhi!",
+   "show": "naman, nitin, madam: teeno par tick",
+   "v": {
+    "ct": "Palindrome",
+    "cards": [
+     [
+      "naman",
+      "ok",
+      "same"
+     ],
+     [
+      "nitin",
+      "ok",
+      "nitin"
+     ],
+     [
+      "madam",
+      "ok",
+      "madam"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Palindrome baad mein! Pehle bata, mujhe ulta kisne kiya?",
+   "show": "Boss peeche khada hai",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Boss\"",
+      "print(name[::-1])"
+     ],
+     "out": [
+      "ssoB"
+     ],
+     "at": "mujhe"
+    },
+    "bub": 1,
+    "m": {
+     "X": "angry",
+     "P": "sad"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Do colon, minus ek, aur poora text ulta. Boss ho ya naman!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "name = \"Boss\"\nprint(name[::-1])",
+  "word = \"naman\"\nprint(word[::-1])"
+ ],
+ "out": [
+  "ssoB",
+  "naman"
+ ],
+ "tip": "List par bhi chalta hai: [1, 2, 3][::-1] se [3, 2, 1] milta hai.",
+ "label": "Ulta karo [::-1]",
+ "learn": "[::-1] = poora text, peeche se aage",
+ "pts": [
+  "[start:stop:step] slicing ke teen hisse",
+  "Start, stop khaali = poora text",
+  "Step -1 = peeche se ek ek letter"
+ ],
+ "ask": "Kaunsa naam ulta karne par bhi wahi rehta hai?"
+}

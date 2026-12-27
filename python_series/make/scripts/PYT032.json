@@ -1,0 +1,248 @@
+{
+ "id": "PYT032",
+ "topic": "find aur count",
+ "kind": "Samjho",
+ "hook": "find ne -1 bola, matlab kya? 🕵️",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "angry",
+   "say": "Bunty, teri mail mili hi nahi! Kis pate par bheji?",
+   "show": "mail = \"pinkyexample.com\", Pinky gusse mein",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinkyexample.com\""
+     ]
+    },
+    "m": {
+     "P": "angry",
+     "B": "scared"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Find se poochta hoon, at the rate kahan hai. Minus ek?",
+   "show": "Result -1",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinkyexample.com\"",
+      "print(mail.find(\"@\"))"
+     ],
+     "out": [
+      "-1"
+     ],
+     "at": "minus",
+     "tok": [
+      [
+       1,
+       "find",
+       "find"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Minus ek matlab mila hi nahi. Lagana bhool gaya, bhulakkad!",
+   "show": "-1 = nahi mila",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinkyexample.com\"",
+      "print(mail.find(\"@\"))"
+     ],
+     "out": [
+      "-1"
+     ]
+    },
+    "cards": [
+     [
+      "-1 = mila hi nahi",
+      "x",
+      "mila"
+     ]
+    ],
+    "m": {
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Laga diya. Ab paanch bola, par wo toh chhatha letter hai!",
+   "show": "Result 5",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinky@example.com\"",
+      "print(mail.find(\"@\"))"
+     ],
+     "out": [
+      "5"
+     ],
+     "at": "paanch",
+     "tok": [
+      [
+       0,
+       "@",
+       "laga"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ginti zero se hoti hai, isliye chhatha letter paanch par.",
+   "show": "p = 0, i = 1, ... @ = 5",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinky@example.com\"",
+      "print(mail.find(\"@\"))"
+     ],
+     "out": [
+      "5"
+     ]
+    },
+    "cards": [
+     [
+      "p = 0",
+      "",
+      "zero"
+     ],
+     [
+      "i = 1",
+      "",
+      "hoti"
+     ],
+     [
+      "...",
+      "",
+      "isliye"
+     ],
+     [
+      "@ = 5",
+      "",
+      "paanch"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Aur jaldi mein do baar dab gaya toh?",
+   "show": "mail mein @@",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinky@@example.com\""
+     ],
+     "tok": [
+      [
+       0,
+       "@@",
+       "do"
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "B": "smirk",
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Tab count lagao, wo ginta hai kitni baar. Do, yaani galat.",
+   "show": "Result 2",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinky@@example.com\"",
+      "print(mail.count(\"@\"))"
+     ],
+     "out": [
+      "2"
+     ],
+     "at": "do",
+     "tok": [
+      [
+       1,
+       "count",
+       "count"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "teasing",
+   "say": "Sahi pate mein count ek. Ek hi at the rate, jaise ek hi Pinky.",
+   "show": "Result 1, Pinky sharma jaati hai",
+   "v": {
+    "code": {
+     "l": [
+      "mail = \"pinky@example.com\"",
+      "print(mail.count(\"@\"))"
+     ],
+     "out": [
+      "1"
+     ],
+     "at": "ek"
+    },
+    "m": {
+     "B": "wink",
+     "P": "blush"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Find bole kahan, count bole kitni baar. Ab mail pahunchegi!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "mail = \"pinkyexample.com\"\nprint(mail.find(\"@\"))",
+  "mail = \"pinky@@example.com\"\nprint(mail.count(\"@\"))",
+  "mail = \"pinky@example.com\"\nprint(mail.find(\"@\"))",
+  "mail = \"pinky@example.com\"\nprint(mail.count(\"@\"))"
+ ],
+ "out": [
+  "-1",
+  "2",
+  "5",
+  "1"
+ ],
+ "tip": "find sirf pehli jagah batata hai. Cheez kai baar ho, tab bhi ek hi number aata hai.",
+ "label": "find aur count",
+ "learn": "find = kahan, count = kitni baar, -1 = mila hi nahi",
+ "pts": [
+  "find jagah batata hai, ginti 0 se",
+  "-1 matlab cheez mili hi nahi",
+  "count batata hai kitni baar aayi"
+ ],
+ "ask": "\"banana\".count(\"a\") ka jawab kya hoga?"
+}

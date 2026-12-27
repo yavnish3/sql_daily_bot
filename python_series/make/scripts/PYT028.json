@@ -1,0 +1,275 @@
+{
+ "id": "PYT028",
+ "topic": "String badalti nahi",
+ "kind": "Galti",
+ "hook": "upper() lagaya, phir bhi wahi chhota naam 🤨",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Pinky, ID card par mera naam bade letters mein chahiye!",
+   "show": "Bunty apna ID card dikhata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "smile",
+     "P": "flat"
+    },
+    "pr": {
+     "B": "🪪"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Upper laga diya, ab print. Arre, naam toh wahi chhota!",
+   "show": "Result: bunty",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty\"",
+      "name.upper()",
+      "print(name)"
+     ],
+     "out": [
+      "bunty"
+     ],
+     "at": "wahi"
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Buddhu, Python mein bana hua text kabhi badalta nahi.",
+   "show": "name ke dabbe mein ab bhi bunty",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty\"",
+      "name.upper()",
+      "print(name)"
+     ],
+     "out": [
+      "bunty"
+     ],
+     "hl": [
+      [
+       0,
+       "text"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "name",
+      "bunty"
+     ]
+    ],
+    "m": {
+     "P": "roll",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Upper toh bade letters wali ek nayi copy banata hai.",
+   "show": "Do dabbe: name mein bunty, nayi copy mein BUNTY",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty\"",
+      "name.upper()",
+      "print(name)"
+     ],
+     "out": [
+      "bunty"
+     ],
+     "tok": [
+      [
+       1,
+       "name.upper()",
+       "upper"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "name",
+      "bunty"
+     ],
+     [
+      "nayi copy",
+      "BUNTY"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Tune copy ko naam diya hi nahi, toh wo gayab!",
+   "show": "Nayi copy kachre mein",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty\"",
+      "name.upper()",
+      "print(name)"
+     ],
+     "out": [
+      "bunty"
+     ],
+     "hl": [
+      [
+       1,
+       null
+      ]
+     ]
+    },
+    "box": [
+     [
+      "name",
+      "bunty"
+     ],
+     [
+      "nayi copy",
+      "🗑️"
+     ]
+    ],
+    "ba": "gayab",
+    "m": {
+     "B": "tear"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Achha, toh copy ko pakdun kaise?",
+   "show": "Bunty haath hawa mein ghumata hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Usi naam mein wapas rakh de. Purana hata, naya aa gaya.",
+   "show": "name = name.upper(), dabbe mein BUNTY",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty\"",
+      "name = name.upper()"
+     ],
+     "tok": [
+      [
+       1,
+       "name =",
+       "wapas"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "name",
+      "BUNTY"
+     ]
+    ],
+    "ba": "naya"
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Ab print kar. Dekha, bade log, bada naam!",
+   "show": "Result: BUNTY",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty\"",
+      "name = name.upper()",
+      "print(name)"
+     ],
+     "out": [
+      "BUNTY"
+     ],
+     "at": "dekha"
+    },
+    "m": {
+     "B": "wink"
+    },
+    "em": [
+     [
+      "😎",
+      "burst",
+      "dekha"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Lower, strip, replace, sab yahi karte hain. Asli text ko chhute nahi.",
+   "show": "lower(), strip(), replace(): teeno nayi copy dete hain",
+   "v": {
+    "ct": "Sab nayi copy dete hain",
+    "cards": [
+     [
+      "lower()",
+      "",
+      "lower"
+     ],
+     [
+      "strip()",
+      "",
+      "strip"
+     ],
+     [
+      "replace()",
+      "",
+      "replace"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Result ko naam do, warna saari mehnat hawa mein!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "name = \"bunty\"\nname.upper()\nprint(name)",
+  "name = \"bunty\"\nname = name.upper()\nprint(name)"
+ ],
+ "out": [
+  "bunty",
+  "BUNTY"
+ ],
+ "tip": "print(name.upper()) bhi bada naam dikhata hai, par name ke andar text wahi purana rehta hai.",
+ "label": "String badalti nahi",
+ "learn": "Method nayi copy deta hai: name = name.upper()",
+ "pts": [
+  "upper() purane text ko nahi badalta",
+  "Nayi copy ko naam do, warna gayab",
+  "name = name.upper() se kaam pakka"
+ ],
+ "ask": "Tumne bhi yahi galti ki hai? Sach batao"
+}

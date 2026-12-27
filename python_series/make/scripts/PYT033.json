@@ -1,0 +1,278 @@
+{
+ "id": "PYT033",
+ "topic": "startswith, endswith, isdigit",
+ "kind": "Jaadu",
+ "hook": "OTP mein chhupa hai ek jaasoos 🕵️",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Ruko! Bina jaanch koi andar nahi jaayega!",
+   "show": "Bunty guard bana khada hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "stern",
+     "P": "roll"
+    },
+    "pr": {
+     "B": "🚧"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Guard ji, Boss ko sirf CSV chahiye. Ye file rokoge?",
+   "show": "file = \"sales.pdf\"",
+   "v": {
+    "code": {
+     "l": [
+      "file = \"sales.pdf\""
+     ]
+    },
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Endswith aakhir dekhta hai. Dot CSV nahi hai, toh False. Bahar!",
+   "show": "Result False",
+   "v": {
+    "code": {
+     "l": [
+      "file = \"sales.pdf\"",
+      "print(file.endswith(\".csv\"))"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false",
+     "tok": [
+      [
+       0,
+       ".pdf",
+       "aakhir"
+      ],
+      [
+       1,
+       "endswith",
+       "endswith"
+      ]
+     ]
+    },
+    "m": {
+     "B": "stern"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Aur ye phone number India ka hai kya?",
+   "show": "phone number screen par",
+   "v": {
+    "code": {
+     "l": [
+      "phone = \"+91 1234567890\""
+     ]
+    },
+    "m": {
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Startswith shuruaat dekhta hai. Plus nau ek mila, True. Andar aao!",
+   "show": "Result True",
+   "v": {
+    "code": {
+     "l": [
+      "phone = \"+91 1234567890\"",
+      "print(phone.startswith(\"+91\"))"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       1,
+       "startswith",
+       "startswith"
+      ],
+      [
+       0,
+       "+91",
+       "plus"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Ab ye OTP. Isdigit poochta hai, kya saare digit hain?",
+   "show": "otp = \"45O7\"",
+   "v": {
+    "code": {
+     "l": [
+      "otp = \"45O7\"",
+      "print(otp.isdigit())"
+     ],
+     "tok": [
+      [
+       1,
+       "isdigit",
+       "isdigit"
+      ]
+     ]
+    },
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "False? Par mujhe toh chaaron number dikh rahe hain!",
+   "show": "Result False, Bunty hairaan",
+   "v": {
+    "code": {
+     "l": [
+      "otp = \"45O7\"",
+      "print(otp.isdigit())"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false"
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Chashma laga, buddhu! Zero ke bhes mein letter O baitha hai.",
+   "show": "O laal hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "otp = \"45O7\"",
+      "print(otp.isdigit())"
+     ],
+     "out": [
+      "False"
+     ],
+     "tok": [
+      [
+       0,
+       "O",
+       "letter"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "4",
+      "ok",
+      null
+     ],
+     [
+      "5",
+      "ok",
+      null
+     ],
+     [
+      "O",
+      "x",
+      "letter"
+     ],
+     [
+      "7",
+      "ok",
+      null
+     ]
+    ],
+    "em": [
+     [
+      "🕵️",
+      "one",
+      "letter"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Asli zero lagaya, ab True. Jaasoos pakda gaya!",
+   "show": "Result True",
+   "v": {
+    "code": {
+     "l": [
+      "otp = \"4507\"",
+      "print(otp.isdigit())"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       0,
+       "0",
+       "zero"
+      ]
+     ]
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "pakda"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Shuruaat, aakhir, ya saare digit. Jawab bas True ya False.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "file = \"sales.pdf\"\nprint(file.endswith(\".csv\"))",
+  "otp = \"45O7\"\nprint(otp.isdigit())",
+  "otp = \"4507\"\nprint(otp.isdigit())",
+  "phone = \"+91 1234567890\"\nprint(phone.startswith(\"+91\"))"
+ ],
+ "out": [
+  "False",
+  "False",
+  "True",
+  "True"
+ ],
+ "tip": "isdigit() \"5.5\" aur \"-5\" par bhi False deta hai, kyunki point aur minus digit nahi hain.",
+ "label": "Text ki jaanch",
+ "learn": "startswith, endswith, isdigit: jawab True ya False",
+ "pts": [
+  "endswith(\".csv\") aakhir dekhta hai",
+  "startswith(\"+91\") shuruaat dekhta hai",
+  "isdigit() = kya saare digit hain"
+ ],
+ "ask": "\"12 34\".isdigit() True dega ya False?"
+}

@@ -1,0 +1,318 @@
+{
+ "id": "PYT017",
+ "topic": "ceil, floor, trunc",
+ "kind": "Samjho",
+ "hook": "13 log, 4.33 auto? 🛺",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Terah log, ek auto mein teen. Kitne auto?",
+   "show": "print(13 / 3) screen par",
+   "v": {
+    "code": {
+     "l": [
+      "print(13 / 3)"
+     ],
+     "tok": [
+      [
+       0,
+       "13",
+       "terah"
+      ],
+      [
+       0,
+       "/ 3",
+       "teen"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o",
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Chaar point teen! Auto ko kaatega kya, buddhu?",
+   "show": "Result 4.333333333333333",
+   "v": {
+    "code": {
+     "l": [
+      "print(13 / 3)"
+     ],
+     "out": [
+      "4.333333333333333"
+     ],
+     "at": "chaar"
+    },
+    "m": {
+     "P": "smirk",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Chaar bulaye toh ek banda sadak par!",
+   "show": "Bunty pareshaan",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "sad",
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Math import kar, ceil laga. Matlab upar wala poora number.",
+   "show": "import math, phir math.ceil par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "import math",
+      "print(math.ceil(13 / 3))"
+     ],
+     "hl": [
+      [
+       0,
+       "import"
+      ]
+     ],
+     "tok": [
+      [
+       1,
+       "math.ceil",
+       "ceil"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "4.33",
+      "",
+      null
+     ],
+     [
+      "⬆️ 5",
+      "",
+      "upar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Paanch auto! Koi nahi chhoota.",
+   "show": "Result 5",
+   "v": {
+    "code": {
+     "l": [
+      "import math",
+      "print(math.ceil(13 / 3))"
+     ],
+     "out": [
+      "5"
+     ],
+     "at": "paanch"
+    },
+    "em": [
+     [
+      "🛺",
+      "burst",
+      "paanch"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Floor ulta, neeche wala. Sau rupaye mein tees wali teen chai.",
+   "show": "math.floor(100 / 30) ka result 3",
+   "v": {
+    "code": {
+     "l": [
+      "import math",
+      "print(math.floor(100 / 30))"
+     ],
+     "out": [
+      "3"
+     ],
+     "at": "teen",
+     "tok": [
+      [
+       1,
+       "math.floor",
+       "floor"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "3.33",
+      "",
+      null
+     ],
+     [
+      "⬇️ 3",
+      "",
+      "neeche"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Aur trunc? Wo bhi teen hi deta hai!",
+   "show": "math.trunc(100 / 30) ka result 3",
+   "v": {
+    "code": {
+     "l": [
+      "import math",
+      "print(math.floor(100 / 30))",
+      "print(math.trunc(100 / 30))"
+     ],
+     "out": [
+      "3",
+      "3"
+     ],
+     "at": "teen",
+     "tok": [
+      [
+       2,
+       "math.trunc",
+       "trunc"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Trunc bas point ke baad ka kaat deta hai.",
+   "show": "3.33 se .33 kat jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "import math",
+      "print(math.floor(100 / 30))",
+      "print(math.trunc(100 / 30))"
+     ],
+     "out": [
+      "3",
+      "3"
+     ],
+     "at": null,
+     "tok": [
+      [
+       2,
+       "math.trunc",
+       "trunc"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "3.33",
+      "",
+      null
+     ],
+     [
+      "✂️ 3",
+      "",
+      "kaat"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Minus dhaai par dekh. Floor neeche gaya, minus teen. Trunc minus do.",
+   "show": "floor -3, trunc -2",
+   "v": {
+    "code": {
+     "l": [
+      "import math",
+      "print(math.floor(-2.5))",
+      "print(math.trunc(-2.5))"
+     ],
+     "out": [
+      "-3",
+      "-2"
+     ],
+     "at": "teen"
+    },
+    "cards": [
+     [
+      "-2.5 ⬇️ -3",
+      "",
+      "floor"
+     ],
+     [
+      "-2.5 ✂️ -2",
+      "",
+      "trunc"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Auto wala toh kiraya bhi ceil karta hai!",
+   "show": "Dono hanste hain",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "smirk",
+     "P": "smile"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Upar ceil, neeche floor, sirf kaatna ho toh trunc!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(13 / 3)",
+  "import math\nprint(math.ceil(13 / 3))",
+  "import math\nprint(math.floor(100 / 30))",
+  "import math\nprint(math.floor(100 / 30))\nprint(math.trunc(100 / 30))",
+  "import math\nprint(math.floor(-2.5))\nprint(math.trunc(-2.5))"
+ ],
+ "out": [
+  "4.333333333333333",
+  "5",
+  "3",
+  "3\n3",
+  "-3\n-2"
+ ],
+ "tip": "Log, box, gaadi ginni ho to ceil. Paise mein kitni cheez aayegi, uske liye floor.",
+ "label": "ceil, floor, trunc",
+ "learn": "ceil = upar, floor = neeche, trunc = point hatao",
+ "pts": [
+  "math.ceil(4.33) = 5, upar wala poora number",
+  "math.floor(3.33) = 3, neeche wala",
+  "Minus mein farak: floor(-2.5) = -3, trunc(-2.5) = -2"
+ ],
+ "ask": "25 log, ek auto mein 3. Kitne auto?"
+}

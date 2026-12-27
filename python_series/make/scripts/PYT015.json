@@ -1,0 +1,301 @@
+{
+ "id": "PYT015",
+ "topic": "Text ko number banana",
+ "kind": "Galti",
+ "hook": "\"20\" + \"10\" = 2010 ka bill 😱",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Chai bees ki, biskut das ka, aur bill do hazaar ke paar!",
+   "show": "Result 2010",
+   "v": {
+    "code": {
+     "l": [
+      "chai = \"20\"",
+      "biskut = \"10\"",
+      "print(chai + biskut)"
+     ],
+     "out": [
+      "2010"
+     ],
+     "at": "hazaar",
+     "hl": [
+      [
+       0,
+       "bees"
+      ],
+      [
+       1,
+       "das"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o",
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Canteen khareed li kya, pagle? Quotes dekh.",
+   "show": "\"20\" aur \"10\" ke quotes par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "chai = \"20\"",
+      "biskut = \"10\"",
+      "print(chai + biskut)"
+     ],
+     "out": [
+      "2010"
+     ],
+     "at": null,
+     "tok": [
+      [
+       0,
+       "\"20\"",
+       "quotes"
+      ],
+      [
+       1,
+       "\"10\"",
+       "quotes"
+      ]
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "P": "roll",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Quotes matlab text. Aur plus text ko chipka deta hai, jaise tu mujhse.",
+   "show": "\"20\" aur \"10\" chipak kar \"2010\"",
+   "v": {
+    "code": {
+     "l": [
+      "chai = \"20\"",
+      "biskut = \"10\"",
+      "print(chai + biskut)"
+     ],
+     "out": [
+      "2010"
+     ],
+     "at": null
+    },
+    "cards": [
+     [
+      "\"20\"",
+      "",
+      "text"
+     ],
+     [
+      "\"10\"",
+      "",
+      "plus"
+     ],
+     [
+      "= \"2010\"",
+      "",
+      "chipka"
+     ]
+    ],
+    "m": {
+     "P": "smirk",
+     "B": "blush"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Toh bees aur das ka asli jod kaise milega?",
+   "show": "Bunty sar khujaata hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Dono par int laga. Text se number ban jaate hain.",
+   "show": "int(chai) aur int(biskut) par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "chai = \"20\"",
+      "biskut = \"10\"",
+      "print(int(chai) + int(biskut))"
+     ],
+     "tok": [
+      [
+       2,
+       "int(chai)",
+       "dono"
+      ],
+      [
+       2,
+       "int(biskut)",
+       "int"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Tees rupaye! Jaan bachi.",
+   "show": "Result 30",
+   "v": {
+    "code": {
+     "l": [
+      "chai = \"20\"",
+      "biskut = \"10\"",
+      "print(int(chai) + int(biskut))"
+     ],
+     "out": [
+      "30"
+     ],
+     "at": "tees"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "tees"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Point wala text ho, toh float lagana.",
+   "show": "print(float(\"20.5\")) ka result 20.5",
+   "v": {
+    "code": {
+     "l": [
+      "print(float(\"20.5\"))"
+     ],
+     "out": [
+      "20.5"
+     ],
+     "at": "lagana",
+     "tok": [
+      [
+       0,
+       "float(\"20.5\")",
+       "float"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "20 → int",
+      "",
+      null
+     ],
+     [
+      "20.5 → float",
+      "ok",
+      "float"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Ab bill ke text mein number joda. Arre, type error!",
+   "show": "TypeError laal rang mein",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 30",
+      "print(\"Bill: \" + bill)"
+     ],
+     "at": "error",
+     "err": "TypeError: can only concatenate str (not \"int\") to str",
+     "bad": [
+      [
+       1,
+       "error"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Text aur number nahi judte. Number par S T R laga, phir jod.",
+   "show": "str(bill) par roshni, result Bill: 30",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 30",
+      "print(\"Bill: \" + str(bill))"
+     ],
+     "out": [
+      "Bill: 30"
+     ],
+     "at": "phir",
+     "tok": [
+      [
+       1,
+       "str(bill)",
+       "s"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Hisaab karna ho toh number bana, chipkana ho toh text!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "chai = \"20\"\nbiskut = \"10\"\nprint(chai + biskut)",
+  "chai = \"20\"\nbiskut = \"10\"\nprint(int(chai) + int(biskut))",
+  "print(float(\"20.5\"))",
+  "bill = 30\nprint(\"Bill: \" + bill)",
+  "bill = 30\nprint(\"Bill: \" + str(bill))"
+ ],
+ "out": [
+  "2010",
+  "30",
+  "20.5",
+  "TypeError: can only concatenate str (not \"int\") to str",
+  "Bill: 30"
+ ],
+ "tip": "int(\"20.5\") error deta hai, kyunki int() text mein sirf poora number leta hai. Point ho to float() lagao.",
+ "label": "Text ko number banana",
+ "learn": "Hisaab ke liye int() / float(), text ke liye str()",
+ "pts": [
+  "\"5\" + \"5\" = \"55\", text chipak jaata hai",
+  "int(\"5\") + int(\"5\") = 10, point ho to float()",
+  "Text ke saath number jodna ho to str(number)"
+ ],
+ "ask": "\"7\" + \"7\" ka jawab kya aayega?"
+}

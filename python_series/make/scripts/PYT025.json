@@ -1,0 +1,276 @@
+{
+ "id": "PYT025",
+ "topic": "String slicing",
+ "kind": "Jaanch",
+ "hook": "Is code mein city aur saal chhupe hain 🕵️",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Inspector Pinky, is code mein ek city aur ek saal chhupa hai!",
+   "show": "Bunty magnifying glass se code dekhta hai",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\""
+     ]
+    },
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    },
+    "pr": {
+     "B": "🔍"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Pehla suraag, ginti zero se shuru. J zero, P ek, R do.",
+   "show": "Har letter ke neeche uska number",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\""
+     ]
+    },
+    "cards": [
+     [
+      "J → 0",
+      "",
+      "j"
+     ],
+     [
+      "P → 1",
+      "",
+      "p"
+     ],
+     [
+      "R → 2",
+      "",
+      "r"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Toh city zero se do tak. Arre, R kahan gaya?",
+   "show": "code[0:2] ka result: JP",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\"",
+      "print(code[0:2])"
+     ],
+     "out": [
+      "JP"
+     ],
+     "at": "arre"
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Buddhu, end wala number kabhi shaamil nahi hota. Do likha, toh R bahar.",
+   "show": "J aur P par tick, R par cross",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\"",
+      "print(code[0:2])"
+     ],
+     "out": [
+      "JP"
+     ],
+     "tok": [
+      [
+       1,
+       "2",
+       "end"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "J → 0",
+      "ok",
+      "likha"
+     ],
+     [
+      "P → 1",
+      "ok",
+      "likha"
+     ],
+     [
+      "R → 2",
+      "x",
+      "bahar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "R bhi chahiye, toh ek aage, yaani teen likh.",
+   "show": "code[0:3] type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\"",
+      "print(code[0:3])"
+     ],
+     "tok": [
+      [
+       1,
+       "3",
+       "teen"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Mil gaya! J P R, yaani Jaipur.",
+   "show": "Result: JPR",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\"",
+      "print(code[0:3])"
+     ],
+     "out": [
+      "JPR"
+     ],
+     "at": "mil"
+    },
+    "m": {
+     "B": "wink",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Saal chaar se saat par hai, toh end mein aath. Pakda gaya!",
+   "show": "code[4:8] ka result: 2026",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\"",
+      "print(code[4:8])"
+     ],
+     "out": [
+      "2026"
+     ],
+     "at": "pakda",
+     "tok": [
+      [
+       1,
+       "4",
+       "chaar"
+      ],
+      [
+       1,
+       "8",
+       "aath"
+      ]
+     ]
+    },
+    "em": [
+     [
+      "🚨",
+      "burst",
+      "pakda"
+     ]
+    ],
+    "cards": [
+     [
+      "2 → 4",
+      "",
+      "chaar"
+     ],
+     [
+      "0 → 5",
+      "",
+      "se"
+     ],
+     [
+      "2 → 6",
+      "",
+      "saat"
+     ],
+     [
+      "6 → 7",
+      "",
+      "par"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Mahina peeche se le. Minus do, matlab aakhri do letter.",
+   "show": "code[-2:] ka result: 07",
+   "v": {
+    "code": {
+     "l": [
+      "code = \"JPR-2026-07\"",
+      "print(code[-2:])"
+     ],
+     "out": [
+      "07"
+     ],
+     "at": "aakhri",
+     "tok": [
+      [
+       1,
+       "-2:",
+       "minus"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Start andar, end bahar. Case solve!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "code = \"JPR-2026-07\"\nprint(code[0:2])",
+  "code = \"JPR-2026-07\"\nprint(code[0:3])",
+  "code = \"JPR-2026-07\"\nprint(code[4:8])",
+  "code = \"JPR-2026-07\"\nprint(code[-2:])"
+ ],
+ "out": [
+  "JP",
+  "JPR",
+  "2026",
+  "07"
+ ],
+ "tip": "Kitne letter milenge? End minus start. code[4:8] mein 8 - 4 = 4 letter.",
+ "label": "String slicing",
+ "learn": "text[start:end] mein start andar, end bahar",
+ "pts": [
+  "Ginti 0 se shuru hoti hai",
+  "End wala number shaamil nahi hota",
+  "-2: matlab aakhri do letter"
+ ],
+ "ask": "code[4:6] kya dega? Comment mein batao"
+}

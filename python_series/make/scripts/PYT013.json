@@ -1,0 +1,279 @@
+{
+ "id": "PYT013",
+ "topic": "True + True = 2",
+ "kind": "Jaadu",
+ "hook": "True + True = 2, sach mein! 🪄",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Pinky, sach mein sach joda, toh kya aaya?",
+   "show": "print(True + True) screen par",
+   "v": {
+    "code": {
+     "l": [
+      "print(True + True)"
+     ]
+    },
+    "m": {
+     "B": "smirk",
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Bada sach? Ye maths hai ya shayari, buddhu?",
+   "show": "Pinky aankhein ghumati hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "roll",
+     "B": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Nahi, do! Run karke dekh.",
+   "show": "Result 2",
+   "v": {
+    "code": {
+     "l": [
+      "print(True + True)"
+     ],
+     "out": [
+      "2"
+     ],
+     "at": "do"
+    },
+    "m": {
+     "P": "o"
+    },
+    "em": [
+     [
+      "🪄",
+      "burst",
+      "do"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Do kaise? Isme number toh hai hi nahi!",
+   "show": "Pinky hairaan",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "o",
+     "B": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Python ke andar True asal mein ek hai, aur False zero.",
+   "show": "True = 1, False = 0",
+   "v": {
+    "cards": [
+     [
+      "True = 1",
+      "ok",
+      "ek"
+     ],
+     [
+      "False = 0",
+      "ok",
+      "zero"
+     ]
+    ],
+    "code": {
+     "l": [
+      "print(True + True)"
+     ],
+     "out": [
+      "2"
+     ],
+     "at": null
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "excited",
+   "say": "Toh True plus False, ek plus zero, matlab ek!",
+   "show": "print(True + False) ka result 1",
+   "v": {
+    "code": {
+     "l": [
+      "print(True + False)"
+     ],
+     "out": [
+      "1"
+     ],
+     "at": "matlab",
+     "tok": [
+      [
+       0,
+       "True",
+       "true"
+      ],
+      [
+       0,
+       "False",
+       "false"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "1",
+      "",
+      "ek"
+     ],
+     [
+      "+ 0",
+      "",
+      "zero"
+     ],
+     [
+      "= 1",
+      "",
+      "matlab"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Chaar doston se poocha, picnic aaoge? Jawab list mein hain.",
+   "show": "List: True, False, True, True",
+   "v": {
+    "code": {
+     "l": [
+      "aaoge = [True, False, True, True]"
+     ]
+    },
+    "m": {
+     "B": "smile"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Sum lagao! Har True ek ginega, False zero.",
+   "show": "sum(aaoge), neeche 1 0 1 1",
+   "v": {
+    "code": {
+     "l": [
+      "aaoge = [True, False, True, True]",
+      "print(sum(aaoge))"
+     ],
+     "tok": [
+      [
+       1,
+       "sum(aaoge)",
+       "sum"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "1",
+      "",
+      "true"
+     ],
+     [
+      "0",
+      "",
+      "true"
+     ],
+     [
+      "1",
+      "",
+      "true"
+     ],
+     [
+      "1",
+      "",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Teen! Matlab teen dost aa rahe hain.",
+   "show": "Result 3",
+   "v": {
+    "code": {
+     "l": [
+      "aaoge = [True, False, True, True]",
+      "print(sum(aaoge))"
+     ],
+     "out": [
+      "3"
+     ],
+     "at": "teen"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "teen"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Aur chautha? Zaroor mummy ne mana kiya hoga!",
+   "show": "Dono hanste hain",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "blush"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Haan ya na ginna ho, toh True False ka sum lagao!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(True + True)",
+  "print(True + False)",
+  "aaoge = [True, False, True, True]\nprint(sum(aaoge))"
+ ],
+ "out": [
+  "2",
+  "1",
+  "3"
+ ],
+ "tip": "sum() se pata chalta hai kitne True hain. Ise len() se bhaag do, to kitne percent haan mein hain, wo bhi mil jaayega.",
+ "label": "True = 1, False = 0",
+ "learn": "True = 1, False = 0. sum() se kitne True, gin lo",
+ "pts": [
+  "True asal mein 1 hai, False 0",
+  "True + True = 2",
+  "sum(list) batata hai kitne True hain"
+ ],
+ "ask": "True + True + False kitna hoga?"
+}

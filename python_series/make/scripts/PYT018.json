@@ -1,0 +1,260 @@
+{
+ "id": "PYT018",
+ "topic": "Teen tarah ka divide: /, //, %",
+ "kind": "Samjho",
+ "hook": "17 golgappe, 5 dost. Bache hue kiske? 😋",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Satrah golgappe, paanch dost. Bunty, barabar baant kar dikha!",
+   "show": "Pinky golgappe ki plate liye khadi hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "smile"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Easy, ek slash. Har dost ko teen point chaar golgappe.",
+   "show": "17 / 5 chalta hai, result 3.4",
+   "v": {
+    "code": {
+     "l": [
+      "print(17 / 5)"
+     ],
+     "out": [
+      "3.4"
+     ],
+     "at": "teen",
+     "tok": [
+      [
+       0,
+       "/",
+       "slash"
+      ]
+     ]
+    },
+    "m": {
+     "P": "flat"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Point chaar golgappa kaun phodega, buddhu?",
+   "show": "Pinky aankhein ghumati hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "roll",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Do slash laga. Sirf poora hissa milega, teen teen.",
+   "show": "17 // 5 ka result 3",
+   "v": {
+    "code": {
+     "l": [
+      "print(17 // 5)"
+     ],
+     "out": [
+      "3"
+     ],
+     "at": "milega",
+     "tok": [
+      [
+       0,
+       "//",
+       "slash"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "1 dost",
+      "",
+      null
+     ],
+     [
+      "= 3",
+      "",
+      "teen"
+     ]
+    ],
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Pandrah bant gaye. Toh bache kitne?",
+   "show": "5 dost x 3 = 15",
+   "v": {
+    "code": "=",
+    "cards": [
+     [
+      "5 × 3 = 15",
+      "",
+      "pandrah"
+     ],
+     [
+      "17 - 15 = ?",
+      "",
+      "bache"
+     ]
+    ],
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Wo percent sign batata hai. Baantne ke baad bache, do.",
+   "show": "17 % 5 ka result 2",
+   "v": {
+    "code": {
+     "l": [
+      "print(17 % 5)"
+     ],
+     "out": [
+      "2"
+     ],
+     "at": "bache",
+     "tok": [
+      [
+       0,
+       "%",
+       "percent"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "5 × 3 = 15",
+      "",
+      null
+     ],
+     [
+      "17 - 15 = 2",
+      "",
+      "bache"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Par bees ko paanch se baanta, toh chaar point zero kyun?",
+   "show": "20 / 5 ka result 4.0",
+   "v": {
+    "code": {
+     "l": [
+      "print(20 / 5)"
+     ],
+     "out": [
+      "4.0"
+     ],
+     "at": "chaar"
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ek slash hamesha point wala number deta hai, kuch na bache tab bhi.",
+   "show": "/ par roshni, 4.0 yaani float",
+   "v": {
+    "code": {
+     "l": [
+      "print(20 / 5)"
+     ],
+     "out": [
+      "4.0"
+     ],
+     "tok": [
+      [
+       0,
+       "/",
+       "slash"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "/ → float",
+      "",
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Aur bache hue do golgappe mere. Teacher ki fees!",
+   "show": "Bunty muh dekhta reh jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "tear"
+    },
+    "em": [
+     [
+      "😋",
+      "burst",
+      "mere"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Ek slash poora hisaab, do slash poora hissa, percent bacha hua.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(17 / 5)",
+  "print(17 // 5)",
+  "print(17 % 5)",
+  "print(20 / 5)"
+ ],
+ "out": [
+  "3.4",
+  "3",
+  "2",
+  "4.0"
+ ],
+ "tip": "Number even hai ya odd? n % 2 dekho: 0 aaya to even, 1 aaya to odd.",
+ "label": "Divide: / // %",
+ "learn": "/ poora hisaab, // poora hissa, % bacha hua",
+ "pts": [
+  "17 / 5 = 3.4, hamesha point wala number",
+  "17 // 5 = 3, sirf poora hissa",
+  "17 % 5 = 2, baantne ke baad jo bacha"
+ ],
+ "ask": "Batao, 23 % 5 ka jawab kya hoga?"
+}

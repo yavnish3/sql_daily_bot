@@ -1,0 +1,268 @@
+{
+ "id": "PYT022",
+ "topic": "Number ko sundar dikhana",
+ "kind": "Jaadu",
+ "hook": "1234567.891 dekh kar Boss chakra gaye 😵",
+ "talk": [
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Ye sale hai ya phone number?",
+   "show": "Report mein 1234567.891",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(sale)"
+     ],
+     "out": [
+      "1234567.891"
+     ],
+     "at": null
+    },
+    "bub": 1,
+    "m": {
+     "X": "angry",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Pinky bacha le! Saaf number kaise dikhaun?",
+   "show": "Bunty ka paseena",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "sad",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "f string mein sale ke baad colon laga, phir comma.",
+   "show": "sale:, par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(f\"{sale:,}\")"
+     ],
+     "tok": [
+      [
+       1,
+       ":,",
+       "colon"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Wah! Comma ne number teen teen mein baant diya.",
+   "show": "Result 1,234,567.891",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(f\"{sale:,}\")"
+     ],
+     "out": [
+      "1,234,567.891"
+     ],
+     "at": "comma",
+     "tok": [
+      [
+       1,
+       ",",
+       "comma"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ab point do f. Matlab point ke baad sirf do number.",
+   "show": "Result 1234567.89",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(f\"{sale:.2f}\")"
+     ],
+     "out": [
+      "1234567.89"
+     ],
+     "at": "sirf",
+     "tok": [
+      [
+       1,
+       ".2f",
+       "point"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Dono saath likh, comma phir point do f. Report taiyaar!",
+   "show": "Result 1,234,567.89",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(f\"{sale:,.2f}\")"
+     ],
+     "out": [
+      "1,234,567.89"
+     ],
+     "at": "taiyaar",
+     "tok": [
+      [
+       1,
+       ",",
+       "comma"
+      ],
+      [
+       1,
+       ".2f",
+       "point"
+      ]
+     ]
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "taiyaar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Ruk, asli sale toh nahi badal gayi?",
+   "show": "Bunty ghabra kar dekhta hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Nahi budbak, sirf kapde badle hain. Sale andar wahi hai.",
+   "show": "print(sale) phir se 1234567.891",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(f\"{sale:,.2f}\")",
+      "print(sale)"
+     ],
+     "out": [
+      "1,234,567.89",
+      "1234567.891"
+     ],
+     "at": "sale",
+     "hl": [
+      [
+       2,
+       "sale"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "X",
+   "mood": "curious",
+   "say": "Par lakh wala comma kahan hai?",
+   "show": "Boss chashma theek karte hain",
+   "v": {
+    "code": {
+     "l": [
+      "sale = 1234567.891",
+      "print(f\"{sale:,.2f}\")"
+     ],
+     "out": [
+      "1,234,567.89"
+     ],
+     "at": null
+    },
+    "bub": 1,
+    "m": {
+     "X": "o",
+     "P": "smile"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Boss, Python million wala comma lagata hai, lakh wala nahi.",
+   "show": "1,234,567 sahi, 12,34,567 nahi",
+   "v": {
+    "ct": "Python ka comma",
+    "cards": [
+     [
+      "1,234,567",
+      "ok",
+      "million"
+     ],
+     [
+      "12,34,567",
+      "x",
+      "lakh"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Hisaab asli number se, report sundar number se.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "sale = 1234567.891\nprint(sale)",
+  "sale = 1234567.891\nprint(f\"{sale:,}\")",
+  "sale = 1234567.891\nprint(f\"{sale:.2f}\")",
+  "sale = 1234567.891\nprint(f\"{sale:,.2f}\")",
+  "sale = 1234567.891\nprint(f\"{sale:,.2f}\")\nprint(sale)"
+ ],
+ "out": [
+  "1234567.891",
+  "1,234,567.891",
+  "1234567.89",
+  "1,234,567.89",
+  "1,234,567.89\n1234567.891"
+ ],
+ "tip": "Point ke baad kuch nahi chahiye? :,.0f likho, to 1,234,568 dikhega (round hokar).",
+ "label": "Number format",
+ "learn": ":, se comma lage, .2f se point ke baad 2 number",
+ "pts": [
+  ":, se teen teen par comma lagta hai",
+  ":.2f se point ke baad 2 number",
+  "Sirf dikhna badalta hai, asli number wahi"
+ ],
+ "ask": "Tumhe kaunsa comma pasand hai: lakh ya million?"
+}

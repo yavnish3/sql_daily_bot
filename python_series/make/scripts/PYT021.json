@@ -1,0 +1,291 @@
+{
+ "id": "PYT021",
+ "topic": "f-string",
+ "kind": "Junior vs Senior",
+ "hook": "Junior: plus, quotes, str. Senior: bas f 😎",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Pinky, tere result ki parchi! Naam aur marks, plus se jode.",
+   "show": "name, marks aur plus wali line",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(name + \" \" + marks)"
+     ],
+     "tok": [
+      [
+       2,
+       "+",
+       "plus"
+      ]
+     ]
+    },
+    "m": {
+     "P": "smile"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Seedha error! Text aur number, plus se nahi judte.",
+   "show": "Laal TypeError",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(name + \" \" + marks)"
+     ],
+     "err": "TypeError: can only concatenate str (not \"int\") to str",
+     "at": "error",
+     "bad": [
+      [
+       2,
+       "error"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Marks ko str se text banaya. Lo, chal gaya!",
+   "show": "str(marks), result Pinky 92",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(name + \" \" + str(marks))"
+     ],
+     "out": [
+      "Pinky 92"
+     ],
+     "at": "chal",
+     "tok": [
+      [
+       2,
+       "str(marks)",
+       "str"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Itne plus, itne quotes? Junior hi reh jaayega, nalayak!",
+   "show": "Pinky sir pakadti hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "roll",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Senior quotes se pehle f lagata hai, aur variable curly bracket mein.",
+   "show": "f par roshni, phir {name} aur {marks}",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(f\"{name} {marks}\")"
+     ],
+     "tok": [
+      [
+       2,
+       "f\"",
+       "f"
+      ],
+      [
+       2,
+       "{name}",
+       "variable"
+      ],
+      [
+       2,
+       "{marks}",
+       "curly"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Matlab bracket mein name likha, aur Pinky khud andar aa gayi!",
+   "show": "{name} ki jagah Pinky, result Pinky 92",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(f\"{name} {marks}\")"
+     ],
+     "out": [
+      "Pinky 92"
+     ],
+     "at": "pinky",
+     "tok": [
+      [
+       2,
+       "{name}",
+       "name"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "{name} → Pinky",
+      "",
+      "pinky"
+     ],
+     [
+      "{marks} → 92",
+      "",
+      "andar"
+     ]
+    ],
+    "m": {
+     "P": "blush"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Ab main likhta hoon. Arre, bracket kyun chhap gaye?",
+   "show": "Result mein {name} {marks}",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(\"{name} {marks}\")"
+     ],
+     "out": [
+      "{name} {marks}"
+     ],
+     "at": "bracket"
+    },
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Aage f kaun lagayega? Bina f, sab sirf text hai.",
+   "show": "f ke bina aur f ke saath",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Pinky\"",
+      "marks = 92",
+      "print(\"{name} {marks}\")"
+     ],
+     "out": [
+      "{name} {marks}"
+     ],
+     "hl": [
+      [
+       2,
+       "aage"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "\"{name}\"",
+      "x",
+      "bina"
+     ],
+     [
+      "f\"{name}\"",
+      "ok",
+      "f"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Lagaya! Naam mera, marks tere wale!",
+   "show": "name = \"Bunty\", result Bunty 92",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"Bunty\"",
+      "marks = 92",
+      "print(f\"{name} {marks}\")"
+     ],
+     "out": [
+      "Bunty 92"
+     ],
+     "at": "marks",
+     "hl": [
+      [
+       0,
+       "naam"
+      ]
+     ]
+    },
+    "m": {
+     "B": "wink",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "playful",
+   "say": "Aage f, andar bracket. Naam badlo, line wahi rahegi!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "name = \"Pinky\"\nmarks = 92\nprint(name + \" \" + marks)",
+  "name = \"Pinky\"\nmarks = 92\nprint(name + \" \" + str(marks))",
+  "name = \"Pinky\"\nmarks = 92\nprint(f\"{name} {marks}\")",
+  "name = \"Pinky\"\nmarks = 92\nprint(\"{name} {marks}\")",
+  "name = \"Bunty\"\nmarks = 92\nprint(f\"{name} {marks}\")"
+ ],
+ "out": [
+  "TypeError: can only concatenate str (not \"int\") to str",
+  "Pinky 92",
+  "Pinky 92",
+  "{name} {marks}",
+  "Bunty 92"
+ ],
+ "tip": "Curly bracket ke andar hisaab bhi chalta hai: f\"{marks + 5}\" likho to 97 aayega.",
+ "label": "f-string",
+ "learn": "f\"{name}\" se value seedha text ke andar",
+ "pts": [
+  "Quotes se pehle f lagao",
+  "Variable ko { } ke andar likho",
+  "f bhoole to { } waise hi chhap jaate hain"
+ ],
+ "ask": "Tum junior wala tareeka likhte ho ya senior wala?"
+}

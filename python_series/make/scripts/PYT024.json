@@ -1,0 +1,202 @@
+{
+ "id": "PYT024",
+ "topic": "Teen quote wala text",
+ "kind": "Samjho",
+ "hook": "1 line ki query padhte saans phool gayi 🥵",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Bunty, itni lambi query ek hi line mein? Saans phool gayi!",
+   "show": "Bunty ke haath mein lamba kaagaz, Pinky padhte padhte thak gayi",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "tear",
+     "B": "o"
+    },
+    "pr": {
+     "B": "📜"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Toh beech mein Enter daba deta hoon. Arre, error aa gaya!",
+   "show": "Ek quote wala text do line mein, SyntaxError",
+   "v": {
+    "code": {
+     "l": [
+      "q = \"SELECT name",
+      "FROM sales\""
+     ],
+     "err": "SyntaxError: unterminated string literal (detected at line 1)",
+     "at": "error"
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Budbak, ek quote wala text usi line mein band karna padta hai.",
+   "show": "Pehli line laal: quote khula reh gaya",
+   "v": {
+    "code": {
+     "l": [
+      "q = \"SELECT name",
+      "FROM sales\""
+     ],
+     "err": "SyntaxError: unterminated string literal (detected at line 1)",
+     "bad": [
+      [
+       0,
+       "line"
+      ]
+     ]
+    },
+    "m": {
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Lamba text ho, toh teen quote se shuru, teen quote par khatam.",
+   "show": "Shuru aur aakhir ke teen quote par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "q = \"\"\"SELECT name",
+      "FROM sales",
+      "WHERE city = 'Jaipur'\"\"\""
+     ],
+     "tok": [
+      [
+       0,
+       "\"\"\"",
+       "shuru"
+      ],
+      [
+       2,
+       "\"\"\"",
+       "khatam"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ab jahan Enter dabaya, text mein bhi wahin nayi line banegi.",
+   "show": "FROM aur WHERE wali line par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "q = \"\"\"SELECT name",
+      "FROM sales",
+      "WHERE city = 'Jaipur'\"\"\""
+     ],
+     "hl": [
+      [
+       1,
+       "wahin"
+      ],
+      [
+       2,
+       "banegi"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Print kiya, aur select, from, where, sab alag line par!",
+   "show": "Result: query teen line mein, jaisi likhi thi",
+   "v": {
+    "code": {
+     "l": [
+      "q = \"\"\"SELECT name",
+      "FROM sales",
+      "WHERE city = 'Jaipur'\"\"\"",
+      "print(q)"
+     ],
+     "out": [
+      "SELECT name",
+      "FROM sales",
+      "WHERE city = 'Jaipur'"
+     ],
+     "at": "select"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Arz kiya hai. Select name, from sales!",
+   "show": "Bunty shayar ban kar query padhta hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "wink",
+     "P": "o"
+    },
+    "pr": {
+     "B": "🎤"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Wah wah! Query hai ya shayari?",
+   "show": "Pinky hansti hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "blush",
+     "B": "wink"
+    },
+    "em": [
+     [
+      "👏",
+      "burst",
+      "wah"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Lambi query, teen quote. Padhne wala bhi khush, likhne wala bhi!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "q = \"SELECT name\nFROM sales\"",
+  "q = \"\"\"SELECT name\nFROM sales\nWHERE city = 'Jaipur'\"\"\"\nprint(q)"
+ ],
+ "out": [
+  "SyntaxError: unterminated string literal (detected at line 1)",
+  "SELECT name\nFROM sales\nWHERE city = 'Jaipur'"
+ ],
+ "tip": "Pandas ka pd.read_sql(q, conn) isi q ko database par chala deta hai, isliye analyst SQL query aise hi rakhte hain.",
+ "label": "Teen quote wala text",
+ "learn": "\"\"\" ke andar text kai line mein likh sakte ho",
+ "pts": [
+  "Ek quote wala text usi line mein band hota hai",
+  "\"\"\" se shuru, \"\"\" par khatam",
+  "Jahan Enter dabaya, wahin nayi line"
+ ],
+ "ask": "Tumhari sabse lambi query kitni line ki thi?"
+}

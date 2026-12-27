@@ -1,0 +1,275 @@
+{
+ "id": "PYT040",
+ "topic": "1 line ka if-else",
+ "kind": "Jaadu",
+ "hook": "4 line ka if-else, sirf 1 line mein 🤏",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Itni garmi! Fan chalane ke liye bhi chaar line likhni padti hai.",
+   "show": "4 line ka if-else, Bunty paseene mein",
+   "v": {
+    "code": {
+     "l": [
+      "if temp > 30:",
+      "    fan = \"On\"",
+      "else:",
+      "    fan = \"Off\""
+     ]
+    },
+    "m": {
+     "B": "sad",
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Aalsi, ye ek line mein ho jaata hai. Dekh!",
+   "show": "Wahi kaam ek line mein type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "temp = 35",
+      "fan = \"On\" if temp > 30 else \"Off\""
+     ]
+    },
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Pehle value On. Phir shart, temp tees se zyada. Warna Off.",
+   "show": "Line ke teen hisse ek ek karke roshan: \"On\", if, else",
+   "v": {
+    "code": {
+     "l": [
+      "temp = 35",
+      "fan = \"On\" if temp > 30 else \"Off\""
+     ],
+     "tok": [
+      [
+       1,
+       "\"On\"",
+       "value"
+      ],
+      [
+       1,
+       "if temp > 30",
+       "shart"
+      ],
+      [
+       1,
+       "else \"Off\"",
+       "warna"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "On",
+      "",
+      "value"
+     ],
+     [
+      "agar garmi",
+      "",
+      "shart"
+     ],
+     [
+      "warna Off",
+      "",
+      "warna"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Samjha! Bunty khush, agar Pinky class mein, warna Bunty udaas.",
+   "show": "Bunty wahi order apne upar lagata hai",
+   "v": {
+    "code": {
+     "l": [
+      "temp = 35",
+      "fan = \"On\" if temp > 30 else \"Off\""
+     ],
+     "tok": [
+      [
+       1,
+       "\"On\"",
+       "khush"
+      ],
+      [
+       1,
+       "if temp > 30",
+       "agar"
+      ],
+      [
+       1,
+       "else \"Off\"",
+       "warna"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "😄",
+      "",
+      "khush"
+     ],
+     [
+      "agar Pinky",
+      "",
+      "agar"
+     ],
+     [
+      "warna 😢",
+      "",
+      "warna"
+     ]
+    ],
+    "m": {
+     "B": "blush",
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Haan, order wahi hai. Garmi hai, toh fan On!",
+   "show": "temp 35, result: On",
+   "v": {
+    "code": {
+     "l": [
+      "temp = 35",
+      "fan = \"On\" if temp > 30 else \"Off\"",
+      "print(fan)"
+     ],
+     "out": [
+      "On"
+     ],
+     "at": "on"
+    },
+    "m": {
+     "P": "smirk",
+     "B": "smile"
+    },
+    "em": [
+     [
+      "💨",
+      "burst",
+      "on"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Temp bees kiya, shart galat, toh else wala Off.",
+   "show": "temp 20, result: Off",
+   "v": {
+    "code": {
+     "l": [
+      "temp = 20",
+      "fan = \"On\" if temp > 30 else \"Off\"",
+      "print(fan)"
+     ],
+     "out": [
+      "Off"
+     ],
+     "at": "off",
+     "tok": [
+      [
+       1,
+       "if temp > 30",
+       "shart"
+      ],
+      [
+       1,
+       "else \"Off\"",
+       "else"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Ab har if else ek hi line mein likhunga!",
+   "show": "Bunty josh mein",
+   "v": {
+    "bub": 1,
+    "m": {
+     "B": "smile",
+     "P": "stern"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "angry",
+   "say": "Nahi, lallu! Do jawab ho tabhi. Zyada hue, toh padha hi nahi jaayega.",
+   "show": "2 jawab par tick, 3 jawab par cross",
+   "v": {
+    "code": {
+     "l": [
+      "temp = 35",
+      "fan = \"On\" if temp > 30 else \"Off\""
+     ]
+    },
+    "cards": [
+     [
+      "2 jawab",
+      "ok",
+      "tabhi"
+     ],
+     [
+      "3 jawab",
+      "x",
+      "zyada"
+     ]
+    ],
+    "m": {
+     "P": "angry"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Chhota faisla ek line mein, bada faisla poore if else mein.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "temp = 35\nif temp > 30:\n    fan = \"On\"\nelse:\n    fan = \"Off\"\nprint(fan)",
+  "temp = 20\nfan = \"On\" if temp > 30 else \"Off\"\nprint(fan)",
+  "temp = 35\nfan = \"On\" if temp > 30 else \"Off\"\nprint(fan)"
+ ],
+ "out": [
+  "On",
+  "Off",
+  "On"
+ ],
+ "tip": "Bolkar padho: On rakho agar temp 30 se zyada, warna Off. Python bhi isi order mein likhta hai.",
+ "label": "1 line ka if-else",
+ "learn": "value if shart else doosri value",
+ "pts": [
+  "Pehle value, phir shart, phir doosri value",
+  "else likhna zaroori hai",
+  "2 se zyada jawab ho to poora if-elif-else likho"
+ ],
+ "ask": "Tum 1 line wala likhoge ya 4 line wala?"
+}

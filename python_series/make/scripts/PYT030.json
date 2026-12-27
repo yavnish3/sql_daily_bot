@@ -1,0 +1,263 @@
+{
+ "id": "PYT030",
+ "topic": "split aur join",
+ "kind": "Galti",
+ "hook": "Naam toda, jodne gaya, error aaya 😵",
+ "talk": [
+  {
+   "who": "N",
+   "mood": "playful",
+   "say": "Is naam se email banani hai, beech mein dot chahiye.",
+   "show": "name = \"bunty bhai\" screen par",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\""
+     ]
+    },
+    "m": {
+     "P": "smirk",
+     "B": "flat"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Ek minute, mere naam mein bhai kisne likha?",
+   "show": "Bunty chaunk jaata hai, Pinky muskurati hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Maine! Ab dekh, split space par kaat kar do tukde karta hai.",
+   "show": "Do tukdon ki list aati hai",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(parts)"
+     ],
+     "out": [
+      "['bunty', 'bhai']"
+     ],
+     "at": "tukde",
+     "tok": [
+      [
+       1,
+       ".split()",
+       "split"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Jodna easy hai, parts dot join likh diya.",
+   "show": "parts.join(\".\") type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(parts.join(\".\"))"
+     ],
+     "go": "parts"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Error! Tukdon ki list ko join aata hi nahi.",
+   "show": "Laal error",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(parts.join(\".\"))"
+     ],
+     "err": "AttributeError: 'list' object has no attribute 'join'",
+     "at": "error",
+     "bad": [
+      [
+       2,
+       "list"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ulta likha, buddhu. Pehle glue likho, yaani dot, phir join.",
+   "show": "\".\" par roshni, phir .join par",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(\".\".join(parts))"
+     ],
+     "go": "pehle",
+     "tok": [
+      [
+       2,
+       "\".\"",
+       "glue"
+      ],
+      [
+       2,
+       ".join",
+       "join"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Bracket mein tukde do, glue unke beech lag jaayegi.",
+   "show": "Do tukde, beech mein dot",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(\".\".join(parts))"
+     ],
+     "tok": [
+      [
+       2,
+       "parts",
+       "tukde"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "bunty",
+      "",
+      "tukde"
+     ],
+     [
+      ".",
+      "",
+      "glue"
+     ],
+     [
+      "bhai",
+      "",
+      "tukde"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Email taiyaar! Par ye bhai kaise hatega?",
+   "show": "Result bunty.bhai",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(\".\".join(parts))"
+     ],
+     "out": [
+      "bunty.bhai"
+     ],
+     "at": "taiyaar"
+    },
+    "m": {
+     "B": "sad",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Glue badal sakti hai, bhai nahi! Dekh, dash laga diya.",
+   "show": "Result bunty-bhai",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"bunty bhai\"",
+      "parts = name.split()",
+      "print(\"-\".join(parts))"
+     ],
+     "out": [
+      "bunty-bhai"
+     ],
+     "at": "dash",
+     "tok": [
+      [
+       2,
+       "\"-\"",
+       "glue"
+      ]
+     ]
+    },
+    "m": {
+     "P": "wink",
+     "B": "roll"
+    },
+    "em": [
+     [
+      "😂",
+      "burst",
+      "nahi"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Split todta hai, join jodta hai, aur join glue par lagta hai.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "name = \"bunty bhai\"\nparts = name.split()\nprint(parts)",
+  "name = \"bunty bhai\"\nparts = name.split()\nprint(parts.join(\".\"))",
+  "name = \"bunty bhai\"\nparts = name.split()\nprint(\".\".join(parts))",
+  "name = \"bunty bhai\"\nparts = name.split()\nprint(\"-\".join(parts))"
+ ],
+ "out": [
+  "['bunty', 'bhai']",
+  "AttributeError: 'list' object has no attribute 'join'",
+  "bunty.bhai",
+  "bunty-bhai"
+ ],
+ "tip": "CSV ki line todni ho to split(\",\") likho. Bracket khaali ho to split space par kaatta hai.",
+ "label": "split aur join",
+ "learn": "split() todta hai, join() glue par lagta hai",
+ "pts": [
+  "name.split() space par tod kar list deta hai",
+  "join glue par lagta hai: \"-\".join(parts)",
+  "parts.join(\"-\") likha to AttributeError"
+ ],
+ "ask": "Tumhare naam ke split mein kitne tukde bante hain?"
+}

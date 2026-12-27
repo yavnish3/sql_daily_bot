@@ -1,0 +1,254 @@
+{
+ "id": "PYT038",
+ "topic": "in se jaanch",
+ "kind": "Junior vs Senior",
+ "hook": "Ek galat or, sabko free delivery 😱",
+ "talk": [
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Free delivery sirf Goa aur Pune mein thi. Delhi ko kisne di?",
+   "show": "Boss gusse mein, Pinky chaunk jaati hai",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Delhi\"",
+      "if city == \"Goa\" or \"Pune\":",
+      "    print(\"Free delivery\")"
+     ],
+     "out": [
+      "Free delivery"
+     ],
+     "at": null
+    },
+    "m": {
+     "X": "angry",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Boss, maine toh Goa or Pune hi likha tha!",
+   "show": "if wali line par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Delhi\"",
+      "if city == \"Goa\" or \"Pune\":",
+      "    print(\"Free delivery\")"
+     ],
+     "out": [
+      "Free delivery"
+     ],
+     "at": null,
+     "tok": [
+      [
+       1,
+       "\"Goa\" or \"Pune\"",
+       "goa"
+      ]
+     ]
+    },
+    "m": {
+     "B": "scared"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Budbak, or ke baad akela Pune hai. Bhara hua text True maana jaata hai.",
+   "show": "or ke do hisse: pehla galat, doosra hamesha True",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Delhi\"",
+      "if city == \"Goa\" or \"Pune\":",
+      "    print(\"Free delivery\")"
+     ],
+     "tok": [
+      [
+       1,
+       "or",
+       "or"
+      ],
+      [
+       1,
+       "\"Pune\"",
+       "akela"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "city == \"Goa\"",
+      "x",
+      "or"
+     ],
+     [
+      "\"Pune\"",
+      "ok",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Toh har city ke liye poora double equal likhna padega?",
+   "show": "Teen baar city == wali lambi line, Delhi ab False",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Delhi\"",
+      "print(city == \"Goa\"",
+      "      or city == \"Pune\"",
+      "      or city == \"Agra\")"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "padega"
+    },
+    "m": {
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Itna or or kyun? Saare naam list mein daal, aur in likh.",
+   "show": "free wali list banti hai, phir city in free",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Delhi\"",
+      "free = [\"Goa\", \"Pune\", \"Agra\"]",
+      "print(city in free)"
+     ],
+     "tok": [
+      [
+       1,
+       "[\"Goa\", \"Pune\", \"Agra\"]",
+       "list"
+      ],
+      [
+       2,
+       "in free",
+       "in"
+      ]
+     ],
+     "go": "saare"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "In poochta hai, Delhi is list mein hai kya? Nahi, toh False.",
+   "show": "Result: False",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Delhi\"",
+      "free = [\"Goa\", \"Pune\", \"Agra\"]",
+      "print(city in free)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false",
+     "tok": [
+      [
+       2,
+       "in free",
+       "in"
+      ]
+     ],
+     "hl": [
+      [
+       1,
+       "list"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Aur Pune hai, toh True. Itna chhota!",
+   "show": "city = Pune, result: True",
+   "v": {
+    "code": {
+     "l": [
+      "city = \"Pune\"",
+      "free = [\"Goa\", \"Pune\", \"Agra\"]",
+      "print(city in free)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true"
+    },
+    "m": {
+     "B": "smile",
+     "P": "smirk"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "X",
+   "mood": "teasing",
+   "say": "Achha hai. Delhi wali delivery ke paise Bunty dega!",
+   "show": "Boss hansta hai, Pinky ki aankhein badi",
+   "v": {
+    "bub": 1,
+    "m": {
+     "X": "smirk",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Value ek, options kai, toh or nahi, in lagao.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "city = \"Delhi\"\nif city == \"Goa\" or \"Pune\":\n    print(\"Free delivery\")",
+  "city = \"Delhi\"\nprint(city == \"Goa\"\n      or city == \"Pune\"\n      or city == \"Agra\")",
+  "city = \"Delhi\"\nfree = [\"Goa\", \"Pune\", \"Agra\"]\nprint(city in free)",
+  "city = \"Pune\"\nfree = [\"Goa\", \"Pune\", \"Agra\"]\nprint(city in free)"
+ ],
+ "out": [
+  "Free delivery",
+  "False",
+  "False",
+  "True"
+ ],
+ "tip": "Ulta check karna ho to not in likho: city not in free.",
+ "label": "in se jaanch",
+ "learn": "Kai or ki jagah ek in: city in free",
+ "pts": [
+  "city == \"Goa\" or \"Pune\" hamesha sach maana jaata hai",
+  "Saare options ek list mein rakho",
+  "city in free: list mein hai to True"
+ ],
+ "ask": "Tumne kabhi aisi or wali galti ki hai?"
+}

@@ -1,0 +1,254 @@
+{
+ "id": "PYT027",
+ "topic": "len aur in",
+ "kind": "Jaanch",
+ "hook": "Pinky ne number diya, par 1 digit gayab 😏",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Bunty, ye le mera mobile number. Report bhej dena.",
+   "show": "Pinky phone aage karti hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "blush"
+    },
+    "pr": {
+     "P": "📱"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Pehle len se ginta hoon. Arre, nau nikle!",
+   "show": "len(phone) ka result: 9",
+   "v": {
+    "code": {
+     "l": [
+      "phone = \"987654321\"",
+      "print(len(phone))"
+     ],
+     "out": [
+      "9"
+     ],
+     "at": "nau"
+    },
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Len text ki lambai batata hai. Letter, digit, space, sab ginta hai.",
+   "show": "len( ) par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "phone = \"987654321\"",
+      "print(len(phone))"
+     ],
+     "out": [
+      "9"
+     ],
+     "tok": [
+      [
+       1,
+       "len(phone)",
+       "len"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "letter",
+      "",
+      "letter"
+     ],
+     [
+      "digit",
+      "",
+      "digit"
+     ],
+     [
+      "space",
+      "",
+      "space"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Shabaash, pakad liya! Mobile mein das chahiye, OTP mein chhe.",
+   "show": "Mobile = 10, OTP = 6",
+   "v": {
+    "ct": "Kitne hone chahiye?",
+    "cards": [
+     [
+      "Mobile = 10",
+      "",
+      "mobile"
+     ],
+     [
+      "OTP = 6",
+      "",
+      "otp"
+     ]
+    ],
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "playful",
+   "say": "Ab mera password dekh. Pinky at the rate chaubees.",
+   "show": "pw = \"Pinky@24\" type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "pw = \"Pinky@24\""
+     ],
+     "go": "password"
+    },
+    "m": {
+     "P": "o",
+     "B": "blush"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "angry",
+   "say": "Lallu, password zor se mat bol! Chupchap in se pooch.",
+   "show": "print(\"@\" in pw) type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "pw = \"Pinky@24\"",
+      "print(\"@\" in pw)"
+     ],
+     "go": "chupchap",
+     "tok": [
+      [
+       1,
+       " in ",
+       "in"
+      ]
+     ]
+    },
+    "m": {
+     "P": "roll",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "In poochta hai, ye cheez andar hai kya? Jawab, True!",
+   "show": "Result: True",
+   "v": {
+    "code": {
+     "l": [
+      "pw = \"Pinky@24\"",
+      "print(\"@\" in pw)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true",
+     "tok": [
+      [
+       1,
+       " in ",
+       null
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Aur chhote P se pinky likha, toh?",
+   "show": "print(\"pinky\" in pw) type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "pw = \"Pinky@24\"",
+      "print(\"pinky\" in pw)"
+     ]
+    },
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "False! Python ke liye bada P alag, chhota P alag.",
+   "show": "Result: False",
+   "v": {
+    "code": {
+     "l": [
+      "pw = \"Pinky@24\"",
+      "print(\"pinky\" in pw)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false"
+    },
+    "cards": [
+     [
+      "Pinky",
+      "ok",
+      "bada"
+     ],
+     [
+      "pinky",
+      "x",
+      "chhota"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Kitne hain, len batayega. Andar hai ya nahi, in batayega!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": true,
+ "code": [
+  "phone = \"987654321\"\nprint(len(phone))",
+  "pw = \"Pinky@24\"\nprint(\"@\" in pw)",
+  "pw = \"Pinky@24\"\nprint(\"pinky\" in pw)"
+ ],
+ "out": [
+  "9",
+  "True",
+  "False"
+ ],
+ "tip": "Bada chhota ka jhagda khatam karna ho to pehle lower() lagao: \"pinky\" in pw.lower() se True aata hai.",
+ "label": "len aur in",
+ "learn": "len() lambai ginta hai, in andar dhoondhta hai",
+ "pts": [
+  "len() letter, digit, space sab ginta hai",
+  "in ka jawab sirf True ya False",
+  "P aur p Python ke liye alag hain"
+ ],
+ "ask": "len(\"Namaste India\") kitna aayega?"
+}

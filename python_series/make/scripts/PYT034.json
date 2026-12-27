@@ -1,0 +1,245 @@
+{
+ "id": "PYT034",
+ "topic": "\"Z\" < \"a\" kyun?",
+ "kind": "Jhatka",
+ "hook": "Python mein Z, a se pehle aata hai 🤨",
+ "talk": [
+  {
+   "who": "B",
+   "mood": "angry",
+   "say": "B pehle aata hai, phir sorting mein Pinky upar kyun?",
+   "show": "Sorted list mein Pinky pehle",
+   "v": {
+    "code": {
+     "l": [
+      "team = [\"bunty\", \"Pinky\"]",
+      "print(sorted(team))"
+     ],
+     "out": [
+      "['Pinky', 'bunty']"
+     ],
+     "at": "sorting"
+    },
+    "m": {
+     "B": "angry",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Kyunki tera b chhota hai, aur mera P bada!",
+   "show": "Pinky ittaraati hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Python har letter ka number dekhta hai. Ord wahi number batata hai.",
+   "show": "Result 80 98",
+   "v": {
+    "code": {
+     "l": [
+      "print(ord(\"P\"), ord(\"b\"))"
+     ],
+     "out": [
+      "80 98"
+     ],
+     "at": "batata",
+     "tok": [
+      [
+       0,
+       "ord",
+       "ord"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Achha! P ka number chhota, isliye wo aage.",
+   "show": "P = 80, b = 98",
+   "v": {
+    "code": {
+     "l": [
+      "print(ord(\"P\"), ord(\"b\"))"
+     ],
+     "out": [
+      "80 98"
+     ]
+    },
+    "cards": [
+     [
+      "P = 80",
+      "ok",
+      "chhota"
+     ],
+     [
+      "b = 98",
+      "",
+      "number"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Saare capital letter pehle aate hain, chhote letter unke baad.",
+   "show": "A-Z 65-90, a-z 97-122",
+   "v": {
+    "ct": "Letter ke number",
+    "cards": [
+     [
+      "A-Z: 65-90",
+      "",
+      "capital"
+     ],
+     [
+      "a-z: 97-122",
+      "",
+      "chhote"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "excited",
+   "say": "Tabhi toh capital Z bhi chhote a se pehle hai!",
+   "show": "Result True",
+   "v": {
+    "code": {
+     "l": [
+      "print(\"Z\" < \"a\")"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "pehle",
+     "tok": [
+      [
+       0,
+       "\"Z\"",
+       "capital"
+      ],
+      [
+       0,
+       "\"a\"",
+       "chhote"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Toh mera number kab aayega?",
+   "show": "Bunty munh latkaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "team = [\"bunty\", \"Pinky\"]",
+      "print(sorted(team))"
+     ],
+     "out": [
+      "['Pinky', 'bunty']"
+     ],
+     "at": null
+    },
+    "bub": 1,
+    "m": {
+     "B": "sad",
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Key mein lower do. Sort sabko chhota maan kar tulna karega.",
+   "show": "key=str.lower par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "team = [\"bunty\", \"Pinky\"]",
+      "print(sorted(team, key=str.lower))"
+     ],
+     "tok": [
+      [
+       1,
+       "key=str.lower",
+       "key"
+      ]
+     ],
+     "go": "key"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Ab B sabse upar! Aur naam waise ke waise.",
+   "show": "Result ['bunty', 'Pinky']",
+   "v": {
+    "code": {
+     "l": [
+      "team = [\"bunty\", \"Pinky\"]",
+      "print(sorted(team, key=str.lower))"
+     ],
+     "out": [
+      "['bunty', 'Pinky']"
+     ],
+     "at": "upar"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "upar"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "List ajeeb sort ho, toh capital aur chhote letter dekho!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "team = [\"bunty\", \"Pinky\"]\nprint(sorted(team))",
+  "print(ord(\"P\"), ord(\"b\"))",
+  "print(\"Z\" < \"a\")",
+  "team = [\"bunty\", \"Pinky\"]\nprint(sorted(team, key=str.lower))"
+ ],
+ "out": [
+  "['Pinky', 'bunty']",
+  "80 98",
+  "True",
+  "['bunty', 'Pinky']"
+ ],
+ "tip": "ord ka ulta chr hai: ord(\"P\") se 80 milta hai, aur chr(80) se wapas P.",
+ "label": "Letter ka number",
+ "learn": "Capital pehle, chhote baad mein. Fix: key=str.lower",
+ "pts": [
+  "ord(\"P\") = 80, ord(\"b\") = 98",
+  "A-Z ke number a-z se chhote hain",
+  "sorted(team, key=str.lower) se sahi order"
+ ],
+ "ask": "ord(\"A\") kitna hota hai?"
+}

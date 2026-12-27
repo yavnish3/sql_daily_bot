@@ -1,0 +1,216 @@
+{
+ "id": "PYT012",
+ "topic": "0.1 + 0.2 ka jhatka (float)",
+ "kind": "Jhatka",
+ "hook": "0.1 + 0.2 = 0.3? Python bola False 🤯",
+ "talk": [
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Das paise aur bees paise, phir bhi bill galat?",
+   "show": "Boss gusse mein, 10 paise = 0.1 aur 20 paise = 0.2 ke card",
+   "v": {
+    "ct": "Boss ka bill",
+    "cards": [
+     [
+      "10p = ₹0.1",
+      "",
+      "das"
+     ],
+     [
+      "20p = ₹0.2",
+      "",
+      "bees"
+     ]
+    ],
+    "m": {
+     "X": "angry",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "curious",
+   "say": "Calculator toh sahi hai. Bunty, Python mein dekh.",
+   "show": "bill = 0.1 + 0.2 aur print(bill) type hota hai",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 0.1 + 0.2",
+      "print(bill)"
+     ]
+    },
+    "m": {
+     "B": "flat"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Arre! Point teen ke peeche chaar kahan se aaya?",
+   "show": "Result 0.30000000000000004",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 0.1 + 0.2",
+      "print(bill)"
+     ],
+     "out": [
+      "0.30000000000000004"
+     ],
+     "at": "arre"
+    },
+    "m": {
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "curious",
+   "say": "Computer ke andar sab binary hai, sirf zero aur ek.",
+   "show": "Result 0.30000000000000004 rehta hai, neeche bada 0 aur 1",
+   "v": {
+    "code": "=",
+    "big": [
+     "0 aur 1",
+     "yaani binary"
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Ek ko teen se baanto, kabhi khatam hota hai?",
+   "show": "1 ÷ 3 = 0.333333... chalta rehta hai",
+   "v": {
+    "code": "=",
+    "big": [
+     "1 ÷ 3",
+     "0.33333333..."
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Waise hi point ek binary mein khatam nahi hota, thoda farak reh jaata hai.",
+   "show": "0.1 binary mein: 0.000110011... chalta rehta hai",
+   "v": {
+    "code": "=",
+    "big": [
+     "0.1",
+     "0.000110011..."
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Isliye point teen se match kiya, toh False!",
+   "show": "bill == 0.3 ka result False",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 0.1 + 0.2",
+      "print(bill == 0.3)"
+     ],
+     "out": [
+      "False"
+     ],
+     "at": "false",
+     "tok": [
+      [
+       1,
+       "== 0.3",
+       "match"
+      ]
+     ]
+    },
+    "m": {
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Ilaaj hai round. Do decimal tak gol kar, phir match kar.",
+   "show": "round(bill, 2) par roshni, phir == 0.3 par",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 0.1 + 0.2",
+      "print(round(bill, 2) == 0.3)"
+     ],
+     "tok": [
+      [
+       1,
+       "round(bill, 2)",
+       "round"
+      ],
+      [
+       1,
+       "== 0.3",
+       "match"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "True! Boss, ab toh das paise chhod do!",
+   "show": "Result True, confetti",
+   "v": {
+    "code": {
+     "l": [
+      "bill = 0.1 + 0.2",
+      "print(round(bill, 2) == 0.3)"
+     ],
+     "out": [
+      "True"
+     ],
+     "at": "true"
+    },
+    "em": [
+     [
+      "🎉",
+      "burst",
+      "true"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Point wale number seedha mat milao, pehle round karo!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "bill = 0.1 + 0.2\nprint(bill)",
+  "bill = 0.1 + 0.2\nprint(bill == 0.3)",
+  "bill = 0.1 + 0.2\nprint(round(bill, 2) == 0.3)"
+ ],
+ "out": [
+  "0.30000000000000004",
+  "False",
+  "True"
+ ],
+ "tip": "Ye Python ki galti nahi hai. Excel, Java, JavaScript, sab mein float aise hi rakha jaata hai.",
+ "label": "0.1 + 0.2 (float)",
+ "learn": "Point wale number: pehle round(), phir ==",
+ "pts": [
+  "Computer number ko binary mein rakhta hai",
+  "0.1 binary mein poora fit nahi hota, chhota farak rehta hai",
+  "Match karne se pehle round(x, 2) lagao"
+ ],
+ "ask": "Tumhare calculator mein 0.1 + 0.2 kitna aata hai?"
+}

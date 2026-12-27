@@ -1,0 +1,348 @@
+{
+ "id": "PYT039",
+ "topic": "if, elif, else",
+ "kind": "Samjho",
+ "hook": "70 marks aaye. Grade A, B ya C? 🤔",
+ "talk": [
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Golu! Sattar number aaye hain tere. Grade khud nikaal!",
+   "show": "Masterji copy dikhate hain, Golu kaanp raha hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "stern",
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "Masterji, assi ya zyada par A hai. Mere toh sattar hain!",
+   "show": "Pehli shart: marks >= 80. marks ke dabbe mein 70",
+   "v": {
+    "code": {
+     "l": [
+      "if marks >= 80:",
+      "    grade = \"A\""
+     ],
+     "hl": [
+      [
+       0,
+       "assi"
+      ],
+      [
+       1,
+       "a"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "70"
+     ],
+     [
+      "grade",
+      "?"
+     ]
+    ],
+    "m": {
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Toh elif laga. If galat ho, tabhi elif poochha jaata hai.",
+   "show": "elif marks >= 50 neeche jud jaata hai, if wala hissa grey",
+   "v": {
+    "code": {
+     "l": [
+      "if marks >= 80:",
+      "    grade = \"A\"",
+      "elif marks >= 50:",
+      "    grade = \"B\""
+     ],
+     "dim": [
+      [
+       0,
+       "galat"
+      ],
+      [
+       1,
+       "galat"
+      ]
+     ],
+     "hl": [
+      [
+       2,
+       "tabhi"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "70"
+     ],
+     [
+      "grade",
+      "?"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "excited",
+   "say": "Sattar pachaas se zyada hai. Grade B, Masterji!",
+   "show": "grade ke dabbe mein B girta hai",
+   "v": {
+    "code": {
+     "l": [
+      "if marks >= 80:",
+      "    grade = \"A\"",
+      "elif marks >= 50:",
+      "    grade = \"B\""
+     ],
+     "dim": [
+      [
+       0,
+       null
+      ],
+      [
+       1,
+       null
+      ]
+     ],
+     "hl": [
+      [
+       2,
+       "pachaas"
+      ],
+      [
+       3,
+       "grade"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "70"
+     ],
+     [
+      "grade",
+      "B"
+     ]
+    ],
+    "ba": "b",
+    "m": {
+     "K": "smile"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "B mil gaya, toh baaki band. Sirf pehla sahi hissa chalega.",
+   "show": "elif wala hissa roshan, else wala grey",
+   "v": {
+    "code": {
+     "l": [
+      "elif marks >= 50:",
+      "    grade = \"B\"",
+      "else:",
+      "    grade = \"C\""
+     ],
+     "hl": [
+      [
+       1,
+       null
+      ]
+     ],
+     "dim": [
+      [
+       2,
+       "baaki"
+      ],
+      [
+       3,
+       "baaki"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "70"
+     ],
+     [
+      "grade",
+      "B"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "curious",
+   "say": "Aur jiske tees aaye, uska kya hoga?",
+   "show": "marks ke dabbe mein 30",
+   "v": {
+    "code": {
+     "l": [
+      "elif marks >= 50:",
+      "    grade = \"B\"",
+      "else:",
+      "    grade = \"C\""
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "30"
+     ],
+     [
+      "grade",
+      "?"
+     ]
+    ],
+    "ba": "tees",
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "If, elif dono galat, toh else. Jo bhi bacha, sab yahan.",
+   "show": "else par roshni, grade mein C",
+   "v": {
+    "code": {
+     "l": [
+      "elif marks >= 50:",
+      "    grade = \"B\"",
+      "else:",
+      "    grade = \"C\""
+     ],
+     "dim": [
+      [
+       0,
+       "elif"
+      ],
+      [
+       1,
+       "elif"
+      ]
+     ],
+     "hl": [
+      [
+       2,
+       "else"
+      ],
+      [
+       3,
+       "bacha"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "marks",
+      "30"
+     ],
+     [
+      "grade",
+      "C"
+     ]
+    ],
+    "ba": "bacha"
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Colon aur andar chaar space mat bhoolna, nalayak!",
+   "show": "Colon aur 4 khaane par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "elif marks >= 50:",
+      "    grade = \"B\"",
+      "else:",
+      "    grade = \"C\""
+     ],
+     "dots": 1,
+     "tok": [
+      [
+       0,
+       ":",
+       "colon"
+      ],
+      [
+       2,
+       ":",
+       "colon"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      ": colon",
+      "ok",
+      "colon"
+     ],
+     [
+      "4 space",
+      "ok",
+      "space"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Grade B hai, par teri likhawat ko C!",
+   "show": "Golu ka muh latak jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "tear"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "If, phir elif, aur aakhir mein else. Lo, grade taiyaar!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "marks = 30\nif marks >= 80:\n    grade = \"A\"\nelif marks >= 50:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)",
+  "marks = 70\nif marks >= 80:\n    grade = \"A\"\nelif marks >= 50:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)"
+ ],
+ "out": [
+  "C",
+  "B"
+ ],
+ "tip": "elif jitne chahiye utne lagao, par if aur else ek ek hi hote hain. else ke aage shart nahi likhte.",
+ "label": "if, elif, else",
+ "learn": "Pehla sahi hissa chalta hai, warna else",
+ "pts": [
+  "if galat ho, tabhi elif poochha jaata hai",
+  "Sirf pehla sahi hissa chalta hai",
+  "else = jo bhi bacha, bina shart ke"
+ ],
+ "ask": "70 par tumhare school mein kaunsa grade milta tha?"
+}

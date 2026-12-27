@@ -1,0 +1,259 @@
+{
+ "id": "PYT029",
+ "topic": "strip aur title",
+ "kind": "Jaadu",
+ "hook": "Boss ne gande naam bheje, 1 line mein saaf 🧼",
+ "talk": [
+  {
+   "who": "X",
+   "mood": "angry",
+   "say": "Ye list abhi saaf karo! Turant!",
+   "show": "Gande naam wali list, Boss ghoor raha hai",
+   "v": {
+    "code": {
+     "l": [
+      "a = [\"  rAhul \", \"PRIYA\", \"sara \"]"
+     ]
+    },
+    "m": {
+     "X": "angry",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Ek mein space, doosra poora capital. Haath se theek karun?",
+   "show": "Space wale naam aur PRIYA par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "a = [\"  rAhul \", \"PRIYA\", \"sara \"]"
+     ],
+     "tok": [
+      [
+       0,
+       "\"  rAhul \"",
+       "space"
+      ],
+      [
+       0,
+       "\"PRIYA\"",
+       "capital"
+      ]
+     ]
+    },
+    "m": {
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Haath se? Lallu, pehle ek naam par seekh.",
+   "show": "name = \"  rAhul \"",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"  rAhul \""
+     ]
+    },
+    "m": {
+     "P": "roll",
+     "B": "o"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Strip aage peeche ke space kaat deta hai.",
+   "show": "strip() ka result: rAhul",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"  rAhul \"",
+      "print(name.strip())"
+     ],
+     "out": [
+      "rAhul"
+     ],
+     "at": "kaat",
+     "tok": [
+      [
+       1,
+       ".strip()",
+       "strip"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Title pehla letter bada karta hai, baaki sab chhote.",
+   "show": "title() bhi laga: Rahul",
+   "v": {
+    "code": {
+     "l": [
+      "name = \"  rAhul \"",
+      "print(name.strip().title())"
+     ],
+     "out": [
+      "Rahul"
+     ],
+     "at": "bada",
+     "tok": [
+      [
+       1,
+       ".title()",
+       "bada"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Par Boss ki list mein toh kai naam hain!",
+   "show": "Bunty list ki taraf ishaara karta hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "B": "o",
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Wahi kaam list ke andar likh, aur bol, har naam ke liye.",
+   "show": "Pehle n.strip().title(), phir for n in a par roshni",
+   "v": {
+    "code": {
+     "l": [
+      "a = [\"  rAhul \", \"PRIYA\", \"sara \"]",
+      "a = [n.strip().title() for n in a]"
+     ],
+     "go": "wahi",
+     "tok": [
+      [
+       1,
+       "n.strip().title()",
+       "likh"
+      ],
+      [
+       1,
+       "for n in a",
+       "har"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "energetic",
+   "say": "Python ek ek naam uthayega, aur saaf karta jaayega.",
+   "show": "Rahul, Priya, Sara ek ek karke saaf",
+   "v": {
+    "code": {
+     "l": [
+      "a = [\"  rAhul \", \"PRIYA\", \"sara \"]",
+      "a = [n.strip().title() for n in a]"
+     ]
+    },
+    "cards": [
+     [
+      "Rahul",
+      "ok",
+      "uthayega"
+     ],
+     [
+      "Priya",
+      "ok",
+      "saaf"
+     ],
+     [
+      "Sara",
+      "ok",
+      "jaayega"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Wah, poori list chamak gayi!",
+   "show": "Result: saaf list",
+   "v": {
+    "code": {
+     "l": [
+      "a = [\"  rAhul \", \"PRIYA\", \"sara \"]",
+      "a = [n.strip().title() for n in a]",
+      "print(a)"
+     ],
+     "out": [
+      "['Rahul', 'Priya', 'Sara']"
+     ],
+     "at": "chamak"
+    },
+    "em": [
+     [
+      "🧼",
+      "burst",
+      "chamak"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "X",
+   "mood": "playful",
+   "say": "Bahut badhiya! Ab ye lo, das hazaar naam aur!",
+   "show": "Boss lamba kaagaz deta hai, Pinky hairan",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "X": "smile",
+     "P": "o"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Teen naam hon ya das hazaar, line wahi ek!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "name = \"  rAhul \"\nprint(name.strip())",
+  "name = \"  rAhul \"\nprint(name.strip().title())",
+  "a = [\"  rAhul \", \"PRIYA\", \"sara \"]\na = [n.strip().title() for n in a]\nprint(a)"
+ ],
+ "out": [
+  "rAhul",
+  "Rahul",
+  "['Rahul', 'Priya', 'Sara']"
+ ],
+ "tip": "Pandas column par yahi kaam: .str.strip().str.title(). Aur is 1 line wale tareeke ka naam list comprehension hai.",
+ "label": "strip aur title",
+ "learn": "strip() space kaate, title() pehla letter bada kare",
+ "pts": [
+  "strip() aage peeche ke space hataata hai",
+  "title() se rAhul bana Rahul",
+  "Ek hi line poori list saaf kar deti hai"
+ ],
+ "ask": "Tumhari list mein sabse ganda naam kaisa tha?"
+}

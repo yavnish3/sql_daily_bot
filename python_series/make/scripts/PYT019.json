@@ -1,0 +1,292 @@
+{
+ "id": "PYT019",
+ "topic": "Power aur maths ka order",
+ "kind": "Galti",
+ "hook": "Golu bola 20, Python bola 14 🧮",
+ "talk": [
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Golu! Do plus teen guna chaar, kitna hua?",
+   "show": "Blackboard par 2 + 3 * 4",
+   "v": {
+    "code": {
+     "l": [
+      "print(2 + 3 * 4)"
+     ]
+    },
+    "m": {
+     "M": "stern",
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "Do aur teen paanch. Paanch guna chaar, bees, Masterji!",
+   "show": "Golu ungliyon par ginta hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Lallu! Python se pooch, chaudah hai!",
+   "show": "Result 14",
+   "v": {
+    "code": {
+     "l": [
+      "print(2 + 3 * 4)"
+     ],
+     "out": [
+      "14"
+     ],
+     "at": "chaudah"
+    },
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "School ka Bodmas bhool gaya? Pehle guna, baarah. Phir plus do, chaudah.",
+   "show": "Pehle 3 * 4, phir 2 + 12",
+   "v": {
+    "code": {
+     "l": [
+      "print(2 + 3 * 4)"
+     ],
+     "out": [
+      "14"
+     ],
+     "tok": [
+      [
+       0,
+       "3 * 4",
+       "guna"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "3 * 4 = 12",
+      "",
+      "guna"
+     ],
+     [
+      "2 + 12 = 14",
+      "",
+      "plus"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "curious",
+   "say": "Masterji, mujhe plus pehle karwana ho toh?",
+   "show": "Golu dheere se haath uthata hai",
+   "v": {
+    "code": {
+     "l": [
+      "print(2 + 3 * 4)"
+     ],
+     "out": [
+      "14"
+     ]
+    },
+    "bub": 1,
+    "m": {
+     "K": "o"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Bracket laga, wo sabse pehle. Ab aaye bees.",
+   "show": "(2 + 3) * 4 = 20",
+   "v": {
+    "code": {
+     "l": [
+      "print((2 + 3) * 4)"
+     ],
+     "out": [
+      "20"
+     ],
+     "at": "bees",
+     "tok": [
+      [
+       0,
+       "(2 + 3)",
+       "bracket"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "2 + 3 = 5",
+      "",
+      "pehle"
+     ],
+     [
+      "5 * 4 = 20",
+      "",
+      "bees"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Aur do star matlab power. Paanch ka square, pachees.",
+   "show": "5 ** 2 = 25",
+   "v": {
+    "code": {
+     "l": [
+      "print(5 ** 2)"
+     ],
+     "out": [
+      "25"
+     ],
+     "at": "pachees",
+     "tok": [
+      [
+       0,
+       "**",
+       "star"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "5 ** 2 = 5 * 5",
+      "",
+      "square"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "M",
+   "mood": "energetic",
+   "say": "Power guna se bhi pehle. Do guna pachees, pachaas.",
+   "show": "2 * 5 ** 2 = 50",
+   "v": {
+    "code": {
+     "l": [
+      "print(2 * 5 ** 2)"
+     ],
+     "out": [
+      "50"
+     ],
+     "at": "pachaas",
+     "tok": [
+      [
+       0,
+       "5 ** 2",
+       "power"
+      ]
+     ]
+    },
+    "cards": [
+     [
+      "5 ** 2 = 25",
+      "",
+      "pehle"
+     ],
+     [
+      "2 * 25 = 50",
+      "",
+      "pachaas"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "K",
+   "mood": "excited",
+   "say": "Bracket, power, guna divide, phir plus minus!",
+   "show": "Chaaron card line se aate hain",
+   "v": {
+    "ct": "Pehle kaun?",
+    "cards": [
+     [
+      "( )",
+      "",
+      "bracket"
+     ],
+     [
+      "**",
+      "",
+      "power"
+     ],
+     [
+      "* /",
+      "",
+      "guna"
+     ],
+     [
+      "+ -",
+      "",
+      "plus"
+     ]
+    ],
+    "m": {
+     "K": "smile"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Ab tu bracket mein hai, kal sabse pehle tujhse poochunga!",
+   "show": "Golu ki hansi gayab",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "tear"
+    }
+   }
+  },
+  {
+   "who": "N",
+   "mood": "playful",
+   "say": "Order bhool jao, toh bracket laga do. Kaam pakka!",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "print(2 + 3 * 4)",
+  "print((2 + 3) * 4)",
+  "print(5 ** 2)",
+  "print(2 * 5 ** 2)"
+ ],
+ "out": [
+  "14",
+  "20",
+  "25",
+  "50"
+ ],
+ "tip": "* aur / ek hi level par hain: jo left mein pehle aaya, wahi pehle chalega.",
+ "label": "Power aur order",
+ "learn": "Pehle ( ), phir **, phir * /, aakhir mein + -",
+ "pts": [
+  "2 + 3 * 4 = 14, kyunki guna pehle",
+  "(2 + 3) * 4 = 20, bracket sabse pehle",
+  "** matlab power: 5 ** 2 = 25"
+ ],
+ "ask": "Bina code chalaye batao: 10 - 2 * 3 = ?"
+}

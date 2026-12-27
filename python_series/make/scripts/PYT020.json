@@ -1,0 +1,296 @@
+{
+ "id": "PYT020",
+ "topic": "+= shortcut",
+ "kind": "Shortcut",
+ "hook": "total = total + x likhna band karo ✋",
+ "talk": [
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Bunty, canteen ka hisaab de. Phir udhaar khaya?",
+   "show": "Pinky canteen ka bill pakde khadi hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "o"
+    },
+    "pr": {
+     "P": "🧾"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Shuru mein total zero.",
+   "show": "total = 0, dabbe mein 0",
+   "v": {
+    "code": {
+     "l": [
+      "total = 0"
+     ]
+    },
+    "box": [
+     [
+      "total",
+      "0"
+     ]
+    ],
+    "ba": "zero"
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Momo ke assi, purane total mein jod diye.",
+   "show": "total + 80 par roshni, dabba 0 se 80",
+   "v": {
+    "code": {
+     "l": [
+      "total = 0",
+      "total = total + 80"
+     ],
+     "tok": [
+      [
+       1,
+       "total + 80",
+       "purane"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "total",
+      "80"
+     ]
+    ],
+    "ba": "jod"
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Do baar total? Thakta nahi tu?",
+   "show": "Pinky ko lambi line pasand nahi",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "P": "roll",
+     "B": "sad"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "confident",
+   "say": "Plus equal likh. Matlab, isi total mein aur jodo.",
+   "show": "total += 80, dabbe mein wahi 80",
+   "v": {
+    "code": {
+     "l": [
+      "total = 0",
+      "total += 80"
+     ],
+     "tok": [
+      [
+       1,
+       "+=",
+       "plus"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "total",
+      "80"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "excited",
+   "say": "Lassi ke bees, plus equal. Total poore sau!",
+   "show": "Dabba 80 se 100, result 100",
+   "v": {
+    "code": {
+     "l": [
+      "total = 0",
+      "total += 80",
+      "total += 20",
+      "print(total)"
+     ],
+     "out": [
+      "100"
+     ],
+     "at": "sau",
+     "hl": [
+      [
+       2,
+       "bees"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "total",
+      "100"
+     ]
+    ],
+    "ba": "sau"
+   }
+  },
+  {
+   "who": "B",
+   "mood": "nervous",
+   "say": "Zero wali line faltu lagi, hata di. Arre, error!",
+   "show": "Laal NameError",
+   "v": {
+    "code": {
+     "l": [
+      "total += 80"
+     ],
+     "err": "NameError: name 'total' is not defined",
+     "at": "error",
+     "bad": [
+      [
+       0,
+       "error"
+      ]
+     ]
+    },
+    "m": {
+     "B": "o",
+     "P": "roll"
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Pagle, dabba hi nahi, toh jodega kismein? Pehle total zero!",
+   "show": "total = 0 wapas aata hai, dabba ban jaata hai",
+   "v": {
+    "code": {
+     "l": [
+      "total = 0",
+      "total += 80"
+     ],
+     "hl": [
+      [
+       0,
+       "zero"
+      ]
+     ]
+    },
+    "box": [
+     [
+      "total",
+      "0"
+     ]
+    ],
+    "ba": "zero",
+    "m": {
+     "P": "smirk"
+    }
+   }
+  },
+  {
+   "who": "B",
+   "mood": "curious",
+   "say": "Tees chuka diye, toh minus equal?",
+   "show": "total -= 30, result 70",
+   "v": {
+    "code": {
+     "l": [
+      "total = 100",
+      "total -= 30",
+      "print(total)"
+     ],
+     "out": [
+      "70"
+     ],
+     "at": "equal",
+     "tok": [
+      [
+       1,
+       "-=",
+       "minus"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "who": "P",
+   "mood": "playful",
+   "say": "Sahi pakde! Aur guna ke liye star equal.",
+   "show": "-= ghatao, *= guna",
+   "v": {
+    "cards": [
+     [
+      "-= ghatao",
+      "ok",
+      null
+     ],
+     [
+      "*= guna",
+      "ok",
+      "star"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "P",
+   "mood": "teasing",
+   "say": "Ab sattar nikaal, code se nahi, jeb se!",
+   "show": "Bunty ki jeb khaali",
+   "v": {
+    "bub": 1,
+    "m": {
+     "P": "smirk",
+     "B": "tear"
+    },
+    "em": [
+     [
+      "💸",
+      "burst",
+      "jeb"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "mood": "energetic",
+   "say": "Zero se dabba banao, plus equal se bharte jao.",
+   "show": "Aakhri card",
+   "v": {}
+  }
+ ],
+ "flirt": false,
+ "code": [
+  "total = 0\ntotal = total + 80\nprint(total)",
+  "total = 0\ntotal += 80\ntotal += 20\nprint(total)",
+  "total += 80",
+  "total = 100\ntotal -= 30\nprint(total)"
+ ],
+ "out": [
+  "80",
+  "100",
+  "NameError: name 'total' is not defined",
+  "70"
+ ],
+ "tip": "+= text par bhi chalta hai: naam += \" Kumar\" purane text ke peeche jod deta hai.",
+ "label": "+= shortcut",
+ "learn": "total += x matlab total = total + x",
+ "pts": [
+  "total += 80 matlab total = total + 80",
+  "Pehle total = 0 banao, warna NameError",
+  "-= ghatata hai, *= guna karta hai"
+ ],
+ "ask": "Batao: x = 5, phir x += 3. Ab x kitna?"
+}
