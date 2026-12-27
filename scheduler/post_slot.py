@@ -1,6 +1,6 @@
 """One posting slot, then exit (started by an outside timer, e.g. cron-job.org; no sleeping or self-restarting runs).
 
-Slots (IST): 07:00 quick, 09:00 full reel + its carousel, 21:00 quick, 23:00 full reel + its carousel
+Slots (IST): 07:00 quick, 09:00 full reel + its carousel, 21:00 Python reel (PYTxxx) when one waits, else quick, 23:00 full reel + its carousel
 (user 2026-12-24, from the insights: best hours 06-09 and 21-24). A quick slot with no quick reel ready posts a full reel. Safe to trigger twice: a reel slot is
 skipped when a reel (full or quick) went up in the last 1.5 h, and a carousel only follows its own posted reel.
 
@@ -65,6 +65,10 @@ def waiting(kind):
 MORNING = (3, 30)  # 09:00 IST: the new-type main reels (TYPxxx) go here, one a day; 23:00 keeps the SQLxxx stock (user 2026-12-25)
 
 
+PYTHON = (15, 30)  # 21:00 IST: a waiting Python reel (PYTxxx) goes here, else the quick reel (user 2026-12-27)
+PYTHON_FROM = "2026-12-28"  # the first Python reel goes up on this day
+
+
 def post(kind, *extra):
     print(f"--> posting {kind} {' '.join(extra)}", flush=True)
     r = subprocess.run([sys.executable, "-u", "post_next.py", kind, *extra], cwd=HERE)
@@ -94,11 +98,15 @@ def main():
         if last and now - last < MIN_GAP:
             print(f"A reel went up at {last:%H:%M} UTC (< 2.5 h ago): this slot is already done")
         else:
-            if kind == "quick" and not waiting("quick"):
+            python = (kind == "quick" and not force and (at.hour, at.minute) == PYTHON and f"{at:%Y-%m-%d}" >= PYTHON_FROM
+                      and any(i.startswith("PYT") for i in waiting("reel")))
+            if python:
+                kind = "reel"
+            elif kind == "quick" and not waiting("quick"):
                 print("No quick reel ready: posting a full reel in this quick slot")
                 kind = "reel"
             morning = kind == "reel" and not force and (at.hour, at.minute) == MORNING
-            ok = post(kind, *(["--morning"] if morning else []))
+            ok = post(kind, *(["--morning"] if morning else ["--python"] if python else []))
     pid = carousel_due()
     if pid:
         time.sleep(120)  # the carousel follows its reel a couple of minutes later, like before

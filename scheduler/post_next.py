@@ -39,7 +39,7 @@ def trim_hashtags(caption, limit=MAX_TAGS):
 
 def fill_hashtags(caption, post_id=""):
     caption = re.sub(r"\[\[|\]\]|\*\*", "", caption)  # slide highlight markup must not reach the caption (SQL151)
-    if post_id.startswith(NEW_TYPE) or (post_id[3:].isdigit() and int(post_id[3:]) >= FEW_TAGS_FROM):
+    if post_id.startswith((NEW_TYPE, PYTHON)) or (post_id[3:].isdigit() and int(post_id[3:]) >= FEW_TAGS_FROM):
         return trim_hashtags(caption)  # user 2026-12-13: keep the AI's own hashtags as they are (no top-up, max 30)
     caption = trim_hashtags(caption)
     have = re.findall(r"#\w+", caption)
@@ -57,11 +57,15 @@ def fill_hashtags(caption, post_id=""):
     return out if len(out) <= 2200 else caption
 
 
+PYTHON = "PYT"  # PYT001, ... = the Python series (user 2026-12-27): only the 21:00 slot posts them (--python)
 NEW_TYPE = "TYP"  # TYP001, TYP002, ... = the new main-reel types (wrong query first / result first / junior vs senior)
 
 
-def pick(todo, morning=False):
+def pick(todo, morning=False, python=False):
     """user 2026-12-25: 09:00 posts a new-type reel, 23:00 the SQLxxx stock; when one kind runs out the other fills in."""
+    if python:
+        return min((p for p in todo if p.startswith(PYTHON)), default=None)
+    todo = [p for p in todo if not p.startswith(PYTHON)]
     new = sorted(p for p in todo if p.startswith(NEW_TYPE))
     stock = sorted(p for p in todo if not p.startswith(NEW_TYPE))
     order = new + stock if morning else stock + new
@@ -173,7 +177,8 @@ def first_comment(kind, post_id, base, token, media_id):
             q = next((b["visual"] for b in sc.get("beats", []) if (b.get("visual") or {}).get("type") == "query"), {})
             lines = q.get("full_lines") or [str(l.get("code", "")) for l in q.get("lines", []) if l.get("code")]
             c = json.load(open(os.path.join(content, f"{post_id}.json"), encoding="utf-8"))
-            head, ask = "🧠 Poori query 👇", "Tum kaise likhte? Comment mein batao 👇"
+            head = "🐍 Poora code 👇" if post_id.startswith(PYTHON) else "🧠 Poori query 👇"
+            ask = "Tum kaise likhte? Comment mein batao 👇"
         q_line = next((l for l in c.get("caption", "").splitlines() if l.strip().startswith("💬")), "")
         q_line = re.sub(r"^💬\s*(Comment karo|Comment)\s*:\s*", "", q_line.strip()).strip()
         if not lines:
@@ -200,7 +205,10 @@ def main():
     if not todo:
         print(f"Nothing to post: every {kind} is already posted.")
         return
-    post_id = pick(todo, "--morning" in args) if kind == "reel" else todo[0]
+    post_id = pick(todo, "--morning" in args, "--python" in args) if kind == "reel" else todo[0]
+    if not post_id:
+        print(f"Nothing to post: no {kind} for this slot.")
+        return
     item = queue[post_id]
     original = item
     if kind == "reel":

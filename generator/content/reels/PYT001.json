@@ -1,0 +1,141 @@
+{
+ "format": "python_story",
+ "voice": "gemini",
+ "caption": "12 files. 3 line. Kaam khatam! 😮🐍\n\nBoss ko poore saal ki sales ek table mein chahiye, abhi ke abhi. Copy-paste mein ghanton lagte hain, aur ek galti se poori report galat 😵\n\nPython mein:\n✅ pandas = table ka tool\n✅ glob = saari files dhoondhta hai\n✅ read_csv + concat = sab padho, sab jodo\n✅ groupby = kis city ki sales sabse zyada\n\nimport pandas as pd\nfrom glob import glob\ndf = pd.concat(map(pd.read_csv, glob(\"*.csv\")))\ndf.groupby(\"city\")[\"amount\"].sum()\n\nPython for Data · Part 1\n\n💬 Comment karo: tum abhi bhi copy-paste karte ho ya Python?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #dataanalyst #pandas #learnpython #pythoninhindi #dataanalytics #excel",
+ "beats": [
+  {
+   "id": "Narrator",
+   "say": "Barah files, teen line, kaam khatam! No cap."
+  },
+  {
+   "id": "Boss",
+   "say": "Pinky! Poore saal ki sales, ek table mein. Abhi ke abhi!"
+  },
+  {
+   "id": "Narrator",
+   "say": "Pinky lagi copy-paste mein. January, February, March, aur March phir se. Arre yaar!"
+  },
+  {
+   "id": "Narrator",
+   "say": "Lo, ho gaya kaand. Report galat, full red flag!"
+  },
+  {
+   "id": "Narrator",
+   "say": "Tabhi Bunty bhai ki entry."
+  },
+  {
+   "id": "Bunty",
+   "say": "Arre chill kar na yaar, Python khol!"
+  },
+  {
+   "id": "Bunty",
+   "say": "Pehli line, pandas. Table ka full jugaad."
+  },
+  {
+   "id": "Bunty",
+   "say": "Doosri line, glob. Saari files dhoondh laata hai."
+  },
+  {
+   "id": "Bunty",
+   "say": "Teesri line, sabko padho aur jod do. Chal, Run maar!"
+  },
+  {
+   "id": "Narrator",
+   "say": "Boom! Barah files, ek table. Ekdum makkhan!"
+  },
+  {
+   "id": "Boss",
+   "say": "Achha? Toh bata, sabse zyada sales kis city ki?"
+  },
+  {
+   "id": "Bunty",
+   "say": "Bas ek aur line, boss. City pakdo, amount jodo."
+  },
+  {
+   "id": "Narrator",
+   "say": "Aur winner hai, Jaipur! Mumbai ki bolti band!"
+  },
+  {
+   "id": "Bunty",
+   "say": "Pro tip: ignore index true laga dena, warna row number ka raita phail jaayega!"
+  },
+  {
+   "id": "Narrator",
+   "say": "Boss khush, Pinky free. Isiliye copy-paste chhodo, Python pakdo!"
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "import pandas as pd",
+     "from glob import glob",
+     "df = pd.concat(map(pd.read_csv, glob(\"*.csv\")))",
+     "df.groupby(\"city\")[\"amount\"].sum()"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0.05,
+   3.414
+  ],
+  [
+   3.764,
+   6.868
+  ],
+  [
+   7.168,
+   12.311
+  ],
+  [
+   12.411,
+   15.707
+  ],
+  [
+   16.007,
+   17.554
+  ],
+  [
+   17.634,
+   19.269
+  ],
+  [
+   19.419,
+   21.638
+  ],
+  [
+   21.738,
+   23.962
+  ],
+  [
+   24.082,
+   26.649
+  ],
+  [
+   27.449,
+   30.764
+  ],
+  [
+   31.064,
+   33.449
+  ],
+  [
+   33.599,
+   35.921
+  ],
+  [
+   36.071,
+   39.027
+  ],
+  [
+   39.477,
+   42.968
+  ],
+  [
+   43.268,
+   46.986
+  ]
+ ]
+}
