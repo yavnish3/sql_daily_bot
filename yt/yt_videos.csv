@@ -6190,3 +6190,42 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #17 #sql #data #analytics #coding #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL154,Products Never Sold SQL ka secret? 🤔 Find out in 30 sec! #shorts,"Products Never Sold in SQL ka trick jaan lo!
+SQL interview ke liye perfect, Hindi mein samjhaaya.
+Bas 30 seconds, ab coding se darr mat.
+
+📌 SQL Series Part 154: Products Never Sold  (Interview Prep)
+
+Is Short mein seekho:
+✅ LEFT JOIN use karo aur right side NULL check karo
+✅ IS NULL condition se unsold products filter karo
+✅ LEFT JOIN ke baad left table ke saare rows safe rehte hain
+✅ Galat: WHERE o.product_id = NULL, sahi: IS NULL
+✅ Alternative: NOT EXISTS se bhi same result milta hai
+✅ Query ko copy-paste karke turant test karo
+
+💻 Example query:
+SELECT p.id, p.name
+FROM products p
+LEFT JOIN orders o
+  ON p.id = o.product_id
+WHERE o.product_id IS NULL;
+
+❌ Common mistake: WHERE o.product_id = NULL
+✔️ Sahi tareeka: WHERE o.product_id IS NULL
+💡 Kyun: SQL mein NULL ke sath = hamesha unknown deta hai, IS NULL use karo!
+
+➡️ Next video: What is Deadlock
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Products Never Sold in SQL in Hindi, SQL interview question, LEFT JOIN IS NULL tutorial, SQL in Hindi for beginners, unsold items query
+
+#shorts #sql #sqlinhindi #productsneversold #sqltutorial #sqlinterview #databases #coding #tech #programming #learnsql #datascience #interviewprep #indiancoders #sqlhindi","products never sold sql, sql left join is null, unsold items query, sql interview question, sql tutorial hindi, sql interview prep, left join tutorial, is null usage sql, sql not exists alternative, sql basics hindi, sql for beginners, sql interview tips, data analyst interview, backend developer sql, sql query examples, sql coding challenge, sql interview prep hindi, sql left join example, sql null condition, sql interview preparation, sql interview hack, sql"
