@@ -138,13 +138,27 @@ def finish(r, wd):
 
 # ---------------------------------------------------------------- timeline
 
+def people(b, k):
+    """Who is on the screen. Both when they talk to each other; while something is explained only the speaker (and who reacts);
+    nobody when the narrator explains (user 2026-12-27: the code gets the room, they come only when needed)."""
+    v, who = b["v"], b["who"]
+    if v.get("on") is not None:
+        return v["on"]
+    if not k or v.get("bub") or not any(v.get(x) for x in ("code", "box", "cards", "map", "scan", "big")):
+        return "XP" if who == "X" else "BP"
+    c = v.get("code") or {}
+    crowded = len(c.get("l", [])) + len(c.get("out", [])) + 2 * bool(c.get("err")) > 4
+    ids = {who} - {"N"} | (set() if crowded else {*(v.get("m") or {}), *(v.get("pr") or {})})
+    return "".join(x for x in "XBP" if x in ids and not (x == "B" and "X" in ids))
+
+
 def timeline(r, lens, times):
     t, S = .05, []
     for k, (b, d, ws) in enumerate(zip(r["talk"], lens, times)):
         d, ws = d / TEMPO, [w / TEMPO for w in ws]
         words = [{"w": w, "t": round(t + x, 3)} for w, x in zip(b["say"].split(), ws)]
         S.append({"who": b["who"], "t0": round(max(0, t - .08) if k else 0, 3), "start": round(t, 3), "end": round(t + d, 3), "words": words,
-                  "on": b["v"].get("on") or ("XP" if b["who"] == "X" else "BP")})
+                  "on": people(b, k)})
         busy = b["v"].get("code") or {}
         at = when(S[-1], busy.get("at"), r["id"]) if busy.get("at") else 0
         t = max(t + d + (.32 if b["say"][-1] in "!?" else .22), at + (.9 if busy.get("out") or busy.get("err") else 0))
@@ -197,7 +211,7 @@ def sounds(d):
     for i, s in enumerate(S):
         v, p = s["v"], S[i - 1]["v"] if i else {}
         c, pc, nxt = v.get("code"), p.get("code"), S[i + 1]["t0"] if i + 1 < len(S) else d["dur"]
-        if i and s["on"] != S[i - 1]["on"]:
+        if i and ("X" in s["on"]) != ("X" in S[i - 1]["on"]):
             add(s["t0"], "space-swoosh", .5)
         if c:
             same = pc and pc["l"][0] == c["l"][0]
