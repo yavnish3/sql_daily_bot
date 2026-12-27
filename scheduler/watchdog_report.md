@@ -1,23 +1,23 @@
-# Watchdog report - 2026-12-28 00:02 IST
+# Watchdog report - 2026-12-28 05:03 IST
 
 **1 problem(s), 0 auto-fix(es), 15 ok**
 
 ## Needs attention
-- Cloudinary credits 23.6/25.0
+- Cloudinary credits 23.64/25.0
 
 ## OK
 - no loops to check: runs are started by cron-job.org (posting freshness is checked below)
 - no failed runs in the last 24 h
-- last reel 1.0 h ago (188 posted)
-- last carousel 1.0 h ago (170 posted)
-- last YouTube Short 3.0 h ago (176 uploaded)
-- next reels have videos (43 queued)
+- last reel 6.0 h ago (188 posted)
+- last carousel 6.0 h ago (170 posted)
+- last YouTube Short 4.0 h ago (177 uploaded)
+- next reels have videos (44 queued)
 - next carousels have slides (29 queued)
 - next quick reels have videos (1 queued)
 - Gemini not pinged by the watchdog (saves quota)
 - Groq backup answers
 - Instagram token works (@the30secdev)
 - 210 topics, no exact repeats
-- main reel stock: 43 reels to upload (~21 days)
+- main reel stock: 44 reels to upload (~22 days)
 - new-type reels (09:00): 97 questions not posted yet
 - interview bank: 93 new questions left
