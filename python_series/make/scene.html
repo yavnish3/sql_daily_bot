@@ -152,7 +152,7 @@ const PAT=/("[^"]*"?)|(#.*)|\b(if|else|for|in|import|class)\b|\b(print|input|int
 function paint(l,marks){ // -> html; marks = [[from,to]] lit parts
  const cls=[];let m;PAT.lastIndex=0;while((m=PAT.exec(l))){const c=m[1]?'s':m[2]?'c':m[3]?'k':m[4]?'fn':'m';for(let i=0;i<m[0].length;i++)cls.push(c)}
  let o='',p='';for(let i=0;i<l.length;i++){const c=cls[i]+(marks.some(([a,b])=>i>=a&&i<b)?' lit':'');if(c!=p){o+=(p?'</span>':'')+`<span class="${c}">`;p=c}o+=esc(l[i])}return o+(p?'</span>':'')}
-const PAIR=D.pair||'BP',MK=PAIR=='MK',CLS=false,OFF=id=>id=='M'?4:26,ALL='PBXMK',RT=id=>'PK'.includes(id),SZ=id=>id=='K'?.86:1;document.body.className=MK?'cls desk':'desk';document.querySelectorAll(MK?'.rB':'.rM').forEach(e=>e.remove());const FL=CLS?1480:1700,PSZ=.76,CP=0,NAME={B:'Bunty',P:'Pinky',X:'Boss',M:'Masterji',K:'Golu'};if(!CLS)S.forEach(x=>x.on=x.on.includes('X')?'XP':PAIR);
+const PAIR=D.pair||'BP',MK=PAIR=='MK',CLS=false,OFF=id=>id=='M'?4:26,ALL='PBXMK',RT=id=>'PK'.includes(id),SZ=id=>id=='K'?.86:1;document.body.className='desk';document.querySelectorAll(MK?'.rB':'.rM').forEach(e=>e.remove());const FL=CLS?1480:1700,PSZ=.76,CP=0,NAME={B:'Bunty',P:'Pinky',X:'Boss',M:'Masterji',K:'Golu'};if(!CLS)S.forEach(x=>x.on=x.on.includes('X')?'XP':PAIR);
 const LFS=Math.min(200,1560/Math.max(6,D.label.length)),HOOKH=CLS?D.hookLines*90+20:Math.round(LFS*1.08)+D.hookLines*74+30;
 // what each line shows, with its place on the screen: the code as big as it fits, the people small (or away) while something is explained, big when they talk
 const sameCode=(a,b)=>a&&b&&a.l[0]===b.l[0];
@@ -160,13 +160,13 @@ const chOf=(c,f)=>{const o=Math.round(f*.95);return 72+Math.round(f*1.68)*c.l.le
 const chars=s=>[...s].reduce((n,c)=>n+(/[\u2B00-\u2BFF\u2600-\u27BF\u{1F000}-\u{1FAFF}]/u.test(c)?2:c=='\uFE0F'?0:1),0);
 const strip=(c,ct)=>{let fs=66,rows;for(;;fs-=2){let x=0;rows=1;for(const q of c){const w=chars(q[0])*.6*fs+(q[1]?1.6*fs:0)+66;if(x&&x+w>905){rows++;x=0}x+=w}if(rows==1||fs<=46)break}return{fs,h:rows*(fs+42)+(rows-1)*14+48+(ct?70:0)}};
 const V=S.map((x,i)=>{const v={...x.v};if(v.cards&&v.code){v.pn=v.cards;v.pc=v.ct;delete v.cards;delete v.ct;v.ps_=strip(v.pn,v.pc)}
- if(v.cards){v.win=v.cards;const f=Math.min(92,Math.floor(890/(Math.max(...v.win.map(q=>chars(q[0])+(q[1]?2.6:0)))*.6)));v.wf=f;v.wh=(MK?80:78)+(v.ct?104:0)+v.win.length*Math.round(f*1.68)+(MK?0:0)}
+ if(v.cards){v.win=v.cards;const f=Math.min(92,Math.floor(890/(Math.max(...v.win.map(q=>chars(q[0])+(q[1]?2.6:0)))*.6)));v.wf=f;v.wh=78+(v.ct?104:0)+v.win.length*Math.round(f*1.68)}
 v.top0=i?200:200+HOOKH;v.talk=!i||!!v.bub;v.min=CLS?(!x.on?0:v.talk?.78:.5):PSZ;
  const bl=Math.ceil(x.words.map(w=>w.w).join(' ').length/25),cw_=v.cards?v.cards.reduce((n,c)=>n+c[0].length*30+100,0):0;
  v.nh=v.bub?bl*70+110:v.box?270+(v.ct?90:0):v.cards?v.wh:v.scan?520:v.map?720:v.big?330:0;
  v.zm=v.box?Math.min(v.box.length>1?1.14:1.45,v.ct?1000/(v.ct.length*36):9):1;return v});
 for(let i=0;i<V.length;){let j=i;if(V[i].code)while(j+1<V.length&&sameCode(V[j].code,V[j+1].code))j++;const g=V.slice(i,j+1);
- if(V[i].code){const w=Math.max(...g.map(v=>Math.max(...v.code.l.map((l,k)=>l.length+(v.code.inl?v.code.out[k].length+3:0)),...(v.code.inl?[]:v.code.out||[]).map(l=>l.length))));let f=Math.min(92,Math.floor((MK?895:925)/(w*.6)));
+ if(V[i].code){const w=Math.max(...g.map(v=>Math.max(...v.code.l.map((l,k)=>l.length+(v.code.inl?v.code.out[k].length+3:0)),...(v.code.inl?[]:v.code.out||[]).map(l=>l.length))));let f=Math.min(92,Math.floor(925/(w*.6)));
   while(f>38&&g.some(v=>v.top0+chOf(v.code,f)+(v.pn?v.ps_.h:0)+34+(v.nh?v.nh*(CLS||!v.box?1:.82)+44:0)+440*v.min+CP>FL))f--;g.forEach(v=>{v.code.fs=f;v.ch=chOf(v.code,f)+(v.pn?v.ps_.h:0)})}
  i=j+1}
 V.forEach((v,i)=>{const on=S[i].on;v.ch=v.ch||0;const base=v.top0+(v.ch?v.ch+34:0);
@@ -195,7 +195,7 @@ const G=[['#5B2BD6','#2B2A9C','#0B1746','255,79,163','0,214,255'],['#0E7C86','#1
 document.body.style.background=`linear-gradient(165deg,${G[0]} 0%,${G[1]} 42%,${G[2]} 100%)`;$('g1').style.background=`radial-gradient(circle,rgba(${G[3]},.36),transparent 66%)`;$('g2').style.background=`radial-gradient(circle,rgba(${G[4]},.24),transparent 66%)`;
 $('pill').firstChild.textContent='🐍 '+(CLS?'Topic: ':'')+D.label;if(CLS)$('hook').textContent=D.hook;else{$('pill').insertAdjacentHTML('beforeend','<span>Part '+D.n+'</span>');$('hook').innerHTML=`<div style="font-size:${LFS}px;line-height:1.05;color:#FFD43B;white-space:nowrap">${esc(D.label)}</div><div style="font-size:66px;line-height:1.12">${esc(D.hook)}</div>`}
 const mixv=(t,i,f)=>{const b=f(V[i]);if(!i)return b;const a=f(V[i-1]);return a+(b-a)*E.io(P(t,S[i].t0,.3))};
-const BAR=v=>'<div class="bar"><u></u><u></u><u></u>'+(CLS?'':(v.tag?`<b class="tag" style="background:${TAGC[v.tag]||'#FFD43B'}">${v.tag}</b>`:'')+(MK?'<span>📏 Masterji ki class</span>':v.tag?'':'python.py'));
+const BAR=v=>'<div class="bar"><u></u><u></u><u></u>'+(CLS?'':(v.tag?`<b class="tag" style="background:${TAGC[v.tag]||'#FFD43B'}">${v.tag}</b>`:'')+(v.tag?'':'python.py'));
 window.renderFrame=t=>{
  const wv=(k,p)=>Math.sin(2*Math.PI*k*t/DUR+p);$('g1').style.transform=`translate(${-300+90*wv(3,0)}px,${100+80*wv(2,1)}px)`;$('g2').style.transform=`translate(${330+90*wv(2,2)}px,${950+80*wv(3,.5)}px)`;$('dots').style.transform=`translate(${20*wv(1,0)}px,${20*wv(1,1.6)}px)`;
  const i=at(t),x=S[i],v=V[i],T0=x.t0,end=D.endAt!=null&&t>=D.endAt,TE=D.endAt==null?1e9:D.endAt,c=v.code,pv=i?V[i-1]:null,pc=pv&&pv.code;
