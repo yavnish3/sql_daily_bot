@@ -8,7 +8,7 @@
    "who": "N",
    "mood": "excited",
    "say": "Ek space. Sirf ek space, aur poora code band!",
-   "show": "Code ki ek line dhakka kha kar 1 space aage khisakti hai, screen laal. Upar hook",
+   "show": "Aakhri line ke aage 5 khaane, paanchva laal",
    "v": {
     "code": {
      "l": [
@@ -26,15 +26,15 @@
      ]
     },
     "m": {
-     "P": "o"
+     "K": "scared"
     }
    }
   },
   {
-   "who": "X",
+   "who": "M",
    "mood": "angry",
-   "say": "Pinky! Free delivery wala code kyun nahi chal raha? Murga banna hai?",
-   "show": "Boss bubble ke saath, delivery ka dabba atka hua",
+   "say": "Golu! Code kyun nahi chal raha? Murga banna hai?",
+   "show": "Masterji chhadi hilate hain, Golu kaan pakad leta hai",
    "v": {
     "code": {
      "l": [
@@ -46,16 +46,15 @@
     },
     "bub": 1,
     "m": {
-     "X": "angry",
-     "P": "sad"
+     "K": "scared"
     }
    }
   },
   {
-   "who": "P",
+   "who": "K",
    "mood": "nervous",
-   "say": "Boss, sab sahi likha hai! Error bolta hai, unexpected indent.",
-   "show": "Code 1 aur neeche laal error line, Pinky pareshan",
+   "say": "Nahi Masterji! Error bolta hai, unexpected indent.",
+   "show": "Laal error",
    "v": {
     "code": {
      "l": [
@@ -73,18 +72,16 @@
       ]
      ]
     },
-    "on": "XP",
     "m": {
-     "P": "sad",
-     "X": "angry"
+     "K": "scared"
     }
    }
   },
   {
-   "who": "B",
-   "mood": "confident",
-   "say": "Ruk, detective Bunty aa gaya. Doosri print ke aage dekh.",
-   "show": "Bunty magnifying glass 🔍 ke saath, line 4 jalti hai",
+   "who": "M",
+   "mood": "angry",
+   "say": "Aankhein khol! Doosri print ke aage dekh.",
+   "show": "Doosri print par roshni",
    "v": {
     "code": {
      "l": [
@@ -99,20 +96,14 @@
        "doosri"
       ]
      ]
-    },
-    "m": {
-     "B": "smirk"
-    },
-    "pr": {
-     "B": "🔍"
     }
    }
   },
   {
-   "who": "B",
-   "mood": "energetic",
-   "say": "Pehli print chaar space andar, doosri paanch. Yahin pakdi gayi!",
-   "show": "Dono line ke aage space ke dabbe gine jaate hain: 4 aur 5, paanchva laal",
+   "who": "M",
+   "mood": "confident",
+   "say": "Pehli print chaar space andar, doosri paanch. Ek space zyada!",
+   "show": "4 sahi, 5 galat",
    "v": {
     "code": {
      "l": [
@@ -150,17 +141,14 @@
       "x",
       "paanch"
      ]
-    ],
-    "pr": {
-     "B": "🔍"
-    }
+    ]
    }
   },
   {
-   "who": "P",
-   "mood": "curious",
-   "say": "Bas ek space? Python itna strict kyun hai?",
-   "show": "Pinky aankhein badi karke dabbe ko dekhti hai",
+   "who": "K",
+   "mood": "nervous",
+   "say": "Masterji, bas ek space se itna gussa?",
+   "show": "Golu dheere se poochta hai",
    "v": {
     "code": {
      "l": [
@@ -179,15 +167,15 @@
     },
     "bub": 1,
     "m": {
-     "P": "o"
+     "K": "sad"
     }
    }
   },
   {
-   "who": "B",
+   "who": "M",
    "mood": "confident",
    "say": "Ise indentation bolte hain. Space batata hai, if ke andar kya hai.",
-   "show": "if ke neeche dono line ek hare dabbe mein ghir jaati hain",
+   "show": "if ke neeche ki dono line par roshni",
    "v": {
     "code": {
      "l": [
@@ -215,10 +203,10 @@
    }
   },
   {
-   "who": "B",
-   "mood": "playful",
-   "say": "Andar ki har line barabar khadi ho, school assembly jaisi!",
-   "show": "Dono line ek seedh mein aati hain, seeti 📣",
+   "who": "M",
+   "mood": "confident",
+   "say": "Andar ki har line barabar khadi ho, assembly ki line jaisi!",
+   "show": "Dono line ke aage barabar 4 khaane",
    "v": {
     "code": {
      "l": [
@@ -228,21 +216,14 @@
       "    print(\"Thank you\")"
      ],
      "dots": 1
-    },
-    "em": [
-     [
-      "📣",
-      "burst",
-      "assembly"
-     ]
-    ]
+    }
    }
   },
   {
-   "who": "P",
+   "who": "K",
    "mood": "excited",
    "say": "Extra space hataya, aur code chal pada!",
-   "show": "Laal dabba udta hai, Code 2 RUN: Free delivery / Thank you, delivery nikal padi 🛵",
+   "show": "Result: Free delivery, Thank you",
    "v": {
     "code": {
      "l": [
@@ -258,11 +239,11 @@
      "at": "chal"
     },
     "m": {
-     "P": "blush"
+     "K": "smile"
     },
     "em": [
      [
-      "🛵",
+      "🎉",
       "burst",
       "chal"
      ]
@@ -270,10 +251,23 @@
    }
   },
   {
+   "who": "M",
+   "mood": "confident",
+   "say": "Hmm. Aaj murga banne se bach gaya!",
+   "show": "Masterji halka sa muskurate hain",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "blush"
+    }
+   }
+  },
+  {
    "who": "N",
    "mood": "energetic",
    "say": "Unexpected indent dikhe, toh pehle line ke aage ki khaali jagah dekh!",
-   "show": "Sahi aur galat code aas-paas, sahi par hara tick",
+   "show": "Aakhri card",
    "v": {}
   }
  ],

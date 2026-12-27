@@ -7,8 +7,8 @@
   {
    "who": "N",
    "mood": "excited",
-   "say": "Print ke andar do chhupe button hain, kisi ne bataya nahi na?",
-   "show": "Bada print() dabba, do button jalte hain: sep aur end. Upar hook",
+   "say": "Print ke andar do chhupe button hain, pata tha?",
+   "show": "sep aur end ke card",
    "v": {
     "ct": "print( ) ke andar",
     "cards": [
@@ -22,14 +22,18 @@
       "ok",
       "button"
      ]
-    ]
+    ],
+    "m": {
+     "M": "stern",
+     "K": "o"
+    }
    }
   },
   {
-   "who": "X",
+   "who": "M",
    "mood": "angry",
-   "say": "Pinky, aankhein ghar bhool aayi? Date mein space nahi, dash chahiye!",
-   "show": "Boss, report par 27 12 2026, space par laal nishaan",
+   "say": "Golu! Kapi par date galat kyun likhi? Dash kahan hai?",
+   "show": "Blackboard par 27 12 2026, Golu kaanp raha hai",
    "v": {
     "code": {
      "l": [
@@ -42,16 +46,15 @@
     },
     "bub": 1,
     "m": {
-     "X": "angry",
-     "P": "o"
+     "K": "scared"
     }
    }
   },
   {
-   "who": "P",
+   "who": "K",
    "mood": "nervous",
-   "say": "Bunty, comma lagaya toh Python khud space daal deta hai!",
-   "show": "Code: print(27, 12, 2026), result 27 12 2026",
+   "say": "Masterji, comma lagaya toh Python khud space daal deta hai!",
+   "show": "Comma par roshni",
    "v": {
     "code": {
      "l": [
@@ -69,15 +72,15 @@
      ]
     },
     "m": {
-     "P": "sad"
+     "K": "scared"
     }
    }
   },
   {
-   "who": "B",
+   "who": "M",
    "mood": "confident",
    "say": "Pehla button, sep. Matlab do cheezon ke beech kya aaye.",
-   "show": "sep button dabta hai, chip: sep = beech mein kya",
+   "show": "sep=\"-\" par roshni",
    "v": {
     "code": {
      "l": [
@@ -101,10 +104,10 @@
    }
   },
   {
-   "who": "B",
-   "mood": "energetic",
-   "say": "Sep mein dash daal, aur date ekdum set.",
-   "show": "sep=\"-\" jalta hai, space ki jagah dash girte hain: 27-12-2026",
+   "who": "M",
+   "mood": "confident",
+   "say": "Sep mein dash daal. Dekh, ab date sahi aayi!",
+   "show": "Result 27-12-2026",
    "v": {
     "code": {
      "l": [
@@ -122,23 +125,16 @@
       ]
      ]
     },
-    "em": [
-     [
-      "✨",
-      "burst",
-      "set"
-     ]
-    ],
     "m": {
-     "P": "blush"
+     "K": "o"
     }
    }
   },
   {
-   "who": "P",
+   "who": "K",
    "mood": "curious",
-   "say": "Aur ye har print nayi line par kyun bhaagta hai?",
-   "show": "Do print, result do alag line mein",
+   "say": "Masterji, har print nayi line par kyun jaata hai?",
+   "show": "Loading aur Done alag line mein",
    "v": {
     "code": {
      "l": [
@@ -152,15 +148,15 @@
      "at": "nayi"
     },
     "m": {
-     "P": "o"
+     "K": "o"
     }
    }
   },
   {
-   "who": "B",
+   "who": "M",
    "mood": "confident",
-   "say": "Doosra button, end. Print khatam hone par kya lage, ye wahi batata hai.",
-   "show": "end button dabta hai, chip: end = aakhir mein kya",
+   "say": "Doosra button, end. Print khatam hone par kya lage, ye batata hai.",
+   "show": "end=\"...\" par roshni",
    "v": {
     "code": {
      "l": [
@@ -185,10 +181,10 @@
    }
   },
   {
-   "who": "B",
-   "mood": "playful",
-   "say": "Isme teen dot daale, toh agla print usi line mein chipak gaya.",
-   "show": "end=\"...\" jalta hai, Done upar khisak kar: Loading...Done",
+   "who": "M",
+   "mood": "confident",
+   "say": "Isme teen dot daal, agla print usi line mein chipak jaayega.",
+   "show": "Result Loading...Done",
    "v": {
     "code": {
      "l": [
@@ -210,10 +206,46 @@
    }
   },
   {
+   "who": "K",
+   "mood": "excited",
+   "say": "Samajh gaya! Sep beech ka, end aakhir ka!",
+   "show": "Dono card hare",
+   "v": {
+    "cards": [
+     [
+      "sep = beech",
+      "ok",
+      "beech"
+     ],
+     [
+      "end = aakhir",
+      "ok",
+      "aakhir"
+     ]
+    ],
+    "m": {
+     "K": "smile"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "teasing",
+   "say": "Shabaash. Ab sau baar likh kar la!",
+   "show": "Golu ka muh khula reh jaata hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "tear"
+    }
+   }
+  },
+  {
    "who": "N",
-   "mood": "energetic",
-   "say": "Yaad rakhna, sep beech ka, end aakhir ka!",
-   "show": "27-12-2026 mein dash jalte hain (sep), Loading...Done mein dots (end), Boss thumbs up",
+   "mood": "playful",
+   "say": "Golu, loop laga de, sau baar khud likh jaayega!",
+   "show": "Aakhri card",
    "v": {}
   }
  ],

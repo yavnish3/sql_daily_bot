@@ -5,73 +5,64 @@
  "hook": "Naam galat, code band 🚫",
  "talk": [
   {
-   "who": "N",
-   "mood": "excited",
-   "say": "Variable ka naam galat rakha, aur Python ne code chalane se mana kar diya!",
-   "show": "Editor mein 2sale = 500, Run dabta hai, laal SyntaxError. Upar hook",
+   "who": "M",
+   "mood": "angry",
+   "say": "Golu! Variable ka naam aise rakhte hain?",
+   "show": "Blackboard par 2sale = 500, Masterji chhadi liye khade, Golu kaanp raha hai",
+   "v": {
+    "code": {
+     "l": [
+      "2sale = 500"
+     ]
+    },
+    "m": {
+     "M": "stern",
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "K",
+   "mood": "nervous",
+   "say": "Masterji, maine toh bas do sale likha tha!",
+   "show": "Golu nazar jhuka kar bolta hai",
+   "v": {
+    "code": "=",
+    "bub": 1,
+    "m": {
+     "K": "scared"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "angry",
+   "say": "Nalayak! Run kar. Dekh, Python bhi gussa ho gaya!",
+   "show": "Laal error aata hai",
    "v": {
     "code": {
      "l": [
       "2sale = 500"
      ],
      "err": "SyntaxError: invalid decimal literal",
-     "at": "mana",
+     "at": "gussa",
      "bad": [
       [
        0,
-       "mana"
+       "gussa"
       ]
      ]
     },
     "m": {
-     "P": "sad"
+     "K": "scared"
     }
    }
   },
   {
-   "who": "P",
-   "mood": "nervous",
-   "say": "Bunty, bas do sale hi toh likha tha!",
-   "show": "Pinky pareshan, 2sale par laal gol ghera",
-   "v": {
-    "code": "=",
-    "bub": 1,
-    "m": {
-     "P": "sad"
-    }
-   }
-  },
-  {
-   "who": "B",
-   "mood": "playful",
-   "say": "Akal ghaas charne gayi thi? Python ka bouncer gate par naam check karta hai.",
-   "show": "Club ka gate, saanp bouncer, naam wale card line mein khade",
-   "v": {
-    "ct": "🚪 Python ka gate",
-    "cards": [
-     [
-      "2sale",
-      ""
-     ],
-     [
-      "total sale",
-      ""
-     ],
-     [
-      "class",
-      ""
-     ]
-    ],
-    "m": {
-     "P": "o"
-    }
-   }
-  },
-  {
-   "who": "B",
+   "who": "M",
    "mood": "confident",
    "say": "Rule ek, naam number se shuru nahi hoga.",
-   "show": "Card 2sale ko gate par laal cross; sale2 ko hara tick",
+   "show": "2sale galat, sale2 sahi",
    "v": {
     "ct": "1️⃣ Number se shuru nahi",
     "cards": [
@@ -89,10 +80,10 @@
    }
   },
   {
-   "who": "B",
+   "who": "M",
    "mood": "confident",
-   "say": "Rule do, beech mein space nahi, underscore lagao.",
-   "show": "Card 'total sale' ruk jaata hai, beech mein _ aata hai, total_sale andar",
+   "say": "Rule do, beech mein space nahi, underscore laga.",
+   "show": "total sale galat, total_sale sahi",
    "v": {
     "ct": "2️⃣ Beech mein space nahi",
     "cards": [
@@ -110,17 +101,17 @@
    }
   },
   {
-   "who": "B",
-   "mood": "energetic",
-   "say": "Rule teen, class jaise shabd Python ke apne hain, unhe mat chhedo.",
-   "show": "Card 'class' par RESERVED ki muhar, wapas bheja; class_name andar",
+   "who": "M",
+   "mood": "angry",
+   "say": "Rule teen, class jaisa shabd Python ka apna hai. Haath mat lagana!",
+   "show": "class galat, class_name sahi",
    "v": {
     "ct": "3️⃣ Python ke apne shabd nahi",
     "cards": [
      [
       "class",
       "x",
-      "apne"
+      "apna"
      ],
      [
       "class_name",
@@ -131,10 +122,10 @@
    }
   },
   {
-   "who": "P",
-   "mood": "curious",
-   "say": "Aur chhota Sale, bada Sale, dono ek hi hain?",
-   "show": "Do card: sale aur Sale, beech mein sawaal ka nishaan",
+   "who": "K",
+   "mood": "nervous",
+   "say": "Masterji, chhota Sale aur bada Sale, ek hi hain na?",
+   "show": "sale aur Sale do line mein",
    "v": {
     "code": {
      "l": [
@@ -143,15 +134,15 @@
      ]
     },
     "m": {
-     "P": "o"
+     "K": "o"
     }
    }
   },
   {
-   "who": "B",
+   "who": "M",
    "mood": "teasing",
-   "say": "Bilkul nahi, Python ke liye dono alag insaan hain.",
-   "show": "Code chalta hai: sale 500, Sale 900, do alag dabbe",
+   "say": "Budbak! Python ke liye dono alag hain. Print karke dekh.",
+   "show": "Do dabbe: sale 500, Sale 900. Result 500 900",
    "v": {
     "code": {
      "l": [
@@ -162,7 +153,7 @@
      "out": [
       "500 900"
      ],
-     "at": "alag"
+     "at": "dekh"
     },
     "box": [
      [
@@ -178,10 +169,51 @@
    }
   },
   {
+   "who": "K",
+   "mood": "excited",
+   "say": "Yaad ho gaya Masterji! Number nahi, space nahi, reserved shabd nahi.",
+   "show": "Teeno galat naam par cross",
+   "v": {
+    "cards": [
+     [
+      "2sale",
+      "x",
+      "number"
+     ],
+     [
+      "my sale",
+      "x",
+      "space"
+     ],
+     [
+      "class",
+      "x",
+      "reserved"
+     ]
+    ],
+    "m": {
+     "K": "smile"
+    }
+   }
+  },
+  {
+   "who": "M",
+   "mood": "confident",
+   "say": "Baith ja. Is baar chhod diya!",
+   "show": "Golu ki saans mein saans aati hai",
+   "v": {
+    "bub": 1,
+    "m": {
+     "M": "smirk",
+     "K": "blush"
+    }
+   }
+  },
+  {
    "who": "N",
    "mood": "energetic",
-   "say": "Naam aisa rakho ki padhte hi samajh aaye, aur gate seedha khul jaaye!",
-   "show": "total_sale card, gate khulta hai, Pinky aur Bunty andar",
+   "say": "Naam saaf rakho, code bhi chalega, aur Masterji bhi khush!",
+   "show": "Aakhri card",
    "v": {}
   }
  ],

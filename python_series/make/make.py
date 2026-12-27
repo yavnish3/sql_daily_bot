@@ -5,7 +5,7 @@ hand-written, no AI text: "talk" = who says what + "v" = what the screen shows (
     python make.py --check         no AI: every code block is run, every script is laid out with a guessed voice and checked
     python make.py --stills ID     no AI: a sheet of pictures in out/ID/
 
-One Gemini voice request a reel (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss, Pinky a little higher, Boss lower).
+One Gemini voice request a reel (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss + Masterji, Pinky and the boy Golu higher, Boss and Masterji lower).
 A reel whose voice or picture is not right is not queued; the next run tries again."""
 import array, asyncio, base64, csv, json, os, re, subprocess, sys, wave
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); GEN = os.path.join(ROOT, "generator")
@@ -14,7 +14,7 @@ import make_reel as M
 import type_reel as T
 OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
 FEMALE, MALE = "Narrator", "Bunty"
-PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86}
+PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86, "M": .83, "K": 1.17}     # N narrator, P Pinky, B Bunty, X Boss, M Masterji, K Golu
 TEMPO, READY = 1.14, 3                     # READY: enough reels waiting = make nothing
 OWN_OK = 3                                 # the first reels wait for the user's OK (column ok = no in reels.csv)
 M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
@@ -61,7 +61,7 @@ def run_code(r):
 def speak(r, wav, tags=True):
     import requests
     from generate import gemini_keys
-    who = lambda w: FEMALE if w in "NP" else MALE
+    who = lambda w: FEMALE if w in "NPK" else MALE
     text = "\n".join(f"{who(t['who'])}: {('[' + t['mood'] + '] ') if tags else ''}{t['say']}" for t in r["talk"])
     cfg = [{"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in ((FEMALE, "Laomedeia"), (MALE, "Puck"))]
     body = {"contents": [{"parts": [{"text": text}]}],
@@ -110,10 +110,10 @@ def record(r, wd):
         else:
             hz = [pitch(f"{wd}/voice/beat_{i}.mp3") for i in range(len(says))]
             print("  match", [round(x, 2) for x in got[2]], "\n  pitch", [(t["who"], h) for t, h in zip(r["talk"], hz)], flush=True)
-            low = [h for t, h in zip(r["talk"], hz) if t["who"] in "BX"]
-            high = [h for t, h in zip(r["talk"], hz) if t["who"] in "NP"]
+            low = [h for t, h in zip(r["talk"], hz) if t["who"] in "BXM"]
+            high = [h for t, h in zip(r["talk"], hz) if t["who"] in "NPK"]
             mid = (sorted(low)[len(low) // 2] * sorted(high)[len(high) // 2]) ** .5
-            swapped = [i for i, (t, h) in enumerate(zip(r["talk"], hz)) if h and (h > mid * 1.12 if t["who"] in "BX" else h < mid / 1.12)]
+            swapped = [i for i, (t, h) in enumerate(zip(r["talk"], hz)) if h and (h > mid * 1.12 if t["who"] in "BXM" else h < mid / 1.12)]
             wrong = [i for i, x in enumerate(got[2]) if x < T.OK_SCORE]
             if sorted(high)[len(high) // 2] > 1.2 * sorted(low)[len(low) // 2] and not swapped and not wrong:
                 return got[0], got[1]
@@ -138,27 +138,33 @@ def finish(r, wd):
 
 # ---------------------------------------------------------------- timeline
 
-def people(b, k):
+def cast(r):
+    """Masterji (very strict) and Golu (a simple boy, scared of him) or Bunty and Pinky: whoever the script lets speak."""
+    return "MK" if any(t["who"] in "MK" for t in r["talk"]) else "BP"
+
+
+def people(b, k, pair="BP"):
     """Who is on the screen. Both when they talk to each other; while something is explained only the speaker (and who reacts);
     nobody when the narrator explains (user 2026-12-27: the code gets the room, they come only when needed)."""
     v, who = b["v"], b["who"]
     if v.get("on") is not None:
         return v["on"]
     if not k or v.get("bub") or not any(v.get(x) for x in ("code", "box", "cards", "map", "scan", "big")):
-        return "XP" if who == "X" else "BP"
+        return "XP" if who == "X" else pair
     c = v.get("code") or {}
     crowded = len(c.get("l", [])) + len(c.get("out", [])) + 2 * bool(c.get("err")) > 4
     ids = {who} - {"N"} | (set() if crowded else {*(v.get("m") or {}), *(v.get("pr") or {})})
-    return "".join(x for x in "XBP" if x in ids and not (x == "B" and "X" in ids))
+    return "".join(x for x in "XMBPK" if x in ids and not (x == "B" and "X" in ids))
 
 
 def timeline(r, lens, times):
     t, S = .05, []
+    pair = cast(r)
     for k, (b, d, ws) in enumerate(zip(r["talk"], lens, times)):
         d, ws = d / TEMPO, [w / TEMPO for w in ws]
         words = [{"w": w, "t": round(t + x, 3)} for w, x in zip(b["say"].split(), ws)]
         S.append({"who": b["who"], "t0": round(max(0, t - .08) if k else 0, 3), "start": round(t, 3), "end": round(t + d, 3), "words": words,
-                  "on": people(b, k)})
+                  "on": people(b, k, pair)})
         busy = b["v"].get("code") or {}
         at = when(S[-1], busy.get("at"), r["id"]) if busy.get("at") else 0
         t = max(t + d + (.32 if b["say"][-1] in "!?" else .22), at + (.9 if busy.get("out") or busy.get("err") else 0))
@@ -168,7 +174,7 @@ def timeline(r, lens, times):
     end = last["t0"] if last["who"] == "N" else round(last["end"] + .3, 3)
     dur = round(last["end"] + (1.1 if last["who"] == "N" else 2.6), 2)
     hook = r["hook"]
-    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "s": S, "dur": dur, "endAt": end}
+    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "pair": pair, "s": S, "dur": dur, "endAt": end}
 
 
 def when(s, ref, pid):
@@ -307,7 +313,7 @@ def post_of(r):
         code = (good or r["code"])[-1].split("\n")
     body = "\n".join("✅ " + p for p in r["pts"])
     tags = "#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics"
-    cap = (f"{r['hook']}\n\nTopic: {r['label']} 🐍\n\n{body}\n\n💡 Bunty ki tip: {r['tip']}\n\nPython for Data · Part {n}\n\n"
+    cap = (f"{r['hook']}\n\nTopic: {r['label']} 🐍\n\n{body}\n\n💡 {'Masterji' if cast(r) == 'MK' else 'Bunty'} ki tip: {r['tip']}\n\nPython for Data · Part {n}\n\n"
            f"💬 Comment karo: {r['ask']}\nSave karo 📌 · Follow karo @the30secdev\n\n{tags}")
     title = f"{r['hook']} | {r['label']} | Python for Data #{n} #shorts"
     if len(title) > 100:
