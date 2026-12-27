@@ -1,0 +1,70 @@
+{
+ "title": "Count [[Employees]]",
+ "sub": "Watch the groups form",
+ "ask": "How many employees work in each department?",
+ "question": "Return each department and its number of employees as total. Order the results by the highest count first.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "IT",
+     95000
+    ],
+    [
+     "Priya",
+     "HR",
+     65000
+    ],
+    [
+     "Rohan",
+     "IT",
+     88000
+    ],
+    [
+     "Meera",
+     "Sales",
+     72000
+    ],
+    [
+     "John",
+     "IT",
+     92000
+    ],
+    [
+     "Sara",
+     "HR",
+     68000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT dept, COUNT(*) AS total",
+  "FROM employees",
+  "GROUP BY dept",
+  "ORDER BY total DESC"
+ ],
+ "notes": [
+  "Define columns and count rows",
+  "Start with the employees table",
+  "Aggregate rows by department name",
+  "Put the largest departments first"
+ ],
+ "level": "Easy",
+ "trick": "GROUP BY + COUNT(*)",
+ "caption": "SQL Interview Question: Count Employees Per Department\nMaster SQL grouping in seconds! 📊\nHow many employees work in each dept?\n💬 Comment: Which SQL keyword groups data?\nQuick SQL #18 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #dbms",
+ "qid": "QUK018",
+ "n": 18,
+ "topic": "Employees Per Department",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 24.92,
+ "uploaded": true
+}
