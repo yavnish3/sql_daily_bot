@@ -1,40 +1,36 @@
-run at 2026-12-27 15:30 UTC
+run at 2026-12-27 19:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL154: AI text
-SQL154: added to yt_videos.csv
-Next: SQL154
+Next: QUK018-quick
 {
  "snippet": {
-  "title": "Products Never Sold SQL ka secret? 🤔 Find out in 30 sec! #shorts",
+  "title": "Employees Per Department - SQL Interview Question in 30 sec #shorts",
   "tags": [
-   "products never sold sql",
-   "sql left join is null",
-   "unsold items query",
-   "sql interview question",
-   "sql tutorial hindi",
-   "sql interview prep",
-   "left join tutorial",
-   "is null usage sql",
-   "sql not exists alternative",
-   "sql basics hindi",
-   "sql for beginners",
-   "sql interview tips",
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
    "data analyst interview",
-   "backend developer sql",
-   "sql query examples",
-   "sql coding challenge",
-   "sql interview prep hindi",
-   "sql left join example",
-   "sql null condition",
-   "sql interview preparation",
-   "sql interview hack",
-   "sql"
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -43,8 +39,8 @@ Next: SQL154
  }
 }
 Cover intro added (1s)
-Downloaded 16.4 MB, uploading to YouTube…
+Downloaded 2.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL154: https://youtube.com/shorts/Aq4zhp9acME  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL154']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL154']
+Uploaded QUK018-quick: https://youtube.com/shorts/-Y2qQQGHOXI  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
