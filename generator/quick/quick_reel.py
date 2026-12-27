@@ -40,7 +40,7 @@ RESULT_AFTER = round(RESULT_AFTER * K, 2)
 KW = r"(SELECT|FROM|LEFT JOIN|RIGHT JOIN|INNER JOIN|CROSS JOIN|JOIN|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|AND|OR)\b"
 
 PROMPT = """You plan a QUICK REEL (15-40 s, NO voice, only music) for the Instagram series "Quick SQL" by @the30secdev:
-every day one FAMOUS and SIMPLE SQL interview question, solved on screen (a beginner must follow it at first sight). EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
+every day one FAMOUS, GENERAL and SIMPLE SQL interview question, solved on screen (a beginner must follow it at first sight). EVERYTHING is in plain ENGLISH (no Hindi / Hinglish words). Style: the query is typed one clause per line at the
 bottom; the tables above change at every line, so the viewer SEES what each clause does. Return ONLY JSON:
 {"title": "<= 24 letters (the [[ ]] brackets do not count; never cut a word): the question as a short title, ONE word in [[ ]], e.g. 'Top [[2]] IT Salaries'",
  "sub": "<= 30 chars English teaser, no emoji, e.g. 'Watch the table change'",
@@ -89,47 +89,53 @@ Tables (name, columns, rows): __T__
 
 # user 2026-12-27: quick reels = famous AND SIMPLE questions (no more "hard first": Median Salary / Trips And Users were
 # hard to follow and failed the answer check). Taken in order, then the AI picks simple ones by the same rule.
+# General ones every SQL interview has (employees, departments, orders), no LeetCode story questions (user, same day).
 # topic -> the exact question + tables, so both AI writers solve the same thing. The first 13 are already done.
 DONE_BEFORE = ["Second Highest Salary", "Duplicate Emails", "Customers Who Never Order", "Employee Earning More Than Manager",
                "Department Highest Salary", "Consecutive Numbers", "Rising Temperature", "Nth Highest Salary",
                "Managers With 5+ Reports", "Customers Who Bought All", "Classes With 5+ Students", "Running Total",
                "Department Top 3 Salaries"]
 SIMPLE = {
-    "Combine Two Tables": "Tables persons (person_id, name) and addresses (person_id, city). Return the name and city of every person; "
-                          "city is NULL when the person has no address. 4 persons, one without an address.",
-    "Employees Per Department": "One table employees (name, dept, salary). Return each dept and its number of employees as total, most employees first.",
-    "Big Countries": "One table countries (name, area, population). A country is big if its area is at least 3000000 OR its population is at "
-                     "least 100000000. Return the name and population of the big countries. Show both rules at work.",
-    "Top 3 Highest Paid": "One table employees (name, dept, salary), all salaries different. Return the name and salary of the 3 highest paid "
-                          "employees, highest first (ORDER BY + LIMIT 3).",
-    "Repeat Customers": "One table orders (order_id, customer, amount). Return each customer who placed more than 1 order, with the number of orders as total_orders.",
-    "Employees Without Manager": "One table employees (name, role, manager_id). Return the name and role of the employees whose manager_id is NULL.",
-    "Total Sales Per Product": "Tables products (product_id, name) and sales (product_id, amount). Return each product name with the sum of its sales "
-                               "amounts as total_sales, highest first. Group by the product name.",
-    "Pass Or Fail": "One table results (student, marks) with exactly 4 students. Return each student and a column result: 'Pass' when marks are "
-                    "at least 40, otherwise 'Fail', highest marks first (CASE WHEN in the SELECT line).",
-    "Customer With Most Orders": "One table orders (order_id, customer, amount). Return the customer with the most orders and the number of orders "
-                                 "as total_orders; exactly one customer is on top (ORDER BY COUNT(*) DESC, LIMIT 1).",
-    "Not Boring Movies": "One table movies (id, description, rating). Return id, description and rating of the movies with an odd id whose description is not "
-                         "'boring', highest rating first. All ratings different.",
-    "First Login Date": "One table logins (player, login_date). Return each player and their first login date as first_login.",
-    "Daily Active Users": "One table activity (user_id, activity_date). Return each activity_date with the number of different users on that day as "
-                          "active_users. One user is active twice on the same day.",
-    "Find Customer Referee": "One table customers (name, referee_id). Return the names of the customers NOT referred by the customer with id 2, "
-                             "including those with no referee (referee_id is NULL). The trap: != 2 alone loses the NULL rows.",
-    "Names Starting With A": "One table customers (name, city). Return the name and city of the customers whose name starts with the capital letter A (LIKE).",
-    "Employee Bonus": "Tables employees (emp_id, name) and bonuses (emp_id, bonus). Return the name and bonus of every employee whose bonus is less "
-                      "than 1000 or who has no bonus row at all (NULL).",
-    "Subjects Per Teacher": "One table classes (teacher, subject, section). Return each teacher with the number of different subjects they teach as "
-                            "subjects. One teacher teaches the same subject in two sections.",
-    "Project Average Experience": "Tables projects (project_id, emp_id) and employees (emp_id, exp_years). Return each project_id with the average "
-                                  "exp_years of its employees as avg_exp, rounded to 2 decimals.",
-    "Invalid Tweets": "One table tweets (tweet_id, content), content at most 12 characters. A tweet is invalid when its content has more than 8 characters. "
-                      "Return tweet_id and content of the invalid tweets (LENGTH).",
-    "Average Salary By Dept": "One table employees (name, dept, salary). Return each dept whose average salary is above 70000, with that average as "
-                              "avg_salary, rounded to a whole number (HAVING).",
-    "Orders Between Dates": "One table orders (order_id, customer, order_date). Return order_id, customer and order_date of the orders placed from "
-                            "2026-01-01 to 2026-01-31, both days included (BETWEEN).",
+    "Employees Per Department": "One table employees (name, dept, salary). Return each dept and its number of employees as total, most employees "
+        "first.",
+    "Top 3 Highest Paid": "One table employees (name, dept, salary), all salaries different. Return the name and salary of the 3 highest "
+        "paid employees, highest first (ORDER BY + LIMIT 3).",
+    "Employees With Department Name": "Tables employees (name, dept_id) and departments (dept_id, dept_name). Return each employee's name and their "
+        "dept_name (JOIN), sorted by employee name. 4 employees, each with a department.",
+    "Highest And Lowest Salary": "One table employees (name, dept, salary). Return each dept with its highest salary as highest and its lowest "
+        "salary as lowest (MAX and MIN).",
+    "Repeat Customers": "One table orders (order_id, customer, amount). Return each customer who placed more than 1 order, with the "
+        "number of orders as total_orders.",
+    "Employees Without Manager": "One table employees (name, role, manager_id). Return the name and role of the employees whose manager_id is "
+        "NULL.",
+    "Total Salary By Department": "One table employees (name, dept, salary). Return each dept with the sum of its salaries as total_salary, "
+        "highest total first. All totals different.",
+    "Average Salary By Dept": "One table employees (name, dept, salary). Return each dept whose average salary is above 70000, with that "
+        "average as avg_salary, rounded to a whole number (HAVING).",
+    "Employees Hired In 2025": "One table employees (name, dept, hire_date). Return the name and hire_date of the employees hired from "
+        "2025-01-01 to 2025-12-31, both days included.",
+    "Names Starting With A": "One table customers (name, city). Return the name and city of the customers whose name starts with the capital "
+        "letter A (LIKE).",
+    "Unique Cities": "One table customers (name, city). Return every city only once, in alphabetical order (SELECT DISTINCT). Two "
+        "cities appear twice.",
+    "Customer With Most Orders": "One table orders (order_id, customer, amount). Return the customer with the most orders and the number of "
+        "orders as total_orders; exactly one customer is on top (ORDER BY COUNT(*) DESC, LIMIT 1).",
+    "Latest 3 Orders": "One table orders (order_id, customer, order_date), all dates different. Return order_id, customer and "
+        "order_date of the 3 newest orders, newest first (ORDER BY + LIMIT 3).",
+    "Total Sales Per Product": "Tables products (product_id, name) and sales (product_id, amount). Return each product name with the sum of its "
+        "sales amounts as total_sales, highest first. Group by the product name.",
+    "Replace NULL With Zero": "One table employees (name, bonus) with exactly 4 employees; bonus is NULL for one or two of them. Return each "
+        "name and the bonus as bonus, with 0 instead of NULL (COALESCE), sorted by name.",
+    "Pass Or Fail": "One table results (student, marks) with exactly 4 students. Return each student and a column result: 'Pass' "
+        "when marks are at least 40, otherwise 'Fail', highest marks first (CASE WHEN in the SELECT line).",
+    "Departments With No Employees": "Tables departments (dept_id, dept_name) and employees (name, dept_id). Return the dept_name of the departments "
+        "that have no employee (LEFT JOIN + IS NULL).",
+    "Orders Between Dates": "One table orders (order_id, customer, order_date). Return order_id, customer and order_date of the orders "
+        "placed from 2026-01-01 to 2026-01-31, both days included (BETWEEN).",
+    "Monthly Sales Total": "One table sales (sale_id, sale_date, amount), dates in 2 or 3 months of 2026. Return the month number as month "
+        "and the sum of the amounts as total_sales, in month order (MONTH(sale_date)).",
+    "Even Number Rows": "One table employees (id, name, salary), ids 1, 2, 3, ... Return id, name and salary of the employees with an "
+        "even id (id % 2 = 0).",
 }
 FAMOUS = DONE_BEFORE + list(SIMPLE)
 
@@ -172,13 +178,17 @@ def pick_topic(covered, failed):
     Never a question the quick series already did, even renamed (user 2026-12-23: the main SQL series may
     have the same questions, only the quick series itself must not repeat)."""
     done = [c for c in covered] + [k for k, v in failed.items() if v >= 2]
-    nxt = next((t for t in FAMOUS if not is_repeat(t, done)), None)
+    # the listed names are all different questions (Employees Per Department / Employees With Department Name): among
+    # them only the same name is a repeat; the word check is for names the AI made up
+    other = [d for d in done if d not in FAMOUS]
+    nxt = next((t for t in FAMOUS if t not in done and not is_repeat(t, other)), None)
     if nxt:
         return nxt
     from generate import ask_writer
     for attempt in range(1, 4):
-        ans = ask_writer("Name ONE famous, frequently asked but SIMPLE (Easy level) SQL interview QUERY question (a classic from LeetCode "
-                         "SQL 50 / top interview lists), solved in 3-5 short lines on 1-2 tables without a subquery, CTE or window "
+        ans = ask_writer("Name ONE famous, GENERAL and SIMPLE (Easy level) SQL interview QUERY question that almost every interviewer "
+                         "asks, on everyday tables (employees, departments, customers, orders, products, sales), not a "
+                         "LeetCode story question (movies, tweets, referees, games), solved in 3-5 short lines on 1-2 tables without a subquery, CTE or window "
                          "function, that is NOT in this list (also not a renamed copy of one): "
                          + json.dumps(sorted(set(done))) + '. Return ONLY JSON {"topic": "<= 26 chars title"}', attempt)
         t = str(ans.get("topic", "")).strip()[:26]
