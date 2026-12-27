@@ -1,7 +1,7 @@
 name: Python make
 
 # Makes the next Python reel from its hand-written script (python_series/make/scripts): voice, video, cover, checks, upload, queue.
-# Started only by its own cron-job.org job; one short run, then exit. Nothing to do when 4 reels are waiting. No sleeping, no self-restart.
+# Started only by its own cron-job.org job; one short run, then exit. At most 2 reels a day (user 2026-12-27): the third run of the day is the spare one. No sleeping, no self-restart.
 on:
   workflow_dispatch:
 

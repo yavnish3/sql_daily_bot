@@ -8,6 +8,7 @@ hand-written, no AI text: "talk" = who says what + "v" = what the screen shows (
 One Gemini voice request a reel, a wrong line is recorded alone (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss + Masterji, Pinky and the boy Golu higher, Boss and Masterji lower).
 A reel whose voice or picture is not right is not queued; the next run tries again."""
 import array, asyncio, base64, csv, json, os, re, shutil, subprocess, sys, wave
+from datetime import datetime, timedelta, timezone
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); GEN = os.path.join(ROOT, "generator")
 sys.path[:0] = [os.path.join(GEN, "reel"), GEN, os.path.join(GEN, "quick")]
 import make_reel as M
@@ -15,10 +16,11 @@ import type_reel as T
 OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
 FEMALE, MALE = "Narrator", "Bunty"
 PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86, "M": .83, "K": 1.17}     # N narrator, P Pinky, B Bunty, X Boss, M Masterji, K Golu
-TEMPO, READY = 1.14, 3                     # READY: enough reels waiting = make nothing
+TEMPO, A_DAY = 1.14, 2                     # user 2026-12-27: 2 reels a day; the third run of the day only makes up for a failed one
 OWN_OK = 3                                 # the first reels wait for the user's OK (column ok = no in reels.csv)
 M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
 norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
+today = lambda: datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()     # the day in India
 
 
 def scripts():
@@ -450,12 +452,17 @@ def make(pid):
     final_voice(r, mp4)
     upload(mp4, f"python/reel/{pid}", "python/reel", "video")
     upload(wd + "/cover.jpg", f"python/thumbnails/{pid}", "python/thumbnails", "image")
-    json.dump(post_of(r), open(f"{H}/../content/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({**post_of(r), "made": today()}, open(f"{H}/../content/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     made = sum(1 for q in rows(QUEUE) if q["id"] != "PYT001")
     with open(QUEUE, "a", newline="", encoding="utf-8") as f:
         csv.writer(f).writerow([pid, r["topic"], "2026-12-29", "no" if made < OWN_OK else "yes"])
     base = os.environ["MEDIA_BASE_URL"].rstrip("/")
     print(f"Made {pid} ({d['dur']} s){' - waits for the OK' if made < OWN_OK else ''}\n{base}/video/upload/python/reel/{pid}.mp4\n{base}/image/upload/python/thumbnails/{pid}.jpg")
+
+
+def made_on(day):
+    folder = os.path.join(H, "..", "content")
+    return sum(json.load(open(os.path.join(folder, f), encoding="utf-8")).get("made") == day for f in os.listdir(folder) if f.endswith(".json"))
 
 
 def main():
@@ -476,7 +483,7 @@ def main():
     posted = {q["id"] for q in rows(os.path.join(H, "..", "posted_instagram.csv"))}
     waiting, todo = len(done - posted), [p for p in scripts() if p not in done]
     print(f"Python reels: {waiting} ready, {len(todo)} scripts left", flush=True)
-    if waiting >= READY + 1 or not todo:
+    if made_on(today()) >= A_DAY or not todo:
         return print("Nothing to make now")
     try:
         make(todo[0])

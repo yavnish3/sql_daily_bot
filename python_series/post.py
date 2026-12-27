@@ -35,8 +35,14 @@ def posted_on(at):
 
 def waiting(at):
     done = {r["id"] for r in rows(IG)}
-    return [r["id"] for r in rows(os.path.join(HERE, "reels.csv"))
-            if r["id"] not in done and r["not_before"] <= day(at) and r.get("ok") != "no"]
+    out = []
+    for r in rows(os.path.join(HERE, "reels.csv")):
+        if r["id"] in done:
+            continue
+        if r["not_before"] > day(at) or r.get("ok") == "no":
+            break                       # the order is fixed (user): a reel that waits for the OK is never jumped over
+        out.append(r["id"])
+    return out
 
 
 def job(now):
