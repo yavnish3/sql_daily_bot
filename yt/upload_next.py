@@ -56,6 +56,7 @@ def type_row(pid):
 
 
 def video_row(pid, item):
+    from titles import qtype_of, sql_title
     from yt_meta import FIELDS, build
     rows = {}
     if os.path.exists(VIDEOS):
@@ -63,7 +64,9 @@ def video_row(pid, item):
             rows = {r["id"]: r for r in csv.DictReader(f)}
     if pid in rows:
         return rows[pid]
-    row = type_row(pid) or build(pid, item)
+    row = type_row(pid)
+    if not row:                         # plain title (user 2026-12-28); the AI only writes the description and the tags
+        row = {**build(pid, item), "title": sql_title(pid, item.get("topic") or pid, qtype_of(pid))}
     new_file = not os.path.exists(VIDEOS)
     with open(VIDEOS, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
@@ -139,9 +142,8 @@ def quick_meta(pid, item):
         hook = lines[0] if lines else item.get("topic", "SQL")
         tags = re.findall(r"#\w+", cap)[:5]
         body = [l for l in lines[1:] if not l.startswith("#")]
-        title = f"{item.get('topic', 'SQL')} - SQL Interview Question in 30 sec #shorts"
-        if len(title) > 100:
-            title = f"{item.get('topic', 'SQL')} #sql #shorts"[:100]
+        from titles import quick_title
+        title = quick_title(item.get("topic") or "SQL")
         desc = "\n".join([hook, "", f"SQL interview question: {item.get('topic', '')}",
                           "Run the query line by line and watch the table change 👀", *body, "",
                           "One famous SQL interview question every day. Subscribe for daily SQL!",

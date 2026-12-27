@@ -152,9 +152,10 @@ def check_posting():
         txt = requests.get(f"https://raw.githubusercontent.com/{YT_REPO}/main/yt/yt_posted.csv",
                            params={"t": int(time.time())}, timeout=30).text
         rows = list(csv.DictReader(io.StringIO(txt)))
+        rows += read_csv(os.path.join(HERE, "..", "python_series", "posted_youtube.csv"))  # 2 a day, the Python reel counted
         t = last_time(rows)
-        if t and NOW - t > timedelta(hours=6.5):
-            bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected every ~5 h)")
+        if t and NOW - t > timedelta(hours=26):
+            bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected 2 a day)")
         elif t:
             ok(f"last YouTube Short {(NOW - t).total_seconds() / 3600:.1f} h ago ({len(rows)} uploaded)")
         log = requests.get(f"https://raw.githubusercontent.com/{YT_REPO}/main/yt/last_run.log",

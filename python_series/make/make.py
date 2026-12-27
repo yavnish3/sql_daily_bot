@@ -10,7 +10,7 @@ A reel whose voice or picture is not right is not queued; the next run tries aga
 import array, asyncio, base64, csv, json, os, re, shutil, subprocess, sys, wave
 from datetime import datetime, timedelta, timezone
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, "..", ".."); GEN = os.path.join(ROOT, "generator")
-sys.path[:0] = [os.path.join(GEN, "reel"), GEN, os.path.join(GEN, "quick")]
+sys.path[:0] = [os.path.join(GEN, "reel"), GEN, os.path.join(GEN, "quick"), os.path.join(GEN, "..", "yt")]
 import make_reel as M
 import type_reel as T
 OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
@@ -410,9 +410,8 @@ def post_of(r):
     tags = "#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics"
     cap = (f"{r['hook']}\n\nTopic: {r['label']} 🐍\n\n{body}\n\n💡 {'Masterji' if cast(r) == 'MK' else 'Bunty'} ki tip: {r['tip']}\n\nPython for Data · Part {n}\n\n"
            f"💬 Comment karo: {r['ask']}\nSave karo 📌 · Follow karo @the30secdev\n\n{tags}")
-    title = f"{r['hook']} | {r['label']} | Python for Data #{n} #shorts"
-    if len(title) > 100:
-        title = f"{r['hook']} | Python #{n} #shorts"[:100]
+    from titles import python_title
+    title = python_title(r["id"], r["label"])       # plain titles (user 2026-12-28)
     codetxt = "\n\n💻 Code:\n" + "\n".join(code) if r["code"] else ""
     desc = (f"{r['hook']}\nAaj ka topic: {r['label']}\n\nIs Short mein seekho:\n{body}\n💡 {r['tip']}{codetxt}\n\n💬 Comment karo: {r['ask']}\n\n"
             "🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n"
