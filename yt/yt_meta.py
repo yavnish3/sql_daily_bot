@@ -147,7 +147,7 @@ def build(pid, row, content=None, use_ai=True):
         "Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye",
         "SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.",
         "",
-        "🔔 Subscribe karo aur bell dabao: @the30sec_dev",
+        "🔔 Subscribe karo aur bell dabao: @the_30sec_dev",
         "📸 Instagram par carousel notes: @the30secdev",
         "💾 Video save kar lo, interview se pehle revise karna.",
         "",

@@ -15,7 +15,7 @@ BACKUPS = [
      os.environ.get("GITHUB_MODELS", "openai/gpt-4.1-mini,openai/gpt-4o-mini")),
 ]
 
-PROMPT = """You are the YouTube Shorts SEO writer for "The 30 Sec Dev" (@the30sec_dev), an Indian channel that
+PROMPT = """You are the YouTube Shorts SEO writer for "The 30 Sec Dev" (@the_30sec_dev), an Indian channel that
 teaches SQL in 30-60 second Shorts in Roman Hinglish (Hindi written in English letters, mixed with English tech words).
 Audience: Indian students, freshers, data analyst / backend job seekers preparing for SQL interviews.
 

@@ -744,7 +744,7 @@ def yt_of(spec):
     c, q = spec["caption"], spec["queries"][-1]
     desc = "\n".join([c["head"], f"SQL interview question: {c['ask']}", "", "Is Short mein seekho:", *["✅ " + p for p in c["points"]], "",
                       "💻 Query:", *show_lines(q), "", f"💬 Comment karo: {c['question']}", "",
-                      "🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.", "🔔 Subscribe karo: @the30sec_dev",
+                      "🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.", "🔔 Subscribe karo: @the_30sec_dev",
                       "📸 Instagram: @the30secdev", "", c["tags"] + " #shorts"])
     tags = ("SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners," + spec["yt_tags"]
             + ",data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts")
