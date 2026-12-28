@@ -6275,3 +6275,47 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #19 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL155,What is Deadlock in SQL? | SQL Interview Question in Hindi #shorts,"Deadlock bole toh query ka jaam! 🛑
+What is Deadlock in SQL – samjho seedhe Hindi mein.
+SQL interview ke liye must know!
+
+📌 SQL Series Part 155: What is Deadlock  (Interview Prep)
+
+Is Short mein seekho:
+✅ Deadlock = queries ek doosre ke lock ka wait karte hain
+✅ DB engine deadlock detect karke ek query ko kill karta hai
+✅ Same order mein locks lene se deadlock avoid hota hai
+✅ Common mistake: deadlock ko server slow ya internet issue samajhna
+✅ Transaction blocks ko short rakhna helps prevent deadlocks
+
+💻 Example query:
+-- T1: UPDATE accounts
+SET bal = 600 WHERE id = 1;
+
+-- T2: UPDATE accounts
+SET bal = 900 WHERE id = 2;
+
+-- T1: UPDATE accounts...
+WHERE id = 2; -- WAITS FOR T2
+
+-- T2: UPDATE accounts...
+WHERE id = 1; -- DEADLOCK!
+
+❌ Common mistake: Deadlock matlab server slow ho gaya hai ya internet down hai
+✔️ Sahi tareeka: Deadlock ek logical loop hai jahan queries phasi hui hain
+💡 Kyun: Slow query time leti hai, par Deadlock kabhi khatam nahi hota jab tak DB ek ko na maare 🛑
+
+➡️ Next video: Managers with 5+ Reports
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 What is Deadlock in SQL in Hindi, deadlock explanation for SQL interview, SQL lock problem tutorial, how to avoid deadlock in SQL queries
+
+#shorts #sql #sqlinhindi #whatisdeadlock #deadlock #sqlinterview #sqltips #coding #programming #tech #datascience #data #mysql #postgresql #indiancoders","what is deadlock sql, deadlock explanation hindi, sql interview deadlock, sql tutorial hindi, sql basics, sql lock, database deadlock, sql interview questions, sql interview preparation, sql hindi tutorial, sql query lock, deadlock example sql, sql tips, sql for beginners, sql in hindi, sql interview guide, sql cheat sheet, sql lock management, deadlock solution, sql transaction lock, sql server deadlock, mysql deadlock, postgres deadlock, sql interview hindi"
