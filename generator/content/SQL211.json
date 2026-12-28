@@ -1,0 +1,222 @@
+{
+ "id": "SQL211",
+ "part": 211,
+ "module": "Interview Prep",
+ "topic": "CRED Top Spender Share",
+ "next": "Ola Repeat Riders",
+ "hook": "CRED topper city ka kitna [[share]] kha raha?",
+ "cover_sticker": "💳",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Sawaal: [[Market Share]]",
+   "sticker": "🤔",
+   "points": [
+    "Har city ka **total spend** kitna hai? 💰",
+    "Us city ke **top spender** ne kitna kharch kiya?",
+    "Topper ka share (%) nikalna hai. 📈"
+   ],
+   "note": "Socho: Delhi mein 100 Rs kharch hue, topper ne 40 diye toh share 40%.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "[[orders]] Table",
+   "sticker": "📋",
+   "columns": [
+    "customer_name",
+    "city",
+    "amount"
+   ],
+   "rows": [
+    [
+     "Amit",
+     "Delhi",
+     1200
+    ],
+    [
+     "Priya",
+     "Delhi",
+     1500
+    ],
+    [
+     "Kabir",
+     "Delhi",
+     700
+    ],
+    [
+     "Sneha",
+     "Mumbai",
+     2200
+    ],
+    [
+     "Rahul",
+     "Mumbai",
+     800
+    ],
+    [
+     "Meera",
+     "Mumbai",
+     950
+    ]
+   ],
+   "note": "Delhi total: 1200+1500+700 = 3400. Topper Priya: 1500.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Query]] Likho",
+   "sticker": "💻",
+   "file": "top_spender_pct.sql",
+   "code": "WITH city_total AS (\n  SELECT city, SUM(amount) AS total\n  FROM orders GROUP BY city\n),\ntop_spender AS (\n  SELECT city, MAX(amount) AS top_amt\n  FROM orders GROUP BY city\n)\nSELECT t.city, \nROUND(100.0 * s.top_amt / t.total) AS pct\nFROM city_total t\nJOIN top_spender s ON s.city = t.city\nORDER BY pct DESC;",
+   "note": "Pehle totals nikale, phir MAX, phir dono ko JOIN kiya 🤝",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**city_total**: Delhi ka sum **3400** laya.",
+    "**top_spender**: Delhi ka MAX **1500** pakda.",
+    "**JOIN**: City ke naam pe dono ko milaya.",
+    "**ROUND**: (1500 / 3400) * 100 = **44%** 🎯"
+   ],
+   "note": "Mumbai ka total 3950 hai aur topper Sneha ka 2200.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "CTE [[Dry Run]]",
+   "sticker": "🔄",
+   "columns": [
+    "city",
+    "total",
+    "top_amt"
+   ],
+   "rows": [
+    [
+     "Delhi",
+     "3400",
+     "1500"
+    ],
+    [
+     "Mumbai",
+     "3950",
+     "2200"
+    ]
+   ],
+   "note": "Ye step dono CTEs ko join karne ke baad ka logic hai.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "city",
+    "pct"
+   ],
+   "rows": [
+    [
+     "Mumbai",
+     "56"
+    ],
+    [
+     "Delhi",
+     "44"
+    ]
+   ],
+   "highlight": [
+    0
+   ],
+   "followup": {
+    "q": "Agar percentage decimal mein chahiye toh?",
+    "a": "**ROUND** hata do aur precision ke liye **100.0** (float) se multiply rakho."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT city, MAX(amount)/SUM(amount) FROM orders GROUP BY city",
+   "right": "Pehle CTE se stats nikalo phir Divide karo",
+   "why": "Direct aggregation mein numerator aur denominator ka logic clash karta hai ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "CTE se complex logic **easy** banta hai",
+    "**SUM()** se poori city ka total nikala",
+    "**MAX()** se sirf topper ka amount pakda",
+    "**ROUND** se result ko clean % mein badla"
+   ]
+  }
+ ],
+ "caption": "CRED ko janna hai topper ka share kitna hai! 💳\n\nIs post mein:\n✅ City-wise Total calculation\n✅ Top Spender dhoondna\n✅ CTE Join ka mast logic\n✅ Percentage calculation in SQL\n\n💬 Comment karo: Agar Delhi ka total 5000 hota aur topper 2500, toh pct kya aata?\n\nSQL Series · Part 211\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlqueries #cred #dataanalytics #learnsql #sqlinhindi #sqlinterview #database #coding #dataanalyst",
+ "revisit_of": null,
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "CRED Top Spender Share",
+  "pattern": "share of total (two aggregates + JOIN)",
+  "source": "interview guides: percent of total",
+  "ask": "Har city mein top spender ka total ka kitna % hai?",
+  "tables": [
+   {
+    "name": "orders",
+    "columns": [
+     "customer_name",
+     "city",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "Delhi",
+      1200
+     ],
+     [
+      "Priya",
+      "Delhi",
+      1500
+     ],
+     [
+      "Kabir",
+      "Delhi",
+      700
+     ],
+     [
+      "Rahul",
+      "Mumbai",
+      800
+     ],
+     [
+      "Sneha",
+      "Mumbai",
+      2200
+     ],
+     [
+      "Meera",
+      "Mumbai",
+      950
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH city_total AS (",
+   "SELECT city, SUM(amount) AS total",
+   "FROM orders",
+   "GROUP BY city",
+   "),",
+   "top_spender AS (",
+   "SELECT city, MAX(amount) AS top_amt",
+   "FROM orders",
+   "GROUP BY city",
+   ")",
+   "SELECT t.city, ROUND(100.0 * s.top_amt / t.total) AS pct",
+   "FROM city_total t",
+   "JOIN top_spender s ON s.city = t.city",
+   "ORDER BY pct DESC"
+  ]
+ }
+}

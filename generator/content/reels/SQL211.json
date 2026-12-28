@@ -1,0 +1,1235 @@
+{
+ "format": "NOBODY TELLS YOU",
+ "hook_formula": "[curiosity] <topic> ke baare mein ye koi nahi batata",
+ "plan": "I will use the NOBODY TELLS YOU format to expose the common aggregation clash trap. Using 2 CTEs is the most professional way to handle multiple grain calculations (Total vs Max) in one query, which I'll demonstrate using a realistic CRED-style table.",
+ "theme": "gold",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "CRED market share ke baare mein ye koi nahi batata",
+   "say": "CRED market share ke baare mein ye koi nahi batata",
+   "teaser": {
+    "lines": [
+     "WITH city_total AS (...",
+     "SELECT ROUND(100.0 * s.top_amt / t.total)"
+    ],
+    "result": "Mumbai ✅ (56% Share)"
+   },
+   "cues": [
+    {
+     "word": "market",
+     "do": "flash"
+    },
+    {
+     "word": "batata",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Topper **Share**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "customer",
+     "city",
+     "amount"
+    ],
+    "rows": [
+     [
+      "Amit",
+      "Delhi",
+      1200
+     ],
+     [
+      "Priya",
+      "Delhi",
+      1500
+     ],
+     [
+      "Sneha",
+      "Mumbai",
+      2200
+     ],
+     [
+      "Rahul",
+      "Mumbai",
+      800
+     ]
+    ],
+    "row_at": [
+     "Amit",
+     "Priya",
+     "Sneha",
+     "Rahul"
+    ],
+    "highlight": [
+     1,
+     2
+    ]
+   },
+   "cap": "Rahul aur Sneha ka scene samjhati hoon; humein har city ke top spender ka market share nikalna hai, no cap.",
+   "say": "Rahul aur Sneha ka scene samjhati hoon; humein har city ke top spender ka market share nikalna hai, no cap.",
+   "cues": [
+    {
+     "word": "scene",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap",
+     "do": "kinetic",
+     "target": "PERCENTAGE %"
+    },
+    {
+     "word": "samjhati",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Clean **CTE**",
+   "visual": {
+    "type": "query",
+    "file": "market_share.sql",
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "customer_name",
+       "city",
+       "amount"
+      ],
+      "rows": [
+       [
+        "Amit",
+        "Delhi",
+        1200
+       ],
+       [
+        "Priya",
+        "Delhi",
+        1500
+       ],
+       [
+        "Kabir",
+        "Delhi",
+        700
+       ],
+       [
+        "Rahul",
+        "Mumbai",
+        800
+       ],
+       [
+        "Sneha",
+        "Mumbai",
+        2200
+       ],
+       [
+        "Meera",
+        "Mumbai",
+        950
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT city, SUM(amount) AS total",
+      "at": "SUM",
+      "explain": "CTE se logic break karenge Har city ka total spend"
+     },
+     {
+      "code": "FROM orders",
+      "at": "orders",
+      "explain": "Orders table ka data"
+     },
+     {
+      "code": "GROUP BY city",
+      "at": "GROUP",
+      "explain": "City wise grouping ki Pehla step complete"
+     },
+     {
+      "code": "SELECT city, MAX(amount) AS top_amt",
+      "at": "MAX",
+      "explain": "Ab topper ko pakdenge Highest spending amount nikala"
+     },
+     {
+      "code": "FROM orders",
+      "at": "Phir",
+      "explain": "Phir se orders table"
+     },
+     {
+      "code": "GROUP BY city",
+      "at": "Topper",
+      "explain": "Topper bhi city-wise Doosra step bhi done"
+     },
+     {
+      "code": "SELECT t.city, ROUND(100.0 * s.top_amt / t.total) AS pct",
+      "at": "divide",
+      "explain": "Dono ko divide kiya"
+     },
+     {
+      "code": "FROM city_total t",
+      "at": "total",
+      "explain": "Base table total liya"
+     },
+     {
+      "code": "JOIN top_spender s ON s.city = t.city",
+      "at": "JOIN",
+      "explain": "City ke basis pe"
+     },
+     {
+      "code": "ORDER BY pct DESC",
+      "at": "Aakhir",
+      "explain": "Highest share sabse upar"
+     }
+    ],
+    "full_lines": [
+     "WITH city_total AS (",
+     "SELECT city, SUM(amount) AS total",
+     "FROM orders",
+     "GROUP BY city",
+     "),",
+     "top_spender AS (",
+     "SELECT city, MAX(amount) AS top_amt",
+     "FROM orders",
+     "GROUP BY city",
+     ")",
+     "SELECT t.city, ROUND(100.0 * s.top_amt / t.total) AS pct",
+     "FROM city_total t",
+     "JOIN top_spender s ON s.city = t.city",
+     "ORDER BY pct DESC"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT city, SUM(amount) AS total",
+        "FROM orders",
+        "GROUP BY city"
+       ],
+       "t_line": [
+        0.5,
+        3.1,
+        5.21
+       ],
+       "d_line": [
+        2.145,
+        0.7150000000000001,
+        0.845
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "CTE se logic break karenge Har city ka total s",
+        "Orders table ka data",
+        "City wise grouping ki Pehla step complete"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.06,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.06,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Amit",
+            "Delhi",
+            "1200"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Priya",
+            "Delhi",
+            "1500"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Kabir",
+            "Delhi",
+            "700"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Rahul",
+            "Mumbai",
+            "800"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Sneha",
+            "Mumbai",
+            "2200"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Meera",
+            "Mumbai",
+            "950"
+           ]
+          }
+         ],
+         "t": 4.21,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 6.31,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 1
+         },
+         "t": 6.31,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "city",
+          "total"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Delhi",
+            "3400"
+           ],
+           "g": 0,
+           "n": 3
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Mumbai",
+            "3950"
+           ],
+           "g": 1,
+           "n": 3
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 1
+         },
+         "hav": false,
+         "t": 7.61,
+         "li": 2
+        },
+        {
+         "t": 8.16,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 10.36,
+         "do": "chip",
+         "text": "Delhi 3400 · Mumbai 3950",
+         "cols": [
+          "city",
+          "total"
+         ],
+         "rows": [
+          [
+           "Delhi",
+           "3400"
+          ],
+          [
+           "Mumbai",
+           "3950"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "orders",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount"
+         ],
+         "rows": [
+          [
+           "Amit",
+           "Delhi",
+           "1200"
+          ],
+          [
+           "Priya",
+           "Delhi",
+           "1500"
+          ],
+          [
+           "Kabir",
+           "Delhi",
+           "700"
+          ],
+          [
+           "Rahul",
+           "Mumbai",
+           "800"
+          ],
+          [
+           "Sneha",
+           "Mumbai",
+           "2200"
+          ],
+          [
+           "Meera",
+           "Mumbai",
+           "950"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH city_total AS (",
+       "file": "🧩 city_total AS (",
+       "res_name": "city_total",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT city, MAX(amount) AS top_amt",
+        "FROM orders",
+        "GROUP BY city"
+       ],
+       "t_line": [
+        0.5,
+        3.23,
+        5.34
+       ],
+       "d_line": [
+        2.275,
+        0.7150000000000001,
+        0.845
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "Ab topper ko pakdenge Highest spending amount ",
+        "Phir se orders table",
+        "Topper bhi city-wise Doosra step bhi done"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.19,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.19,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Amit",
+            "Delhi",
+            "1200"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Priya",
+            "Delhi",
+            "1500"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Kabir",
+            "Delhi",
+            "700"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Rahul",
+            "Mumbai",
+            "800"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Sneha",
+            "Mumbai",
+            "2200"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Meera",
+            "Mumbai",
+            "950"
+           ]
+          }
+         ],
+         "t": 4.34,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 6.43,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 1
+         },
+         "t": 6.43,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "city",
+          "top_amt"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Delhi",
+            "1500"
+           ],
+           "g": 0,
+           "n": 3
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Mumbai",
+            "2200"
+           ],
+           "g": 1,
+           "n": 3
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 1,
+          "k5": 1
+         },
+         "hav": false,
+         "t": 7.73,
+         "li": 2
+        },
+        {
+         "t": 8.28,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 10.49,
+         "do": "chip",
+         "text": "Delhi 1500 · Mumbai 2200",
+         "cols": [
+          "city",
+          "top_amt"
+         ],
+         "rows": [
+          [
+           "Delhi",
+           "1500"
+          ],
+          [
+           "Mumbai",
+           "2200"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "orders",
+         "cols": [
+          "customer_name",
+          "city",
+          "amount"
+         ],
+         "rows": [
+          [
+           "Amit",
+           "Delhi",
+           "1200"
+          ],
+          [
+           "Priya",
+           "Delhi",
+           "1500"
+          ],
+          [
+           "Kabir",
+           "Delhi",
+           "700"
+          ],
+          [
+           "Rahul",
+           "Mumbai",
+           "800"
+          ],
+          [
+           "Sneha",
+           "Mumbai",
+           "2200"
+          ],
+          [
+           "Meera",
+           "Mumbai",
+           "950"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH city_total AS ( … ), top_spender AS (",
+       "file": "🧩 top_spender AS (",
+       "res_name": "top_spender",
+       "cte_tis": [],
+       "n0": 3
+      },
+      {
+       "order": [
+        0,
+        1
+       ],
+       "lines": [
+        "SELECT t.city, ROUND(100.0 * s.top_amt / t.total) AS pct",
+        "FROM city_total t",
+        "JOIN top_spender s ON s.city = t.city",
+        "ORDER BY pct DESC"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        6.05,
+        13.36
+       ],
+       "d_line": [
+        2.6,
+        1.105,
+        2.4050000000000002,
+        1.105
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "JOIN",
+        "SELECT",
+        "ORDER BY"
+       ],
+       "notes": [
+        "Dono ko divide kiya",
+        "Base table total liya",
+        "City ke basis pe",
+        "Highest share sabse upar"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.91,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.91,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "t.city",
+          "total"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Delhi",
+            "3400"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Mumbai",
+            "3950"
+           ]
+          }
+         ],
+         "t": 5.06,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "JOIN",
+         "t": 8.71,
+         "li": 2
+        },
+        {
+         "do": "links",
+         "a": 0,
+         "b": 1,
+         "pairs": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           1
+          ]
+         ],
+         "unmatched": [],
+         "t": 8.71,
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "t.city",
+          "total",
+          "s.city",
+          "top_amt"
+         ],
+         "rows": [
+          {
+           "id": "k0_0",
+           "v": [
+            "Delhi",
+            "3400",
+            "Delhi",
+            "1500"
+           ]
+          },
+          {
+           "id": "k1_1",
+           "v": [
+            "Mumbai",
+            "3950",
+            "Mumbai",
+            "2200"
+           ]
+          }
+         ],
+         "t": 10.31,
+         "li": 2
+        },
+        {
+         "t": 11.46,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.46,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "city",
+          "pct"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Delhi",
+            "44"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Mumbai",
+            "56"
+           ]
+          }
+         ],
+         "t": 11.81,
+         "li": 2
+        },
+        {
+         "do": "step",
+         "name": "ORDER BY",
+         "t": 14.72,
+         "li": 3
+        },
+        {
+         "do": "r_sort",
+         "order": [
+          "p1",
+          "p0"
+         ],
+         "t": 14.72,
+         "li": 3
+        },
+        {
+         "t": 17.07,
+         "do": "chip",
+         "text": "Mumbai 56 · Delhi 44",
+         "cols": [
+          "city",
+          "pct"
+         ],
+         "rows": [
+          [
+           "Mumbai",
+           "56"
+          ],
+          [
+           "Delhi",
+           "44"
+          ]
+         ],
+         "li": 3
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "city_total",
+         "cols": [
+          "city",
+          "total"
+         ],
+         "rows": [
+          [
+           "Delhi",
+           "3400"
+          ],
+          [
+           "Mumbai",
+           "3950"
+          ]
+         ]
+        },
+        {
+         "name": "top_spender",
+         "cols": [
+          "city",
+          "top_amt"
+         ],
+         "rows": [
+          [
+           "Delhi",
+           "1500"
+          ],
+          [
+           "Mumbai",
+           "2200"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH city_total AS ( … ), top_spender AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0,
+        1
+       ],
+       "n0": 6
+      }
+     ]
+    }
+   },
+   "cap": "Pehle, ek CTE city_total banaya jisme SUM se city ka total kharcha nikala. Phir, doosra CTE top_spender jisme MAX se topper pakda. Aakhir mein, dono ko city par JOIN kiya aur divide karke ROUND se percentage share nikala, full on clean!",
+   "say": "Pehle, ek CTE city_total banaya jisme SUM se city ka total kharcha nikala. Phir, doosra CTE top_spender jisme MAX se topper pakda. Aakhir mein, dono ko city par JOIN kiya aur divide karke ROUND se percentage share nikala, full on clean!",
+   "cues": [
+    {
+     "word": "SUM",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "JOIN",
+     "do": "flash"
+    },
+    {
+     "word": "clean",
+     "do": "emoji",
+     "target": "✨"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "calc",
+    "columns": [
+     "city",
+     "total",
+     "top_amt"
+    ],
+    "rows": [
+     [
+      "Delhi",
+      "3400",
+      "1500"
+     ],
+     [
+      "Mumbai",
+      "3950",
+      "2200"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Priya",
+      "sql": "JOIN city_total AND top_spender",
+      "note": "1500 / 3400 = 44%"
+     },
+     {
+      "op": "add_col",
+      "name": "pct",
+      "values": [
+       44,
+       56
+      ],
+      "at": "literally",
+      "sql": "ROUND(100.0 * top_amt / total)",
+      "note": "Mumbai is 56%"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "percent."
+     }
+    ]
+   },
+   "cap": "Delhi ka total 3400 hai aur topper Priya ka 1500; toh share hua literally 44 percent.",
+   "say": "Delhi ka total 3400 hai aur topper Priya ka 1500; toh share hua literally 44 percent.",
+   "cues": [
+    {
+     "word": "3400",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "literally",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "1500;",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Output**",
+   "visual": {
+    "type": "bars",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Mumbai",
+      "value": 56,
+      "at": "Mumbai"
+     },
+     {
+      "label": "Delhi",
+      "value": 44,
+      "at": "Delhi"
+     }
+    ]
+   },
+   "cap": "Mumbai mein Sneha topper hai 56 percent share ke saath; query ne sab high-to-low sort kar diya.",
+   "say": "Mumbai mein Sneha topper hai 56 percent share ke saath; query ne sab high-to-low sort kar diya.",
+   "cues": [
+    {
+     "word": "sort",
+     "do": "kinetic",
+     "target": "SORTED ✅"
+    },
+    {
+     "word": "56",
+     "do": "emoji",
+     "target": "📈"
+    },
+    {
+     "word": "topper",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Aggregation **Clash**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Direct",
+     "at": "clash",
+     "points": [
+      {
+       "text": "MAX/SUM clash",
+       "at": "clash"
+      }
+     ]
+    },
+    "right": {
+     "label": "CTE",
+     "at": "Clean",
+     "points": [
+      {
+       "text": "Clean logic",
+       "at": "Clean"
+      }
+     ]
+    }
+   },
+   "cap": "Direct ek hi SELECT mein MAX aur SUM divide mat karna, logic clash hota hai.",
+   "say": "Direct ek hi SELECT mein MAX aur SUM divide mat karna, logic clash hota hai.",
+   "cues": [
+    {
+     "word": "clash",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "divide",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "mein",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "CTEs for multi-step math",
+      "at": "clean"
+     },
+     {
+      "text": "SUM for city total",
+      "at": "clean"
+     },
+     {
+      "text": "MAX for top spend",
+      "at": "clean"
+     }
+    ]
+   },
+   "cap": "CTE se multi-step logic clean rehta hai aur calculations ekdum accurate. Full on sorted!",
+   "say": "CTE se multi-step logic clean rehta hai aur calculations ekdum accurate. Full on sorted!",
+   "cues": [
+    {
+     "word": "accurate",
+     "do": "flash"
+    },
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "💯"
+    },
+    {
+     "word": "clean",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: CRED Market Share (Topper % Share)\n\nCRED market share ke baare mein ye koi nahi batata! 💰\n✅ CTE se complex logic easy banaya\n✅ SUM() se total aur MAX() se topper pakda\n✅ ROUND se result ko clean percentage mein badla\n💬 Comment karo: Agar percentage decimal mein chahiye toh kya karein?\nSQL Series · Part 211\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #database #dataanalytics #coding #interviewtips",
+ "beat_times": [
+  [
+   0.0,
+   3.12
+  ],
+  [
+   3.12,
+   9.49
+  ],
+  [
+   9.49,
+   52.42
+  ],
+  [
+   52.42,
+   59.42
+  ],
+  [
+   59.42,
+   64.98
+  ],
+  [
+   64.98,
+   69.48
+  ],
+  [
+   69.48,
+   74.63
+  ]
+ ],
+ "voice": "gemini"
+}

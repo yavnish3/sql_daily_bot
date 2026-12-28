@@ -209,3 +209,4 @@ SQL207,Interview Prep,Netflix Binge Users,"Pehle row-level filtering (WHERE), Ph
 SQL208,Interview Prep,HireHub Offer Rate,"SUM(CASE) specific category count karne ka shortcut hai, CTE use karke query complexity kam karo, 100.0 multiply karke precision safe rakho, ROUND results ko report-friendly banata hai",
 SQL209,Interview Prep,Instagram Silent Users,"Anti-join = jiska data nahi hai wo dhoondo, CTE se code saaf aur readable banta hai, LEFT JOIN NULL values identify karta hai, Result: Isha aur Rohan dec mein silent the",
 SQL210,Interview Prep,Amazon MoM Growth,"MoM = Month-over-Month logic, LAG() = Pichhla data lane ka hero, CTE = Query ko readable banana, WHERE = Pehli row handles NULL",
+SQL211,Interview Prep,CRED Top Spender Share,"CTE se complex logic easy banta hai, SUM() se poori city ka total nikala, MAX() se sirf topper ka amount pakda, ROUND se result ko clean % mein badla",
