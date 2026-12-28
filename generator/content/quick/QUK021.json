@@ -1,0 +1,63 @@
+{
+ "title": "Highest & [[Lowest]] Salary",
+ "sub": "Group by department",
+ "ask": "Find the max and min salary for each department.",
+ "question": "For each department, return its name, the highest salary as 'highest', and the lowest salary as 'lowest'.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "IT",
+     95000
+    ],
+    [
+     "Priya",
+     "IT",
+     72000
+    ],
+    [
+     "Rohan",
+     "Sales",
+     88000
+    ],
+    [
+     "Meera",
+     "Sales",
+     64000
+    ],
+    [
+     "Sara",
+     "IT",
+     81000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT dept, MAX(salary) AS highest, MIN(salary) AS lowest",
+  "FROM employees",
+  "GROUP BY dept"
+ ],
+ "notes": [
+  "Define dept and salary aggregates",
+  "Start with the full employee list",
+  "Group results by department"
+ ],
+ "level": "Easy",
+ "trick": "GROUP BY aggregates multiple rows",
+ "caption": "SQL Interview Question: Highest And Lowest Salary\nGroup employees by their department! 📊\nReturn the max and min salary for each group.\n💬 Comment: Which clause groups rows?\nQuick SQL #21 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #coding #data #interview #database",
+ "qid": "QUK021",
+ "n": 21,
+ "topic": "Highest And Lowest Salary",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 21.46,
+ "uploaded": true
+}
