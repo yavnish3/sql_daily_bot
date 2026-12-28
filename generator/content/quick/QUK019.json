@@ -1,0 +1,70 @@
+{
+ "title": "Top [[3]] Salaries",
+ "sub": "Watch the ranking happen",
+ "ask": "Find the 3 highest paid employees",
+ "question": "Return the name and salary of the top 3 highest paid employees, ordered from highest to lowest salary.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Sara",
+     "IT",
+     95000
+    ],
+    [
+     "Aarav",
+     "IT",
+     92000
+    ],
+    [
+     "Rohan",
+     "Sales",
+     88000
+    ],
+    [
+     "Priya",
+     "Sales",
+     81000
+    ],
+    [
+     "Meera",
+     "HR",
+     75000
+    ],
+    [
+     "John",
+     "HR",
+     62000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT name, salary",
+  "FROM employees",
+  "ORDER BY salary DESC",
+  "LIMIT 3"
+ ],
+ "notes": [
+  "Select the name and salary columns",
+  "Pull data from the employees table",
+  "Sort rows by highest salary first",
+  "Keep only the top 3 rows"
+ ],
+ "level": "Easy",
+ "trick": "ORDER BY DESC + LIMIT N",
+ "caption": "SQL Interview Question: Top 3 Highest Paid\nMaster the basics of ranking 📊\nFind the top 3 earners in SQL.\n💬 Comment: How many rows would LIMIT 5 return?\nQuick SQL #19 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #tech",
+ "qid": "QUK019",
+ "n": 19,
+ "topic": "Top 3 Highest Paid",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 23.87,
+ "uploaded": true
+}
