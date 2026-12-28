@@ -203,7 +203,7 @@ window.renderFrame=t=>{
  // the code window
  const cd=$('code');
  if(c&&!end){const cont=sameCode(pc,c),a=cont||!i?1:E.o(P(t,T0,.25));let h=BAR(v)+(c.out||c.err?`<b style="${t>c.at-.12&&t<c.at+.2?'background:#FFD43B;color:#0B1B38':''}">▶ Run</b>`:'')+'</div>';
-  const typed=c.l.map((l,k)=>!(cont&&pc.l[k]===l));let tt=c.go!=null?c.go:T0+.1;const tot=c.l.reduce((n,l,k)=>n+(typed[k]?l.trimStart().length:0),0),rate=Math.min(.045,Math.max(.012,((c.at!=null&&(c.out||c.err)?c.at-.25:x.end)-tt)/Math.max(1,tot)));
+  const typed=c.l.map((l,k)=>!(cont&&pc.l[k]===l));let tt=c.go!=null?c.go:T0+.1;const tot=c.l.reduce((n,l,k)=>n+(typed[k]?l.trimStart().length:0),0),rate=Math.min(.06,Math.max(.012,((c.at!=null&&(c.out||c.err)?c.at-.25:x.end)-tt)/Math.max(1,tot)));
   c.l.forEach((l,k)=>{let n=l.length,cur='';if(typed[k]&&!(i==0)){const pad=l.length-l.trimStart().length;n=pad+Math.floor((t-tt)/rate);if(n>=pad&&n<l.length)cur='<span class="fn">▌</span>';n=Math.max(0,Math.min(l.length,n));tt+=(l.length-pad)*rate}
    const past=a=>(a||[]).filter(q=>q[0]===k&&t>=q[q.length-1]-.03),last=(c.hl||[]).filter(q=>t>=q[1]-.03).pop(),on=last&&last[0]===k||n<l.length&&n>0,bad=past(c.bad).length;
    const mk=past(c.tok).map(q=>{const p=l.indexOf(q[1]);return p<0?[0,0]:[p,p+q[1].length]}).slice(-1);let s=l.slice(0,n),o;

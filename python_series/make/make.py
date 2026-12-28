@@ -16,7 +16,7 @@ import type_reel as T
 OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
 FEMALE, MALE = "Narrator", "Bunty"
 PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86, "M": .83, "K": 1.17}     # N narrator, P Pinky, B Bunty, X Boss, M Masterji, K Golu
-TEMPO, A_DAY = 1.14, 2                     # user 2026-12-27: 2 reels a day; the third run of the day only makes up for a failed one
+TEMPO, A_DAY = 1.0, 2                      # user 2026-12-28: calmer (was 1.14, "sab fast fast ho raha hai"); 2 reels a day; the third run of the day only makes up for a failed one
 OWN_OK = 3                                 # for the first reels the user gets a mail (ok = ask, ../ok_mail.py): "nahi" stops one, no answer = it goes up
 M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
 norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
@@ -60,8 +60,8 @@ def run_code(r):
 
 # ---------------------------------------------------------------- voice
 
-def groq_text(path, models=("whisper-large-v3", "whisper-large-v3-turbo")):
-    """What Whisper hears in Hindi mode, the whole file in one go."""
+def groq_text(path, models=("whisper-large-v3", "whisper-large-v3-turbo"), words=False):
+    """What Whisper hears in Hindi mode, the whole file in one go (words=True: [{"w", "t", "e"}])."""
     import requests
     clip = path + ".hi.mp3"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", clip], check=True)
@@ -70,7 +70,9 @@ def groq_text(path, models=("whisper-large-v3", "whisper-large-v3-turbo")):
             with open(clip, "rb") as f:
                 q = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=120,
                                   headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
-                                  files={"file": ("voice.mp3", f, "audio/mpeg")}, data={"model": mdl, "language": "hi"})
+                                  files={"file": ("voice.mp3", f, "audio/mpeg")}, data={"model": mdl, "language": "hi", **({"response_format": "verbose_json", "timestamp_granularities[]": "word"} if words else {})})
+            if q.ok and words:
+                return [{"w": w["word"].strip(), "t": w["start"], "e": w["end"]} for w in q.json().get("words") or []]
             if q.ok:
                 return q.json()["text"]
         raise RuntimeError(f"Whisper did not answer ({q.status_code})")
@@ -97,6 +99,53 @@ def leaked(wav, script):
     real = [w for w in leak if re.search(w + "|" + HINDI.get(w, w), text)]
     print(f"  tag words {leak}: Hindi mode hears {real or 'none, it was a translation'}", flush=True)
     return real
+
+
+def twice(words):
+    """Pieces of 2 or more words that come two times right after each other: [(first word, length)]."""
+    out, i = [], 0
+    while i < len(words):
+        for n in range(min(14, (len(words) - i) // 2), 1, -1):
+            a, b = words[i:i + n], words[i + n:i + 2 * n]
+            m = [T.alike(x, y) for x, y in zip(a, b)]
+            if min(m) >= .34 and sum(m) / n >= .75 and sum(len(T.sound_key(x)) for x in a) >= 5:
+                out.append((i, n))
+                i += 2 * n - 1
+                break
+        i += 1
+    return out
+
+
+def said_twice(path, says):
+    """A piece that is spoken two times (PYT003, 2026-12-28: every word was there, so the other checks were content).
+    Returns the repeated words, or "" when all is fine. Whisper itself can write a piece twice, so the second one is cut out and heard alone."""
+    try:
+        words = groq_text(path, ("whisper-large-v3",), words=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"  not checked for a repeat ({type(e).__name__})", flush=True)
+        return ""
+    says = " ".join(says).split()
+    meant = [says[i:i + n] for i, n in twice(says)]
+    for i, n in twice([w["w"] for w in words]):
+        piece = [w["w"] for w in words[i + n:i + 2 * n]]
+        if any(len(T.align(m, [{"w": w} for w in piece])) >= .6 * n for m in meant):
+            continue                    # the script itself says it twice
+        clip = path + ".again.wav"
+        a, z = max(0, words[i + n]["t"] - .05), words[i + 2 * n - 1]["e"] + .25
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a), "-t", str(z - a), "-i", path, "-vn", "-ac", "1", "-ar", "16000", clip], check=True)
+        heard = groq_text(clip, ("whisper-large-v3",)).split()
+        os.remove(clip)
+        real = len(T.align(piece, [{"w": w} for w in heard])) >= .5 * n
+        print(f"  heard twice at {a:.1f} s: {' '.join(piece)} -> {'really there' if real else 'only written twice'}", flush=True)
+        if real:
+            return " ".join(piece)
+    return ""
+
+
+def too_long(path, say):
+    """A piece with words of its neighbour in it (the cut between two lines was at the wrong pause)."""
+    n = len(groq_text(path).split())
+    return n > 1.5 * len(say.split()) + 1
 
 
 def speak(lines, wav, tags=True):
@@ -149,7 +198,7 @@ def alone(t, i, wd):
     os.makedirs(d + "/voice", exist_ok=True)
     wav = f"{d}/line_{i}.wav"
     speak([t], wav)
-    if leaked(wav, t["say"]):
+    if leaked(wav, t["say"]) or said_twice(wav, [t["say"]]):
         return None
     got = T.cut_voice(wav, [t["say"]], d)
     if not got or got[2][0] < T.OK_SCORE:
@@ -165,9 +214,10 @@ def record(r, wd):
     for take in range(3):
         speak(talk, full, tags=take < 2)
         leak = leaked(full, " ".join(says))
-        got = None if leak else T.cut_voice(full, says, wd)
+        again = "" if leak else said_twice(full, says)
+        got = None if leak or again else T.cut_voice(full, says, wd)
         if not got:
-            why = f"tag words spoken {leak}" if leak else "could not cut it"
+            why = f"tag words spoken {leak}" if leak else f"said twice: {again}" if again else "could not cut it"
         else:
             lens, times, score = got
             hz = [pitch(f"{wd}/voice/beat_{i}.mp3") for i in range(len(says))]
@@ -178,6 +228,10 @@ def record(r, wd):
             mid = (low * high) ** .5
             bad = [i for i, (t, h) in enumerate(zip(talk, hz))
                    if score[i] < T.OK_SCORE or h and (h > mid * 1.12 if t["who"] in "BXM" else h < mid / 1.12)]
+            # a line without its words: they may stand in the line before or after it, and would then be heard twice
+            for i in [i for i in bad if score[i] < T.OK_SCORE]:
+                bad += [k for k in (i - 1, i + 1) if 0 <= k < len(says) and k not in bad and too_long(f"{wd}/voice/beat_{k}.mp3", says[k])]
+            bad.sort()
             why = f"lines {bad} not as written or by the wrong speaker, voices {low} / {high} Hz"
             if high > 1.2 * low and len(bad) <= 2:
                 for i in list(bad):
@@ -279,12 +333,12 @@ def timeline(r, lens, times):
                   "on": people(b, k, pair)})
         busy = b["v"].get("code") or {}
         at = when(S[-1], busy.get("at"), r["id"]) if busy.get("at") else 0
-        t = max(t + d + (.32 if b["say"][-1] in "!?" else .22), at + (.9 if busy.get("out") or busy.get("err") else 0))
+        t = max(t + d + (.5 if b["say"][-1] in "!?" else .4), at + (1.6 if busy.get("out") or busy.get("err") else 0))
     for k, (b, s) in enumerate(zip(r["talk"], S)):
         s["v"] = {**resolve(b["v"], s, r["id"]), "tag": label(b)}
     last = S[-1]                                    # the end card: on the narrator's last line, or for 2.2 s after the last joke
     end = last["t0"] if last["who"] == "N" else round(last["end"] + .3, 3)
-    dur = round(last["end"] + (1.1 if last["who"] == "N" else 2.6), 2)
+    dur = round(last["end"] + (1.8 if last["who"] == "N" else 3.2), 2)
     hook = r["hook"]
     return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "next": next_label(r["n"]), "pair": pair, "s": S, "dur": dur, "endAt": end}
 
@@ -335,7 +389,7 @@ def sounds(d):
             same = pc and pc["l"][0] == c["l"][0]
             n = sum(len(l.strip()) for k, l in enumerate(c["l"]) if not (same and k < len(pc["l"]) and pc["l"][k] == l)) if i else 0
             a, z = c.get("go", s["t0"] + .1), (c["at"] - .25 if c.get("at") and (c.get("out") or c.get("err")) else s["end"])
-            step = min(.045, max(.012, (z - a) / max(1, n)))
+            step = min(.06, max(.012, (z - a) / max(1, n)))
             for k in range(0, n, max(1, round(.075 / step))):
                 add(a + k * step, "mechanical-keyboard-keystroke@" + str([.94, 1.0, 1.07, .97, 1.04][k % 5]), .28)
             fresh = not (same and (pc.get("out"), pc.get("err")) == (c.get("out"), c.get("err")))
@@ -466,6 +520,9 @@ def make(pid):
     if abs(M.duration(mp4) - d["dur"]) > .5:
         raise RuntimeError(f"the video is {M.duration(mp4)} s, expected {d['dur']}")
     final_voice(r, mp4)
+    again = said_twice(mp4, [t["say"] for t in r["talk"]])
+    if again:
+        raise RuntimeError(f"the finished video says a piece twice: {again}")
     upload(mp4, f"python/reel/{pid}", "python/reel", "video")
     upload(wd + "/cover.jpg", f"python/thumbnails/{pid}", "python/thumbnails", "image")
     json.dump({**post_of(r), "made": today()}, open(f"{H}/../content/{pid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
