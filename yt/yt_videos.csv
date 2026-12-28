@@ -6242,3 +6242,23 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #18 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP006,LEAST in SQL | SQL Interview Question in Hindi #shorts,"Senior ne poori CASE ek word se hata di! 🤯
+SQL interview question: Har phone ka sabse sasta price nikalo (sample data)
+
+Is Short mein seekho:
+✅ Junior: CASE WHEN ... THEN ... ELSE ... END
+✅ Senior: LEAST(amazon, flipkart)
+✅ Sabse bada chahiye toh GREATEST()
+
+💻 Query:
+SELECT phone,
+  LEAST(amazon, flipkart) AS best
+FROM prices
+
+💬 Comment karo: LEAST pehle se pata tha ya aaj pata chala?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the_30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqltips #sqlinhindi #learnsql #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql least function,sql greatest,sql case when,junior vs senior developer,sql tips and tricks,sql compare two columns,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
