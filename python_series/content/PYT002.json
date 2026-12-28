@@ -1,0 +1,18 @@
+{
+ "id": "PYT002",
+ "module": "Python for Data",
+ "topic": "Data analyst ke liye Python: poora raasta",
+ "hook": "Python seekhna hai? Raasta ye raha 🗺️",
+ "caption": "Python seekhna hai? Raasta ye raha 🗺️\n\nTopic: Python ka raasta 🐍\n\n✅ Basic: variable, if else, loop, function\n✅ List, dictionary, file padhna, error pakadna\n✅ NumPy: array, filter, average\n✅ Pandas: CSV, filter, khaali value, duplicate\n✅ Pandas: groupby, merge, pivot_table, date\n✅ Data lao: SQL, Excel, API\n✅ Report: roz apne aap bane, boss ko mail\n\n💡 Bunty ki tip: Har station par ek chhota project banao, tabhi aage badho.\n\nPython for Data · Part 2\n\n💬 Comment karo: Tum abhi kaunse station par ho?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "Basic → List, Dict → NumPy → Pandas → SQL + Excel → Report"
+ ],
+ "has_code": false,
+ "yt": {
+  "id": "PYT002",
+  "title": "Python Roadmap for Data Analyst | Python for Beginners in Hindi #2 #shorts",
+  "description": "Python seekhna hai? Raasta ye raha 🗺️\nAaj ka topic: Python ka raasta\n\nIs Short mein seekho:\n✅ Basic: variable, if else, loop, function\n✅ List, dictionary, file padhna, error pakadna\n✅ NumPy: array, filter, average\n✅ Pandas: CSV, filter, khaali value, duplicate\n✅ Pandas: groupby, merge, pivot_table, date\n✅ Data lao: SQL, Excel, API\n✅ Report: roz apne aap bane, boss ko mail\n💡 Har station par ek chhota project banao, tabhi aage badho.\n\n💬 Comment karo: Tum abhi kaunse station par ho?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Python ka raasta,Python Python ka raasta,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2026-12-29"
+}
