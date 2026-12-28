@@ -1,34 +1,36 @@
-run at 2026-12-28 00:31 UTC
+run at 2026-12-28 05:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-TYP006: added to yt_videos.csv
-Next: TYP006
+Next: QUK019-quick
 {
  "snippet": {
-  "title": "LEAST in SQL | SQL Interview Question in Hindi #shorts",
+  "title": "Top 3 Highest Paid SQL Query | SQL Interview Question #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL in Hindi",
+   "SQL query",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "sql least function",
-   "sql greatest",
-   "sql case when",
-   "junior vs senior developer",
-   "sql tips and tricks",
-   "sql compare two columns",
-   "data analyst interview",
-   "SQL practice",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts"
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -37,8 +39,8 @@ Next: TYP006
  }
 }
 Cover intro added (1s)
-Downloaded 12.1 MB, uploading to YouTube…
+Downloaded 2.3 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP006: https://youtube.com/shorts/Wrj_L8zb5Lc  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded QUK019-quick: https://youtube.com/shorts/F6i13Jq0UDI  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
