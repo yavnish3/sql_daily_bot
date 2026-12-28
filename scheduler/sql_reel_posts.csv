@@ -2320,3 +2320,17 @@ CRED market share ke baare mein ye koi nahi batata! 💰
 SQL Series · Part 211
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #database #dataanalytics #coding #interviewtips",
+TYP007,Interview Prep,Top 2 Scorers,,"Top 2 Scorers | Top 2 maange, SQL ne galat 2 de diye! 🏏","Top 2 maange, SQL ne galat 2 de diye! 🏏
+
+SQL interview question: Sabse zyada run wale 2 players nikalo
+
+✅ LIMIT sirf ginti karta hai, bada chhota nahi dekhta
+✅ Bina ORDER BY ke koi bhi 2 row aa sakti hain
+✅ Fix: ORDER BY runs DESC, phir LIMIT 2
+
+💬 Comment karo: Bottom 2 nikalne ke liye kya badloge?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",

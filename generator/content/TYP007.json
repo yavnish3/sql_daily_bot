@@ -1,0 +1,23 @@
+{
+ "id": "TYP007",
+ "part": null,
+ "type": "wrong_first",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Top 2 Scorers",
+ "hook": "Top 2 maange, SQL ne [[galat]] 2 de diye!",
+ "cover_sticker": "🏏",
+ "caption": "Top 2 maange, SQL ne galat 2 de diye! 🏏\n\nSQL interview question: Sabse zyada run wale 2 players nikalo\n\n✅ LIMIT sirf ginti karta hai, bada chhota nahi dekhta\n✅ Bina ORDER BY ke koi bhi 2 row aa sakti hain\n✅ Fix: ORDER BY runs DESC, phir LIMIT 2\n\n💬 Comment karo: Bottom 2 nikalne ke liye kya badloge?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT name, runs\nFROM players\nORDER BY runs DESC\nLIMIT 2"
+  }
+ ],
+ "yt": {
+  "id": "TYP007",
+  "title": "ORDER BY With LIMIT Mistake in SQL | SQL Interview Question in Hindi #shorts",
+  "description": "Top 2 maange, SQL ne galat 2 de diye! 🏏\nSQL interview question: Sabse zyada run wale 2 players nikalo\n\nIs Short mein seekho:\n✅ LIMIT sirf ginti karta hai, bada chhota nahi dekhta\n✅ Bina ORDER BY ke koi bhi 2 row aa sakti hain\n✅ Fix: ORDER BY runs DESC, phir LIMIT 2\n\n💻 Query:\nSELECT name, runs\nFROM players\nORDER BY runs DESC\nLIMIT 2\n\n💬 Comment karo: Bottom 2 nikalne ke liye kya badloge?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql limit,sql order by,sql top n rows,sql limit without order by,sql common mistakes,sql desc,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}

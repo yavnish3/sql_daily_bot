@@ -1,0 +1,85 @@
+{
+ "format": "wrong_first",
+ "voice": "gemini",
+ "caption": "Top 2 maange, SQL ne galat 2 de diye! 🏏\n\nSQL interview question: Sabse zyada run wale 2 players nikalo\n\n✅ LIMIT sirf ginti karta hai, bada chhota nahi dekhta\n✅ Bina ORDER BY ke koi bhi 2 row aa sakti hain\n✅ Fix: ORDER BY runs DESC, phir LIMIT 2\n\n💬 Comment karo: Bottom 2 nikalne ke liye kya badloge?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Top do maange, SQL ne galat do de diye!"
+  },
+  {
+   "id": "b1",
+   "say": "Chaar players hain. Sabse zyada run wale do chahiye."
+  },
+  {
+   "id": "b1",
+   "say": "Yaani Kabir, aur Vivaan."
+  },
+  {
+   "id": "b2",
+   "say": "Query pehle chaaron players laati hai."
+  },
+  {
+   "id": "b2",
+   "say": "Phir LIMIT do. Matlab, sirf do rakho."
+  },
+  {
+   "id": "b2",
+   "say": "Par ye toh pehle do hain, top do nahi! Kabir toh gayab hai."
+  },
+  {
+   "id": "b2",
+   "say": "LIMIT sirf ginti karta hai. Kaun bada hai, use pata nahi."
+  },
+  {
+   "id": "b3",
+   "say": "Ilaaj aasan hai. Pehle ORDER BY lagao, zyada run wala upar."
+  },
+  {
+   "id": "b3",
+   "say": "Ab LIMIT do. Kabir aur Vivaan bache."
+  },
+  {
+   "id": "b3",
+   "say": "Yahi hain asli top do!"
+  },
+  {
+   "id": "recap",
+   "say": "Yaad rakho: LIMIT se pehle ORDER BY, warna koi bhi row aa sakti hai."
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT name, runs",
+     "FROM players",
+     "ORDER BY runs DESC",
+     "LIMIT 2"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   2.645
+  ],
+  [
+   2.645,
+   8.35
+  ],
+  [
+   8.35,
+   20.805
+  ],
+  [
+   20.805,
+   29.722
+  ],
+  [
+   29.722,
+   34.222
+  ]
+ ]
+}
