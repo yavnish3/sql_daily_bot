@@ -1,0 +1,20 @@
+{
+ "id": "PYT004",
+ "module": "Python for Data",
+ "topic": "print aur variable",
+ "hook": "Bunty ne seat kiske liye rakhi? 👀",
+ "caption": "Bunty ne seat kiske liye rakhi? 👀\n\nTopic: Variable 🐍\n\n✅ Left mein naam, right mein value\n✅ print(naam) se value screen par\n✅ Nayi value do, purani gayab\n\n💡 Bunty ki tip: = ka matlab \"barabar\" nahi, \"value rakh do\" hai. Barabar check karna ho to == likhte hain.\n\nPython for Data · Part 4\n\n💬 Comment karo: Tumhari paas wali seat ki value kya hai?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "seat = \"Pinky\"",
+  "seat = \"Boss\"",
+  "print(seat)"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT004",
+  "title": "Variables in Python | Python for Beginners in Hindi #4 #shorts",
+  "description": "Bunty ne seat kiske liye rakhi? 👀\nAaj ka topic: Variable\n\nIs Short mein seekho:\n✅ Left mein naam, right mein value\n✅ print(naam) se value screen par\n✅ Nayi value do, purani gayab\n💡 = ka matlab \"barabar\" nahi, \"value rakh do\" hai. Barabar check karna ho to == likhte hain.\n\n💻 Code:\nseat = \"Pinky\"\nseat = \"Boss\"\nprint(seat)\n\n💬 Comment karo: Tumhari paas wali seat ki value kya hai?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Variable,Python Variable,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2026-12-29"
+}
