@@ -6332,3 +6332,44 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #20 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL156,Managers with 5+ Reports SQL Query | SQL Interview Question in Hindi #shorts,"5+ reports ka manager dhoondna hai? Suno ye SQL hack!
+Managers with 5+ Reports in SQL, Hindi mein samjha rahe hain.
+Perfect for SQL interview prep!
+
+📌 SQL Series Part 156: Managers with 5+ Reports  (Interview Prep)
+
+Is Short mein seekho:
+✅ manager_id par GROUP BY lagana zaroori
+✅ HAVING COUNT(*) ›= 5 se sirf badi teams filter
+✅ Subquery se manager IDs collect karo
+✅ Main query se manager name fetch karo
+✅ Galti: WHERE COUNT(*) bina GROUP BY likhna
+
+💻 Example query:
+SELECT name
+FROM employees
+WHERE id IN (
+  SELECT mgr_id
+  FROM employees
+  GROUP BY mgr_id
+  HAVING COUNT(*) ›= 5
+);
+
+❌ Common mistake: WHERE COUNT(*) ›= 5 likhna grouping ke bina
+✔️ Sahi tareeka: GROUP BY ke baad HAVING use karna
+💡 Kyun: Aggregates (COUNT) ke liye HAVING zaroori hai, WHERE nahi chalta ❌
+
+➡️ Next video: Bought All Products
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Managers with 5+ Reports SQL interview question Hindi tutorial, SQL in Hindi, managers with 5+ reports query, SQL interview prep, learn SQL in Hindi
+
+#shorts #sql #sqlinhindi #managerswith5reports #sqlinterview #sqltutorial #coding #tech #indiancoders #interviewprep #databases #learnsql #sqlquery #datascience #sqlforbeginners","sql tutorial hindi, sql interview question, managers with 5 reports, sql having clause, group by sql example, sql subquery tutorial, sql interview prep, sql for beginners, sql hindi short, sql query hindi, data analyst interview, backend job sql, sql interview tips, sql manager reports, sql count having, sql group by manager, sql fetch manager name, sql common mistake, sql where vs having, sql interview india, sql interview preparation, learn sql hindi, sql, mysql"

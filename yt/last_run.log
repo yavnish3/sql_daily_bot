@@ -1,36 +1,43 @@
-run at 2026-12-28 15:31 UTC
+run at 2026-12-28 19:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK020-quick
+  AI answer missing or invalid (attempt 1)
+SQL156: AI text
+SQL156: added to yt_videos.csv
+Next: SQL156
 {
  "snippet": {
-  "title": "Employees With Department Name SQL Query | SQL Interview Question #shorts",
+  "title": "Managers with 5+ Reports SQL Query | SQL Interview Question in Hindi #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL query",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
+   "sql tutorial hindi",
+   "sql interview question",
+   "managers with 5 reports",
+   "sql having clause",
+   "group by sql example",
+   "sql subquery tutorial",
+   "sql interview prep",
+   "sql for beginners",
+   "sql hindi short",
+   "sql query hindi",
    "data analyst interview",
-   "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "backend job sql",
+   "sql interview tips",
+   "sql manager reports",
+   "sql count having",
+   "sql group by manager",
+   "sql fetch manager name",
+   "sql common mistake",
+   "sql where vs having",
+   "sql interview india",
+   "sql interview preparation",
+   "learn sql hindi",
+   "sql",
+   "mysql"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -39,8 +46,8 @@ Next: QUK020-quick
  }
 }
 Cover intro added (1s)
-Downloaded 2.8 MB, uploading to YouTube…
+Downloaded 15.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK020-quick: https://youtube.com/shorts/QQyFyIVOgFc  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded SQL156: https://youtube.com/shorts/rsEA4WldNoY  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL156']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL156']
