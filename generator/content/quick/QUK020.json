@@ -1,0 +1,76 @@
+{
+ "title": "Employees & [[Depts]]",
+ "sub": "Master the SQL JOIN",
+ "ask": "How to link employees to their department names?",
+ "question": "Return each employee's name and their department name from the employees and departments tables. Sort the final results by employee name.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept_id"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     10
+    ],
+    [
+     "Sara",
+     20
+    ],
+    [
+     "John",
+     10
+    ],
+    [
+     "Meera",
+     30
+    ]
+   ]
+  },
+  {
+   "name": "departments",
+   "columns": [
+    "dept_id",
+    "dept_name"
+   ],
+   "rows": [
+    [
+     10,
+     "Sales"
+    ],
+    [
+     20,
+     "IT"
+    ],
+    [
+     30,
+     "HR"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT name, dept_name",
+  "FROM employees e",
+  "JOIN departments d ON e.dept_id = d.dept_id",
+  "ORDER BY name"
+ ],
+ "notes": [
+  "Select employee and department names",
+  "Start with the employees table",
+  "Match IDs to find the department name",
+  "Sort alphabetically by employee name"
+ ],
+ "level": "Easy",
+ "trick": "JOIN connects tables using a shared key",
+ "caption": "SQL Interview Question: Employees With Department Name\nConnect data from two tables easily! 🔗\nJoin employees with their department names.\n💬 Comment: Which JOIN is the default?\nQuick SQL #20 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #database",
+ "qid": "QUK020",
+ "n": 20,
+ "topic": "Employees With Department Name",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 27.02,
+ "uploaded": true
+}
