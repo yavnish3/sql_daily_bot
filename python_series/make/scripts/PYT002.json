@@ -7,7 +7,7 @@
   {
    "who": "N",
    "mood": "excited",
-   "say": "Data analyst banna hai? Poora Python raasta, ek hi map mein!",
+   "say": "Data analyst banna hai? Python mein kya kya aana chahiye, poori list!",
    "show": "Metro map: 6 station, sab band. Upar hook",
    "v": {
     "map": [
@@ -45,13 +45,31 @@
   {
    "who": "B",
    "mood": "confident",
-   "say": "Arre pagli, seedha metro pakad. Pehla station, Basic. Variable, if else, loop.",
-   "show": "Metro chalti hai, station 1 jalta hai: Basic",
+   "say": "Arre pagli, pehla station Basic. Variable, if else, loop, function.",
+   "show": "Station 1 ki list, naam bolte hi tick",
    "v": {
-    "map": [
+    "tag": "ROADMAP",
+    "ct": "🐣 Station 1: Basic",
+    "cards": [
      [
-      1,
-      "pehla"
+      "Variable",
+      "ok",
+      "variable"
+     ],
+     [
+      "if else",
+      "ok",
+      "if"
+     ],
+     [
+      "Loop",
+      "ok",
+      "loop"
+     ],
+     [
+      "Function",
+      "ok",
+      "function"
      ]
     ]
    }
@@ -59,13 +77,31 @@
   {
    "who": "B",
    "mood": "energetic",
-   "say": "Doosra, list aur dictionary. Data yahin baithta hai.",
-   "show": "Station 2: List, Dict",
+   "say": "Doosra, list aur dictionary. Phir file padhna, aur error pakadna.",
+   "show": "Station 2 ki list",
    "v": {
-    "map": [
+    "tag": "ROADMAP",
+    "ct": "📋 Station 2: List, Dict",
+    "cards": [
      [
-      2,
-      "doosra"
+      "List",
+      "ok",
+      "list"
+     ],
+     [
+      "Dictionary",
+      "ok",
+      "dictionary"
+     ],
+     [
+      "File padhna",
+      "ok",
+      "file"
+     ],
+     [
+      "Error pakadna",
+      "ok",
+      "error"
      ]
     ]
    }
@@ -73,13 +109,26 @@
   {
    "who": "B",
    "mood": "energetic",
-   "say": "Teesra, NumPy. Hazaaron number, ek jhatke mein.",
-   "show": "Station 3: NumPy, number ka grid ek saath badalta hai",
+   "say": "Teesra, NumPy. Array, filter, average, sab bina loop ke.",
+   "show": "Station 3 ki list",
    "v": {
-    "map": [
+    "tag": "ROADMAP",
+    "ct": "🔢 Station 3: NumPy",
+    "cards": [
      [
-      3,
-      "teesra"
+      "Array",
+      "ok",
+      "array"
+     ],
+     [
+      "Filter",
+      "ok",
+      "filter"
+     ],
+     [
+      "Average",
+      "ok",
+      "average"
      ]
     ]
    }
@@ -87,13 +136,31 @@
   {
    "who": "B",
    "mood": "excited",
-   "say": "Chautha, Pandas! Bhai, asli kaam yahin hota hai.",
-   "show": "Station 4 sabse bada: Pandas, gandi table saaf hoti hai",
+   "say": "Chautha Pandas, asli kaam yahin! File kholo, filter karo, khaali value bharo, duplicate hatao.",
+   "show": "Station 4: data saaf karo",
    "v": {
-    "map": [
+    "tag": "ROADMAP",
+    "ct": "🐼 Station 4: Pandas",
+    "cards": [
      [
-      4,
-      "chautha"
+      "CSV kholo",
+      "ok",
+      "file"
+     ],
+     [
+      "Filter",
+      "ok",
+      "filter"
+     ],
+     [
+      "Khaali value",
+      "ok",
+      "khaali"
+     ],
+     [
+      "Duplicate hatao",
+      "ok",
+      "duplicate"
      ]
     ],
     "em": [
@@ -108,17 +175,80 @@
   {
    "who": "B",
    "mood": "confident",
-   "say": "Phir SQL aur Excel se data uthao, aur aakhri station, report apne aap.",
-   "show": "Station 5: SQL + Excel, station 6: Report 📊",
+   "say": "Phir Pandas se jawab nikaalo. Group by, merge, pivot table, date.",
+   "show": "Station 4: jawab nikaalo",
    "v": {
-    "map": [
+    "tag": "ROADMAP",
+    "ct": "🐼 Pandas se jawab",
+    "cards": [
      [
-      5,
+      "groupby",
+      "ok",
+      "group"
+     ],
+     [
+      "merge",
+      "ok",
+      "merge"
+     ],
+     [
+      "pivot_table",
+      "ok",
+      "pivot"
+     ],
+     [
+      "Date",
+      "ok",
+      "date"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "energetic",
+   "say": "Paanchva, data lao. SQL se, Excel se, API se.",
+   "show": "Station 5 ki list",
+   "v": {
+    "tag": "ROADMAP",
+    "ct": "🗄️ Station 5: Data lao",
+    "cards": [
+     [
+      "SQL",
+      "ok",
       "sql"
      ],
      [
-      6,
-      "report"
+      "Excel",
+      "ok",
+      "excel"
+     ],
+     [
+      "API",
+      "ok",
+      "api"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "B",
+   "mood": "confident",
+   "say": "Chhatha, report roz apne aap bane, aur boss ko mail ho jaye.",
+   "show": "Station 6 ki list",
+   "v": {
+    "tag": "ROADMAP",
+    "ct": "📊 Station 6: Report",
+    "cards": [
+     [
+      "Roz apne aap",
+      "ok",
+      "roz"
+     ],
+     [
+      "Boss ko mail",
+      "ok",
+      "mail"
      ]
     ]
    }
@@ -126,8 +256,8 @@
   {
    "who": "X",
    "mood": "curious",
-   "say": "Aur Pinky, seedha aakhri station utar gayi toh?",
-   "show": "Boss train ki khidki se jhaankta hai",
+   "say": "Aur Pinky, seedha Pandas se shuru kiya toh?",
+   "show": "Poora map hara, Boss poochta hai",
    "v": {
     "map": [
      [
@@ -171,8 +301,8 @@
   {
    "who": "N",
    "mood": "energetic",
-   "say": "Har station par ek chhota project bana, phir agli metro pakad!",
-   "show": "Poora map hara, 6 tick",
+   "say": "Ye list save kar lo, aur har station par ek chhota project bana!",
+   "show": "End card",
    "v": {}
   }
  ],
@@ -183,9 +313,13 @@
  "label": "Python ka raasta",
  "learn": "Basic → List → NumPy → Pandas → SQL → Report",
  "pts": [
-  "Pehle Basic: variable, if else, loop",
-  "Phir list, dictionary, NumPy, Pandas",
-  "Aakhir mein SQL, Excel aur report apne aap"
+  "Basic: variable, if else, loop, function",
+  "List, dictionary, file padhna, error pakadna",
+  "NumPy: array, filter, average",
+  "Pandas: CSV, filter, khaali value, duplicate",
+  "Pandas: groupby, merge, pivot_table, date",
+  "Data lao: SQL, Excel, API",
+  "Report: roz apne aap bane, boss ko mail"
  ],
  "ask": "Tum abhi kaunse station par ho?"
 }

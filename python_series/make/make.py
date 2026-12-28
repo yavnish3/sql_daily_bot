@@ -353,6 +353,8 @@ def timeline(r, lens, times):
         t += d + (.32 if b["say"][-1] in "!?" else .22)
         if need and not same_code(b["v"]["code"], after):   # the code leaves or changes now: not before it could be read
             t = max(t, need)
+        if b["v"].get("cards") and not b["v"].get("code"):  # a list with ticks: the last one is seen before it goes
+            t = max(t, max(q[-1] for q in resolve(b["v"], S[-1], r["id"])["cards"]) + 1.5)
     for k, (b, s) in enumerate(zip(r["talk"], S)):
         s["v"] = {**resolve(b["v"], s, r["id"]), "tag": label(b)}
     last = S[-1]                                    # the end card: on the narrator's last line, or for 2.2 s after the last joke
