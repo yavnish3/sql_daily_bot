@@ -16,7 +16,7 @@ import type_reel as T
 OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
 FEMALE, MALE = "Narrator", "Bunty"
 PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86, "M": .83, "K": 1.17}     # N narrator, P Pinky, B Bunty, X Boss, M Masterji, K Golu
-TEMPO, A_DAY = 1.0, 2                      # user 2026-12-28: calmer (was 1.14, "sab fast fast ho raha hai"); 2 reels a day; the third run of the day only makes up for a failed one
+TEMPO, HOLD, A_DAY = 1.1, 2.2, 2           # user 2026-12-28: voice 1.1 (1.14 was fast, 1.0 slow), finished code stands still for HOLD s; 2 reels a day; the third run of the day only makes up for a failed one
 OWN_OK = 3                                 # for the first reels the user gets a mail (ok = ask, ../ok_mail.py): "nahi" stops one, no answer = it goes up
 M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
 norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
@@ -323,22 +323,41 @@ def next_label(n):
     return json.load(open(p, encoding="utf-8"))["label"] if os.path.exists(p) else ""
 
 
+def same_code(a, b):
+    return bool(a and b) and all((a.get(k) or []) == (b.get(k) or []) for k in ("l", "out", "err"))
+
+
+def still(before, b, s, pid):
+    """The second at which nothing changes in the code box any more (typing done, output there, last line marked)."""
+    c = resolve(b["v"], s, pid)["code"]
+    marks = [q[-1] for k in ("hl", "bad", "tok", "dim", "dead") for q in c.get(k, [])] + [q[-1] for q in b["v"].get("cards") and resolve(b["v"], s, pid)["cards"] or []]
+    if same_code(before, c):
+        return max([x for x in marks if x > s["t0"] + .05], default=-HOLD)
+    kept = bool(before) and before["l"][0] == c["l"][0]
+    n = sum(len(l.strip()) for i, l in enumerate(c["l"]) if not (kept and i < len(before["l"]) and before["l"][i] == l))
+    out = c.get("at") and (c.get("out") or c.get("err"))
+    a, z = c.get("go", s["t0"] + .1), c["at"] - .25 if out else s["end"]
+    return max([a + n * min(.06, max(.012, (z - a) / max(1, n))) if n else s["t0"], c["at"] if out else 0] + marks)
+
+
 def timeline(r, lens, times):
-    t, S = .05, []
+    t, S, need = .05, [], 0
     pair = cast(r)
     for k, (b, d, ws) in enumerate(zip(r["talk"], lens, times)):
         d, ws = d / TEMPO, [w / TEMPO for w in ws]
         words = [{"w": w, "t": round(t + x, 3)} for w, x in zip(b["say"].split(), ws)]
         S.append({"who": b["who"], "t0": round(max(0, t - .08) if k else 0, 3), "start": round(t, 3), "end": round(t + d, 3), "words": words,
                   "on": people(b, k, pair)})
-        busy = b["v"].get("code") or {}
-        at = when(S[-1], busy.get("at"), r["id"]) if busy.get("at") else 0
-        t = max(t + d + (.5 if b["say"][-1] in "!?" else .4), at + (1.6 if busy.get("out") or busy.get("err") else 0))
+        after = r["talk"][k + 1]["v"].get("code") if k + 1 < len(r["talk"]) else None
+        need = max(need, still(r["talk"][k - 1]["v"].get("code") if k else None, b, S[-1], r["id"]) + HOLD) if b["v"].get("code") else 0
+        t += d + (.32 if b["say"][-1] in "!?" else .22)
+        if need and not same_code(b["v"]["code"], after):   # the code leaves or changes now: not before it could be read
+            t = max(t, need)
     for k, (b, s) in enumerate(zip(r["talk"], S)):
         s["v"] = {**resolve(b["v"], s, r["id"]), "tag": label(b)}
     last = S[-1]                                    # the end card: on the narrator's last line, or for 2.2 s after the last joke
-    end = last["t0"] if last["who"] == "N" else round(last["end"] + .3, 3)
-    dur = round(last["end"] + (1.8 if last["who"] == "N" else 3.2), 2)
+    end = last["t0"] if last["who"] == "N" else round(max(last["end"] + .3, need), 3)
+    dur = round(last["end"] + 1.8 if last["who"] == "N" else end + 2.9, 2)
     hook = r["hook"]
     return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "next": next_label(r["n"]), "pair": pair, "s": S, "dur": dur, "endAt": end}
 
