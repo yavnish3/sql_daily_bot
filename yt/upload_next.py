@@ -79,12 +79,13 @@ def video_row(pid, item):
 
 def metadata(pid, item):
     row = quick_meta(pid, item) if pid.endswith("-quick") else video_row(pid, item)
+    lang = "en" if pid.endswith("-quick") and not has_voice(pid) else "hi"
     clean = lambda t: t.replace("<", "‹").replace(">", "›")
     return {
         "snippet": {"title": clean(row["title"])[:100], "description": clean(row["description"])[:4900],
                     "tags": [t.strip() for t in row["tags"].split(",") if t.strip()],
-                    "categoryId": "27", "defaultLanguage": "en" if pid.endswith("-quick") else "hi",
-                    "defaultAudioLanguage": "en" if pid.endswith("-quick") else "hi"},
+                    "categoryId": "27", "defaultLanguage": lang,
+                    "defaultAudioLanguage": lang},
         "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"),
                    "selfDeclaredMadeForKids": False, "embeddable": True},
     }
@@ -129,6 +130,15 @@ def quick_queue():
     return sorted(({**r, "id": r["id"] + "-quick"} for r in rows), key=lambda r: r["id"])
 
 
+def has_voice(pid):
+    """A quick reel with a Hinglish voice (user 2026-12-29; the older ones are English without a voice)."""
+    try:
+        with open(os.path.join(HERE, "..", "generator", "content", "quick", f"{pid[:-6]}.json"), encoding="utf-8") as f:
+            return bool(json.load(f).get("voice"))
+    except (OSError, ValueError):
+        return False
+
+
 def quick_meta(pid, item):
     """Title / description / tags for a quick reel (template: no AI quota needed)."""
     import re
@@ -144,10 +154,14 @@ def quick_meta(pid, item):
         body = [l for l in lines[1:] if not l.startswith("#")]
         from titles import quick_title
         title = quick_title(item.get("topic") or "SQL")
-        desc = "\n".join([hook, "", f"SQL interview question: {item.get('topic', '')}",
-                          "Run the query line by line and watch the table change 👀", *body, "",
-                          "One famous SQL interview question every day. Subscribe for daily SQL!",
-                          "", " ".join(dict.fromkeys(tags + ["#shorts", "#sql"]))])
+        if has_voice(pid):  # the Hinglish caption: search line, hook, question, trick
+            desc = "\n".join([hook, "", *[l for l in body if not l.startswith("📌")], "", "Query line by line chalti hai, table saath saath badalta hai 👀", "",
+                              "Roz ek SQL interview question, Hinglish mein. Subscribe karo!", "", " ".join(dict.fromkeys(tags + ["#shorts", "#sql"]))])
+        else:
+            desc = "\n".join([hook, "", f"SQL interview question: {item.get('topic', '')}",
+                              "Run the query line by line and watch the table change 👀", *body, "",
+                              "One famous SQL interview question every day. Subscribe for daily SQL!",
+                              "", " ".join(dict.fromkeys(tags + ["#shorts", "#sql"]))])
         row = {"id": pid, "title": title, "description": desc, "tags": QTAGS}
         new_file = not os.path.exists(VIDEOS)
         with open(VIDEOS, "a", newline="", encoding="utf-8") as f:

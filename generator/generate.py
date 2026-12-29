@@ -868,23 +868,31 @@ def sync_quick_csv():
 
 def make_next_quick():
     """Quick SQL series (user 2026-12-20): QUK001, QUK002, ... one FAMOUS interview question each, picked daily
-    (generator/quick/quick_reel.py FAMOUS, then the AI). 10-30 s, no voice; every on-screen state from DuckDB and
+    (generator/quick/voice_bank.json with a voice, then quick_reel.py FAMOUS, then the AI, both without); every on-screen state from DuckDB and
     the query checked against an independent AI solution on random data."""
     sys.path.insert(0, os.path.join(HERE, "quick"))
     from quick_reel import make_quick, pick_topic
     os.makedirs(QUICK_DIR, exist_ok=True)
     done = sorted(n for n in os.listdir(QUICK_DIR) if re.fullmatch(r"QUK\d{3}\.json", n))
-    covered = [json.load(open(os.path.join(QUICK_DIR, n), encoding="utf-8")).get("topic", "") for n in done]
+    plans = [json.load(open(os.path.join(QUICK_DIR, n), encoding="utf-8")) for n in done]
+    covered = [p.get("topic", "") for p in plans]
     fpath = os.path.join(QUICK_DIR, "_failed.json")
     failed = json.load(open(fpath, encoding="utf-8")) if os.path.exists(fpath) else {}
-    topic = pick_topic(covered, failed)
+    # user 2026-12-29: quick reels with a Hinglish voice, hand-written interview questions (quick/voice_bank.json), 2 a day
+    # (the third quick run of a day is the spare one). When the bank is empty: the old quick reels without a voice.
+    import voice_quick
+    todo = voice_quick.open_topics(plans, failed)
+    entry = todo[0] if todo else None
+    if entry and sum(1 for p in plans if p.get("made") == voice_quick.today()) >= voice_quick.A_DAY:
+        return print(f"quick reel: today's {voice_quick.A_DAY} are made ({len(todo)} voice questions left)", flush=True)
+    topic = entry["topic"] if entry else pick_topic(covered, failed)
     if not topic:
         return print("quick reel: no topic left", flush=True)
     n = len(done) + 1
     qid = f"QUK{n:03d}"
     print(f"{qid}: quick reel on {topic!r}", flush=True)
     try:
-        video, plan = make_quick({"qid": qid, "n": n, "topic": topic}, OUT)
+        video, plan = voice_quick.make(entry, n, OUT) if entry else make_quick({"qid": qid, "n": n, "topic": topic}, OUT)
         upload(video, f"insta/quick/{qid}", "insta/quick", "video")
         cover = plan.pop("cover_jpg", None)
         if cover and os.path.exists(cover):  # designed cover, like the full reels' (insta/thumbnails)

@@ -168,6 +168,8 @@ def first_comment(kind, post_id, base, token, media_id):
         if kind == "quick":
             c = json.load(open(os.path.join(content, "quick", f"{post_id}.json"), encoding="utf-8"))
             lines, head, ask = c.get("lines") or [], "🧠 The full query 👇", "How would you write it? Drop your answer 👇"
+            if c.get("voice"):  # Hinglish reel (user 2026-12-29)
+                head, ask = "🧠 Poori query 👇", "Tum kaise likhte? Comment mein batao 👇"
         else:
             sc = json.load(open(os.path.join(content, "reels", f"{post_id}.json"), encoding="utf-8"))
             q = next((b["visual"] for b in sc.get("beats", []) if (b.get("visual") or {}).get("type") == "query"), {})

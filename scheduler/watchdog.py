@@ -645,6 +645,15 @@ def check_stock():
                                           + (" - add more to generator/type_bank.json" if len(t_open) <= 2 else ""))
     except (OSError, ValueError, KeyError):
         pass
+    try:  # the quick reels with a Hinglish voice (user 2026-12-29), 2 a day
+        qdir = os.path.join(gen, "content", "quick")
+        made = [json.load(open(os.path.join(qdir, x), encoding="utf-8")) for x in os.listdir(qdir) if x.startswith("QUK")]
+        made = {x.get("topic") for x in made if x.get("voice")}
+        q_open = [t for t in json.load(open(os.path.join(gen, "quick", "voice_bank.json"), encoding="utf-8")) if t["topic"] not in made]
+        (bad if len(q_open) <= 4 else ok)(f"quick reels with a voice: {len(q_open)} questions left to make"
+                                          + (" - add more to generator/quick/voice_bank.json" if len(q_open) <= 4 else ""))
+    except (OSError, ValueError, KeyError):
+        pass
     try:
         bank = json.load(open(os.path.join(gen, "interview_bank.json"), encoding="utf-8"))
     except (OSError, ValueError):

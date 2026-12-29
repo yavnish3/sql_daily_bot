@@ -141,12 +141,13 @@ if (S.ask) document.body.insertAdjacentHTML('beforeend', `<div id="askq" style="
 const PRE = S.cte ? (S.sel_li || 0) : 0, PREROWS = PRE ? ROW[PRE] : 0, NRFULL = NR;
 if (PRE) { for (let i = PRE; i < SEG.length; i++) ROW[i] = ROW[i] - PREROWS + 1; NR = NR - PREROWS + 1; }
 const DENSE = S.dense && NR > S.dense ? .86 : 1;  // a long query: slightly tighter lines + font, the tables keep room
+const VOICE = !!S.say;   // a Quick Reel with a voice (voice_quick.py): its intro is as long as the first sentence
 const QUICK = !S.dimSrc;  // a Quick SQL reel (the main reel's live table sets dimSrc)
 // user 2026-12-24: quick reels drop the heading (tag / title / sub) on the query screen - the query and tables move up
 const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = QUICK ? ((S.steps || []).length ? 190 : 140) : (S.steps || []).length ? 400 : 350;
 if (QUICK) $('#steps').style.top = '120px';
-if (QUICK && (S.intro || 0) < 2) {  // the topic card sits where the editor will come; a question bar stays on top later
-  $('#intro').style.top = '150px';
+if (QUICK && ((S.intro || 0) < 2 || VOICE)) {  // the topic card sits where the editor will come; a question bar stays on top later
+  if (!VOICE) $('#intro').style.top = '150px';   // with a voice its captions sit above the card (voice_layer.html)
   $('#qbar').textContent = '🎯 ' + (S.question || S.title || '');
 }
 if (S.file) $('#ed .bar').innerHTML = $('#ed .bar').innerHTML.replace('query.sql', esc(S.file));  // a CTE step: "🧩 name AS ("
@@ -253,7 +254,7 @@ function build() {
     tl.fromTo('#t' + ti, { opacity: 0, scale: .85, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: 'back.out(2)', immediateRender: false }, I + .35 + k * .35);
     tl.fromTo('#t' + ti, { boxShadow: '0 0 0 rgba(255,200,87,0)' }, { boxShadow: '0 0 40px rgba(255,200,87,.7)', duration: .35, yoyo: true, repeat: 1, immediateRender: false }, I + .75 + k * .35);
   });
-  const FAST = QUICK && I < 2;  // user 2026-12-24: the whole question + the tables are on screen from frame 0
+  const FAST = QUICK && (I < 2 || VOICE);  // user 2026-12-24: the whole question + the tables are on screen from frame 0
   if (FAST) {
     gsap.set(['#iq .qc', '#ib', '#area', '#qbar'], { opacity: 1 });
     gsap.set(['#qbar', '#res'], { opacity: 0 });   // the RESULT label would sit on the question
@@ -268,7 +269,7 @@ function build() {
     tl.to('#sub', { opacity: 1, duration: .3 }, I + .2);
   }
   tl.fromTo('#ed', { y: 60 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out', immediateRender: false }, I + .15);
-  if (!PRE && !(QUICK && I < 2)) tl.to('#area', { opacity: 1, duration: .35 }, I + .3);
+  if (!PRE && !FAST) tl.to('#area', { opacity: 1, duration: .35 }, I + .3);
   tl.to('#steps', { opacity: 1, duration: .35 }, I + .25);
   if (S.ask) tl.to('#askq', { opacity: 1, duration: .25 }, I);
   S.lines.forEach((l, i) => {
@@ -376,7 +377,7 @@ function build() {
       const t3 = t2 + e.gone.length * .15 + 1.35;   // 3) the rest close up, marks fade
       place(L, curIds, t3, .55);
       curIds.forEach(id => L.to(`${el[id]} .mk`, { opacity: 0, duration: .3 }, t3 + .4));
-      if (e.gone.length) count(L, curIds.length, t3);
+      if (e.gone.length) count(L, curIds.length, VOICE ? t2 + 1.1 : t3);
     } else if (e.do === 'r_group') {
       const byG = {};
       Object.entries(e.groups).forEach(([id, g]) => { if (el[id]) (byG[g] = byG[g] || []).push(el[id]); });
@@ -499,7 +500,7 @@ function build() {
   // loop: back to frame 0 (the topic card with the title only)
   const LP = S.loop || .7, tE = S.dur - LP;
   tl.to(['#ans', '#dim', '#tag', '#title', '#sub', '#ed', '#area', '#steps', '#note'], { opacity: 0, duration: LP * .6 }, tE);
-  if (QUICK && I < 2) {  // frame 0 shows the question + tables: the reel ends on the same picture
+  if (FAST) {  // frame 0 shows the question + tables: the reel ends on the same picture
     tl.to(['#qbar', '#res'], { opacity: 0, duration: LP * .6 }, tE);
     tl.to('#area', { opacity: 1, duration: LP * .6 }, tE + LP * .35);
   } else {
