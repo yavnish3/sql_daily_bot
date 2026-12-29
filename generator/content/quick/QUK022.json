@@ -1,0 +1,70 @@
+{
+ "title": "[[Repeat]] Customers",
+ "sub": "Find loyal customers fast",
+ "ask": "Which customers placed more than 1 order?",
+ "question": "Return the name of each customer who placed more than 1 order, along with their total number of orders as total_orders.",
+ "tables": [
+  {
+   "name": "orders",
+   "columns": [
+    "order_id",
+    "customer",
+    "amount"
+   ],
+   "rows": [
+    [
+     101,
+     "Aarav",
+     450
+    ],
+    [
+     102,
+     "Priya",
+     1200
+    ],
+    [
+     103,
+     "Aarav",
+     300
+    ],
+    [
+     104,
+     "John",
+     850
+    ],
+    [
+     105,
+     "Priya",
+     150
+    ],
+    [
+     106,
+     "Meera",
+     600
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT customer, COUNT(*) AS total_orders",
+  "FROM orders",
+  "GROUP BY customer",
+  "HAVING COUNT(*) > 1"
+ ],
+ "notes": [
+  "Define name and count columns",
+  "Start with the orders table",
+  "Combine rows by customer name",
+  "Keep customers with over 1 order"
+ ],
+ "level": "Easy",
+ "trick": "HAVING filters groups, not rows",
+ "caption": "SQL Interview Question: Repeat Customers\nSpot your most loyal customers! 📊\nFind customers with multiple orders.\n💬 Comment: What SQL clause filters groups?\nQuick SQL #22 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #dbms",
+ "qid": "QUK022",
+ "n": 22,
+ "topic": "Repeat Customers",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 28.0,
+ "uploaded": true
+}
