@@ -2344,3 +2344,17 @@ Ola ke vafadar riders dhoondo 🚕
 SQL Series · Part 212
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #ola #dataanalytics #database #interviewquestions",
+TYP008,Interview Prep,Monthly Expense Report,,"Monthly Expense Report | Saara paisa kahan gaya, SQL se pakdo! 💸","Saara paisa kahan gaya, SQL se pakdo! 💸
+
+SQL interview question: Har category ka total kharcha, sabse bada upar
+
+✅ GROUP BY category: har category ek saath
+✅ SUM(amount): us category ka total
+✅ ORDER BY total DESC: sabse bada kharcha upar
+
+💬 Comment karo: Tumhara sabse zyada paisa kahan jaata hai?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #moneytips #sqlinhindi #learnsql",

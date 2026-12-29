@@ -1,0 +1,74 @@
+{
+ "format": "result_first",
+ "voice": "gemini",
+ "caption": "Saara paisa kahan gaya, SQL se pakdo! 💸\n\nSQL interview question: Har category ka total kharcha, sabse bada upar\n\n✅ GROUP BY category: har category ek saath\n✅ SUM(amount): us category ka total\n✅ ORDER BY total DESC: sabse bada kharcha upar\n\n💬 Comment karo: Tumhara sabse zyada paisa kahan jaata hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #moneytips #sqlinhindi #learnsql",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Saara paisa kahan gaya, SQL se pakdo!"
+  },
+  {
+   "id": "b1",
+   "say": "Mahine ke paanch kharche hain. Food do baar aaya, jodo: aath sau."
+  },
+  {
+   "id": "b2",
+   "say": "Ab yahi SQL se. Pehle likho: category, aur amount ka SUM."
+  },
+  {
+   "id": "b2",
+   "say": "Expenses table se saare kharche aa gaye."
+  },
+  {
+   "id": "b2",
+   "say": "Phir GROUP BY category. Food ek saath, Cab ek saath, Movie ek saath."
+  },
+  {
+   "id": "b2",
+   "say": "Har group ka amount jud gaya."
+  },
+  {
+   "id": "b2",
+   "say": "Ab sabse bada kharcha upar chahiye. Isliye ORDER BY total, bada pehle."
+  },
+  {
+   "id": "b2",
+   "say": "Dekho, sabse zyada paisa Food par gaya!"
+  },
+  {
+   "id": "recap",
+   "say": "Yaad rakho: GROUP BY se har category alag, SUM se total, ORDER BY se ranking."
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT category,",
+     "  SUM(amount) AS total",
+     "FROM expenses",
+     "GROUP BY category",
+     "ORDER BY total DESC"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   2.99
+  ],
+  [
+   2.99,
+   8.959
+  ],
+  [
+   8.959,
+   28.62
+  ],
+  [
+   28.62,
+   33.494
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "TYP008",
+ "part": null,
+ "type": "result_first",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Monthly Expense Report",
+ "hook": "Saara paisa [[kahan gaya]], SQL se pakdo!",
+ "cover_sticker": "💸",
+ "caption": "Saara paisa kahan gaya, SQL se pakdo! 💸\n\nSQL interview question: Har category ka total kharcha, sabse bada upar\n\n✅ GROUP BY category: har category ek saath\n✅ SUM(amount): us category ka total\n✅ ORDER BY total DESC: sabse bada kharcha upar\n\n💬 Comment karo: Tumhara sabse zyada paisa kahan jaata hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #moneytips #sqlinhindi #learnsql",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT category, SUM(amount) AS total\nFROM expenses\nGROUP BY category\nORDER BY total DESC"
+  }
+ ],
+ "yt": {
+  "id": "TYP008",
+  "title": "GROUP BY + SUM in SQL | SQL Interview Question in Hindi #shorts",
+  "description": "Saara paisa kahan gaya, SQL se pakdo! 💸\nSQL interview question: Har category ka total kharcha, sabse bada upar\n\nIs Short mein seekho:\n✅ GROUP BY category: har category ek saath\n✅ SUM(amount): us category ka total\n✅ ORDER BY total DESC: sabse bada kharcha upar\n\n💻 Query:\nSELECT category,\n  SUM(amount) AS total\nFROM expenses\nGROUP BY category\nORDER BY total DESC\n\n💬 Comment karo: Tumhara sabse zyada paisa kahan jaata hai?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #moneytips #sqlinhindi #learnsql #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql sum,sql group by,expense report sql,sql group by sum order by,sql aggregate functions,sql project,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}
