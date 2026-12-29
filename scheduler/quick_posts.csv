@@ -144,3 +144,10 @@ Find customers with multiple orders.
 Quick SQL #22 · one famous interview question every day
 Follow @the30secdev for daily SQL!
 #sql #data #coding #interview #dbms",28.0,1.1
+QUK023,Employees Without Manager,"SQL Interview Question: Employees Without Manager
+Who reports to nobody in the firm? 🏢
+Return employees where the manager is NULL.
+💬 Comment: Which keyword checks for NULL?
+Quick SQL #23 · one famous interview question every day
+Follow @the30secdev for daily SQL!
+#sql #data #coding #interview #tech",23.3,1.1

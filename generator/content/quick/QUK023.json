@@ -1,0 +1,63 @@
+{
+ "title": "Finding the [[Boss]]",
+ "sub": "Filtering for NULL values",
+ "ask": "Which employees have no manager?",
+ "question": "Return the name and role of every employee whose manager_id is NULL.",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "role",
+    "manager_id"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "CEO",
+     null
+    ],
+    [
+     "Priya",
+     "VP",
+     101
+    ],
+    [
+     "John",
+     "CTO",
+     null
+    ],
+    [
+     "Sara",
+     "Lead",
+     101
+    ],
+    [
+     "Meera",
+     "Intern",
+     104
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT name, role",
+  "FROM employees",
+  "WHERE manager_id IS NULL"
+ ],
+ "notes": [
+  "Pick the name and role columns",
+  "Look into the employees table",
+  "Keep only rows with no manager"
+ ],
+ "level": "Easy",
+ "trick": "IS NULL finds missing values",
+ "caption": "SQL Interview Question: Employees Without Manager\nWho reports to nobody in the firm? 🏢\nReturn employees where the manager is NULL.\n💬 Comment: Which keyword checks for NULL?\nQuick SQL #23 · one famous interview question every day\nFollow @the30secdev for daily SQL!\n#sql #data #coding #interview #tech",
+ "qid": "QUK023",
+ "n": 23,
+ "topic": "Employees Without Manager",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 23.3,
+ "uploaded": true
+}
