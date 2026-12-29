@@ -1,0 +1,19 @@
+{
+ "id": "PYT005",
+ "module": "Python for Data",
+ "topic": "Comment",
+ "hook": "Apna hi code, samajh hi nahi aaya 😵",
+ "caption": "Apna hi code, samajh hi nahi aaya 😵\n\nTopic: Comment # 🐍\n\n✅ # ke baad ka text Python chhod deta hai\n✅ Comment mein likho ki code kyun likha\n✅ Kisi line ko band karna ho to aage # lagao\n\n💡 Bunty ki tip: Comment mein 'kya' nahi, 'kyun' likho. Kya ho raha hai, woh code khud bata deta hai.\n\nPython for Data · Part 5\n\n💬 Comment karo: Apna purana code samajh aata hai ya nahi?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "print(\"Bill bhej do\")",
+  "# print(\"Boss kanjoos hai\")"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT005",
+  "title": "Comments in Python | Python for Beginners in Hindi #5 #shorts",
+  "description": "Apna hi code, samajh hi nahi aaya 😵\nAaj ka topic: Comment #\n\nIs Short mein seekho:\n✅ # ke baad ka text Python chhod deta hai\n✅ Comment mein likho ki code kyun likha\n✅ Kisi line ko band karna ho to aage # lagao\n💡 Comment mein 'kya' nahi, 'kyun' likho. Kya ho raha hai, woh code khud bata deta hai.\n\n💻 Code:\nprint(\"Bill bhej do\")\n# print(\"Boss kanjoos hai\")\n\n💬 Comment karo: Apna purana code samajh aata hai ya nahi?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Comment,Python Comment,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2026-12-30"
+}
