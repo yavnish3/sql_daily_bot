@@ -1,0 +1,209 @@
+{
+ "id": "SQL212",
+ "part": 212,
+ "module": "Interview Prep",
+ "topic": "Ola Repeat Riders",
+ "next": "Zomato Late Orders",
+ "hook": "Ola ke [[vafadar]] riders dhoondo 🚕",
+ "cover_sticker": "🚕",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Asli [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Kaun riders **7 din** ke andar dobara ride lete hain?",
+    "**Socho:**",
+    "1. Har rider ki agli ride date dhoondo",
+    "2. Dono dates ka gap nikalo",
+    "3. Jinka gap <= 7 hai, unke naam dikhao"
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Ola [[rides]] table",
+   "sticker": "📋",
+   "columns": [
+    "rider_name",
+    "ride_date"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "2026-12-01"
+    ],
+    [
+     "Aarav",
+     "2026-12-05"
+    ],
+    [
+     "Isha",
+     "2026-12-02"
+    ],
+    [
+     "Isha",
+     "2026-12-20"
+    ],
+    [
+     "Rohan",
+     "2026-12-03"
+    ],
+    [
+     "Rohan",
+     "2026-12-09"
+    ]
+   ],
+   "note": "Aarav ne 4 din mein aur Rohan ne 6 din mein repeat kiya.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "[[Repeat]] rider query",
+   "sticker": "💻",
+   "file": "repeat_riders.sql",
+   "code": "WITH next_ride AS (\nSELECT rider_name, ride_date,\nLEAD(ride_date) OVER (\n  PARTITION BY rider_name \n  ORDER BY ride_date) AS nxt\nFROM rides\n)\nSELECT DISTINCT rider_name\nFROM next_ride\nWHERE nxt - ride_date <= 7",
+   "note": "LEAD function agli ride ki date fetch karta hai ⚡",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "⚙️",
+   "points": [
+    "**LEAD**: Aarav ki 1st Dec row pe 5th Dec le aaya",
+    "**PARTITION**: Isha aur Aarav ka data mix nahi hua",
+    "**WHERE**: 1st Dec aur 5th Dec ka gap 4 din hai",
+    "**DISTINCT**: Ek rider ka naam ek hi baar aaye"
+   ],
+   "note": "Aarav ki 1st Dec row ka result: nxt = 2026-12-05, gap = 4 din ✅"
+  },
+  {
+   "type": "table",
+   "title": "next_ride [[Dry run]]",
+   "sticker": "🔄",
+   "columns": [
+    "rider_name",
+    "ride_date",
+    "nxt"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "2026-12-01",
+     "2026-12-05"
+    ],
+    [
+     "Aarav",
+     "2026-12-05",
+     "NULL"
+    ],
+    [
+     "Isha",
+     "2026-12-02",
+     "2026-12-20"
+    ],
+    [
+     "Rohan",
+     "2026-12-03",
+     "2026-12-09"
+    ]
+   ],
+   "highlight": [
+    0,
+    3
+   ],
+   "note": "Isha ka gap 18 din hai (02 se 20), isliye wo filter ho jayegi.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "rider_name"
+   ],
+   "rows": [
+    [
+     "Aarav"
+    ],
+    [
+     "Rohan"
+    ]
+   ],
+   "followup": {
+    "q": "LEAD ki jagah LAG use kar sakte hain?",
+    "a": "**LAG** pichli date dega, subtraction ka order ulta karke same result milega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "Bina **PARTITION BY** ke LEAD function use karna.",
+   "right": "LEAD(ride_date) OVER (**PARTITION BY** rider_name ...)",
+   "why": "Partition ke bina Aarav ki last ride ke aage Isha ki date aa jayegi! ❌"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**LEAD()** se agli row ki value milti hai",
+    "**PARTITION BY** se har user ka bundle banta hai",
+    "Date subtraction se **gap** calculate karo",
+    "**WHERE** se business logic (7 days) lagao"
+   ]
+  }
+ ],
+ "caption": "Ola ke vafadar riders dhoondo 🚕\n\nIs post mein:\n✅ LEAD() function ka use\n✅ PARTITION BY rider logic\n✅ Date difference filtering\n✅ Dry run with real values\n\n💬 Comment karo: Agar Aarav ki 2nd ride 9th Dec ko hoti, toh kya output badalta?\n\nSQL Series · Part 212\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #ola #sqlinterview #sqlinhindi #learnsql #dataanalytics #datascience #database #coding #windowfunctions",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Ola Repeat Riders",
+  "pattern": "next event within N days (LEAD)",
+  "source": "interview guides: repeat purchase within 7 days",
+  "ask": "Kaun riders 7 din ke andar dobara ride lete hain?",
+  "tables": [
+   {
+    "name": "rides",
+    "columns": [
+     "rider_name",
+     "ride_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-05"
+     ],
+     [
+      "Isha",
+      "2026-12-02"
+     ],
+     [
+      "Isha",
+      "2026-12-20"
+     ],
+     [
+      "Rohan",
+      "2026-12-03"
+     ],
+     [
+      "Rohan",
+      "2026-12-09"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH next_ride AS (",
+   "SELECT rider_name, ride_date, LEAD(ride_date) OVER (PARTITION BY rider_name ORDER BY ride_date) AS nxt",
+   "FROM rides",
+   ")",
+   "SELECT DISTINCT rider_name",
+   "FROM next_ride",
+   "WHERE nxt - ride_date <= 7"
+  ]
+ }
+}

@@ -2334,3 +2334,13 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+SQL212,Interview Prep,Ola Repeat Riders,,Part 212 | Ola Repeat Riders,"SQL Interview Question: Ola repeat riders in 7 days
+Ola ke vafadar riders dhoondo 🚕
+✅ LEAD() gets the next row value
+✅ PARTITION BY groups data by user
+✅ Date subtraction calculates the gap
+✅ WHERE filters riders within 7 days
+💬 Comment karo: LEAD ka opposite function kaunsa hai?
+SQL Series · Part 212
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #ola #dataanalytics #database #interviewquestions",

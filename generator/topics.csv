@@ -210,3 +210,4 @@ SQL208,Interview Prep,HireHub Offer Rate,"SUM(CASE) specific category count karn
 SQL209,Interview Prep,Instagram Silent Users,"Anti-join = jiska data nahi hai wo dhoondo, CTE se code saaf aur readable banta hai, LEFT JOIN NULL values identify karta hai, Result: Isha aur Rohan dec mein silent the",
 SQL210,Interview Prep,Amazon MoM Growth,"MoM = Month-over-Month logic, LAG() = Pichhla data lane ka hero, CTE = Query ko readable banana, WHERE = Pehli row handles NULL",
 SQL211,Interview Prep,CRED Top Spender Share,"CTE se complex logic easy banta hai, SUM() se poori city ka total nikala, MAX() se sirf topper ka amount pakda, ROUND se result ko clean % mein badla",
+SQL212,Interview Prep,Ola Repeat Riders,"LEAD() se agli row ki value milti hai, PARTITION BY se har user ka bundle banta hai, Date subtraction se gap calculate karo, WHERE se business logic (7 days) lagao",

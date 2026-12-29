@@ -1,0 +1,959 @@
+{
+ "format": "BUILD-UP",
+ "hook_formula": "[specificity] 1 line ka farq: <A> vs <B>",
+ "plan": "I will use the BUILD-UP format to show the multi-step logic of CTEs and window functions. The query walkthrough will explain LEAD and PARTITION BY, while the live demo will show the subtraction logic and filtering.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "1 line ka farq: LEAD vs PARTITION BY",
+   "say": "1 line ka farq: LEAD vs PARTITION BY",
+   "teaser": {
+    "lines": [
+     "LEAD(ride_date) OVER (",
+     "  PARTITION BY rider_name",
+     "  ORDER BY ride_date) AS nxt"
+    ],
+    "result": "Gap: 4 Days ✅"
+   },
+   "cues": [
+    {
+     "word": "farq:",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "PARTITION",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Repeat **Riders**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "rider_name",
+     "ride_date"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01"
+     ],
+     [
+      "Aarav",
+      "2026-12-05"
+     ],
+     [
+      "Isha",
+      "2026-12-02"
+     ],
+     [
+      "Isha",
+      "2026-12-20"
+     ]
+    ],
+    "row_at": [
+     "vafadar",
+     "vafadar",
+     "dobara",
+     "dobara"
+    ]
+   },
+   "cap": "Ola ke vafadar riders dhoondhte hain bro, jinhone 7 din ke andar dobara ride book kari, full on scene!",
+   "say": "Ola ke vafadar riders dhoondhte hain bro, jinhone 7 din ke andar dobara ride book kari, full on scene!",
+   "cues": [
+    {
+     "word": "vafadar",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "scene!",
+     "do": "kinetic",
+     "target": "7 DAYS"
+    },
+    {
+     "word": "hain",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Query **Walkthrough**",
+   "visual": {
+    "type": "query",
+    "file": "ola_repeat.sql",
+    "lines": [
+     {
+      "code": "SELECT rider_name, ride_date, LEAD(ride_date) OVER (PARTITION BY rider_name ORDER BY ride_date) AS nxt",
+      "at": "LEAD",
+      "explain": "Pehle next_ride naam ka ek CTE banao LEAD se agli ride date milti hai aur PARTITION rider ka bundle banata hai"
+     },
+     {
+      "code": "FROM rides",
+      "at": "rides",
+      "explain": "Source rides table se data uthao CTE yahan band hota hai"
+     },
+     {
+      "code": "SELECT DISTINCT rider_name",
+      "at": "DISTINCT",
+      "explain": "Rider ka naam ek baar dikhane ke liye"
+     },
+     {
+      "code": "FROM next_ride",
+      "at": "main",
+      "explain": "Ab hamare banaye CTE ko use karo"
+     },
+     {
+      "code": "WHERE nxt - ride_date <= 7",
+      "at": "gap",
+      "explain": "Date subtraction se gap calculate karke 7 din ka logic lagao"
+     }
+    ],
+    "tables": [
+     {
+      "name": "rides",
+      "columns": [
+       "rider_name",
+       "ride_date"
+      ],
+      "rows": [
+       [
+        "Aarav",
+        "2026-12-01"
+       ],
+       [
+        "Aarav",
+        "2026-12-05"
+       ],
+       [
+        "Isha",
+        "2026-12-02"
+       ],
+       [
+        "Isha",
+        "2026-12-20"
+       ],
+       [
+        "Rohan",
+        "2026-12-03"
+       ],
+       [
+        "Rohan",
+        "2026-12-09"
+       ]
+      ]
+     }
+    ],
+    "full_lines": [
+     "WITH next_ride AS (",
+     "SELECT rider_name, ride_date, LEAD(ride_date) OVER (PARTITION BY rider_name ORDER BY ride_date) AS nxt",
+     "FROM rides",
+     ")",
+     "SELECT DISTINCT rider_name",
+     "FROM next_ride",
+     "WHERE nxt - ride_date <= 7"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT rider_name, ride_date, LEAD(ride_date) OVER (PARTITION BY rider_name ORDER BY ride_date) AS nxt",
+        "FROM rides"
+       ],
+       "t_line": [
+        0.5,
+        3.55
+       ],
+       "d_line": [
+        2.6,
+        0.65
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT"
+       ],
+       "notes": [
+        "Pehle next_ride naam ka ek CTE banao LEAD se a",
+        "Source rides table se data uthao CTE yahan ban"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "rider_name",
+          "ride_date"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Aarav",
+            "2026-12-01"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "2026-12-05"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Isha",
+            "2026-12-02"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Isha",
+            "2026-12-20"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Rohan",
+            "2026-12-03"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Rohan",
+            "2026-12-09"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "rider_name",
+          "ride_date",
+          "nxt"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Rohan",
+            "2026-12-03",
+            "2026-12-09"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Rohan",
+            "2026-12-09",
+            "NULL"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Aarav",
+            "2026-12-01",
+            "2026-12-05"
+           ]
+          },
+          {
+           "id": "p3",
+           "v": [
+            "Aarav",
+            "2026-12-05",
+            "NULL"
+           ]
+          },
+          {
+           "id": "p4",
+           "v": [
+            "Isha",
+            "2026-12-02",
+            "2026-12-20"
+           ]
+          },
+          {
+           "id": "p5",
+           "v": [
+            "Isha",
+            "2026-12-20",
+            "NULL"
+           ]
+          }
+         ],
+         "t": 5.95,
+         "li": 1
+        },
+        {
+         "t": 7.8,
+         "do": "chip",
+         "text": "6 rows",
+         "cols": [
+          "rider_name",
+          "ride_date",
+          "nxt"
+         ],
+         "rows": [
+          [
+           "Rohan",
+           "2026-12-03",
+           "2026-12-09"
+          ],
+          [
+           "Rohan",
+           "2026-12-09",
+           "NULL"
+          ],
+          [
+           "Aarav",
+           "2026-12-01",
+           "2026-12-05"
+          ],
+          [
+           "Aarav",
+           "2026-12-05",
+           "NULL"
+          ],
+          [
+           "Isha",
+           "2026-12-02",
+           "2026-12-20"
+          ],
+          [
+           "Isha",
+           "2026-12-20",
+           "NULL"
+          ]
+         ],
+         "li": 1
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "rides",
+         "cols": [
+          "rider_name",
+          "ride_date"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "2026-12-01"
+          ],
+          [
+           "Aarav",
+           "2026-12-05"
+          ],
+          [
+           "Isha",
+           "2026-12-02"
+          ],
+          [
+           "Isha",
+           "2026-12-20"
+          ],
+          [
+           "Rohan",
+           "2026-12-03"
+          ],
+          [
+           "Rohan",
+           "2026-12-09"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH next_ride AS (",
+       "file": "🧩 next_ride AS (",
+       "res_name": "next_ride",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT DISTINCT rider_name",
+        "FROM next_ride",
+        "WHERE nxt - ride_date <= 7"
+       ],
+       "t_line": [
+        0.5,
+        2.64,
+        4.95
+       ],
+       "d_line": [
+        1.69,
+        0.91,
+        1.69
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Rider ka naam ek baar dikhane ke liye",
+        "Ab hamare banaye CTE ko use karo",
+        "Date subtraction se gap calculate karke 7 din "
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 3.8,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 3.8,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "rider_name",
+          "ride_date",
+          "nxt"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Isha",
+            "2026-12-02",
+            "2026-12-20"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Isha",
+            "2026-12-20",
+            "NULL"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Rohan",
+            "2026-12-03",
+            "2026-12-09"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Rohan",
+            "2026-12-09",
+            "NULL"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Aarav",
+            "2026-12-01",
+            "2026-12-05"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Aarav",
+            "2026-12-05",
+            "NULL"
+           ]
+          }
+         ],
+         "t": 3.95,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 6.89,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k0",
+          "k1",
+          "k3",
+          "k5"
+         ],
+         "marks": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+         ],
+         "t": 6.89,
+         "li": 2
+        },
+        {
+         "t": 10.84,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 10.84,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "rider_name"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Rohan"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Aarav"
+           ]
+          }
+         ],
+         "t": 11.19,
+         "li": 2
+        },
+        {
+         "t": 13.04,
+         "do": "chip",
+         "text": "Rohan · Aarav",
+         "cols": [
+          "rider_name"
+         ],
+         "rows": [
+          [
+           "Rohan"
+          ],
+          [
+           "Aarav"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "next_ride",
+         "cols": [
+          "rider_name",
+          "ride_date",
+          "nxt"
+         ],
+         "rows": [
+          [
+           "Isha",
+           "2026-12-02",
+           "2026-12-20"
+          ],
+          [
+           "Isha",
+           "2026-12-20",
+           "NULL"
+          ],
+          [
+           "Rohan",
+           "2026-12-03",
+           "2026-12-09"
+          ],
+          [
+           "Rohan",
+           "2026-12-09",
+           "NULL"
+          ],
+          [
+           "Aarav",
+           "2026-12-01",
+           "2026-12-05"
+          ],
+          [
+           "Aarav",
+           "2026-12-05",
+           "NULL"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH next_ride AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 2
+      }
+     ]
+    }
+   },
+   "cap": "LEAD function rider ki agli ride date nikalta hai, aur PARTITION BY se har user ka bundle banta hai, literally. Phir main SELECT mein date subtraction se gap calculate karo, ekdum chill logic hai.",
+   "say": "LEAD function rider ki agli ride date nikalta hai, aur PARTITION BY se har user ka bundle banta hai, literally. Phir main SELECT mein date subtraction se gap calculate karo, ekdum chill logic hai.",
+   "cues": [
+    {
+     "word": "literally.",
+     "do": "flash"
+    },
+    {
+     "word": "bundle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "subtraction",
+     "do": "shake",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Logic **Dry Run**",
+   "visual": {
+    "type": "demo",
+    "name": "next_ride",
+    "columns": [
+     "rider_name",
+     "ride_date",
+     "nxt"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "2026-12-01",
+      "2026-12-05"
+     ],
+     [
+      "Aarav",
+      "2026-12-05",
+      "NULL"
+     ],
+     [
+      "Isha",
+      "2026-12-02",
+      "2026-12-20"
+     ],
+     [
+      "Rohan",
+      "2026-12-03",
+      "2026-12-09"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Aarav",
+      "sql": "2026-12-05 - 2026-12-01 = 4",
+      "note": "4 days gap ✅"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       2
+      ],
+      "at": "Dec",
+      "sql": "2026-12-20 - 2026-12-02 = 18",
+      "note": "18 days gap ❌"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "5th"
+     }
+    ]
+   },
+   "cap": "Aarav ki first ride 1st Dec hai, LEAD agli ride 5th Dec le aaya, gap hua 4 din, no cap!",
+   "say": "Aarav ki first ride 1st Dec hai, LEAD agli ride 5th Dec le aaya, gap hua 4 din, no cap!",
+   "cues": [
+    {
+     "word": "Aarav",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "cap!",
+     "do": "emoji",
+     "target": "🧢"
+    },
+    {
+     "word": "ride",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "demo",
+    "name": "result",
+    "columns": [
+     "rider_name"
+    ],
+    "rows": [
+     [
+      "Aarav"
+     ],
+     [
+      "Rohan"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "filter",
+      "keep": [
+       0,
+       1
+      ],
+      "at": "bachenge",
+      "sql": "WHERE gap <= 7",
+      "note": "Isha filter out ❌"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "mein."
+     }
+    ]
+   },
+   "cap": "Isha ka gap 18 days hai, toh wo filter ho jayegi. Sirf Aarav aur Rohan bachenge, sach mein.",
+   "say": "Isha ka gap 18 days hai, toh wo filter ho jayegi. Sirf Aarav aur Rohan bachenge, sach mein.",
+   "cues": [
+    {
+     "word": "filter",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "bachenge,",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "jayegi.",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Big **Mistake**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong",
+     "at": "badi",
+     "points": [
+      {
+       "text": "LEAD() OVER()",
+       "at": "PARTITION"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right",
+     "at": "bro.",
+     "points": [
+      {
+       "text": "PARTITION BY user",
+       "at": "galti"
+      }
+     ]
+    }
+   },
+   "cap": "Bina PARTITION BY ke LEAD use karna sabse badi galti hai bro, data mix ho jayega.",
+   "say": "Bina PARTITION BY ke LEAD use karna sabse badi galti hai bro, data mix ho jayega.",
+   "cues": [
+    {
+     "word": "badi",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "mix",
+     "do": "emoji",
+     "target": "💀"
+    },
+    {
+     "word": "LEAD",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "LEAD() for next value",
+      "at": "LEAD"
+     },
+     {
+      "text": "PARTITION BY for bundles",
+      "at": "PARTITION"
+     },
+     {
+      "text": "Subtrac dates for gap",
+      "at": "gap"
+     }
+    ]
+   },
+   "cap": "Agli value ke liye LEAD aur bundle ke liye PARTITION BY. Kaam khatam!",
+   "say": "Agli value ke liye LEAD aur bundle ke liye PARTITION BY. Kaam khatam!",
+   "cues": [
+    {
+     "word": "khatam!",
+     "do": "flash"
+    },
+    {
+     "word": "bundle",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "liye",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: Ola repeat riders in 7 days\nOla ke vafadar riders dhoondo 🚕\n✅ LEAD() gets the next row value\n✅ PARTITION BY groups data by user\n✅ Date subtraction calculates the gap\n✅ WHERE filters riders within 7 days\n💬 Comment karo: LEAD ka opposite function kaunsa hai?\nSQL Series · Part 212\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #ola #dataanalytics #database #interviewquestions",
+ "beat_times": [
+  [
+   0.0,
+   1.73
+  ],
+  [
+   1.73,
+   8.04
+  ],
+  [
+   8.04,
+   31.09
+  ],
+  [
+   31.09,
+   38.26
+  ],
+  [
+   38.26,
+   44.83
+  ],
+  [
+   44.83,
+   51.24
+  ],
+  [
+   51.24,
+   56.26
+  ]
+ ],
+ "voice": "gemini"
+}
