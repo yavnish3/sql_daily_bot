@@ -151,3 +151,13 @@ Return employees where the manager is NULL.
 Quick SQL #23 · one famous interview question every day
 Follow @the30secdev for daily SQL!
 #sql #data #coding #interview #tech",23.3,1.1
+QUK024,WHERE vs HAVING,"WHERE vs HAVING | SQL Interview Question
+Interview mein yahin log atakte hain! WHERE lagega, ya HAVING? 😬
+
+✅ Sawaal: Kis department ki average salary 70000 se zyada hai?
+🧠 WHERE = rows · HAVING = groups
+
+💬 Comment karo: WHERE aur HAVING mein kabhi confuse hue ho?
+📌 Save karo · Follow karo @the30secdev
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",33.83,1.1

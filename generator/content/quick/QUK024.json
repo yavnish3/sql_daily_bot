@@ -1,0 +1,76 @@
+{
+ "qid": "QUK024",
+ "n": 24,
+ "topic": "WHERE vs HAVING",
+ "title": "[[WHERE]] or [[HAVING]]?",
+ "sub": "",
+ "ask": "Kis department ki average salary 70000 se zyada hai?",
+ "question": "Kis department ki average salary 70000 se zyada hai?",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "IT",
+     95000
+    ],
+    [
+     "Sara",
+     "IT",
+     71000
+    ],
+    [
+     "John",
+     "HR",
+     74000
+    ],
+    [
+     "Rohan",
+     "Sales",
+     61000
+    ],
+    [
+     "Meera",
+     "Sales",
+     57000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT dept, AVG(salary) AS avg_salary",
+  "FROM employees",
+  "GROUP BY dept",
+  "HAVING AVG(salary) > 70000"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "WHERE = rows · HAVING = groups",
+ "caption": "WHERE vs HAVING | SQL Interview Question\nInterview mein yahin log atakte hain! WHERE lagega, ya HAVING? 😬\n\n✅ Sawaal: Kis department ki average salary 70000 se zyada hai?\n🧠 WHERE = rows · HAVING = groups\n\n💬 Comment karo: WHERE aur HAVING mein kabhi confuse hue ho?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "Interview mein yahin log atakte hain! WHERE lagega, ya HAVING?",
+  "Humein chahiye woh department, jinki average salary sattar hazaar se zyada hai.",
+  "Pehle GROUP BY. Har department ka apna group, aur ek average.",
+  "Ab filter. WHERE? Arre nahi! Woh ek ek row dekhta hai. Yahan poora group hai, toh HAVING.",
+  "IT andar, HR andar, Sales bahar!",
+  "Yaad rakh. WHERE row ke liye, HAVING group ke liye. Save kar le, kaam aayega!"
+ ],
+ "voice": true,
+ "made": "2026-12-30",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 33.83,
+ "uploaded": true
+}
