@@ -6420,3 +6420,44 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #22 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL157,Customers Who Bought All Products SQL Query | SQL Interview Question in Hindi #shorts,"Interviewer ne poocha: Sab kuch kharida? 😲
+GROUP BY cust_id se user bundles banao.
+SQL interview me relational division ka simple solution seekho.
+
+📌 SQL Series Part 157: Bought All Products  (Interview Prep)
+
+Is Short mein seekho:
+✅ Relational Division concept ko samjho
+✅ GROUP BY cust_id se har customer ke product set banao
+✅ COUNT(DISTINCT prod_id) se duplicate items hatao
+✅ HAVING clause se check karo ki product count total items barabar hai
+✅ Galat HAVING COUNT(prod_id) mistake ko avoid karo
+
+💻 Example query:
+SELECT cust_id
+FROM orders
+GROUP BY cust_id
+HAVING
+  COUNT(DISTINCT prod_id) = (
+    SELECT COUNT(*)
+    FROM products
+  );
+
+❌ Common mistake: HAVING COUNT(prod_id) = (SELECT COUNT(*) FROM products)
+✔️ Sahi tareeka: HAVING COUNT(DISTINCT prod_id) = (SELECT COUNT(*) FROM products)
+💡 Kyun: Bina DISTINCT ke, ek hi item 2 baar lene par bhi match maan lega ❌
+
+➡️ Next video: JOIN vs Subquery
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Bought All Products in SQL Hindi tutorial, SQL interview question, relational division example, learn SQL in Hindi fast
+
+#shorts #sql #sqlinhindi #boughtallproducts #sqlinterview #relationaldivision #datascience #coding #tech #learnsql #sqltutorial #interviewprep #indiancode #programming #dataanalysis","sql interview questions, bought all products sql, relational division sql, sql tutorial hindi, sql in hindi, sql interview hindi, group by cust_id, having clause sql, count distinct sql, sql beginners, sql for data analysts, sql interview prep, sql query example, sql problem solving, sql interview tip, sql interview question answer, sql interview preparation, sql interview 2024, sql interview india, sql bought all products, sql relational division, sql, learn sql"
