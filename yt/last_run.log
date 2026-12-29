@@ -1,34 +1,36 @@
-run at 2026-12-29 05:31 UTC
+run at 2026-12-29 10:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-TYP007: added to yt_videos.csv
-Next: TYP007
+Next: QUK022-quick
 {
  "snippet": {
-  "title": "ORDER BY With LIMIT Mistake in SQL | SQL Interview Question in Hindi #shorts",
+  "title": "Repeat Customers SQL Query | SQL Interview Question #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL in Hindi",
+   "SQL query",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "sql limit",
-   "sql order by",
-   "sql top n rows",
-   "sql limit without order by",
-   "sql common mistakes",
-   "sql desc",
-   "data analyst interview",
-   "SQL practice",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts"
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
-  "defaultLanguage": "hi",
-  "defaultAudioLanguage": "hi"
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en"
  },
  "status": {
   "privacyStatus": "public",
@@ -37,8 +39,8 @@ Next: TYP007
  }
 }
 Cover intro added (1s)
-Downloaded 10.4 MB, uploading to YouTube…
+Downloaded 2.7 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP007: https://youtube.com/shorts/xPG8g3YeEBc  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded QUK022-quick: https://youtube.com/shorts/EaD6nxOqNnU  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
