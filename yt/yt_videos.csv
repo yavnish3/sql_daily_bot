@@ -6386,3 +6386,24 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #21 #sql #coding #data #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP007,ORDER BY With LIMIT Mistake in SQL | SQL Interview Question in Hindi #shorts,"Top 2 maange, SQL ne galat 2 de diye! 🏏
+SQL interview question: Sabse zyada run wale 2 players nikalo
+
+Is Short mein seekho:
+✅ LIMIT sirf ginti karta hai, bada chhota nahi dekhta
+✅ Bina ORDER BY ke koi bhi 2 row aa sakti hain
+✅ Fix: ORDER BY runs DESC, phir LIMIT 2
+
+💻 Query:
+SELECT name, runs
+FROM players
+ORDER BY runs DESC
+LIMIT 2
+
+💬 Comment karo: Bottom 2 nikalne ke liye kya badloge?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the_30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql limit,sql order by,sql top n rows,sql limit without order by,sql common mistakes,sql desc,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"

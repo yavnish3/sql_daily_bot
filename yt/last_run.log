@@ -1,36 +1,34 @@
-run at 2026-12-29 00:30 UTC
+run at 2026-12-29 05:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK021-quick
+TYP007: added to yt_videos.csv
+Next: TYP007
 {
  "snippet": {
-  "title": "Highest And Lowest Salary SQL Query | SQL Interview Question #shorts",
+  "title": "ORDER BY With LIMIT Mistake in SQL | SQL Interview Question in Hindi #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL query",
+   "SQL in Hindi",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
+   "sql limit",
+   "sql order by",
+   "sql top n rows",
+   "sql limit without order by",
+   "sql common mistakes",
+   "sql desc",
    "data analyst interview",
    "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "MySQL",
+   "PostgreSQL",
+   "SQL shorts"
   ],
   "categoryId": "27",
-  "defaultLanguage": "en",
-  "defaultAudioLanguage": "en"
+  "defaultLanguage": "hi",
+  "defaultAudioLanguage": "hi"
  },
  "status": {
   "privacyStatus": "public",
@@ -39,8 +37,8 @@ Next: QUK021-quick
  }
 }
 Cover intro added (1s)
-Downloaded 2.6 MB, uploading to YouTube…
+Downloaded 10.4 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK021-quick: https://youtube.com/shorts/YIcMmTR9-pU  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded TYP007: https://youtube.com/shorts/xPG8g3YeEBc  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []
