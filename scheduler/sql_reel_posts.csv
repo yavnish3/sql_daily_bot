@@ -2358,3 +2358,12 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #moneytips #sqlinhindi #learnsql",
+SQL213,Interview Prep,Zomato Late Orders,,Part 213 | Zomato Late Orders,"SQL Interview Question: Zomato late orders percentage
+Main galat query production mein bhejne wali thi! 🛵
+✅ SUM(CASE) for conditional counting
+✅ CTEs to keep percentage logic clean
+✅ ORDER BY + LIMIT for top outliers
+💬 Comment karo: Percentage ke liye 100 se multiply kyu karte hain?
+SQL Series · Part 213
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #zomato #coding #database #interviewprep",

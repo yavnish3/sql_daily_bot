@@ -1,0 +1,937 @@
+{
+ "format": "STORYTIME",
+ "hook_formula": "[story] \"Main galat query production mein bhejne wala tha\"",
+ "plan": "Using the SCENARIO format to solve Zomato's late delivery problem. The 'query' visual is the hero here, showing how a CTE and SUM(CASE) handle complex logic cleaner than simple filters.",
+ "theme": "neon",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Main galat query production mein bhejne wali thi!",
+   "say": "Main galat query production mein bhejne wali thi!",
+   "teaser": {
+    "lines": [
+     "SELECT restaurant, lp",
+     "FROM stats",
+     "ORDER BY lp DESC LIMIT 2"
+    ],
+    "result": "Pizza Point ✅ (100%)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "galat",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "query",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "Zomato **Late** Orders",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "restaurant",
+     "mins"
+    ],
+    "rows": [
+     [
+      "Biryani Hub",
+      45
+     ],
+     [
+      "Pizza Point",
+      35
+     ],
+     [
+      "Dosa Cafe",
+      50
+     ],
+     [
+      "Biryani Hub",
+      25
+     ]
+    ],
+    "row_at": [
+     "Rahul",
+     "restaurants",
+     "late",
+     "literally"
+    ]
+   },
+   "cap": "Rahul ko Zomato par wo 2 restaurants dhundhne hain jinke maximum orders late hain, literally.",
+   "say": "Rahul ko Zomato par wo 2 restaurants dhundhne hain jinke maximum orders late hain, literally.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "emoji",
+     "target": "🛵"
+    },
+    {
+     "word": "dhundhne",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "maximum",
+     "do": "emoji",
+     "target": "🤯"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Logic **Breakdown**",
+   "visual": {
+    "type": "query",
+    "file": "late_orders.sql",
+    "tables": [
+     {
+      "name": "deliveries",
+      "columns": [
+       "restaurant",
+       "mins"
+      ],
+      "rows": [
+       [
+        "Biryani Hub",
+        45
+       ],
+       [
+        "Biryani Hub",
+        25
+       ],
+       [
+        "Pizza Point",
+        35
+       ],
+       [
+        "Pizza Point",
+        40
+       ],
+       [
+        "Dosa Cafe",
+        20
+       ],
+       [
+        "Dosa Cafe",
+        50
+       ]
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "code": "SELECT restaurant, COUNT(*) AS total, SUM(CASE WHEN mins > 30 THEN 1 ELSE 0 END) AS late",
+      "at": "Pehle,",
+      "explain": "Temporary logic table define karo Total aur late orders gino"
+     },
+     {
+      "code": "FROM deliveries",
+      "at": "Phir,",
+      "explain": "Source table se data uthao"
+     },
+     {
+      "code": "GROUP BY restaurant",
+      "at": "Uske",
+      "explain": "Restaurant-wise counts group kardo CTE block band kardo"
+     },
+     {
+      "code": "SELECT restaurant, ROUND(100.0 * late / total) AS late_pct",
+      "at": "Phir,",
+      "explain": "Late percentage calculate karke round"
+     },
+     {
+      "code": "FROM stats",
+      "at": "Uske",
+      "explain": "CTE data ka use karo"
+     },
+     {
+      "code": "ORDER BY late_pct DESC",
+      "at": "Phir,",
+      "explain": "Sabse kharab stats upar rakho"
+     },
+     {
+      "code": "LIMIT 2",
+      "at": "Aakhir",
+      "explain": "Sirf top 2 outliers pick"
+     }
+    ],
+    "full_lines": [
+     "WITH stats AS (",
+     "SELECT restaurant, COUNT(*) AS total, SUM(CASE WHEN mins > 30 THEN 1 ELSE 0 END) AS late",
+     "FROM deliveries",
+     "GROUP BY restaurant",
+     ")",
+     "SELECT restaurant, ROUND(100.0 * late / total) AS late_pct",
+     "FROM stats",
+     "ORDER BY late_pct DESC",
+     "LIMIT 2"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT restaurant, COUNT(*) AS total, SUM(CASE WHEN mins > 30 THEN 1 ELSE 0 END) AS late",
+        "FROM deliveries",
+        "GROUP BY restaurant"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.93
+       ],
+       "d_line": [
+        2.6,
+        0.9750000000000001,
+        1.235
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "Temporary logic table define karo Total aur la",
+        "Source table se data uthao",
+        "Restaurant-wise counts group kardo CTE block b"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.78,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.78,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "restaurant",
+          "mins"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Biryani Hub",
+            "45"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Biryani Hub",
+            "25"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Pizza Point",
+            "35"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Pizza Point",
+            "40"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Dosa Cafe",
+            "20"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Dosa Cafe",
+            "50"
+           ]
+          }
+         ],
+         "t": 4.93,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 7.41,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 1,
+          "k4": 2,
+          "k5": 2
+         },
+         "t": 7.41,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "restaurant",
+          "total",
+          "late"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Dosa Cafe",
+            "2",
+            "1"
+           ],
+           "g": 2
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Biryani Hub",
+            "2",
+            "1"
+           ],
+           "g": 0
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Pizza Point",
+            "2",
+            "2"
+           ],
+           "g": 1
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 1,
+          "k4": 2,
+          "k5": 2
+         },
+         "hav": false,
+         "t": 8.71,
+         "li": 2
+        },
+        {
+         "t": 9.26,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.46,
+         "do": "chip",
+         "text": "3 rows",
+         "cols": [
+          "restaurant",
+          "total",
+          "late"
+         ],
+         "rows": [
+          [
+           "Dosa Cafe",
+           "2",
+           "1"
+          ],
+          [
+           "Biryani Hub",
+           "2",
+           "1"
+          ],
+          [
+           "Pizza Point",
+           "2",
+           "2"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "deliveries",
+         "cols": [
+          "restaurant",
+          "mins"
+         ],
+         "rows": [
+          [
+           "Biryani Hub",
+           "45"
+          ],
+          [
+           "Biryani Hub",
+           "25"
+          ],
+          [
+           "Pizza Point",
+           "35"
+          ],
+          [
+           "Pizza Point",
+           "40"
+          ],
+          [
+           "Dosa Cafe",
+           "20"
+          ],
+          [
+           "Dosa Cafe",
+           "50"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH stats AS (",
+       "file": "🧩 stats AS (",
+       "res_name": "stats",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT restaurant, ROUND(100.0 * late / total) AS late_pct",
+        "FROM stats",
+        "ORDER BY late_pct DESC",
+        "LIMIT 2"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        7.5,
+        11.23
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.4300000000000002,
+        0.455
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT",
+        "ORDER BY",
+        "LIMIT"
+       ],
+       "notes": [
+        "Late percentage calculate karke round",
+        "CTE data ka use karo",
+        "Sabse kharab stats upar rakho",
+        "Sirf top 2 outliers pick"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "restaurant",
+          "total",
+          "late"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Biryani Hub",
+            "2",
+            "1"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Pizza Point",
+            "2",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Dosa Cafe",
+            "2",
+            "1"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.6,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "restaurant",
+          "late_pct"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Biryani Hub",
+            "50"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Pizza Point",
+            "100"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Dosa Cafe",
+            "50"
+           ]
+          }
+         ],
+         "t": 5.95,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "ORDER BY",
+         "t": 9.18,
+         "li": 2
+        },
+        {
+         "do": "r_sort",
+         "order": [
+          "p1",
+          "p0",
+          "p2"
+         ],
+         "t": 9.18,
+         "li": 2
+        },
+        {
+         "do": "step",
+         "name": "LIMIT",
+         "t": 11.94,
+         "li": 3
+        },
+        {
+         "do": "r_limit",
+         "keep": [
+          "p1",
+          "p0"
+         ],
+         "t": 11.94,
+         "li": 3
+        },
+        {
+         "t": 14.09,
+         "do": "chip",
+         "text": "2 rows",
+         "cols": [
+          "restaurant",
+          "late_pct"
+         ],
+         "rows": [
+          [
+           "Pizza Point",
+           "100"
+          ],
+          [
+           "Biryani Hub",
+           "50"
+          ]
+         ],
+         "li": 3
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "stats",
+         "cols": [
+          "restaurant",
+          "total",
+          "late"
+         ],
+         "rows": [
+          [
+           "Biryani Hub",
+           "2",
+           "1"
+          ],
+          [
+           "Pizza Point",
+           "2",
+           "2"
+          ],
+          [
+           "Dosa Cafe",
+           "2",
+           "1"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH stats AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      }
+     ]
+    }
+   },
+   "cap": "Pehle, temporary logic table define karo Total aur late orders gino. Phir, source table se data uthao. Uske baad, restaurant-wise counts group kardo CTE block band kardo. Phir, late percentage calculate karke round. Uske baad, CTE data ka use karo. Phir, sabse kharab stats upar rakho. Aakhir mein, sirf top 2 outliers pick.",
+   "say": "Pehle, temporary logic table define karo Total aur late orders gino. Phir, source table se data uthao. Uske baad, restaurant-wise counts group kardo CTE block band kardo. Phir, late percentage calculate karke round. Uske baad, CTE data ka use karo. Phir, sabse kharab stats upar rakho. Aakhir mein, sirf top 2 outliers pick.",
+   "cues": [
+    {
+     "word": "stats",
+     "do": "kinetic",
+     "target": "PRO MOVE"
+    },
+    {
+     "word": "data",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "calculate",
+     "do": "emoji",
+     "target": "💯"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Dry **Run**",
+   "visual": {
+    "type": "demo",
+    "name": "stats",
+    "columns": [
+     "restaurant",
+     "total",
+     "late"
+    ],
+    "rows": [
+     [
+      "Biryani Hub",
+      2,
+      1
+     ],
+     [
+      "Pizza Point",
+      2,
+      2
+     ],
+     [
+      "Dosa Cafe",
+      2,
+      1
+     ]
+    ],
+    "steps": [
+     {
+      "op": "highlight",
+      "rows": [
+       0
+      ],
+      "at": "Biryani",
+      "sql": "Biryani: 1/2 late",
+      "note": "50% late orders"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       1
+      ],
+      "at": "Point",
+      "sql": "Pizza: 2/2 late",
+      "note": "100% late orders"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "late"
+     }
+    ]
+   },
+   "cap": "Biryani Hub ka ek order late hai, par Pizza Point ke dono orders late hain, full on late scene!",
+   "say": "Biryani Hub ka ek order late hai, par Pizza Point ke dono orders late hain, full on late scene!",
+   "cues": [
+    {
+     "word": "Pizza",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "late",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "restaurant",
+     "lp"
+    ],
+    "rows": [
+     [
+      "Pizza Point",
+      100
+     ],
+     [
+      "Biryani Hub",
+      50
+     ]
+    ],
+    "highlight": [
+     0,
+     1
+    ],
+    "row_at": [
+     "Pizza",
+     "accurate"
+    ]
+   },
+   "cap": "Result mein Pizza Point 100% late hai aur Biryani Hub 50% par, query ekdum accurate hai.",
+   "say": "Result mein Pizza Point 100% late hai aur Biryani Hub 50% par, query ekdum accurate hai.",
+   "cues": [
+    {
+     "word": "accurate",
+     "do": "flash"
+    },
+    {
+     "word": "Pizza",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Biryani",
+     "do": "emoji",
+     "target": "🚀"
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "**Don't** do this",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Wrong",
+     "at": "filter",
+     "points": [
+      {
+       "text": "WHERE mins > 30",
+       "at": "filter"
+      },
+      {
+       "text": "Misses total count",
+       "at": "bro"
+      }
+     ]
+    },
+    "right": {
+     "label": "Right",
+     "at": "total",
+     "points": [
+      {
+       "text": "Late / Total Ratio",
+       "at": "total"
+      },
+      {
+       "text": "SUM(CASE) used",
+       "at": "mandatory"
+      }
+     ]
+    }
+   },
+   "cap": "Sirf late orders filter mat karo bro, total se compare karna mandatory hai warna result galat aayega.",
+   "say": "Sirf late orders filter mat karo bro, total se compare karna mandatory hai warna result galat aayega.",
+   "cues": [
+    {
+     "word": "galat",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "karna",
+     "do": "emoji",
+     "target": "🔥"
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Quick **Recap**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "SUM(CASE) for conditional count",
+      "at": "Conditional"
+     },
+     {
+      "text": "CTEs for clean logic",
+      "at": "readability"
+     },
+     {
+      "text": "Percentage = (Late/Total)*100",
+      "at": "sorted"
+     }
+    ]
+   },
+   "cap": "Conditional counting ke liye SUM(CASE) aur readability ke liye CTEs use karo, scene sorted hai!",
+   "say": "Conditional counting ke liye SUM(CASE) aur readability ke liye CTEs use karo, scene sorted hai!",
+   "cues": [
+    {
+     "word": "sorted",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "SUM(CASE)",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "CTEs",
+     "do": "emoji",
+     "target": "⚡"
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: Zomato late orders percentage\nMain galat query production mein bhejne wali thi! 🛵\n✅ SUM(CASE) for conditional counting\n✅ CTEs to keep percentage logic clean\n✅ ORDER BY + LIMIT for top outliers\n💬 Comment karo: Percentage ke liye 100 se multiply kyu karte hain?\nSQL Series · Part 213\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #zomato #coding #database #interviewprep",
+ "beat_times": [
+  [
+   0.0,
+   3.61
+  ],
+  [
+   3.61,
+   8.71
+  ],
+  [
+   8.71,
+   37.28
+  ],
+  [
+   37.28,
+   44.91
+  ],
+  [
+   44.91,
+   51.18
+  ],
+  [
+   51.18,
+   57.58
+  ],
+  [
+   57.58,
+   63.24
+  ]
+ ],
+ "voice": "gemini"
+}

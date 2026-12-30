@@ -1,0 +1,207 @@
+{
+ "id": "SQL213",
+ "part": 213,
+ "module": "Interview Prep",
+ "topic": "Zomato Late Orders",
+ "revisit_of": null,
+ "next": "Spotify Top Genre",
+ "hook": "Zomato ke [[Late Orders]] pakdo!",
+ "cover_sticker": "🛵",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Zomato]] Late Orders",
+   "sticker": "❓",
+   "points": [
+    "Sawaal: 2 restaurants jinke 30+ min wale late orders max hain?",
+    "Socho: Pehle restaurant-wise total aur late gino.",
+    "Phair percentage nikalo aur top 2 chuno."
+   ],
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[deliveries]] table",
+   "sticker": "📋",
+   "columns": [
+    "restaurant",
+    "mins"
+   ],
+   "rows": [
+    [
+     "Biryani Hub",
+     45
+    ],
+    [
+     "Biryani Hub",
+     25
+    ],
+    [
+     "Pizza Point",
+     35
+    ],
+    [
+     "Pizza Point",
+     40
+    ],
+    [
+     "Dosa Cafe",
+     20
+    ],
+    [
+     "Dosa Cafe",
+     50
+    ]
+   ],
+   "note": "30 mins ke upar wala order 'late' maana jayega.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Late percentage [[query]]",
+   "sticker": "💻",
+   "file": "late_orders.sql",
+   "code": "WITH stats AS (\n  SELECT restaurant,\n  COUNT(*) AS total,\n  SUM(CASE WHEN mins > 30\n  THEN 1 ELSE 0 END) AS late\n  FROM deliveries\n  GROUP BY restaurant\n)\nSELECT restaurant,\nROUND(100.0*late/total) AS lp\nFROM stats\nORDER BY lp DESC LIMIT 2;",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query ka [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**WITH stats**: Pehle count wala temp table banaya.",
+    "**SUM(CASE)**: Agar mins > 30 toh 1, warna 0 gina.",
+    "**ROUND**: 100.0 se multiply karke clear % nikala.",
+    "**LIMIT 2**: Sabse gande stats wale 2 winners chune."
+   ],
+   "note": "Biryani Hub: 2 orders (45, 25), 1 late (45) isliye pct 50%.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "stats [[CTE]] dry run",
+   "sticker": "⚙️",
+   "columns": [
+    "restaurant",
+    "total",
+    "late"
+   ],
+   "rows": [
+    [
+     "Biryani Hub",
+     2,
+     1
+    ],
+    [
+     "Pizza Point",
+     2,
+     2
+    ],
+    [
+     "Dosa Cafe",
+     2,
+     1
+    ]
+   ],
+   "note": "Pizza Point ke dono orders (35, 40) 30 mins ke upar the.",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "restaurant",
+    "lp"
+   ],
+   "rows": [
+    [
+     "Pizza Point",
+     100
+    ],
+    [
+     "Biryani Hub",
+     50
+    ]
+   ],
+   "highlight": [
+    0,
+    1
+   ],
+   "followup": {
+    "q": "Agar tie ho toh?",
+    "a": "**DENSE_RANK()** use karo taaki same percentage wale sabhi top restaurants mil sakein."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "SELECT * FROM deliveries WHERE mins > 30 ORDER BY mins DESC LIMIT 2",
+   "right": "Percentage logic (late / total) use karo",
+   "why": "Sirf late orders dekhne se poori picture nahi milti, total se compare zaroori hai."
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**SUM(CASE)**: Conditional counting ke liye best hai.",
+    "**CTE**: Logic ko readable banata hai.",
+    "**Late %**: (Late / Total) * 100.0 formula.",
+    "**ORDER BY + LIMIT**: Top outliers nikalne ke liye."
+   ]
+  }
+ ],
+ "caption": "Zomato ke Late Orders pakdo! 🛵\n\nIs post mein:\n✅ Har restaurant ki delivery performance\n✅ SUM(CASE) ka mast use case\n✅ Late percentage calculation logic\n✅ Top 2 defaulters ki list\n\n💬 Comment karo: Agar Pizza Point ka ek order 25 min hota, toh uska late_pct kya hota?\n\nSQL Series · Part 213\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqltips #sqlinterview #sqlinhindi #learnsql #dataanalyst #zomato #dataanalytics #coding #programming #datascience",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Zomato Late Orders",
+  "pattern": "percentage per group + ORDER BY / LIMIT",
+  "source": "interview guides: on-time / late rate",
+  "ask": "Kin 2 restaurants ke sabse zyada orders late (30+ min) aate hain?",
+  "tables": [
+   {
+    "name": "deliveries",
+    "columns": [
+     "restaurant",
+     "mins"
+    ],
+    "rows": [
+     [
+      "Biryani Hub",
+      45
+     ],
+     [
+      "Biryani Hub",
+      25
+     ],
+     [
+      "Pizza Point",
+      35
+     ],
+     [
+      "Pizza Point",
+      40
+     ],
+     [
+      "Dosa Cafe",
+      20
+     ],
+     [
+      "Dosa Cafe",
+      50
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH stats AS (",
+   "SELECT restaurant, COUNT(*) AS total, SUM(CASE WHEN mins > 30 THEN 1 ELSE 0 END) AS late",
+   "FROM deliveries",
+   "GROUP BY restaurant",
+   ")",
+   "SELECT restaurant, ROUND(100.0 * late / total) AS late_pct",
+   "FROM stats",
+   "ORDER BY late_pct DESC",
+   "LIMIT 2"
+  ]
+ }
+}
