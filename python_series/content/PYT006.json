@@ -1,0 +1,20 @@
+{
+ "id": "PYT006",
+ "module": "Python for Data",
+ "topic": "Variable naam ke rule",
+ "hook": "Naam galat, code band 🚫",
+ "caption": "Naam galat, code band 🚫\n\nTopic: Variable ke naam 🐍\n\n✅ Naam number se shuru nahi hota\n✅ Space nahi, underscore lagao: total_sale\n✅ class, if jaise shabd Python ke apne hain\n\n💡 Masterji ki tip: Naam mein letter, number aur _ chalte hain, par shuruaat number se nahi.\n\nPython for Data · Part 6\n\n💬 Comment karo: Tumhara sabse ajeeb variable naam kya tha?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "sale = 500",
+  "Sale = 900",
+  "print(sale, Sale)"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT006",
+  "title": "Variable Naming Rules in Python | Python for Beginners in Hindi #6 #shorts",
+  "description": "Naam galat, code band 🚫\nAaj ka topic: Variable ke naam\n\nIs Short mein seekho:\n✅ Naam number se shuru nahi hota\n✅ Space nahi, underscore lagao: total_sale\n✅ class, if jaise shabd Python ke apne hain\n💡 Naam mein letter, number aur _ chalte hain, par shuruaat number se nahi.\n\n💻 Code:\nsale = 500\nSale = 900\nprint(sale, Sale)\n\n💬 Comment karo: Tumhara sabse ajeeb variable naam kya tha?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Variable ke naam,Python Variable ke naam,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2026-12-30"
+}
