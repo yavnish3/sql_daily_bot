@@ -6474,3 +6474,25 @@ Follow @the30secdev for daily SQL!
 One famous SQL interview question every day. Subscribe for daily SQL!
 
 #23 #sql #data #coding #interview #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP008,GROUP BY + SUM in SQL | SQL Interview Question in Hindi #shorts,"Saara paisa kahan gaya, SQL se pakdo! 💸
+SQL interview question: Har category ka total kharcha, sabse bada upar
+
+Is Short mein seekho:
+✅ GROUP BY category: har category ek saath
+✅ SUM(amount): us category ka total
+✅ ORDER BY total DESC: sabse bada kharcha upar
+
+💻 Query:
+SELECT category,
+  SUM(amount) AS total
+FROM expenses
+GROUP BY category
+ORDER BY total DESC
+
+💬 Comment karo: Tumhara sabse zyada paisa kahan jaata hai?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the_30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #moneytips #sqlinhindi #learnsql #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql sum,sql group by,expense report sql,sql group by sum order by,sql aggregate functions,sql project,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
