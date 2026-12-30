@@ -1,32 +1,45 @@
-run at 2026-12-30 15:31 UTC
+run at 2026-12-30 19:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK025-quick
+  AI answer missing or invalid (attempt 1)
+  AI answer missing or invalid (attempt 2)
+SQL159: AI unavailable, template text
+SQL159: added to yt_videos.csv
+Next: SQL159
 {
  "snippet": {
-  "title": "INNER vs LEFT JOIN SQL Query | SQL Interview Question #shorts",
+  "title": "Rising Temperature SQL Query | SQL Interview Question in Hindi #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL query",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
+   "rising temperature",
+   "rising temperature in sql",
+   "sql rising temperature",
+   "rising temperature sql in hindi",
+   "sql interview prep",
+   "sql",
+   "sql in hindi",
+   "learn sql",
+   "sql tutorial",
+   "sql tutorial in hindi",
+   "sql for beginners",
+   "sql interview questions",
+   "sql interview questions and answers",
+   "sql queries",
+   "sql query",
+   "mysql",
+   "postgresql",
+   "sql server",
    "database",
-   "MySQL",
-   "PostgreSQL",
+   "dbms",
+   "rdbms",
    "data analyst",
-   "data analyst interview",
-   "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "data analytics",
+   "data engineer",
+   "sql course",
+   "sql full course",
+   "sql hindi",
+   "sql basics",
+   "learn sql in 30 seconds"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -39,8 +52,8 @@ Next: QUK025-quick
  }
 }
 Cover intro added (1s)
-Downloaded 2.7 MB, uploading to YouTube…
+Downloaded 15.8 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK025-quick: https://youtube.com/shorts/47BD7mhvl_4  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded SQL159: https://youtube.com/shorts/WXeyvlDpSDA  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL159']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL159']

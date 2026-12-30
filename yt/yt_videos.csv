@@ -6556,3 +6556,39 @@ Query line by line chalti hai, table saath saath badalta hai 👀
 Roz ek SQL interview question, Hinglish mein. Subscribe karo!
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL159,Rising Temperature SQL Query | SQL Interview Question in Hindi #shorts,"Kal se garmi zyada? SQL se batao 🌡️
+
+📌 SQL Series Part 159: Rising Temperature  (Interview Prep)
+
+Is Short mein seekho:
+✅ Self JOIN se aaj/kal ko compare karo
+✅ DATEDIFF se 1 din ka gap fix karo
+✅ Condition: w1.temp › w2.temp
+✅ IDs skip ho sakti hain, Date is King 👑
+
+💻 Example query:
+SELECT w1.id
+FROM weather w1
+JOIN weather w2
+  ON DATEDIFF(w1.recordDate, 
+              w2.recordDate) = 1
+WHERE w1.temp › w2.temp;
+
+❌ Common mistake: ON w1.id = w2.id + 1 -- Bina date check kiye
+✔️ Sahi tareeka: ON DATEDIFF(w1.recordDate, w2.recordDate) = 1
+💡 Kyun: Zaroori nahi ki ID hamesha line se hon. Hamesha Date check karo! 📅
+
+➡️ Next video: Candidate & Super Key
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+Is video mein: Rising Temperature, Rising Temperature in SQL, SQL tutorial in Hindi, SQL for beginners, SQL interview questions, MySQL, PostgreSQL, DBMS
+
+#shorts #sql #sqlinhindi #risingtemperature #learnsql #sqltutorial #sqlforbeginners #sqlinterview #dataanalyst #mysql #postgresql #database #coding #programming","rising temperature, rising temperature in sql, sql rising temperature, rising temperature sql in hindi, sql interview prep, sql, sql in hindi, learn sql, sql tutorial, sql tutorial in hindi, sql for beginners, sql interview questions, sql interview questions and answers, sql queries, sql query, mysql, postgresql, sql server, database, dbms, rdbms, data analyst, data analytics, data engineer, sql course, sql full course, sql hindi, sql basics, learn sql in 30 seconds"
