@@ -161,3 +161,13 @@ Interview mein yahin log atakte hain! WHERE lagega, ya HAVING? 😬
 📌 Save karo · Follow karo @the30secdev
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics",33.83,1.1
+QUK025,INNER vs LEFT JOIN,"INNER vs LEFT JOIN | SQL Interview Question
+John customer hai, par report se gayab! Galti JOIN ki hai. 👻
+
+✅ Sawaal: Saare customers dikhao, order ho ya na ho
+🧠 INNER = only matches · LEFT = keep all left rows
+
+💬 Comment karo: Aap INNER JOIN zyada use karte ho ya LEFT JOIN?
+📌 Save karo · Follow karo @the30secdev
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",26.33,1.1

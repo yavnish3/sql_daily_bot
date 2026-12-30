@@ -1,0 +1,77 @@
+{
+ "qid": "QUK025",
+ "n": 25,
+ "topic": "INNER vs LEFT JOIN",
+ "title": "[[INNER]] or [[LEFT]] JOIN?",
+ "sub": "",
+ "ask": "Saare customers dikhao, order ho ya na ho",
+ "question": "Saare customers dikhao, order ho ya na ho",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "customers",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     1,
+     "Aarav"
+    ],
+    [
+     2,
+     "Sara"
+    ],
+    [
+     3,
+     "John"
+    ]
+   ]
+  },
+  {
+   "name": "orders",
+   "columns": [
+    "customer_id",
+    "amount"
+   ],
+   "rows": [
+    [
+     1,
+     900
+    ],
+    [
+     2,
+     300
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT c.name, o.amount",
+  "FROM customers c",
+  "LEFT JOIN orders o ON c.id = o.customer_id"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "INNER = only matches · LEFT = keep all left rows",
+ "caption": "INNER vs LEFT JOIN | SQL Interview Question\nJohn customer hai, par report se gayab! Galti JOIN ki hai. 👻\n\n✅ Sawaal: Saare customers dikhao, order ho ya na ho\n🧠 INNER = only matches · LEFT = keep all left rows\n\n💬 Comment karo: Aap INNER JOIN zyada use karte ho ya LEFT JOIN?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "John customer hai, par report se gayab! Galti JOIN ki hai.",
+  "Humein saare customers chahiye, order kiya ho ya nahi.",
+  "Customers table mein teen log hain.",
+  "INNER JOIN sirf match rakhta hai. John ka order nahi, toh John bahar.",
+  "LEFT JOIN bolta hai, left wale sab rahenge. John bhi, amount NULL ke saath.",
+  "Yaad rakh. Sirf match chahiye toh INNER, sab chahiye toh LEFT. Save kar le!"
+ ],
+ "voice": true,
+ "made": "2026-12-30",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 26.33,
+ "uploaded": true
+}
