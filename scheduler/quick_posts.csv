@@ -171,3 +171,13 @@ John customer hai, par report se gayab! Galti JOIN ki hai. 👻
 📌 Save karo · Follow karo @the30secdev
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics",26.33,1.1
+QUK026,COUNT(*) vs COUNT(col),"COUNT(*) vs COUNT(col) | SQL Interview Question
+Ek hi table, do COUNT, aur jawab alag alag! 🤯
+
+✅ Sawaal: Har dept mein kitne log, aur kitno ko bonus?
+🧠 COUNT(*) counts rows · COUNT(col) skips NULL
+
+💬 Comment karo: COUNT(1) kya karega? Rows ginega ya nahi?
+📌 Save karo · Follow karo @the30secdev
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",27.37,1.1

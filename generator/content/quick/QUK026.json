@@ -1,0 +1,74 @@
+{
+ "qid": "QUK026",
+ "n": 26,
+ "topic": "COUNT(*) vs COUNT(col)",
+ "title": "[[COUNT(*)]] or COUNT(bonus)?",
+ "sub": "",
+ "ask": "Har dept mein kitne log, aur kitno ko bonus?",
+ "question": "Har dept mein kitne log, aur kitno ko bonus?",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "bonus"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "IT",
+     5000
+    ],
+    [
+     "Sara",
+     "IT",
+     null
+    ],
+    [
+     "John",
+     "HR",
+     4000
+    ],
+    [
+     "Rohan",
+     "Sales",
+     null
+    ],
+    [
+     "Meera",
+     "Sales",
+     null
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT dept, COUNT(*) AS total, COUNT(bonus) AS with_bonus",
+  "FROM employees",
+  "GROUP BY dept"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "COUNT(*) counts rows · COUNT(col) skips NULL",
+ "caption": "COUNT(*) vs COUNT(col) | SQL Interview Question\nEk hi table, do COUNT, aur jawab alag alag! 🤯\n\n✅ Sawaal: Har dept mein kitne log, aur kitno ko bonus?\n🧠 COUNT(*) counts rows · COUNT(col) skips NULL\n\n💬 Comment karo: COUNT(1) kya karega? Rows ginega ya nahi?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "Ek hi table, do COUNT, aur jawab alag alag!",
+  "Har department mein kitne log hain, aur bonus kitno ko mila?",
+  "Table dhyan se dekh. Kuch bonus NULL hain.",
+  "GROUP BY department. COUNT star har row ginta hai. COUNT bonus, NULL ko chhod deta hai.",
+  "Isliye Sales mein log do, par bonus zero!",
+  "Yaad rakh. COUNT star sab ginega, COUNT column NULL nahi ginega. Save kar le!"
+ ],
+ "voice": true,
+ "made": "2026-12-31",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 27.37,
+ "uploaded": true
+}
