@@ -1,0 +1,21 @@
+{
+ "id": "PYT007",
+ "module": "Python for Data",
+ "topic": "Do variable ek line mein (swap)",
+ "hook": "Chai do, samosa lo: 1 line ka swap 🔁",
+ "caption": "Chai do, samosa lo: 1 line ka swap 🔁\n\nTopic: Swap 🐍\n\n✅ Do line wale swap mein purani value mit jaati hai\n✅ a, b = b, a se dono ek saath badalte hain\n✅ Teesra variable nahi chahiye\n\n💡 Bunty ki tip: a, b = b, a likho, teesre variable ki zaroorat nahi.\n\nPython for Data · Part 7\n\n💬 Comment karo: Chai ya samosa, tum kya nahi badloge?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "bunty = \"Samosa\"",
+  "pinky = \"Chai\"",
+  "bunty, pinky = pinky, bunty",
+  "print(bunty, pinky)"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT007",
+  "title": "Swap Two Variables in Python | Python for Beginners in Hindi #7 #shorts",
+  "description": "Chai do, samosa lo: 1 line ka swap 🔁\nAaj ka topic: Swap\n\nIs Short mein seekho:\n✅ Do line wale swap mein purani value mit jaati hai\n✅ a, b = b, a se dono ek saath badalte hain\n✅ Teesra variable nahi chahiye\n💡 a, b = b, a likho, teesre variable ki zaroorat nahi.\n\n💻 Code:\nbunty = \"Samosa\"\npinky = \"Chai\"\nbunty, pinky = pinky, bunty\nprint(bunty, pinky)\n\n💬 Comment karo: Chai ya samosa, tum kya nahi badloge?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Swap,Python Swap,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2026-12-31"
+}
