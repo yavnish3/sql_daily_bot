@@ -1,30 +1,32 @@
-run at 2026-12-30 00:30 UTC
+run at 2026-12-30 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-TYP008: added to yt_videos.csv
-Next: TYP008
+Next: QUK024-quick
 {
  "snippet": {
-  "title": "GROUP BY + SUM in SQL | SQL Interview Question in Hindi #shorts",
+  "title": "WHERE vs HAVING SQL Query | SQL Interview Question #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL in Hindi",
+   "SQL query",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "sql sum",
-   "sql group by",
-   "expense report sql",
-   "sql group by sum order by",
-   "sql aggregate functions",
-   "sql project",
-   "data analyst interview",
-   "SQL practice",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
    "MySQL",
    "PostgreSQL",
-   "SQL shorts"
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -37,8 +39,8 @@ Next: TYP008
  }
 }
 Cover intro added (1s)
-Downloaded 9.8 MB, uploading to YouTube…
+Downloaded 3.5 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP008: https://youtube.com/shorts/U2Pmh0i8IFw  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded QUK024-quick: https://youtube.com/shorts/XDEjB1hAMoc  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
