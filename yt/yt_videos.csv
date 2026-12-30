@@ -6508,3 +6508,39 @@ Query line by line chalti hai, table saath saath badalta hai 👀
 Roz ek SQL interview question, Hinglish mein. Subscribe karo!
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+SQL158,JOIN vs Subquery in SQL | SQL Interview Question in Hindi #shorts,"JOIN vs Subquery in SQL ka bhed bata rahe hain! 🚀
+SQL interview ke liye best choice kaise chunen? Dekho ab!
+
+📌 SQL Series Part 158: JOIN vs Subquery  (Interview Prep)
+
+Is Short mein seekho:
+✅ JOIN se tables ek saath milte hain aur rows combine hoti hain
+✅ Subquery pehle inner query run hoti, fir outer query filter karti
+✅ Performance me JOIN usually faster hota hai large datasets ke liye
+✅ Reporting aur analytics queries me JOIN best weapon hai
+✅ Common mistake: Subquery ko SELECT list me galat tarike se use karna
+
+💻 Example query:
+SELECT e.name, d.d_name
+FROM emp e
+JOIN dept d
+ON e.d_id = d.d_id;
+
+❌ Common mistake: SELECT name, (SELECT d_name FROM dept...) FROM emp
+✔️ Sahi tareeka: SELECT name, d_name FROM emp JOIN dept ON ...
+💡 Kyun: Har row ke liye subquery chalanaslow hai. JOIN bulk data ke liye bana hai! 🚀
+
+➡️ Next video: Rising Temperature
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 JOIN vs Subquery SQL interview tips, SQL in Hindi, kaise choose kare JOIN ya Subquery, best query performance guide
+
+#shorts #sql #sqlinhindi #joinvssubquery #sqltutorial #sqlinterview #sqljoin #sqlsubquery #interviewprep #databases #codinglife #techindia #programming #datascience #indiancode","sql join vs subquery, sql interview tips, sql tutorial hindi, join vs subquery, sql performance, sql for beginners, sql interview questions, sql join example, sql subquery example, sql interview prep, sql hindi tutorial, sql coding interview, sql query optimization, sql best practices, join query sql, subquery sql, sql interview preparation, sql cheat sheet, sql short tutorial, sql basics hindi, sql data analysis, sql backend jobs, sql interview guide, sql, mysql"

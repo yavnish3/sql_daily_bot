@@ -1,32 +1,39 @@
-run at 2026-12-30 05:30 UTC
+run at 2026-12-30 10:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK024-quick
+SQL158: AI text
+SQL158: added to yt_videos.csv
+Next: SQL158
 {
  "snippet": {
-  "title": "WHERE vs HAVING SQL Query | SQL Interview Question #shorts",
+  "title": "JOIN vs Subquery in SQL | SQL Interview Question in Hindi #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL query",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
-   "data analyst interview",
-   "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "sql join vs subquery",
+   "sql interview tips",
+   "sql tutorial hindi",
+   "join vs subquery",
+   "sql performance",
+   "sql for beginners",
+   "sql interview questions",
+   "sql join example",
+   "sql subquery example",
+   "sql interview prep",
+   "sql hindi tutorial",
+   "sql coding interview",
+   "sql query optimization",
+   "sql best practices",
+   "join query sql",
+   "subquery sql",
+   "sql interview preparation",
+   "sql cheat sheet",
+   "sql short tutorial",
+   "sql basics hindi",
+   "sql data analysis",
+   "sql backend jobs",
+   "sql interview guide",
+   "sql",
+   "mysql"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -39,8 +46,8 @@ Next: QUK024-quick
  }
 }
 Cover intro added (1s)
-Downloaded 3.5 MB, uploading to YouTube…
+Downloaded 16.9 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK024-quick: https://youtube.com/shorts/XDEjB1hAMoc  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded SQL158: https://youtube.com/shorts/QGKAYRakrpM  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL158']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL158']
