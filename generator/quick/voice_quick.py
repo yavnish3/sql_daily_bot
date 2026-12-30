@@ -73,7 +73,8 @@ def in_table_order(plan, s):
             elif all(str(r["id"]).startswith("k") for r in e["rows"]):
                 key = lambda r: [int(x) if x != "n" else 99 for x in r["id"][1:].split("_")]
             else:
-                key = lambda r: next((i for i, x in enumerate(src) if r["v"][0] in x), 99)
+                at = {r["id"]: next((i for i, x in enumerate(src) if r["v"][0] in x), 99 if r["id"] == "total" else None) for r in e["rows"]}
+                key = lambda r: 0 if None in at.values() else at[r["id"]]  # a computed first column (full name): leave the order
             e["rows"].sort(key=key)
             cur = list(e["rows"])
         elif d == "r_filter":
