@@ -364,5 +364,445 @@
   "stick": [["😰", 0, "ghabra"], ["➗", 3, "divide"], ["👋", 4, "bahar"], ["📌", 5, "save"]],
   "comment": "Odd id chahiye toh kya badloge?",
   "emoji": "😰"
+ },
+ {
+  "topic": "Query Execution Order",
+  "title": "What runs [[first]]?",
+  "ask": "SQL is query mein sabse pehle kya chalata hai?",
+  "tables": [
+    {"name": "employees", "columns": ["name", "dept", "salary"], "rows": [["Aarav", "IT", 95000], ["Sara", "IT", 71000], ["John", "HR", 74000], ["Rohan", "Sales", 61000], ["Meera", "Sales", 57000]]}
+  ],
+  "lines": ["SELECT dept, COUNT(*) AS total", "FROM employees", "WHERE salary > 70000", "GROUP BY dept", "ORDER BY total DESC"],
+  "trick": "SELECT runs after GROUP BY",
+  "say": [
+    {"say": "SELECT sabse pehle likhte ho. Par SQL use pehle chalata hi nahi!", "line": null},
+    {"say": "Ye line pehli hai, par abhi ruki hui hai.", "line": 0},
+    {"say": "Number ek, FROM. Sabse pehle table uthegi.", "line": 1},
+    {"say": "Number do, WHERE. Kam salary wale bahar.", "line": 2},
+    {"say": "Number teen, GROUP BY. Ab jaake number chaar, SELECT!", "line": 3},
+    {"say": "Aur sabse aakhir mein ORDER BY.", "line": 4},
+    {"say": "Yaad rakh. FROM, WHERE, GROUP BY, phir SELECT, phir ORDER BY. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🤯", 0, "nahi"], ["⏸️", 1, "ruki"], ["1️⃣", 2, "FROM"], ["2️⃣", 3, "WHERE"], ["📌", 6, "save"]],
+  "comment": "HAVING is order mein kahan aayega?",
+  "emoji": "🤯"
+ },
+ {
+  "topic": "RANK vs DENSE_RANK",
+  "title": "[[RANK]] or [[DENSE_RANK]]?",
+  "ask": "Do topper ke baad John ki rank kya hogi?",
+  "tables": [
+    {"name": "results", "columns": ["student", "marks"], "rows": [["Aarav", 95], ["Sara", 95], ["John", 90], ["Meera", 80]]}
+  ],
+  "lines": ["SELECT student, RANK() OVER (ORDER BY marks DESC) AS rnk, DENSE_RANK() OVER (ORDER BY marks DESC) AS dense", "FROM results", "ORDER BY rnk, student"],
+  "trick": "RANK skips · DENSE_RANK does not",
+  "say": [
+    {"say": "Do topper hain. Toh agla second aaya ya third?", "line": null},
+    {"say": "Marks se rank deni hai, do tareeke se.", "line": 0},
+    {"say": "Aarav aur Sara, dono ke marks barabar.", "line": 1},
+    {"say": "RANK bolta hai, John third. Ek number chhod diya!", "line": 1, "select": "RANK"},
+    {"say": "DENSE RANK bolta hai, John second. Koi number nahi chhoota.", "line": 1},
+    {"say": "Topper sabse upar.", "line": 2},
+    {"say": "Yaad rakh. RANK number chhodta hai, DENSE RANK nahi chhodta. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🏆", 0, "topper"], ["🥉", 3, "third"], ["🥈", 4, "second"], ["📌", 6, "save"]],
+  "comment": "ROW_NUMBER yahan John ko kya dega?",
+  "emoji": "🏆",
+  "deep": true
+ },
+ {
+  "topic": "NOT IN With NULL",
+  "title": "NOT IN gives [[nothing]]?",
+  "ask": "Kaun kisi ka manager nahi hai?",
+  "tables": [
+    {"name": "employees", "columns": ["id", "name", "manager_id"], "rows": [[1, "Aarav", null], [2, "Sara", 1], [3, "John", 1], [4, "Meera", 2]]}
+  ],
+  "lines": ["SELECT name", "FROM employees", "WHERE id NOT IN (SELECT manager_id FROM employees WHERE manager_id IS NOT NULL)"],
+  "trick": "NOT IN + one NULL = no rows at all",
+  "say": [
+    {"say": "NOT IN lagaya, aur result bilkul khaali! Ek NULL ka kamaal.", "line": null},
+    {"say": "Sawaal hai, kaun kisi ka manager nahi hai?", "line": 0},
+    {"say": "Aarav sabka boss hai. Uska manager NULL hai.", "line": 1},
+    {"say": "Ye NULL list mein aaya, toh NOT IN ek bhi row nahi deta.", "line": 2},
+    {"say": "Isliye IS NOT NULL lagakar, NULL ko pehle hi nikaal do.", "line": 2},
+    {"say": "Aarav bahar, Sara bahar, John andar, Meera andar!", "line": 2, "marks": ["bahar", "bahar#2", "andar", "andar#2"]},
+    {"say": "Ye dono kisi ke boss nahi hain!", "line": 2},
+    {"say": "Yaad rakh. NOT IN ki list mein NULL kabhi mat aane do. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["💥", 0, "khaali"], ["👑", 2, "boss"], ["🧹", 4, "nikaal"], ["📌", 7, "save"]],
+  "comment": "NOT EXISTS mein bhi yahi dikkat aati hai kya?",
+  "emoji": "💥",
+  "deep": true
+ },
+ {
+  "topic": "UNION vs UNION ALL",
+  "title": "[[UNION]] or [[UNION ALL]]?",
+  "ask": "Customers aur suppliers ki saari city, bina repeat",
+  "tables": [
+    {"name": "customers", "columns": ["name", "city"], "rows": [["Aarav", "Delhi"], ["Sara", "Pune"], ["John", "Mumbai"]]},
+    {"name": "suppliers", "columns": ["name", "city"], "rows": [["Om Traders", "Delhi"], ["Ria Foods", "Pune"], ["Sky Mart", "Chennai"]]}
+  ],
+  "lines": ["SELECT city FROM customers", "UNION", "SELECT city FROM suppliers"],
+  "trick": "UNION = no repeats · ALL = keep all",
+  "say": [
+    {"say": "UNION aur UNION ALL. Ek duplicate hatata hai, doosra nahi. Kaunsa?", "line": null},
+    {"say": "Pehle customers ki saari city.", "line": 0},
+    {"say": "Ab UNION, yaani iske neeche doosri list jodo.", "line": 1},
+    {"say": "Suppliers ki city bhi aa gayi. Delhi aur Pune do do baar!", "line": 2},
+    {"say": "UNION ne duplicate hata diye. UNION ALL hota, toh chhe ki chhe rehti.", "line": 2, "cut": "duplicate"},
+    {"say": "Yaad rakh. UNION har value ek baar, UNION ALL sab kuch. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🤔", 0, "Kaunsa"], ["👯", 3, "Pune"], ["🧹", 4, "hata"], ["📌", 5, "save"]],
+  "comment": "Dono mein se tez kaun chalega, aur kyun?",
+  "emoji": "🤔",
+  "deep": true
+ },
+ {
+  "topic": "ON vs WHERE",
+  "title": "[[ON]] or [[WHERE]]?",
+  "ask": "Saare customers, saath mein sirf Paid order",
+  "tables": [
+    {"name": "customers", "columns": ["id", "name"], "rows": [[1, "Aarav"], [2, "Sara"], [3, "John"]]},
+    {"name": "orders", "columns": ["customer_id", "status"], "rows": [[1, "Paid"], [2, "Failed"]]}
+  ],
+  "lines": ["SELECT c.name, o.status", "FROM customers c", "LEFT JOIN orders o ON c.id = o.customer_id AND o.status = 'Paid'"],
+  "trick": "Right table's filter goes in ON",
+  "say": [
+    {"say": "LEFT JOIN lagaya, phir bhi customer gayab! Shart galat jagah thi.", "line": null},
+    {"say": "Saare customers chahiye, saath mein sirf Paid order.", "line": 0},
+    {"say": "Customers table mein teen log hain.", "line": 1},
+    {"say": "Paid wali shart ON mein likho. WHERE mein likhi, toh Sara aur John gayab!", "line": 2},
+    {"say": "Ab teeno bach gaye. Match nahi mila, toh NULL.", "line": 2},
+    {"say": "Yaad rakh. LEFT JOIN mein right table ki shart, ON mein likho. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["👻", 0, "gayab"], ["☝️", 3, "ON"], ["😎", 4, "bach"], ["📌", 5, "save"]],
+  "comment": "INNER JOIN mein ON aur WHERE se fark padega?",
+  "emoji": "👻"
+ },
+ {
+  "topic": "Rows After JOIN",
+  "title": "2 rows + 2 rows = [[?]]",
+  "ask": "JOIN ke baad kitni row aayengi?",
+  "tables": [
+    {"name": "students", "columns": ["name", "class"], "rows": [["Aarav", 10], ["Sara", 10]]},
+    {"name": "subjects", "columns": ["class", "subject"], "rows": [[10, "Maths"], [10, "Science"]]}
+  ],
+  "lines": ["SELECT s.name, t.subject", "FROM students s", "JOIN subjects t ON s.class = t.class"],
+  "trick": "Same key 2 x 2 times = 4 rows",
+  "say": [
+    {"say": "Do row aur do row. JOIN ke baad kitni? Do nahi, chaar!", "line": null},
+    {"say": "Har student ke saare subject chahiye.", "line": 0},
+    {"say": "Do student hain, dono class das mein.", "line": 1},
+    {"say": "Aarav ko dono subject mile. Sara ko bhi dono.", "line": 2},
+    {"say": "Do guna do, poori chaar row!", "line": 2},
+    {"say": "Yaad rakh. Key repeat hui, toh row multiply hoti hai. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["😳", 0, "chaar"], ["🎒", 2, "class"], ["✖️", 4, "guna"], ["📌", 5, "save"]],
+  "comment": "Teen student aur do subject ho toh kitni row?",
+  "emoji": "😳"
+ },
+ {
+  "topic": "Above Average Salary",
+  "title": "Who earns [[above average]]?",
+  "ask": "Average se zyada salary kiski hai?",
+  "tables": [
+    {"name": "employees", "columns": ["name", "dept", "salary"], "rows": [["Aarav", "IT", 95000], ["Sara", "IT", 71000], ["John", "HR", 74000], ["Rohan", "Sales", 61000], ["Meera", "Sales", 57000]]}
+  ],
+  "lines": ["SELECT name, salary", "FROM employees", "WHERE salary > (SELECT AVG(salary) FROM employees)"],
+  "trick": "Inner query gives the average first",
+  "say": [
+    {"say": "WHERE mein seedha AVG likha? SQL seedha error dega!", "line": null},
+    {"say": "Average se zyada salary kiski hai?", "line": 0},
+    {"say": "Paanch log hain. Average hai ikhattar hazaar chhe sau.", "line": 1},
+    {"say": "Pehle bracket wali query chalegi. Woh average nikaalegi.", "line": 2},
+    {"say": "Aarav andar, Sara bahar, John andar, Rohan bahar, Meera bahar!", "line": 2, "marks": ["andar", "bahar", "andar#2", "bahar#2", "bahar#3"]},
+    {"say": "Sara sirf chhe sau se reh gayi!", "line": 2},
+    {"say": "Yaad rakh. WHERE mein average chahiye, toh bracket mein ek chhoti query. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🚫", 0, "error"], ["🧮", 2, "Average"], ["😭", 5, "reh"], ["📌", 6, "save"]],
+  "comment": "Apne department ke average se zyada kaise nikaaloge?",
+  "emoji": "🚫",
+  "deep": true
+ },
+ {
+  "topic": "Window vs GROUP BY",
+  "title": "Average without [[losing rows]]",
+  "ask": "Har employee ke saath uske dept ka average",
+  "tables": [
+    {"name": "employees", "columns": ["name", "dept", "salary"], "rows": [["Aarav", "IT", 90000], ["Sara", "IT", 70000], ["John", "HR", 60000], ["Meera", "HR", 40000]]}
+  ],
+  "lines": ["SELECT name, salary, AVG(salary) OVER (PARTITION BY dept) AS dept_avg", "FROM employees", "ORDER BY salary DESC"],
+  "trick": "GROUP BY folds rows · OVER keeps them",
+  "say": [
+    {"say": "GROUP BY rows kha jaata hai. Ye wala ek bhi nahi khaata!", "line": null},
+    {"say": "Har employee ke saamne, uske department ka average chahiye.", "line": 0},
+    {"say": "Chaar log hain, do department.", "line": 1},
+    {"say": "PARTITION BY dept. Average department ka, par row sabki bachi.", "line": 1, "select": "PARTITION"},
+    {"say": "GROUP BY hota, toh sirf do row milti!", "line": 1},
+    {"say": "Badi salary upar.", "line": 2},
+    {"say": "Yaad rakh. Row bhi chahiye aur average bhi, toh window function. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["😋", 0, "kha"], ["🪟", 3, "PARTITION"], ["😬", 4, "do"], ["📌", 6, "save"]],
+  "comment": "PARTITION BY hata doge toh kya aayega?",
+  "emoji": "🪟",
+  "deep": true
+ },
+ {
+  "topic": "Keep One Duplicate",
+  "title": "Delete duplicates, [[keep one]]",
+  "ask": "Har email ki kaunsi row rakhni hai?",
+  "tables": [
+    {"name": "users", "columns": ["id", "email"], "rows": [[1, "om@mail.com"], [2, "ria@mail.com"], [3, "om@mail.com"], [4, "jay@mail.com"]]}
+  ],
+  "lines": ["SELECT MIN(id) AS keep_id, email", "FROM users", "GROUP BY email"],
+  "trick": "Keep MIN(id), delete the other rows",
+  "say": [
+    {"say": "Duplicate hatane the, dono hi ud gaye! Ek bachana kaise hai?", "line": null},
+    {"say": "Har email ki sabse chhoti id nikaalo.", "line": 0},
+    {"say": "Om ka email do baar hai. Id ek, aur id teen.", "line": 1},
+    {"say": "GROUP BY email. MIN id, yaani har email ki pehli row.", "line": 2},
+    {"say": "Bas yahi id rakhni hain. Baaki sab DELETE!", "line": 2},
+    {"say": "Yaad rakh. MIN id rakho, baaki DELETE karo. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["😱", 0, "ud"], ["👯", 2, "baar"], ["🗑️", 4, "DELETE"], ["📌", 5, "save"]],
+  "comment": "Ab DELETE wali poori query kaun likhega?",
+  "emoji": "😱"
+ },
+ {
+  "topic": "Pass Percentage",
+  "title": "What [[%]] passed?",
+  "ask": "Har subject mein kitne percent pass hue?",
+  "tables": [
+    {"name": "results", "columns": ["student", "subject", "marks"], "rows": [["Aarav", "Maths", 82], ["Sara", "Maths", 35], ["John", "Maths", 64], ["Meera", "Maths", 51], ["Rohan", "Science", 90], ["Priya", "Science", 30]]}
+  ],
+  "lines": ["SELECT subject, AVG(CASE WHEN marks >= 40 THEN 100 ELSE 0 END) AS pass_pct", "FROM results", "GROUP BY subject"],
+  "trick": "Average of 100 and 0 = percent",
+  "say": [
+    {"say": "Class mein kitne percent pass hue? Ek line ki trick hai!", "line": null},
+    {"say": "Har subject ka pass percent nikaalna hai.", "line": 0},
+    {"say": "Pass matlab chaalis ya usse zyada marks.", "line": 1},
+    {"say": "Pass ko sau number do, fail ko zero. Ab seedha average lo.", "line": 2},
+    {"say": "Maths mein pachhattar percent, Science mein pachaas!", "line": 2},
+    {"say": "Yaad rakh. Sau aur zero ka average, wahi percent hai. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🪄", 0, "trick"], ["💯", 3, "sau"], ["🎉", 4, "pachhattar"], ["📌", 5, "save"]],
+  "comment": "COUNT se yahi percent kaise nikaaloge?",
+  "emoji": "🪄"
+ },
+ {
+  "topic": "Growth From Last Month",
+  "title": "Sales [[up]] or [[down]]?",
+  "ask": "Pichhle mahine se sale kitni badhi?",
+  "tables": [
+    {"name": "sales", "columns": ["month", "amount"], "rows": [[1, 500], [2, 700], [3, 650], [4, 900]]}
+  ],
+  "lines": ["SELECT month, amount, amount - LAG(amount) OVER (ORDER BY month) AS growth", "FROM sales", "ORDER BY month"],
+  "trick": "LAG = look one row back",
+  "say": [
+    {"say": "Is mahine sale badhi ya ghati? Pichhli row dekhni padegi!", "line": null},
+    {"say": "Har mahine ka fark chahiye, pichhle mahine se.", "line": 0},
+    {"say": "Chaar mahine ki sale hai.", "line": 1},
+    {"say": "LAG matlab, ek row peeche jhaanko. Is mahine ka amount minus pichhla.", "line": 1, "select": "LAG"},
+    {"say": "Pehle mahine se pehle kuch nahi, toh NULL.", "line": 1},
+    {"say": "Teesre mahine mein pachaas ka ghaata!", "line": 2},
+    {"say": "Yaad rakh. Pichhli row chahiye toh LAG, agli chahiye toh LEAD. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["📈", 0, "badhi"], ["👀", 3, "jhaanko"], ["📉", 5, "ghaata"], ["📌", 6, "save"]],
+  "comment": "NULL ki jagah zero dikhana ho toh?",
+  "emoji": "📈",
+  "deep": true
+ },
+ {
+  "topic": "Why Not RIGHT JOIN",
+  "title": "Why nobody uses [[RIGHT JOIN]]",
+  "ask": "RIGHT JOIN se saare customers kaise aayenge?",
+  "tables": [
+    {"name": "orders", "columns": ["customer_id", "amount"], "rows": [[1, 900], [2, 300]]},
+    {"name": "customers", "columns": ["id", "name"], "rows": [[1, "Aarav"], [2, "Sara"], [3, "John"]]}
+  ],
+  "lines": ["SELECT o.amount, c.name", "FROM orders o", "RIGHT JOIN customers c ON o.customer_id = c.id"],
+  "trick": "a RIGHT JOIN b = b LEFT JOIN a",
+  "say": [
+    {"say": "RIGHT JOIN koi use kyun nahi karta? Interviewer yahi poochhega!", "line": null},
+    {"say": "Saare customers chahiye, order ho ya na ho.", "line": 0},
+    {"say": "Is baar orders table pehle hai, yaani left mein.", "line": 1},
+    {"say": "RIGHT JOIN right wali table poori rakhta hai. John bhi aaya, amount NULL.", "line": 2},
+    {"say": "Table ki jagah badlo, toh yahi kaam LEFT JOIN karega. Isliye sab wahi likhte hain!", "line": 2},
+    {"say": "Yaad rakh. RIGHT JOIN ko palat do, toh LEFT JOIN. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🤨", 0, "kyun"], ["👉", 3, "right"], ["🔄", 4, "badlo"], ["📌", 5, "save"]],
+  "comment": "Aapne kabhi asli kaam mein RIGHT JOIN likha hai?",
+  "emoji": "🤨"
+ },
+ {
+  "topic": "Match Schedule",
+  "title": "3 teams, how many [[matches]]?",
+  "ask": "Har team doosri team se ek baar khelegi",
+  "tables": [
+    {"name": "teams", "columns": ["id", "team"], "rows": [[1, "India"], [2, "Australia"], [3, "England"]]}
+  ],
+  "lines": ["SELECT a.team, b.team AS opponent", "FROM teams a", "JOIN teams b ON a.id < b.id"],
+  "trick": "a.id < b.id = each pair once",
+  "say": [
+    {"say": "Teen team, kitne match? Aur table sirf ek!", "line": null},
+    {"say": "Har team doosri team se ek baar khelegi.", "line": 0},
+    {"say": "Table ko A bolo, yaani pehli team.", "line": 1},
+    {"say": "Usi table ko B bolkar JOIN karo. Table ek, naam do.", "line": 2},
+    {"say": "Id chhoti wali shart rakho. Warna India khud se khelega, aur har match do baar!", "line": 2},
+    {"say": "Yaad rakh. Jodi banani ho, toh SELF JOIN, aur id chhoti. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🏏", 0, "match"], ["👥", 3, "naam"], ["🤣", 4, "khud"], ["📌", 5, "save"]],
+  "comment": "Das team ho toh kitne match honge?",
+  "emoji": "🏏"
+ },
+ {
+  "topic": "Same Salary People",
+  "title": "Who has the [[same salary]]?",
+  "ask": "Kin do logon ki salary barabar hai?",
+  "tables": [
+    {"name": "employees", "columns": ["id", "name", "salary"], "rows": [[1, "Aarav", 70000], [2, "Sara", 85000], [3, "John", 70000], [4, "Meera", 60000]]}
+  ],
+  "lines": ["SELECT a.name, b.name AS same_as, a.salary", "FROM employees a", "JOIN employees b ON a.salary = b.salary AND a.id < b.id"],
+  "trick": "Self join on salary, a.id < b.id",
+  "say": [
+    {"say": "Office mein do logon ki salary bilkul same hai. Kaun hain?", "line": null},
+    {"say": "Dono ke naam ek hi row mein chahiye.", "line": 0},
+    {"say": "Chaar employee hain, table ek hi hai.", "line": 1},
+    {"say": "Table ko khud se JOIN karo, jahan salary barabar ho.", "line": 2},
+    {"say": "Id ki shart bhi lagao, warna har koi khud se hi match karega!", "line": 2},
+    {"say": "Aarav aur John pakde gaye!", "line": 2},
+    {"say": "Yaad rakh. Row ko row se milana ho, toh SELF JOIN. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["👀", 0, "same"], ["🪞", 4, "khud"], ["🕵️", 5, "pakde"], ["📌", 6, "save"]],
+  "comment": "GROUP BY se sirf salary mil sakti hai, naam kaise?",
+  "emoji": "👀"
+ },
+ {
+  "topic": "Not Equal And NULL",
+  "title": "Where did [[John]] go?",
+  "ask": "Delhi ko chhod kar saare customers dikhao",
+  "tables": [
+    {"name": "customers", "columns": ["name", "city"], "rows": [["Aarav", "Delhi"], ["Sara", "Pune"], ["John", null], ["Meera", "Mumbai"]]}
+  ],
+  "lines": ["SELECT name, city", "FROM customers", "WHERE city <> 'Delhi' OR city IS NULL"],
+  "trick": "<> never matches NULL",
+  "say": [
+    {"say": "Bola tha Delhi wale hatao, par John bhi gayab ho gaya!", "line": null},
+    {"say": "Humein woh sab chahiye jo Delhi ke nahi hain.", "line": 0},
+    {"say": "John ki city NULL hai. Yaani pata hi nahi.", "line": 1},
+    {"say": "NULL kisi ke barabar nahi, aur alag bhi nahi. Isliye IS NULL alag se jodo.", "line": 2},
+    {"say": "Aarav bahar, Sara andar, John andar, Meera andar!", "line": 2, "marks": ["bahar", "andar", "andar#2", "andar#3"]},
+    {"say": "Yaad rakh. Not equal lagaya, toh NULL wali row chhoot jaati hai. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["👻", 0, "gayab"], ["🤷", 2, "pata"], ["➕", 3, "jodo"], ["📌", 5, "save"]],
+  "comment": "COALESCE se yahi kaam kaise hoga?",
+  "emoji": "👻"
+ },
+ {
+  "topic": "AVG Skips NULL",
+  "title": "Does AVG count [[NULL]]?",
+  "ask": "Bonus ka average, NULL ke saath aur bina",
+  "tables": [
+    {"name": "employees", "columns": ["name", "dept", "bonus"], "rows": [["Aarav", "IT", 6000], ["Sara", "IT", null], ["John", "HR", 4000], ["Meera", "HR", 2000]]}
+  ],
+  "lines": ["SELECT dept, AVG(bonus) AS avg_bonus, AVG(COALESCE(bonus, 0)) AS avg_all", "FROM employees", "GROUP BY dept"],
+  "trick": "AVG skips NULL, it is not zero",
+  "say": [
+    {"say": "Do log, bonus ek ko mila. Average aadha hoga? Bilkul nahi!", "line": null},
+    {"say": "Har department ka average bonus, do tareeke se.", "line": 0},
+    {"say": "Dhyan do, Sara ka bonus NULL hai.", "line": 1},
+    {"say": "AVG NULL ko ginta hi nahi. Isliye IT ka average poora chhe hazaar.", "line": 2},
+    {"say": "COALESCE ne NULL ko zero banaya, toh average teen hazaar!", "line": 2},
+    {"say": "Yaad rakh. AVG mein NULL nahi ginta. Sabko ginna ho, toh COALESCE. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🤔", 0, "aadha"], ["🕳️", 2, "NULL"], ["😲", 4, "teen"], ["📌", 5, "save"]],
+  "comment": "Boss ko kaunsa average dikhana chahiye?",
+  "emoji": "🤔"
+ },
+ {
+  "topic": "SUM Of All NULLs",
+  "title": "All NULL: SUM is [[zero]]?",
+  "ask": "Kisi ko bonus nahi mila, toh total kya aayega?",
+  "tables": [
+    {"name": "employees", "columns": ["name", "dept", "bonus"], "rows": [["Aarav", "IT", 5000], ["Sara", "IT", null], ["John", "HR", null], ["Meera", "HR", null]]}
+  ],
+  "lines": ["SELECT dept, SUM(bonus) AS total_bonus", "FROM employees", "GROUP BY dept"],
+  "trick": "SUM of only NULLs = NULL, not 0",
+  "say": [
+    {"say": "HR mein kisi ko bonus nahi mila. Total zero? Nahi!", "line": null},
+    {"say": "Har department ka total bonus chahiye.", "line": 0},
+    {"say": "HR ke dono bonus NULL hain.", "line": 1},
+    {"say": "IT mein ek NULL tha, SUM ne use chhod diya. Total paanch hazaar.", "line": 2},
+    {"say": "HR mein sab NULL. Jodne ko kuch nahi, toh jawab bhi NULL!", "line": 2},
+    {"say": "Yaad rakh. Sab NULL, toh SUM bhi NULL. Zero chahiye, toh COALESCE. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["😶", 0, "zero"], ["🕳️", 2, "NULL"], ["🤯", 4, "jawab"], ["📌", 5, "save"]],
+  "comment": "COUNT(bonus) HR ke liye kya dega, zero ya NULL?",
+  "emoji": "😶"
+ },
+ {
+  "topic": "Grand Total Row",
+  "title": "Add a [[Grand Total]] row",
+  "ask": "Har dept ki salary, aur neeche sabka total",
+  "tables": [
+    {"name": "employees", "columns": ["name", "dept", "salary"], "rows": [["Aarav", "IT", 95000], ["Sara", "IT", 71000], ["John", "HR", 74000], ["Rohan", "Sales", 61000], ["Meera", "Sales", 57000]]}
+  ],
+  "lines": ["SELECT COALESCE(dept, 'Total') AS dept, SUM(salary) AS total_salary", "FROM employees", "GROUP BY ROLLUP (dept)"],
+  "trick": "ROLLUP adds one total row",
+  "say": [
+    {"say": "Neeche Grand Total chahiye? Excel kholne ki zaroorat nahi!", "line": null},
+    {"say": "Har department ki salary, aur aakhir mein sabka total.", "line": 0},
+    {"say": "Paanch log, teen department.", "line": 1},
+    {"say": "GROUP BY se teen total mile. Par grand total kahan hai?", "line": 2},
+    {"say": "ROLLUP likha, toh ek extra row mili. Teen lakh atthaavan hazaar!", "line": 2, "cut": "extra"},
+    {"say": "Us row mein dept NULL hota hai, isliye COALESCE se Total likha.", "line": 2},
+    {"say": "Yaad rakh. Grand total chahiye, toh GROUP BY ROLLUP. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🧾", 0, "Total"], ["🤔", 3, "kahan"], ["🎁", 4, "extra"], ["📌", 6, "save"]],
+  "comment": "Dept aur city, dono ka subtotal kaise aayega?",
+  "emoji": "🧾",
+  "deep": true
+ },
+ {
+  "topic": "COUNT With ELSE 0",
+  "title": "Why is COUNT [[wrong]]?",
+  "ask": "Har city mein kitne order Paid hue?",
+  "tables": [
+    {"name": "orders", "columns": ["order_id", "city", "status"], "rows": [[101, "Delhi", "Paid"], [102, "Delhi", "Failed"], [103, "Delhi", "Paid"], [104, "Pune", "Failed"], [105, "Pune", "Paid"]]}
+  ],
+  "lines": ["SELECT city, SUM(CASE WHEN status = 'Paid' THEN 1 ELSE 0 END) AS paid", "FROM orders", "GROUP BY city"],
+  "trick": "COUNT counts the 0 too, SUM does not",
+  "say": [
+    {"say": "Sirf Paid order gine the, par Failed bhi gin liye!", "line": null},
+    {"say": "Har city mein kitne order Paid hue?", "line": 0},
+    {"say": "Paanch order hain, do Failed.", "line": 1},
+    {"say": "Paid ko ek, Failed ko zero. Par COUNT zero ko bhi ginta hai!", "line": 2},
+    {"say": "Isliye SUM. Zero jodne se kuch nahi badhta. Delhi do, Pune ek!", "line": 2},
+    {"say": "Yaad rakh. ELSE zero likha hai, toh COUNT nahi, SUM lagao. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🤦", 0, "Failed"], ["0️⃣", 3, "zero"], ["✅", 4, "Delhi"], ["📌", 5, "save"]],
+  "comment": "ELSE 0 hata dein toh COUNT sahi chalega?",
+  "emoji": "🤦"
+ },
+ {
+  "topic": "Text Number Sort",
+  "title": "Is [[10]] smaller than 9?",
+  "ask": "Room number sahi order mein dikhao",
+  "tables": [
+    {"name": "rooms", "columns": ["room_no", "guest"], "rows": [["10", "Aarav"], ["9", "Sara"], ["100", "John"], ["25", "Meera"]], "text": ["room_no"]}
+  ],
+  "lines": ["SELECT room_no, guest", "FROM rooms", "ORDER BY CAST(room_no AS INT)"],
+  "trick": "Number stored as text: CAST first",
+  "say": [
+    {"say": "Room nau, room das ke baad aaya! SQL pagal ho gaya?", "line": null},
+    {"say": "Room number sahi order mein chahiye.", "line": 0},
+    {"say": "Yahan room number text hai, number nahi.", "line": 1},
+    {"say": "Text mein pehla akshar dekha jaata hai. Ek, nau se chhota, toh das pehle!", "line": 2},
+    {"say": "CAST se number banaya. Ab nau, das, pachees, sau!", "line": 2, "cut": "CAST"},
+    {"say": "Yaad rakh. Number text mein ho, toh sort se pehle CAST. Save kar le!", "line": "ans"}
+  ],
+  "stick": [["🤪", 0, "pagal"], ["🔤", 2, "text"], ["✨", 4, "CAST"], ["📌", 5, "save"]],
+  "comment": "'1000' text sort mein kahan aayega?",
+  "emoji": "🤪"
  }
 ]

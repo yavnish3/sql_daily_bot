@@ -231,7 +231,9 @@ def load_db(plan):
         kinds = []
         for k in range(len(cols)):
             vals = [r[k] for r in t["rows"] if k < len(r) and r[k] is not None and str(r[k]).lower() != "null"]
-            if vals and all(num(v) is not None for v in vals):
+            if cols[k] in t.get("text", []):      # numbers kept as text ('10' sorts before '9')
+                kinds.append("VARCHAR")
+            elif vals and all(num(v) is not None for v in vals):
                 kinds.append("BIGINT" if all(float(num(v)).is_integer() for v in vals) else "DOUBLE")
             elif vals and all(re.fullmatch(r"\d{2}:\d{2}", str(v)) for v in vals):
                 kinds.append("TIME")
@@ -481,7 +483,8 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
     where_lines = lambda i: [l for j, (l, k) in enumerate(zip(lines, kinds)) if j <= i and k == "WHERE"]
     without = lambda drop: [l for l, k in zip(lines, kinds) if k not in drop]
     res_cols, final = run(db, lines)
-    grouped = "GROUP BY" in kinds or (re.search(r"\b(COUNT|SUM|AVG|MIN|MAX)\s*\(", lines[0], re.I) and "GROUP BY" not in kinds)
+    grouped = "GROUP BY" in kinds or (re.search(r"\b(COUNT|SUM|AVG|MIN|MAX)\s*\(", lines[0], re.I) and "GROUP BY" not in kinds
+                                         and not re.search(r"\bOVER\s*\(", lines[0], re.I))  # a window function keeps every row
     plain = not grouped and not re.match(r"\s*SELECT\s+DISTINCT\b", lines[0], re.I)
 
     # ---- what each line does to the RESULT table
@@ -694,7 +697,7 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
             "aliases": {str(ti): v for ti, v in names_of.items() if len(v) > 1},
             "wrap": 40, "dense": 7, "question": question, "q0": Q0, "qchar": QCHAR, "events": ev, "dur": dur, "loop": LOOP,
             "title": plan.get("title", ""), "sub": plan.get("sub", ""), "n": plan.get("n"), "trick": plan.get("trick", ""),
-            "tables": [{"name": t.get("label", t["name"]), "cols": t["columns"],
+            "tables": [{"name": t.get("label", t["name"]), "cols": t["columns"], **({"text": t["text"]} if t.get("text") else {}),
                         "rows": [[show(v if str(v).lower() != "null" else None) for v in r] for r in t["rows"]]} for t in tabs]}
 
 

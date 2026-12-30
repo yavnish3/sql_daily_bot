@@ -115,6 +115,7 @@ $('#iq').innerHTML = [...(S.question || '')].map((c, i) => `<span class="qc" id=
 const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>`)
   .replace(/\b(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|AS|IS|NULL|IN|DESC|ASC|CASE|WHEN|THEN|ELSE|END)\b/g, '<span class="kw">$1</span>')
   .replace(/\b(COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE)\b/g, '<span class="fn">$1</span>')
+  .replace(S.say ? /\b(UNION|ALL|OVER|PARTITION|ROLLUP|CAST|RANK|DENSE_RANK|LAG)\b/g : /(?!)/, '<span class="kw">$1</span>')   // voice Quick Reels only
   .replace(/(^|[^\w.#])(\d+)\b/g, '$1<span class="nu">$2</span>');
 
 // ---- editor on top
@@ -184,7 +185,7 @@ const cIcon = (c, vals) => /(^id$|_id$|^id_)/i.test(c) ? '🔑 ' : (vals.some(is
   (vals.length && vals.every(v => isNum(v) || v === 'NULL')) ? '# ' : '';
 S.order.forEach((ti, k) => {
   const t = S.tables[ti], x = left0 + k * (W + GAP), nc = t.cols.length;
-  const T3 = n === 3, heads = t.cols.map((c, j) => (T3 ? '' : cIcon(c, t.rows.map(r => r[j]))) + c);   // three tables: every px goes to the text
+  const T3 = n === 3, heads = t.cols.map((c, j) => (T3 ? '' : (t.text || []).includes(c) ? '🔤 ' : cIcon(c, t.rows.map(r => r[j]))) + c);   // three tables: every px goes to the text
   const longest = Math.max(...heads.map((h, j) => Math.max(T3 ? 0 : h.length + 1, ...t.rows.map(r => String(r[j]).length))));
   const fs = Math.max(16, Math.min(FS, Math.floor((W / nc - 18) / (longest * 0.62))));
   const hfs = T3 ? Math.min(24, Math.floor((W / nc - 6) / (Math.max(...heads.map(h => h.length)) * 0.6))) : Math.min(26, fs);

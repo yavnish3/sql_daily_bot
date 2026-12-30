@@ -6,7 +6,8 @@ Everything is hand-written in voice_bank.json (no AI text); the live engine (qui
 Entry: topic, title, ask, tables, lines, trick, comment (question in the caption), emoji, stick [[emoji, sentence, word]],
 say [{"say", "line"}]: line = null (hook) | the query line it belongs to | "ans" (answer card; must start with "Yaad rakh.").
 Extras of a sentence: "marks" = one word per RESULT row for the ✓ / ✗ (word#2 = its second time), "type_at" = the line is typed on this
-word, "select" = the SELECT step runs on this word."""
+word, "select" = the SELECT step runs on this word, "cut" = the last table change of the line runs on this word.
+"deep": true = a famous question that needs a window function / subquery / ROLLUP / UNION (user 2026-12-30): longer lines, 4 result columns."""
 import asyncio, datetime, json, os, re, shutil, subprocess, sys  # noqa: E401
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.dirname(HERE)
@@ -52,7 +53,7 @@ def caption(e):
 
 
 def plan_of(e, n):
-    return {"qid": f"QUK{n:03d}", "n": n, "topic": e["topic"], "title": e["title"], "sub": "", "ask": e["ask"], "question": e["ask"], "level": "Easy",
+    return {"qid": f"QUK{n:03d}", "n": n, "topic": e["topic"], "title": e["title"], "sub": "", "ask": e["ask"], "question": e["ask"], "level": "Medium" if e.get("deep") else "Easy",
             "tables": e["tables"], "lines": e["lines"], "notes": ["-"] * len(e["lines"]), "trick": e["trick"], "caption": caption(e),
             "say": [s["say"] for s in e["say"]], "voice": True, "made": today()}
 
@@ -91,6 +92,77 @@ def in_table_order(plan, s):
             e["rows"] = seen
 
 
+def answer_of(plan, sql):
+    cols, rows = Q.run(Q.load_db(plan), [sql])
+    return cols, [[Q.show(v) for v in r] for r in rows]
+
+
+def events_of(e, plan):
+    """The live engine's spec; UNION and ROLLUP are put together from it here."""
+    lines = plan["lines"]
+    if any(re.fullmatch(r"UNION( ALL)?", x.strip(), re.I) for x in lines):
+        return union_events(plan)
+    if not e.get("deep"):
+        db = Q.check_plan(plan)
+        Q.check_simple(plan)
+        return Q.build_events(plan, db, countdown=False)
+    old = Q.LINE_MAX, Q.MAX_RES_COLS
+    Q.LINE_MAX, Q.MAX_RES_COLS = 110, 4
+    try:
+        db = Q.check_plan(plan)
+        if len(lines) > Q.SIMPLE_LINES or len(plan["tables"]) > Q.SIMPLE_TABLES:
+            raise ValueError("too many lines or tables")
+        up = [re.sub(r"\bROLLUP\s*\((.+)\)", r"\1", x, flags=re.I) if Q.kind(x) == "GROUP BY" else x for x in lines]
+        s = Q.build_events({**plan, "lines": up}, db, countdown=False)
+    finally:
+        Q.LINE_MAX, Q.MAX_RES_COLS = old
+    if up != lines:                     # ROLLUP = the groups, then one more row with the total
+        full = answer_of(plan, "\n".join(lines))[1]
+        ev = s["events"]
+        c = next(x for x in ev if x["do"] == "r_collapse")
+        chip = next(x for x in ev if x["do"] == "chip")
+        more = [r for r in full if r not in [x["v"] for x in c["rows"]]]
+        if len(more) != 1 or len(full) != len(c["rows"]) + 1:
+            raise ValueError(f"ROLLUP: {full}")
+        ev.append({"do": "r_reshape", "t": round(c["t"] + 1.5 * Q.K, 2), "cols": c["cols"], "rows": [dict(x) for x in c["rows"]] + [{"id": "total", "v": more[0]}]})
+        chip["rows"], chip["t"] = full, max(chip["t"], c["t"] + 4)
+        ev.sort(key=lambda x: x["t"])
+        s["lines"] = lines
+        s["d_line"] = [min(2.6, len(x) * Q.CHAR) for x in lines]
+    return s
+
+
+def union_events(plan):
+    """SELECT col FROM a / UNION [ALL] / SELECT col FROM b."""
+    lines, tabs = plan["lines"], plan["tables"]
+    m = [re.fullmatch(r"SELECT (\w+) FROM (\w+)", x) for x in (lines[0], lines[-1])]
+    if len(lines) != 3 or not all(m) or [x.group(2) for x in m] != [t["name"] for t in tabs]:
+        raise ValueError("UNION: SELECT col FROM a / UNION / SELECT col FROM b, tables in that order")
+    cols, final = answer_of(plan, "\n".join(lines))
+    sets = [[{"id": f"u{k}_{i}", "v": v} for i, v in enumerate(answer_of(plan, lines[0 if k == 0 else 2])[1])] for k in (0, 1)]
+    every, had, gone = sets[0] + sets[1], [], []
+    for r in every:
+        gone += [r["id"]] if r["v"] in had else []
+        had.append(r["v"])
+    if lines[1].strip().upper() == "UNION ALL":
+        gone = []
+    left = [r["v"] for r in every if r["id"] not in gone]
+    if sorted(left) != sorted(final) or not 1 <= len(final) <= Q.MAX_RES_ROWS:
+        raise ValueError(f"UNION: {left} is not {final}")
+    d = [min(2.6, len(x) * Q.CHAR) for x in lines]
+    t = [2.1, 2.1 + d[0] + 2, 2.1 + d[0] + d[1] + 3]
+    a, b = t[0] + d[0] + .25, t[2] + d[2] + .25
+    ev = [{"t": a, "do": "step", "name": "SELECT"}, {"t": a, "do": "focus", "table": 0}, {"t": a + .15, "do": "r_init", "cols": cols, "rows": sets[0]},
+          {"t": t[1] + d[1] + .1, "do": "step", "name": "UNION"}, {"t": b, "do": "focus", "table": 1}, {"t": b + .15, "do": "r_reshape", "cols": cols, "rows": every}]
+    if gone:
+        ev.append({"t": b + 2.4, "do": "r_filter", "gone": gone, "marks": [r["id"] in gone for r in every]})
+    ev.append({"t": b + 6, "do": "chip", "text": f"{len(final)} rows", "cols": cols, "rows": left})
+    return {"order": [0, 1], "lines": lines, "t_line": t, "d_line": d, "intro": 1.6, "k": Q.K, "steps": ["SELECT", "UNION"], "notes": ["-"] * 3, "base": 0, "level": plan["level"],
+            "lc": None, "aliases": {}, "wrap": 40, "dense": 7, "question": plan["ask"], "q0": Q.Q0, "qchar": Q.QCHAR, "events": ev, "dur": b + 10, "loop": Q.LOOP,
+            "title": plan["title"], "sub": "", "n": plan["n"], "trick": plan["trick"], "union": True,
+            "tables": [{"name": x["name"], "cols": x["columns"], "rows": [[Q.show(v) for v in r] for r in x["rows"]]} for x in tabs]}
+
+
 def seen(x):
     """Second at which the picture of this change is done and was looked at for a moment (times as in quick.html)."""
     d, k, rows = x["do"], Q.K, len(x.get("rows") or [])
@@ -102,10 +174,9 @@ def seen(x):
 
 def timeline(e, plan, lens, times):
     """The live engine's events, moved to the voice. -> (spec for quick.html, start of every sentence, pauses)."""
-    db = Q.check_plan(plan)
-    Q.check_simple(plan)
-    s = Q.build_events(plan, db, countdown=False)
-    in_table_order(plan, s)
+    s = events_of(e, plan)
+    if not s.get("union"):
+        in_table_order(plan, s)
     ev, old, typed, n, says, W = s["events"], s["t_line"], s["d_line"], len(s["lines"]), e["say"], words_of(e)
     chip = next(x for x in ev if x["do"] == "chip")
     blocks = [[] for _ in range(n)]
@@ -133,6 +204,11 @@ def timeline(e, plan, lens, times):
         for x in blocks[i]:
             x["t"] += shift
         cue = 0
+        # the SELECT step waits for what is before it
+        sel = next((v["t"] for v in blocks[i] if v["do"] == "hl_select"), None)
+        if sel is None:
+            sel = next((v["t"] for v in blocks[i] if v["do"] == "step" and v["name"] == "SELECT" and i == n - 1), None)
+        part = [v for v in blocks[i] if sel is not None and v["t"] >= sel - .01]     # chosen before a ✓ / ✗ is moved to its word
         for k in mine:
             start.append(go)
             said = go + lens[k]
@@ -145,15 +221,14 @@ def timeline(e, plan, lens, times):
                     raise ValueError(f"{len(m)} words for {len(f['marks'])} rows")
                 f["t"] = max(t + typed[i] + .2, m[0] - .05)
                 f["mo"] = [round(max(v, f["t"]) - f["t"], 2) for v in m]
+            if "cut" in x:
+                f = [v for v in blocks[i] if v["do"] in ("r_filter", "r_reshape", "r_sort")][-1]
+                f["t"] = max(f["t"], go + at(W[k], times[k], x["cut"]) - .4)
             if "select" in x:
                 cue = go + at(W[k], times[k], x["select"]) - .35
             go = said + .25
-        sel = next((v["t"] for v in blocks[i] if v["do"] == "hl_select"), None)      # the SELECT step waits for what is before it
-        if sel is None:
-            sel = next((v["t"] for v in blocks[i] if v["do"] == "step" and v["name"] == "SELECT" and i == n - 1), None)
         if sel is not None:
-            part = [v for v in blocks[i] if v["t"] >= sel - .01]
-            move = max([seen(v) - (.9 if v["do"] == "r_filter" else .3) for v in blocks[i] if v not in part] + [cue]) - sel
+            move = max([seen(v) - (.9 if v["do"] == "r_filter" else .3) for v in blocks[i] if not any(v is q for q in part)] + [cue]) - sel
             for v in part:
                 v["t"] += move
         ready = max([seen(v) for v in blocks[i]] + [t + typed[i] + .3])
