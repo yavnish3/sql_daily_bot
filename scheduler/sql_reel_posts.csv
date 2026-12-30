@@ -2367,3 +2367,17 @@ Main galat query production mein bhejne wali thi! 🛵
 SQL Series · Part 213
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #zomato #coding #database #interviewprep",
+TYP009,Interview Prep,Score Difference,,"Score Difference | Junior ki lambi CASE, senior ka chhota ABS! 🎮","Junior ki lambi CASE, senior ka chhota ABS! 🎮
+
+SQL interview question: Har game mein dono ke score ka farak nikalo
+
+✅ Junior: CASE WHEN ... THEN ... ELSE ... END
+✅ Senior: ABS(you - friend)
+✅ ABS minus ko plus bana deta hai
+
+💬 Comment karo: ABS pehle use kiya hai?
+
+SQL Interview Series
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",

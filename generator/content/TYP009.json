@@ -1,0 +1,23 @@
+{
+ "id": "TYP009",
+ "part": null,
+ "type": "junior_senior",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Score Difference",
+ "hook": "Junior ki lambi CASE, senior ka [[ABS!]]",
+ "cover_sticker": "🎮",
+ "caption": "Junior ki lambi CASE, senior ka chhota ABS! 🎮\n\nSQL interview question: Har game mein dono ke score ka farak nikalo\n\n✅ Junior: CASE WHEN ... THEN ... ELSE ... END\n✅ Senior: ABS(you - friend)\n✅ ABS minus ko plus bana deta hai\n\n💬 Comment karo: ABS pehle use kiya hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT game, ABS(you - friend) AS gap\nFROM games"
+  }
+ ],
+ "yt": {
+  "id": "TYP009",
+  "title": "ABS in SQL | SQL Interview Question in Hindi #shorts",
+  "description": "Junior ki lambi CASE, senior ka chhota ABS! 🎮\nSQL interview question: Har game mein dono ke score ka farak nikalo\n\nIs Short mein seekho:\n✅ Junior: CASE WHEN ... THEN ... ELSE ... END\n✅ Senior: ABS(you - friend)\n✅ ABS minus ko plus bana deta hai\n\n💻 Query:\nSELECT game,\n  ABS(you - friend) AS gap\nFROM games\n\n💬 Comment karo: ABS pehle use kiya hai?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql abs function,sql absolute value,sql difference between columns,sql case when,junior vs senior developer,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}

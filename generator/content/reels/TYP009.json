@@ -1,0 +1,88 @@
+{
+ "format": "junior_senior",
+ "voice": "gemini",
+ "caption": "Junior ki lambi CASE, senior ka chhota ABS! 🎮\n\nSQL interview question: Har game mein dono ke score ka farak nikalo\n\n✅ Junior: CASE WHEN ... THEN ... ELSE ... END\n✅ Senior: ABS(you - friend)\n✅ ABS minus ko plus bana deta hai\n\n💬 Comment karo: ABS pehle use kiya hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Junior ki lambi CASE, senior ka chhota ABS!"
+  },
+  {
+   "id": "b1",
+   "say": "Do dost game khele. Har game mein kitne ka farak hai?"
+  },
+  {
+   "id": "b1",
+   "say": "Kaun aage hai, usse matlab nahi."
+  },
+  {
+   "id": "b2",
+   "say": "Junior ka tareeka. Main aage, toh mera minus dost ka. Warna ulta."
+  },
+  {
+   "id": "b2",
+   "say": "Games table se teeno game aa gaye."
+  },
+  {
+   "id": "b2",
+   "say": "Ludo pandrah. Carrom bees. Chess chaar."
+  },
+  {
+   "id": "b2",
+   "say": "Jawab sahi hai, par query lambi."
+  },
+  {
+   "id": "b3",
+   "say": "Ab senior ka tareeka. Bas ABS. Matlab, minus ka nishaan hata do."
+  },
+  {
+   "id": "b3",
+   "say": "Wahi teen game."
+  },
+  {
+   "id": "b3",
+   "say": "Jawab minus mein aaye, toh ABS use plus bana deta hai."
+  },
+  {
+   "id": "b3",
+   "say": "Wahi jawab, chhoti si query!"
+  },
+  {
+   "id": "recap",
+   "say": "Yaad rakho: farak nikaalna ho, toh ABS lagao. Minus ki chinta khatam."
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT game,",
+     "  ABS(you - friend) AS gap",
+     "FROM games"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   3.571
+  ],
+  [
+   3.571,
+   9.217
+  ],
+  [
+   9.217,
+   21.679
+  ],
+  [
+   21.679,
+   33.218
+  ],
+  [
+   33.218,
+   37.938
+  ]
+ ]
+}
