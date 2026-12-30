@@ -12,10 +12,8 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2026-12-30 05:02 IST",
- "notified": [
-  "Cloudinary credits #/#"
- ],
+ "last_run": "2026-12-30 10:02 IST",
+ "notified": [],
  "qa_seen": [
   "SQL082:none",
   "SQL083:05e8c81210fe",
