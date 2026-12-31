@@ -55,8 +55,8 @@ document.body.insertBefore(hot, document.getElementById('fade'));
 function layout() {
   const hook = document.getElementById('hook');
   hook.innerHTML = esc(T.hook) + (T.emoji ? ` <span style="font-family:'Apple Color Emoji','Noto Color Emoji',sans-serif">${esc(T.emoji)}</span>` : '');
-  let fs = 112;  // shrink the hook until it fits (old covers used 100-112px)
-  while (hook.scrollHeight > 560 && fs > 70) { fs -= 4; hook.style.fontSize = fs + 'px'; }
+  let fs = 112;  // shrink the hook until it fits, a long word like COUNT(bonus)? too (old covers used 100-112px)
+  while ((hook.scrollHeight > 560 || hook.scrollWidth > hook.clientWidth) && fs > 70) { fs -= 4; hook.style.fontSize = fs + 'px'; }
   const topic = document.getElementById('topic');
   topic.textContent = T.topic;
   topic.style.top = (470 + Math.min(hook.scrollHeight, 560) + 20) + 'px';
