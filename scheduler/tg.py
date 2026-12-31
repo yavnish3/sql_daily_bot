@@ -317,7 +317,10 @@ def status(s, now):
     text = ["Aaj gayi:", *([f"{at(p):%H:%M}  {p} {made.get(p, '')}" for p in done] or ["abhi koi nahi"]), "", "Aage jayengi:",
             *([f"{when(a, now)}: {p} {made.get(p, '')}" for a, p in turns[:6]] or ["koi reel taiyaar nahi"]), "",
             "Taiyaar reels: " + ", ".join(f"{k} {n}" for k, n in left.items()), "", f"(hisaab {now.astimezone(IST):%d %b %H:%M} tak ka)"]
-    worker("put", "POST", body={"note:status": "\n".join(text), "note:next": [[p, made.get(p, ""), when(a, now)] for a, p in turns[:20]]})
+    end = datetime.fromisoformat(s["pause"]) if s.get("pause") else now
+    slots = [now.astimezone(IST).replace(hour=h, minute=0, second=0, microsecond=0) + timedelta(days=d) for d in (0, 1) for h in SLOTS]
+    empty = [f"{KIND[SLOTS[a.hour]]} {when(a, now)}" for a in slots if now < a <= now + timedelta(days=1) and a >= end and a not in {x for x, _ in turns}]
+    worker("put", "POST", body={"note:empty": empty, "note:status": "\n".join(text), "note:next": [[p, made.get(p, ""), when(a, now)] for a, p in turns[:20]]})
 
 
 def stock(s, now):
@@ -368,6 +371,11 @@ def problems(s):
     except Exception as e:  # noqa: BLE001
         print(f"GitHub runs: {type(e).__name__}", flush=True)
         got = []
+    last = {}
+    for r in sorted((r for r in got if r["name"] in RUNS), key=lambda r: r["created_at"]):
+        last[r["name"]] = {"at": r["created_at"], "ok": r["conclusion"] == "success"}
+    if last:        # for "jaanch": the worker sees there when a run did not come at all
+        worker("put", "POST", body={"note:runs": last})
     seen = set(s.get("runs", []))
     failed = [r for r in got if r["name"] in RUNS and r["conclusion"] in ("failure", "timed_out", "startup_failure")]
     new = [r for r in failed if r["id"] not in seen]
