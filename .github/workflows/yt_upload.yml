@@ -36,6 +36,8 @@ jobs:
         env:
           YT_CLIENT_JSON: ${{ secrets.YT_CLIENT_JSON }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_HOOK_URL: ${{ secrets.TELEGRAM_HOOK_URL }}
+          TELEGRAM_HOOK_KEY: ${{ secrets.TELEGRAM_HOOK_KEY }}
           MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}

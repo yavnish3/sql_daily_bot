@@ -1,0 +1,49 @@
+name: Telegram
+
+# The user's private Telegram bot (2026-12-31): one short pass (seconds) after another workflow has finished, then exit.
+# It never starts a workflow and does not react to itself, so nothing can go round in a circle. Nothing waits for it: a problem here never stops a post.
+on:
+  workflow_run:
+    workflows: ["Generate", "Post slot", "Post reel", "YouTube upload", "Python reel", "Python make"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  tell:
+    # only our own runs, never one from a fork with the same name
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: pip install -q requests
+      - name: One pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_HOOK_URL: ${{ secrets.TELEGRAM_HOOK_URL }}
+          TELEGRAM_HOOK_KEY: ${{ secrets.TELEGRAM_HOOK_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
+        run: python -u scheduler/tg.py
+      - name: Save
+        run: |
+          [ -e scheduler/telegram_state.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scheduler/telegram_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Telegram state"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

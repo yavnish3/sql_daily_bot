@@ -17,6 +17,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from post_next import next_carousel
+from tg import stopped
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLOTS = {(1, 30): "quick", (3, 30): "reel", (15, 30): "quick", (17, 30): "reel"}  # UTC = IST 07:00 09:00 21:00 23:00 (user 2026-12-24: best hours 06-09 + 21-24)
@@ -97,7 +98,7 @@ def main():
         if last and now - last < MIN_GAP:
             print(f"A reel went up at {last:%H:%M} UTC (< 2.5 h ago): this slot is already done")
         else:
-            if kind == "quick" and not waiting("quick"):
+            if kind == "quick" and not set(waiting("quick")) - stopped():
                 print("No quick reel ready: posting a full reel in this quick slot")
                 kind = "reel"
             morning = kind == "reel" and not force and (at.hour, at.minute) == MORNING

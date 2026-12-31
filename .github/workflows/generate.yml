@@ -40,6 +40,8 @@ jobs:
       GH_MODELS_TOKEN: ${{ github.token }}
       REEL_VOICE: gemini
       REEL_TONE: "Talk like a Gen Z desi Indian tech creator explaining to a friend: casual, energetic Roman Hinglish, short punchy lines, words like bro, scene kya hai, literally, no cap, full on, but every line still teaches the topic clearly and correctly. Keep the whole voiceover 30-45 seconds."
+      TELEGRAM_HOOK_URL: ${{ secrets.TELEGRAM_HOOK_URL }}
+      TELEGRAM_HOOK_KEY: ${{ secrets.TELEGRAM_HOOK_KEY }}
       MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
       CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}

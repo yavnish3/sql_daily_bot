@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 import requests
 
+from tg import stopped
 from upload import check, create_container, graph_host, load_env, publish, wait_until_ready
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -218,7 +219,8 @@ def main():
 
     queue = reel_queue() if kind == "reel" else quick_queue() if kind == "quick" else carousel_queue()
     posted = load_posted(kind)
-    todo = sorted(pid for pid in queue if pid not in posted)
+    stop = stopped() if kind != "carousel" else set()  # "Nahi" on Telegram
+    todo = sorted(pid for pid in queue if pid not in posted and pid not in stop)
     if not todo:
         print(f"Nothing to post: every {kind} is already posted.")
         return

@@ -34,12 +34,13 @@ def posted_on(at):
 
 
 def waiting(at):
-    done = {r["id"] for r in rows(IG)}
+    from tg import stopped              # "Nahi" on Telegram
+    done, stop = {r["id"] for r in rows(IG)}, stopped()
     out = []
     for r in rows(os.path.join(HERE, "reels.csv")):
         if r["id"] in done:
             continue
-        if r["not_before"] > day(at) or r.get("ok") == "no":
+        if r["not_before"] > day(at) or r.get("ok") == "no" or r["id"] in stop:
             break                       # the order is fixed (user): a reel that the user stopped is never jumped over
         out.append(r["id"])
     return out

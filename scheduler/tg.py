@@ -1,0 +1,317 @@
+"""Private Telegram bot of the user (2026-12-31): every new reel as a video with OK / Nahi buttons, links after a post, problems, a daily summary.
+
+    python tg.py          one short pass, run by telegram.yml after another workflow has finished; then exit
+    stopped()             ids that the user stopped; asked by post_next.py, post_slot.py, python_series/post.py, yt/upload_next.py, generate.py
+
+Buttons: a small Cloudflare worker (not in this repo) answers a press at once, asks "sach mein?" before a stop and remembers it. The runs ask it
+just before they post. If it does not answer, the stops saved by the last pass count. No answer from the user = the reel goes up in its turn.
+A problem with Telegram never stops a post. The repo is public: no chat id, token or video link in the state file or in the log
+(the address of every Telegram call holds the token, so errors are printed by name only)."""
+import csv
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+STATE = os.path.join(HERE, "telegram_state.json")   # written only by telegram.yml: known, stopped, posted, runs, alerts, summary
+IST = timezone(timedelta(hours=5, minutes=30))
+SLOTS = {7: "QUK", 9: "TYP", 21: "QUK", 22: "PYT", 23: "SQL"}     # IST hours of the uploads (post_slot.py, python_reel.yml)
+RUNS = ("Generate", "Post slot", "Post reel", "YouTube upload", "Python reel", "Python make")     # the same list as in telegram.yml
+KIND = {"QUK": "⚡ Quick", "TYP": "🎯 Challenge", "SQL": "📚 Classic", "SPL": "⭐ Special", "PYT": "🐍 Python"}
+FOLDER = {"QUK": "insta/quick", "PYT": "python/reel"}
+MAX_NEW = 5         # videos in one pass; the rest comes with the next one
+ID = r"(?:QUK|TYP|SQL|SPL|PYT)\d{3,4}"
+
+
+# ---------------------------------------------------------------- Telegram
+
+def keys():
+    return os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+
+def call(method, timeout=60, files=None, **data):
+    """The result, or None when it did not work. Never raises, never prints the address."""
+    import requests
+    token, _ = keys()
+    data = {k: json.dumps(v) if isinstance(v, (dict, list)) else v for k, v in data.items() if v is not None}
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{token}/{method}", data=data, files=files, timeout=timeout)
+        j = r.json()
+    except Exception as e:  # noqa: BLE001
+        print(f"Telegram {method}: {type(e).__name__}", flush=True)
+        return None
+    if j.get("ok"):
+        return j["result"]
+    print(f"Telegram {method}: {j.get('error_code')} {str(j.get('description'))[:120]}", flush=True)
+    return None
+
+
+def say(text, quiet=False):
+    return call("sendMessage", chat_id=keys()[1], text=text[:4000], disable_notification=quiet, link_preview_options={"is_disabled": True})
+
+
+def worker(path="stops", method="GET", tries=3):
+    """What the user said, id -> "ok" | "no"; None when the worker does not answer."""
+    import requests
+    url, key = os.environ.get("TELEGRAM_HOOK_URL", "").strip().rstrip("/"), os.environ.get("TELEGRAM_HOOK_KEY", "").strip()
+    if not (url and key):
+        return None
+    for n in range(tries):
+        try:
+            r = requests.request(method, f"{url}/{path}", headers={"Authorization": f"Bearer {key}"}, timeout=15)
+            if r.ok:
+                return r.json() if method == "GET" else {}
+            print(f"Telegram buttons: {r.status_code}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"Telegram buttons: {type(e).__name__}", flush=True)
+        time.sleep(2)
+    return None
+
+
+# ---------------------------------------------------------------- for the posting runs
+
+def load():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def stopped():
+    """Ids that must not go up. The worker does not answer = the ones saved by the last pass."""
+    said = worker()
+    ids = set(load().get("stopped", [])) if said is None else {p for p, w in said.items() if w == "no"}
+    if ids:
+        print(f"Stopped by the user: {', '.join(sorted(ids))}", flush=True)
+    return ids
+
+
+# ---------------------------------------------------------------- what the repo knows
+
+def rows(*path):
+    try:
+        with open(os.path.join(ROOT, *path), encoding="utf-8-sig") as f:
+            return list(csv.DictReader(f))
+    except OSError:
+        return []
+
+
+def queues():
+    """id -> topic of every reel that was made."""
+    out = {r["id"].strip(): r.get("topic") or "" for r in rows("scheduler", "sql_reel_posts.csv") + rows("scheduler", "quick_posts.csv")
+           + rows("python_series", "reels.csv") if r.get("id")}
+    return {i: t for i, t in out.items() if re.fullmatch(ID, i)}
+
+
+def instagram():
+    """id -> (media id, time) of the posted reels."""
+    return {r["id"]: (r["media_id"], r["posted_at"]) for r in rows("scheduler", "posted.csv") + rows("scheduler", "posted_quick.csv")
+            + rows("python_series", "posted_instagram.csv") if r.get("posted_at")}
+
+
+def carousels():
+    return {r["id"]: (r["media_id"], r["posted_at"]) for r in rows("scheduler", "posted_posts.csv") if r.get("posted_at")}
+
+
+def youtube():
+    out = {}
+    for r in rows("yt", "yt_posted.csv") + rows("python_series", "posted_youtube.csv"):
+        out[r["id"].removesuffix("-quick")] = next((v for k, v in r.items() if k not in ("id", "posted_at")), "")
+    return out
+
+
+def plan(stop, now):
+    """[(time, id)] of the reels that wait, in the order in which the posting runs will take them."""
+    sys.path.insert(0, HERE)
+    from post_next import classic_order
+    done, place, todo = instagram(), classic_order(), {}
+    for pid in queues():
+        if pid not in done and pid not in stop:
+            todo.setdefault("SQL" if pid[:3] == "SPL" else pid[:3], []).append(pid)
+    if "PYT" in todo:       # the Python order is fixed: nothing jumps over a stopped reel
+        block = {r["id"] for r in rows("python_series", "reels.csv") if r.get("ok") == "no"} | set(stop)
+        first = min((p for p in block if p[:3] == "PYT" and p not in done), default=None)
+        todo["PYT"] = [p for p in todo["PYT"] if first is None or p < first]
+    todo = {k: sorted(ids, key=lambda p: (place.get(p, len(place)), p) if p[:3] in ("SQL", "SPL") else (0, p)) for k, ids in todo.items()}
+    up = {"PYT" if p[:3] == "PYT" else "main": [] for p in done}
+    for p, (_, t) in done.items():
+        up["PYT" if p[:3] == "PYT" else "main"].append(datetime.fromisoformat(t).astimezone(IST))
+    day, out = now.astimezone(IST).replace(minute=0, second=0, microsecond=0), []
+    for n in range(400):
+        for h, kind in SLOTS.items():
+            at = (day + timedelta(days=n)).replace(hour=h)
+            if at <= now - timedelta(minutes=30) or any(abs((u - at).total_seconds()) < 5400 for u in up.get("PYT" if kind == "PYT" else "main", [])):
+                continue        # over, or its reel is up already
+            # as in post_slot.py / post_next.pick: no quick reel -> a Classic; no Challenge -> a Classic, and the other way round
+            order = {"QUK": ("QUK", "SQL", "TYP"), "TYP": ("TYP", "SQL"), "SQL": ("SQL", "TYP"), "PYT": ("PYT",)}[kind]
+            k = next((k for k in order if todo.get(k)), None)
+            if k:
+                out.append((at, todo[k].pop(0)))
+        if not any(todo.values()):
+            break
+    return out
+
+
+def when(at, now):
+    d = (at.date() - now.astimezone(IST).date()).days
+    word = "aaj" if d == 0 else "kal" if d == 1 else f"{at.day} {at:%b}"
+    h = at.hour % 12 or 12
+    return f"{word} {'subah' if at.hour < 12 else 'raat'} {h} baje"
+
+
+# ---------------------------------------------------------------- one pass
+
+def board(pid):
+    return {"inline_keyboard": [[{"text": "✅ OK", "callback_data": f"ok:{pid}"}, {"text": "❌ Nahi, roko", "callback_data": f"no:{pid}"}]]}
+
+
+def caption(pid, topic, at, now):
+    kind = KIND[pid[:3]]
+    turn = f"Kuch nahi dabaya to {when(at, now)} Instagram par khud jayegi." if at else "Abhi iski baari tay nahi hai."
+    if pid[:3] in ("QUK", "TYP", "SQL"):
+        turn += "\n⚠️ YouTube par isse pehle bhi ja sakti hai (1, 6, 11, 4 aur 9 baje). Rokni ho to jaldi dabao."
+    return f"{kind} · {pid}\n{topic}\n\n{turn}"
+
+
+def read_buttons(s):
+    """Keeps a copy of the stops. A reel that was thrown away is new when it is made again: its old answer is forgotten."""
+    said, made, up = worker(), queues(), instagram()
+    for pid in set(s["known"]) - set(made):
+        if worker(f"forget?id={pid}", "POST") is not None:
+            s["known"].remove(pid)
+            (said or {}).pop(pid, None)
+    if said is not None:
+        s["stopped"] = sorted(p for p, w in said.items() if w == "no" and p in made and p not in up)
+        s["known"] = sorted(set(s["known"]) | (set(said) & set(made)))      # an answer shows that the reel was seen
+
+
+def new_reels(s, now):
+    made, up = queues(), instagram()
+    known = set(s["known"])
+    fresh = [p for p in made if p not in known]
+    turns, media = {p: at for at, p in plan(s["stopped"], now)}, os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+    for pid in fresh[:MAX_NEW]:
+        if pid not in up:
+            url = f"{media}/video/upload/{FOLDER.get(pid[:3], 'insta/reel')}/{pid}.mp4"
+            text = caption(pid, made[pid], turns.get(pid), now)
+            sent = media and call("sendVideo", timeout=90, chat_id=keys()[1], video=url, caption=text, supports_streaming=True,
+                                  width=1080, height=1920, reply_markup=board(pid))
+            if not sent:        # Telegram takes a video by its address only up to 20 MB: then the link
+                sent = call("sendMessage", chat_id=keys()[1], text=f"{text}\n\n{url if media else ''}", reply_markup=board(pid))
+            if not sent:
+                continue        # not known yet: again with the next pass
+            print(f"{pid}: sent", flush=True)
+        known.add(pid)
+    s["known"] = sorted(known)
+
+
+def graph(path, **params):
+    import requests
+    token = os.environ.get("IG_ACCESS_TOKEN", "")
+    host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+    try:
+        r = requests.get(f"https://{host}/v23.0/{path}", params={**params, "access_token": token}, timeout=30)
+        return r.json() if r.ok else {}
+    except Exception as e:  # noqa: BLE001
+        print(f"Instagram: {type(e).__name__}", flush=True)
+        return {}
+
+
+def new_posts(s):
+    made, lines = queues(), []
+    now_up = {f"ig:{p}": m for p, (m, _) in instagram().items()} | {f"ca:{p}": m for p, (m, _) in carousels().items()} \
+        | {f"yt:{p}": v for p, v in youtube().items()}
+    fresh = [k for k in now_up if k not in set(s["posted"])]
+    for k in fresh:
+        where, pid = k.split(":")
+        link = f"https://youtube.com/shorts/{now_up[k]}" if where == "yt" else graph(now_up[k], fields="permalink").get("permalink", "")
+        name = {"ig": "📸 Instagram", "ca": "🖼 Carousel", "yt": "▶️ YouTube"}[where]
+        lines.append(f"{name}: {pid} {made.get(pid, '')}\n{link}".strip())
+    if not lines or say("Post ho gayi ✅\n\n" + "\n\n".join(lines), quiet=all(k[:2] != "ig" for k in fresh)):
+        s["posted"] = sorted(now_up)
+
+
+def problems(s):
+    """A run that failed, and what the watchdog found new."""
+    import requests
+    repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", "")
+    try:        # not from the event of this pass: GitHub throws a waiting pass away when a newer one comes
+        got = requests.get(f"https://api.github.com/repos/{repo}/actions/runs", params={"per_page": 50, "status": "completed", "event": "workflow_dispatch"},
+                           headers={"Authorization": f"Bearer {token}"}, timeout=30).json()["workflow_runs"] if token else []
+    except Exception as e:  # noqa: BLE001
+        print(f"GitHub runs: {type(e).__name__}", flush=True)
+        got = []
+    seen = set(s.get("runs", []))
+    failed = [r for r in got if r["name"] in RUNS and r["conclusion"] in ("failure", "timed_out", "startup_failure")]
+    new = [r for r in failed if r["id"] not in seen]
+    if "runs" not in s:         # the first pass: old failures are not news
+        s["runs"] = [r["id"] for r in failed]
+    elif new and say("⚠️ Ye run fail hua:\n\n" + "\n".join(f"• {r['name']}\n{r['html_url']}" for r in new[:5]) + "\n\nClaude ko \"status\" likho, wo dekh lega."):
+        s["runs"] = (s["runs"] + [r["id"] for r in new])[-60:]
+    try:
+        with open(os.path.join(HERE, "watchdog_report.md"), encoding="utf-8") as f:
+            part = re.search(r"## Needs attention\n(.*?)(?:\n\n|\Z)", f.read(), re.S)
+    except OSError:
+        part = None
+    found = [l[2:] for l in part[1].splitlines() if l.startswith("- ")] if part else []
+    norm = lambda x: re.sub(r"[\d:.\-T]+", "#", x)      # the same problem with another number is not new (as in watchdog.py)
+    new = [x for x in found if norm(x) not in s["alerts"]]
+    if not new or say("⚠️ Jaanch mein ye mila:\n\n" + "\n".join(f"• {x}" for x in new[:10])):
+        s["alerts"] = sorted({norm(x) for x in found})
+
+
+def summary(s, now):
+    """Once a day, after the last post (23:00 + its carousel); a missed one comes until 05:00."""
+    t = now.astimezone(IST)
+    if 5 <= t.hour < 23:
+        return
+    day = (t - timedelta(hours=5)).date()
+    if s.get("summary") == str(day):
+        return
+    up, made = instagram(), queues()
+    at = lambda p: datetime.fromisoformat(up[p][1]).astimezone(IST)
+    today = sorted((p for p in up if (at(p) - timedelta(hours=5)).date() == day), key=at)
+    if t.hour == 23 and not any(at(p).hour == 23 for p in today):
+        return      # the 23:00 reel is not up yet
+    old = sorted((p for p in up if (at(p) - timedelta(hours=5)).date() == day - timedelta(days=1)), key=at)
+    views = {}
+    for p in today + old:
+        d = graph(f"{up[p][0]}/insights", metric="views").get("data") or []
+        views[p] = d[0]["values"][0]["value"] if d and d[0].get("values") else "?"
+    line = lambda p: f"{at(p):%H:%M}  {p} {made.get(p, '')}: {views[p]}"
+    turns = [(a, p) for a, p in plan(s["stopped"], now) if (a - timedelta(hours=5)).date() == day + timedelta(days=1)]
+    text = [f"🌙 {day.day} {day:%b} ka hisaab", "", "Aaj ki reels (views abhi tak):", *([line(p) for p in today] or ["kuch nahi gaya"])]
+    text += ["", "Kal wali reels ke views:", *[line(p) for p in old]] if old else []
+    text += ["", "Kal ye jayengi:", *[f"{a:%H:%M}  {p} {made.get(p, '')}" for a, p in turns]] if turns else []
+    text += ["", f"🛑 Roki hui: {', '.join(s['stopped'])}"] if s["stopped"] else []
+    if say("\n".join(text)):
+        s["summary"] = str(day)
+
+
+def main():
+    if not all(keys()):
+        return print("Telegram is not set up (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID): nothing to do")
+    s, now = load(), datetime.now(timezone.utc)
+    if "known" not in s:        # the first pass: what is there already is not news
+        if not say("Bot chalu ho gaya ✅\n\nAb har nayi reel yahan aayegi, OK / Nahi button ke saath. Post hone par link, gadbad par alert, "
+                   "aur raat ko din ka hisaab."):
+            return sys.exit("The first message did not go out: check the two secrets")
+        s = {"known": sorted(queues()), "stopped": [], "summary": "", "alerts": [],
+             "posted": sorted([f"ig:{p}" for p in instagram()] + [f"ca:{p}" for p in carousels()] + [f"yt:{p}" for p in youtube()])}
+    s.setdefault("stopped", [])
+    for step in (lambda: read_buttons(s), lambda: new_reels(s, now), lambda: new_posts(s), lambda: problems(s), lambda: summary(s, now)):
+        try:
+            step()
+        except Exception as e:  # noqa: BLE001 - one broken step must not stop the others
+            print(f"step failed: {type(e).__name__} in line {e.__traceback__.tb_next.tb_lineno if e.__traceback__.tb_next else '?'}", flush=True)
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(s, f, indent=1)
+
+
+if __name__ == "__main__":
+    main()

@@ -25,6 +25,8 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_HOOK_URL: ${{ secrets.TELEGRAM_HOOK_URL }}
+          TELEGRAM_HOOK_KEY: ${{ secrets.TELEGRAM_HOOK_KEY }}
           MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}

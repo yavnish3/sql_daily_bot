@@ -806,7 +806,10 @@ def make_next_type():
     try:
         read = lambda p: {r["id"] for r in csv.DictReader(open(p, encoding="utf-8-sig"))}
         have, posted = read(REELS_CSV), read(os.path.join(SCHED, "posted.csv"))
-        waiting = [i for i in have if i.startswith("TYP") and i not in posted]
+        sys.path.append(SCHED)
+        from tg import stopped
+        stop = stopped()    # a reel that the user stopped on Telegram does not count as ready
+        waiting = [i for i in have if i.startswith("TYP") and i not in posted and i not in stop]
         fpath = os.path.join(CONTENT, "types_failed.json")
         failed = json.load(open(fpath, encoding="utf-8")) if os.path.exists(fpath) else {}
         spec = next((s for s in json.load(open(TYPE_BANK, encoding="utf-8"))
