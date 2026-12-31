@@ -1132,8 +1132,8 @@
   "topic": "Delhi Number Plate",
   "sticker": "🚗",
   "hook": {
-   "say": "Delhi ki gaadi maangi, Mumbai ki aa gayi!",
-   "show": "Delhi ki gaadi maangi, [[Mumbai]] ki aa gayi!",
+   "say": "Chalaan Delhi ka tha, kat gaya Isha ka!",
+   "show": "Chalaan Delhi ka tha, kat gaya [[Isha]] ka!",
    "teaser": "Isha (MH) aa gayi!"
   },
   "tables": [
@@ -1167,7 +1167,7 @@
   "task": {
    "title": "Plate **DL** se shuru 🚗",
    "say": [
-    "Delhi ki gaadi ka number DL se shuru hota hai.",
+    "Traffic police ko sirf DL se shuru wali plate chahiye.",
     "Yaani Aarav, aur Neha. Bas ye do."
    ],
    "rows": [
@@ -1211,27 +1211,27 @@
     ],
     "say": [
      [
-      "Query pehle chaaron gaadi laati hai.",
+      "Naake par chaaron gaadi rok li.",
       "line 0",
       "line 1 @chaaron",
-      "run FROM @laati"
+      "run FROM @rok"
      ],
      [
-      "Phir shart: plate mein kahin bhi DL ho.",
-      "line 2 @shart"
+      "Shart rakhi: plate mein kahin bhi DL ho.",
+      "line 2 @Shart"
      ],
      [
       "Aarav andar. Isha bhi andar. Rohan bahar. Neha andar.",
       "run WHERE @andar,andar#2,bahar,andar#3"
      ],
      [
-      "Arre, Isha ki gaadi toh Mumbai ki hai!",
+      "Arre, Isha ki plate toh MH se shuru hai!",
       "note bad @Isha: ❌ MH ki gaadi aa gayi!",
       "mark bad 1 @Isha"
      ],
      [
-      "Uske number ke beech mein DL hai. Dono taraf percent, matlab kahin bhi.",
-      "mark bad 1 @beech",
+      "Beech mein DL dikha, aur hawaldar ne seeti maar di! Dono taraf percent, matlab kahin bhi.",
+      "mark bad 1 @Beech",
       "note bad @percent: %DL% = kahin bhi DL"
      ]
     ],
@@ -1246,7 +1246,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. Aage wala percent hata do.",
+      "Ilaaj aasan hai. Aage wala percent hata de.",
       "line 2 @Aage"
      ],
      [
@@ -1254,7 +1254,7 @@
       "run WHERE @andar,bahar,bahar#2,andar#2"
      ],
      [
-      "Ab sirf Delhi ki gaadi bachi!",
+      "Isha ka chalaan cancel, sirf Delhi ki gaadi bachi!",
       "note ok+rows @Delhi: ✅ Sirf DL wali gaadi!"
      ]
     ],
@@ -1265,7 +1265,7 @@
   ],
   "recap": {
    "title": "**%** ki jagah dekho",
-   "say": "Yaad rakho: percent peeche, matlab shuru mein. Percent dono taraf, matlab kahin bhi.",
+   "say": "Percent sirf peeche, matlab shuru mein. Percent dono taraf, matlab kahin bhi. Ab hawaldar bhi tujhse SQL seekhega!",
    "lines": [
     {
      "text": "**'DL%'** = shuru mein",
@@ -1304,7 +1304,7 @@
    ]
   ],
   "caption": {
-   "head": "Delhi ki gaadi maangi, Mumbai ki aa gayi! 🚗",
+   "head": "Chalaan Delhi ka tha, kat gaya Isha ka! 🚗",
    "ask": "Sirf DL se shuru hone wali number plate nikalo",
    "points": [
     "'%DL%' = DL kahin bhi ho, beech mein bhi",
@@ -1323,8 +1323,8 @@
   "topic": "Report Card Grades",
   "sticker": "📝",
   "hook": {
-   "say": "Marks do, SQL khud grade dega!",
-   "show": "Marks do, SQL khud [[grade]] dega!"
+   "say": "SQL bana rishtedaar: beta, marks kitne?",
+   "show": "SQL bana rishtedaar: beta, [[marks]] kitne?"
   },
   "tables": [
    {
@@ -1388,7 +1388,7 @@
     ],
     "say": [
      [
-      "Ab yahi SQL se. Pehle naam likho, phir CASE.",
+      "SELECT mein naam likh, phir CASE.",
       "line 0 @naam"
      ],
      [
@@ -1401,12 +1401,12 @@
       "reveal @A,B,C: CASE WHEN marks >= 80 THEN 'A' WHEN marks >= 50 THEN 'B' ELSE 'C' END | grade"
      ],
      [
-      "Upar se neeche check hota hai. Jo shart pehle mili, wahi grade.",
+      "Check upar se neeche hota hai. Jo shart pehle mili, wahi grade.",
       "note gold @pehle: Pehli sahi shart jeetti hai"
      ],
      [
-      "Aur report card taiyaar!",
-      "run SELECT @report",
+      "Report card taiyaar! Rohan ka phone, switch off.",
+      "run SELECT @Report",
       "note ok+rows @taiyaar: ✅ Report card ready!"
      ]
     ],
@@ -1419,7 +1419,7 @@
   ],
   "recap": {
    "title": "**CASE** = if else",
-   "say": "Yaad rakho: CASE matlab SQL ka if else. Badi shart sabse pehle likho.",
+   "say": "CASE matlab SQL ka if else. Badi shart pehle likh, warna topper ko bhi B mil jaayega!",
    "lines": [
     {
      "text": "**CASE** = if else",
@@ -1448,7 +1448,7 @@
    ]
   ],
   "caption": {
-   "head": "Marks do, SQL khud grade dega! 📝",
+   "head": "SQL bana rishtedaar: beta, marks kitne? 📝",
    "ask": "Marks ke hisaab se A, B, C grade do",
    "points": [
     "CASE WHEN = SQL ka if else",
@@ -1467,8 +1467,8 @@
   "topic": "Discount Rule",
   "sticker": "🏷️",
   "hook": {
-   "say": "Paanch sau ka order, phir bhi discount nahi!",
-   "show": "₹500 ka order, phir bhi [[discount]] nahi!",
+   "say": "Poore paanch sau ka order, discount mein thenga!",
+   "show": "Poore ₹500 ka order, discount mein [[thenga]]!",
    "teaser": "Aarav ko nahi mila!"
   },
   "tables": [
@@ -1546,21 +1546,21 @@
     ],
     "say": [
      [
-      "Query pehle chaaron order laati hai.",
+      "Counter par chaaron order aa gaye.",
       "line 0",
       "line 1 @chaaron",
-      "run FROM @laati"
+      "run FROM @gaye"
      ],
      [
-      "Phir shart: amount, paanch sau se bada.",
-      "line 2 @shart"
+      "Shart lagi: amount, paanch sau se bada.",
+      "line 2 @Shart"
      ],
      [
       "Aarav bahar. Isha andar. Rohan bahar. Neha bahar.",
       "run WHERE @bahar,andar,bahar#2,bahar#3"
      ],
      [
-      "Par Aarav ka order poore paanch sau ka tha!",
+      "Aarav ke poore paanch sau the, aur mila kya? Sirf carry bag!",
       "note bad @Aarav: ❌ Aarav ka discount gaya!",
       "mark bad 0 @Aarav"
      ],
@@ -1580,7 +1580,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. Ek barabar ka nishaan jod do.",
+      "Ilaaj aasan hai. Ek barabar ka nishaan jod de.",
       "line 2 @barabar"
      ],
      [
@@ -1588,7 +1588,7 @@
       "run WHERE @andar,andar#2,bahar,bahar#2"
      ],
      [
-      "Aarav ko discount mil gaya!",
+      "Aarav ko discount mila, screenshot family group mein!",
       "note ok+rows @discount: ✅ Dono ko discount!"
      ]
     ],
@@ -1599,7 +1599,7 @@
   ],
   "recap": {
    "title": "**Barabar** mat bhoolo",
-   "say": "Yaad rakho: ya usse zyada bola hai, toh barabar ka nishaan zaroor lagao.",
+   "say": "Ya usse zyada suna, toh barabar ka nishaan laga. Ek nishaan bhoola, aur customer care ka phone tere paas!",
    "lines": [
     {
      "text": "ya **usse zyada**?",
@@ -1630,7 +1630,7 @@
    ]
   ],
   "caption": {
-   "head": "₹500 ka order, phir bhi discount nahi! 🏷️",
+   "head": "Poore ₹500 ka order, discount mein thenga! 🏷️",
    "ask": "₹500 ya usse zyada ke orders nikalo",
    "points": [
     "> matlab sirf bada, barabar nahi",
@@ -1649,8 +1649,8 @@
   "topic": "Movie Rating Chart",
   "sticker": "🍿",
   "hook": {
-   "say": "Kaunsi movie dekhni hai, SQL batayega!",
-   "show": "Kaunsi [[movie]] dekhni hai, SQL batayega!"
+   "say": "Cousin bola Love Trip, SQL bola paise bacha!",
+   "show": "Cousin bola Love Trip, SQL bola [[paise bacha]]!"
   },
   "tables": [
    {
@@ -1736,7 +1736,7 @@
     ],
     "say": [
      [
-      "Ab yahi SQL se. Pehle likho: movie, aur stars ka average.",
+      "SELECT mein movie likh, aur stars ka average.",
       "line 0 @movie"
      ],
      [
@@ -1745,7 +1745,7 @@
       "run FROM @saare"
      ],
      [
-      "Phir GROUP BY movie. Space War ek saath, Love Trip ek saath, Ghost House alag.",
+      "Ab GROUP BY movie. Space War ek saath, Love Trip ek saath, Ghost House akela, bhoot jo hai.",
       "line 2 @GROUP",
       "run GROUP @Space,Love,Ghost"
      ],
@@ -1754,12 +1754,12 @@
       "run SELECT @average"
      ],
      [
-      "Sabse achhi movie upar chahiye. Isliye ORDER BY rating, badi pehle.",
+      "Sabse achhi movie upar chahiye. Toh ORDER BY rating, badi pehle.",
       "line 3 @ORDER",
       "run ORDER @badi"
      ],
      [
-      "Aaj raat, Space War pakki!",
+      "Space War sabse upar, cousin ki Love Trip sabse neeche!",
       "note ok+rows @Space: ✅ Space War, 4.5 star!"
      ]
     ],
@@ -1770,7 +1770,7 @@
   ],
   "recap": {
    "title": "Bas **2 kaam**",
-   "say": "Yaad rakho: GROUP BY se har movie alag, aur AVG se uski rating.",
+   "say": "GROUP BY se har movie alag, aur AVG se uski rating. Ab cousin ki nahi, data ki sun!",
    "lines": [
     {
      "text": "**GROUP BY** = har movie",
@@ -1799,7 +1799,7 @@
    ]
   ],
   "caption": {
-   "head": "Kaunsi movie dekhni hai, SQL batayega! 🍿",
+   "head": "Cousin bola Love Trip, SQL bola paise bacha! 🍿",
    "ask": "Har movie ki average rating, sabse achhi upar",
    "points": [
     "GROUP BY movie: har movie ke review ek saath",
@@ -1818,8 +1818,8 @@
   "topic": "Three City Filter",
   "sticker": "🏙️",
   "hook": {
-   "say": "Junior ne teen baar likha, senior ne ek baar!",
-   "show": "Junior ne teen baar likha, senior ne [[ek]] baar!"
+   "say": "Teen city, teen shart? Senior ki chai gir gayi!",
+   "show": "3 city, [[3 shart]]? Senior ki chai gir gayi!"
   },
   "tables": [
    {
@@ -1852,7 +1852,7 @@
   "task": {
    "title": "Sirf **3 city** 🏙️",
    "say": [
-    "Delhi, Pune, aur Goa. Sirf in teen city ke customer chahiye."
+    "Delhi, Pune, aur Goa. Sirf in teen city ke customer chahiye. Surat, agli baar."
    ],
    "rows": [
     {
@@ -1881,7 +1881,7 @@
      "city": "Surat",
      "ok": false,
      "badge": "✗ nahi",
-     "at": "customer"
+     "at": "Surat"
     }
    ]
   },
@@ -1895,21 +1895,21 @@
     ],
     "say": [
      [
-      "Junior ka tareeka. Pehle chaaron customer aaye.",
+      "Junior ka tareeka. Chaaron customer aaye.",
       "line 0",
-      "line 1 @Pehle",
+      "line 1 @Chaaron",
       "run FROM @customer"
      ],
      [
-      "Phir shart: city Delhi, ya city Pune, ya city Goa.",
-      "line 2 @shart"
+      "Shart likhi: city Delhi, ya city Pune, ya city Goa.",
+      "line 2 @Shart"
      ],
      [
       "Aarav andar. Isha andar. Rohan andar. Neha bahar.",
       "run WHERE @andar,andar#2,andar#3,bahar"
      ],
      [
-      "Sahi hai. Par das city hoti, toh das baar likhte?",
+      "Sahi hai. Par das city? OR likhne mein lunch nikal jaaye!",
       "note gold @das: 👶 10 city = 10 baar OR?"
      ]
     ],
@@ -1927,7 +1927,7 @@
     ],
     "say": [
      [
-      "Ab senior ka tareeka. Bas ek IN, aur bracket mein saari city.",
+      "Ab senior. Bas ek IN, bracket mein saari city, jaise share auto.",
       "line 2 @IN"
      ],
      [
@@ -1935,7 +1935,7 @@
       "run WHERE @andar,andar#2,andar#3,bahar"
      ],
      [
-      "Wahi jawab, aadhi query!",
+      "Wahi jawab, aadhi query, nayi chai!",
       "note ok+rows @Wahi: 😎 Same jawab, ek IN mein"
      ]
     ],
@@ -1949,7 +1949,7 @@
   ],
   "recap": {
    "title": "**IN** yaad rakho",
-   "say": "Yaad rakho: ek column mein kai value dhoondhni ho, toh IN likho.",
+   "say": "Ek column mein kai value dhoondhni ho, toh IN likh. Us dost ko bhej jo OR ki train chalata hai!",
    "lines": [
     {
      "text": "Kai value?",
@@ -1992,7 +1992,7 @@
    ]
   ],
   "caption": {
-   "head": "Junior ne teen baar likha, senior ne ek baar! 🏙️",
+   "head": "3 city, 3 shart? Senior ki chai gir gayi! 🏙️",
    "ask": "Delhi, Pune aur Goa ke customers nikalo",
    "points": [
     "Junior: city = ... OR city = ... OR city = ...",
@@ -2011,8 +2011,8 @@
   "topic": "Two Rahuls",
   "sticker": "👥",
   "hook": {
-   "say": "Do Rahul the, SQL ne ek bana diya!",
-   "show": "Do Rahul the, SQL ne [[ek]] bana diya!",
+   "say": "Do Rahul ne haath uthaya, SQL ne ek gina!",
+   "show": "2 Rahul ne haath uthaya, SQL ne [[ek]] gina!",
    "teaser": "Rahul = 1000 ?",
    "lines": [
     "SELECT name, SUM(amount)",
@@ -2056,7 +2056,7 @@
   "task": {
    "title": "Do **alag** Rahul 👥",
    "say": [
-    "Dhyan se dekho. Rahul naam ke do alag customer hain.",
+    "Dhyan se dekh. Rahul naam ke do alag customer hain.",
     "Ek ki id one hai, doosre ki id two."
    ],
    "rows": [
@@ -2100,7 +2100,7 @@
     ],
     "say": [
      [
-      "Query mein naam likha, aur amount ka total.",
+      "SELECT mein naam likha, aur amount ka total.",
       "line 0 @naam"
      ],
      [
@@ -2109,7 +2109,7 @@
       "run FROM @saari"
      ],
      [
-      "Phir GROUP BY name. Rahul ek group, Isha ek group.",
+      "Ab GROUP BY name. Rahul ek group, Isha ek group.",
       "line 2 @GROUP",
       "run GROUP @Rahul,Isha"
      ],
@@ -2118,7 +2118,7 @@
       "run SELECT @Total"
      ],
      [
-      "Galat! Do alag Rahul ka paisa jud gaya.",
+      "Galat! Do alag Rahul ka paisa jud gaya. Dosti khatre mein!",
       "note bad @Galat: ❌ Do Rahul ek ho gaye!"
      ],
      [
@@ -2140,7 +2140,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. Naam ke saath id bhi likho.",
+      "Sudhaar dekh. Naam ke saath id bhi likh.",
       "line 0 @id"
      ],
      [
@@ -2154,9 +2154,9 @@
       "run GROUP @Pehla,doosra,Isha"
      ],
      [
-      "Ab har customer ka total sahi hai!",
-      "run SELECT @har",
-      "note ok+rows @sahi: ✅ Dono Rahul alag!"
+      "Ek ka saat sau, doosre ka teen sau. Dosti bach gayi!",
+      "run SELECT @saat",
+      "note ok+rows @Dosti: ✅ Dono Rahul alag!"
      ]
     ],
     "brk": [
@@ -2166,7 +2166,7 @@
   ],
   "recap": {
    "title": "Group **id** se karo",
-   "say": "Yaad rakho: naam same ho sakta hai, id nahi. Isliye id se group karo.",
+   "say": "Naam same ho sakta hai, id nahi. Isliye id se group kar, warna Rahul ki proxy Rahul hi laga dega!",
    "lines": [
     {
      "text": "Naam same ho sakta",
@@ -2212,7 +2212,7 @@
    ]
   ],
   "caption": {
-   "head": "Do Rahul the, SQL ne ek bana diya! 👥",
+   "head": "2 Rahul ne haath uthaya, SQL ne ek gina! 👥",
    "ask": "Har customer ka total payment nikalo",
    "points": [
     "GROUP BY name: same naam wale sab ek ho jaate hain",
@@ -2231,8 +2231,8 @@
   "topic": "Sale Price List",
   "sticker": "🛍️",
   "hook": {
-   "say": "Bees percent off ka price, SQL se nikalo!",
-   "show": "[[20% off]] ka price, SQL se nikalo!"
+   "say": "Bees percent off dekha, maths ka paper yaad aa gaya!",
+   "show": "[[20% off]] dekha, maths ka paper yaad aa gaya!"
   },
   "tables": [
    {
@@ -2262,7 +2262,7 @@
    "title": "Sale **price** kya? 🛍️",
    "say": [
     "Shoes do hazaar ke. Bees percent off, matlab chaar sau kam.",
-    "Toh naya price, solah sau."
+    "Naya price solah sau, bache paise ke golgappe!"
    ],
    "rows": [
     {
@@ -2297,7 +2297,7 @@
     ],
     "say": [
      [
-      "Ab yahi SQL se. Likho: item, aur price minus bees percent.",
+      "SELECT mein item likh, aur price minus bees percent.",
       "line 0 @item"
      ],
      [
@@ -2306,11 +2306,11 @@
       "run FROM @teeno"
      ],
      [
-      "Pehle har item ka bees percent niklega. Chaar sau, teen sau, do sau.",
+      "Har item ka bees percent nikla. Chaar sau, teen sau, do sau.",
       "reveal @Chaar,teen,do: price * 20 / 100 | off"
      ],
      [
-      "Phir price mein se wo minus. Sale list taiyaar!",
+      "Price mein se wo minus, aur sale list taiyaar! Mummy phir bhi bolegi, bhaiya, aur kam!",
       "run SELECT @minus",
       "note ok+rows @taiyaar: ✅ Sale price ready!"
      ]
@@ -2322,7 +2322,7 @@
   ],
   "recap": {
    "title": "SQL = **calculator**",
-   "say": "Yaad rakho: SQL calculator bhi hai. SELECT ke andar hi plus, minus, guna kar lo.",
+   "say": "SQL calculator bhi hai. SELECT ke andar hi plus, minus, guna kar. Ab shopping ka hisaab tera!",
    "lines": [
     {
      "text": "SQL = **calculator**",
@@ -2355,7 +2355,7 @@
    ]
   ],
   "caption": {
-   "head": "20% off ka price SQL se nikalo! 🛍️",
+   "head": "20% off dekha, maths ka paper yaad aa gaya! 🛍️",
    "ask": "Har item ka 20% off wala price nikalo",
    "points": [
     "price * 20 / 100 = kitna kam hoga",
@@ -2374,8 +2374,8 @@
   "topic": "Website Visitors",
   "sticker": "👀",
   "hook": {
-   "say": "Paanch visitor dikhe, asli mein teen the!",
-   "show": "5 visitor dikhe, asli mein [[3]] the!",
+   "say": "Ghanti paanch baar baji, mehmaan sirf teen the!",
+   "show": "Ghanti 5 baar baji, mehmaan sirf [[3]] the!",
    "teaser": "visitors = 5 ?"
   },
   "tables": [
@@ -2414,7 +2414,7 @@
    "title": "Click nahi, **log** gino 👀",
    "say": [
     "Website par kitne log aaye? Click nahi, log ginne hain.",
-    "Aarav teen baar aaya, par banda ek hi hai."
+    "Aarav teen baar aaya, jaise fridge kholne. Par banda ek hi hai."
    ],
    "rows": [
     {
@@ -2463,7 +2463,7 @@
     ],
     "say": [
      [
-      "Seedha COUNT star likha.",
+      "Seedha COUNT star likh diya.",
       "line 0 @COUNT"
      ],
      [
@@ -2476,7 +2476,7 @@
       "run SELECT @Jawab"
      ],
      [
-      "Galat! Aarav ko teen baar gin liya.",
+      "Galat! Akele Aarav ko teen mehmaan bana diya.",
       "note bad @Galat: ❌ Aarav 3 baar gina!",
       "mark bad 0,1,3 @Aarav"
      ],
@@ -2495,7 +2495,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. COUNT ke andar DISTINCT visitor likho.",
+      "Ab asli ginti. COUNT ke andar DISTINCT visitor likh.",
       "line 0 @DISTINCT"
      ],
      [
@@ -2508,7 +2508,7 @@
       "run SELECT @Rohan"
      ],
      [
-      "Teen log. Ye hai sahi jawab!",
+      "Teen log, teen glass paani. Hisaab sahi!",
       "note ok+rows @Teen: ✅ Asli visitors = 3"
      ]
     ],
@@ -2519,7 +2519,7 @@
   ],
   "recap": {
    "title": "Kya **ginna** hai?",
-   "say": "Yaad rakho: row ginni ho toh COUNT star. Alag log ginne ho, toh COUNT DISTINCT.",
+   "say": "Row ginni ho toh COUNT star. Alag log ginne ho, toh COUNT DISTINCT. Buffet ke teen chakkar lagane wala bhi, ek hi banda!",
    "lines": [
     {
      "text": "Rows → **COUNT(*)**",
@@ -2548,7 +2548,7 @@
    ]
   ],
   "caption": {
-   "head": "5 visitor dikhe, asli mein 3 the! 👀",
+   "head": "Ghanti 5 baar baji, mehmaan sirf 3 the! 👀",
    "ask": "Website par kitne alag log aaye?",
    "points": [
     "COUNT(*) har row ginta hai",
@@ -2567,8 +2567,8 @@
   "topic": "Match Schedule",
   "sticker": "🏆",
   "hook": {
-   "say": "Teen team ka match schedule, SQL se banao!",
-   "show": "[[Match schedule]] SQL se banao!"
+   "say": "Schedule par teeno team lad padi, SQL umpire ban gaya!",
+   "show": "[[Schedule]] par teeno team lad padi, SQL umpire ban gaya!"
   },
   "tables": [
    {
@@ -2630,25 +2630,25 @@
     ],
     "say": [
      [
-      "Ab yahi SQL se. Likho: ek team, aur uski opponent.",
+      "SELECT mein ek team likh, aur uski opponent.",
       "line 0 @ek"
      ],
      [
-      "Teams table se teeno team aa gayi.",
+      "Teams table se teeno team maidaan mein aa gayi.",
       "line 1 @Teams",
       "run FROM @teeno"
      ],
      [
-      "Ab isi table ko khud se JOIN karo. Naam rakha, b.",
+      "Ab isi table ko khud se JOIN kar. Naam rakha, b.",
       "line 2 @JOIN"
      ],
      [
-      "Chhote ka nishaan isliye, taaki ek jodi do baar na aaye.",
+      "Chhote ka nishaan isliye, taaki ek jodi do baar na aaye. Aur Delhi khud se na bhide!",
       "run JOIN @jodi"
      ],
      [
-      "Aur poora schedule taiyaar!",
-      "run SELECT @poora",
+      "Poora schedule taiyaar, ab toss uchhaal!",
+      "run SELECT @Poora",
       "note ok+rows @taiyaar: ✅ 3 match ready!"
      ]
     ]
@@ -2656,7 +2656,7 @@
   ],
   "recap": {
    "title": "**Self JOIN**",
-   "say": "Yaad rakho: table ko khud se JOIN karo, toh saari jodi ban jaati hai.",
+   "say": "Table ko khud se JOIN kar, saari jodi ban jaati hai. Ab final ki ticket tu nikaal!",
    "lines": [
     {
      "text": "Table **khud se** JOIN",
@@ -2685,7 +2685,7 @@
    ]
   ],
   "caption": {
-   "head": "Match schedule SQL se banao! 🏆",
+   "head": "Schedule par teeno team lad padi, SQL umpire ban gaya! 🏆",
    "ask": "Har team har doosri team se ek baar khele, saare match nikalo",
    "points": [
     "Ek hi table ko do naam do: teams a, teams b",
@@ -2704,8 +2704,8 @@
   "topic": "Missing Phone Number",
   "sticker": "📵",
   "hook": {
-   "say": "Khaali phone number, senior ka ek word kaafi!",
-   "show": "Khaali phone number, senior ka [[ek word!]]"
+   "say": "Crush ne number nahi diya? Likh: No Phone!",
+   "show": "Crush ne number nahi diya? Likh: [[No Phone!]]"
   },
   "tables": [
    {
@@ -2734,7 +2734,7 @@
   "task": {
    "title": "Khaali jagah **bharo** 📵",
    "say": [
-    "Isha ka phone number khaali hai. Report mein ye achha nahi lagta.",
+    "Isha ka phone number khaali hai, jaise bina roti ka tiffin.",
     "Wahan likhna hai: No Phone."
    ],
    "rows": [
@@ -2784,7 +2784,7 @@
       "reveal @number,khaali,Rohan: CASE WHEN phone IS NULL THEN 'No Phone' ELSE phone END | contact"
      ],
      [
-      "Jawab sahi hai, par query lambi.",
+      "Jawab sahi hai, par query mess ki line jitni lambi.",
       "run SELECT @sahi",
       "note gold @lambi: 👶 Sahi hai, par lambi"
      ]
@@ -2816,7 +2816,7 @@
       "run SELECT @Khaali"
      ],
      [
-      "Wahi jawab, ek word mein!",
+      "Wahi jawab, aur senior time par ghar!",
       "note ok+rows @Wahi: 😎 Same jawab, ek word mein"
      ]
     ],
@@ -2828,7 +2828,7 @@
   ],
   "recap": {
    "title": "**COALESCE** yaad rakho",
-   "say": "Yaad rakho: khaali value ki jagah kuch aur dikhana ho, toh COALESCE lagao.",
+   "say": "Khaali value ki jagah kuch aur dikhana ho, toh COALESCE laga. Bas interview se pehle iska naam bolna seekh le!",
    "lines": [
     {
      "text": "Value khaali?",
@@ -2871,7 +2871,7 @@
    ]
   ],
   "caption": {
-   "head": "Khaali phone number, senior ka ek word kaafi! 📵",
+   "head": "Crush ne number nahi diya? Likh: No Phone! 📵",
    "ask": "Jiska phone khaali hai wahan 'No Phone' dikhao",
    "points": [
     "Junior: CASE WHEN phone IS NULL THEN ...",
@@ -2890,8 +2890,8 @@
   "topic": "Two Toppers",
   "sticker": "🥇",
   "hook": {
-   "say": "Do topper the, SQL ne ek hi diya!",
-   "show": "Do topper the, SQL ne [[ek]] hi diya!",
+   "say": "Topper do the, par SQL ne mithai ek ko hi khilayi!",
+   "show": "Topper do the, par SQL ne mithai [[ek]] ko hi khilayi!",
    "teaser": "Rohan gayab!",
    "lines": [
     "SELECT name FROM students",
@@ -2930,8 +2930,8 @@
   "task": {
    "title": "Topper **kaun**? 🥇",
    "say": [
-    "Class ke topper chahiye. Sabse zyada marks, pachaanve.",
-    "Aur ye do logon ke hain. Aarav, aur Rohan."
+    "Class ke saare topper chahiye. Sabse zyada marks, pachaanve.",
+    "Aur pachaanve laaye do log. Aarav, aur Rohan."
    ],
    "rows": [
     {
@@ -2975,28 +2975,28 @@
     ],
     "say": [
      [
-      "Query pehle chaaron bachche laati hai.",
+      "Query pehle chaaron bachche khade karti hai.",
       "line 0",
       "line 1 @chaaron",
-      "run FROM @laati"
+      "run FROM @khade"
      ],
      [
-      "Phir ORDER BY marks. Zyada wale upar.",
+      "ORDER BY marks DESC. Zyada wale upar.",
       "line 2 @ORDER",
       "run ORDER @Zyada"
      ],
      [
-      "Aur LIMIT one. Matlab, sirf ek rakho.",
+      "LIMIT one. Matlab, sirf pehla bachcha rakho.",
       "line 3 @LIMIT",
       "run LIMIT @sirf"
      ],
      [
-      "Arre, Rohan ke bhi toh pachaanve the!",
+      "Arre, Rohan ke bhi pachaanve the! Ab uski mummy aayengi.",
       "note bad @Rohan: ❌ Doosra topper gayab!",
       "mark bad 2 @Rohan"
      ],
      [
-      "LIMIT ne ek gina, aur ruk gaya.",
+      "LIMIT ne ek gina, aur shutter band.",
       "note bad @ek: LIMIT 1 = sirf 1 row"
      ]
     ],
@@ -3011,7 +3011,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. MAX se sabse bade marks nikalo. Jiske bhi utne hain, sab lao.",
+      "Ilaaj ye hai. MAX se sabse bade marks nikaal. Jiske bhi utne hain, sabko bula.",
       "line 2 @MAX"
      ],
      [
@@ -3019,7 +3019,7 @@
       "run WHERE @andar,bahar,andar#2,bahar#2"
      ],
      [
-      "Dono topper mil gaye!",
+      "Dono topper aa gaye, mithai double!",
       "note ok+rows @Dono: ✅ Dono topper aa gaye!"
      ]
     ],
@@ -3033,11 +3033,11 @@
   ],
   "recap": {
    "title": "Tie ho **sakta** hai",
-   "say": "Yaad rakho: marks barabar ho sakte hain. LIMIT one ki jagah, MAX se milao.",
+   "say": "Tie ho sakta hai, toh LIMIT one pe bharosa mat kar. MAX se mila, kisi topper ka dil mat tod!",
    "lines": [
     {
      "text": "Marks barabar?",
-     "at": "barabar"
+     "at": "Tie"
     },
     {
      "text": "LIMIT 1 ❌",
@@ -3068,7 +3068,7 @@
    ]
   ],
   "caption": {
-   "head": "Do topper the, SQL ne ek hi diya! 🥇",
+   "head": "Topper do the, par SQL ne mithai ek ko hi khilayi! 🥇",
    "ask": "Sabse zyada marks wale saare students nikalo",
    "points": [
     "LIMIT 1 sirf ek row deta hai, tie nahi dekhta",
@@ -3087,8 +3087,8 @@
   "topic": "Electricity Bill",
   "sticker": "💡",
   "hook": {
-   "say": "Bijli ka bill, SQL se banao!",
-   "show": "[[Bijli ka bill]] SQL se banao!"
+   "say": "Sau unit tak sasta. Ek unit upar, aur bijli ka jhatka!",
+   "show": "100 unit tak sasta. 1 unit upar, aur [[bijli ka jhatka!]]"
   },
   "tables": [
    {
@@ -3117,7 +3117,7 @@
   "task": {
    "title": "Do **alag rate** 💡",
    "say": [
-    "Sau unit tak, paanch rupaye ka rate. Usse zyada, toh aath rupaye ka."
+    "Sau unit tak, paanch rupaye ka rate. Usse upar, toh saare unit aath ke."
    ],
    "rows": [
     {
@@ -3152,7 +3152,7 @@
     ],
     "say": [
      [
-      "Rate do hain, toh CASE lagega. Pehle naam, phir CASE.",
+      "Rate do hain, toh CASE lagega. Naam likh, phir CASE.",
       "line 0 @naam"
      ],
      [
@@ -3165,7 +3165,7 @@
       "reveal @paanch,Isha,Rohan: CASE WHEN units <= 100 THEN 5 ELSE 8 END | rate"
      ],
      [
-      "Ab unit guna rate. Bill taiyaar!",
+      "Ab unit guna rate. Bill taiyaar, rona shuru!",
       "run SELECT @guna",
       "note ok+rows @taiyaar: ✅ Sabka bill ready!"
      ]
@@ -3179,7 +3179,7 @@
   ],
   "recap": {
    "title": "Rate badle toh **CASE**",
-   "say": "Yaad rakho: shart ke hisaab se rate badle, toh CASE ke andar hisaab karo.",
+   "say": "Rate badle, toh hisaab CASE ke andar. Landlord bill badha ke bataye, toh query dikha dena!",
    "lines": [
     {
      "text": "Rate badalta hai?",
@@ -3208,7 +3208,7 @@
    ]
   ],
   "caption": {
-   "head": "Bijli ka bill SQL se banao! 💡",
+   "head": "100 unit tak sasta. 1 unit upar, aur bijli ka jhatka! 💡",
    "ask": "100 unit tak ₹5, usse zyada par ₹8 per unit",
    "points": [
     "CASE WHEN units <= 100 THEN units * 5",
@@ -3227,8 +3227,8 @@
   "topic": "Delhi Spelling Trap",
   "sticker": "🔤",
   "hook": {
-   "say": "Delhi ke teen log the, SQL ne ek diya!",
-   "show": "Delhi ke 3 log the, SQL ne [[1]] diya!",
+   "say": "Delhi wale hain, phir bhi Delhi ki list se gayab!",
+   "show": "Delhi wale hain, phir bhi [[Delhi ki list]] se gayab!",
    "teaser": "Isha, Rohan gayab!"
   },
   "tables": [
@@ -3262,7 +3262,7 @@
   "task": {
    "title": "Likhne ka **farak** 🔤",
    "say": [
-    "Teen log Delhi ke hain. Bas sabne alag tareeke se likha."
+    "Teen log Delhi ke hain. Bas sabne alag mood mein likha."
    ],
    "rows": [
     {
@@ -3305,13 +3305,13 @@
     ],
     "say": [
      [
-      "Query pehle chaaron log laati hai.",
+      "Query pehle chaaron log le aati hai.",
       "line 0",
       "line 1 @chaaron",
-      "run FROM @laati"
+      "run FROM @aati"
      ],
      [
-      "Phir shart: city barabar Delhi.",
+      "Ab shart: city barabar Delhi.",
       "line 2 @shart"
      ],
      [
@@ -3324,7 +3324,7 @@
       "mark bad 1,2 @Isha"
      ],
      [
-      "Ek ne chhota likha, ek ne bada. SQL ke liye ye alag hain.",
+      "Isha ne chhota likha, Rohan ne chilla ke. SQL ke liye ye alag hain.",
       "note bad @alag: 'Delhi' aur 'delhi' alag hain"
      ]
     ],
@@ -3339,7 +3339,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. LOWER lagao. Sabko chhota karo, phir milao.",
+      "Ilaaj hai LOWER. Sabko chhota kar, phir mila.",
       "line 2 @LOWER"
      ],
      [
@@ -3347,7 +3347,7 @@
       "run WHERE @andar,andar#2,andar#3,bahar"
      ],
      [
-      "Delhi ke teeno log mil gaye!",
+      "Delhi ke teeno mil gaye, ab momos party!",
       "note ok+rows @teeno: ✅ Teeno mil gaye!"
      ]
     ],
@@ -3358,7 +3358,7 @@
   ],
   "recap": {
    "title": "**LOWER** lagao",
-   "say": "Yaad rakho: log kuch bhi likhte hain. LOWER se sab chhota karo, phir milao.",
+   "say": "Form mein log kuch bhi likhte hain. LOWER se sab chhota kar, tab mila. Caps lock wale uncle bhi pakde jaayenge!",
    "lines": [
     {
      "text": "Log kuch bhi likhte",
@@ -3370,7 +3370,7 @@
     },
     {
      "text": "Phir milao ✅",
-     "at": "milao"
+     "at": "mila"
     }
    ]
   },
@@ -3397,7 +3397,7 @@
    ]
   ],
   "caption": {
-   "head": "Delhi ke 3 log the, SQL ne 1 diya! 🔤",
+   "head": "Delhi wale hain, phir bhi Delhi ki list se gayab! 🔤",
    "ask": "Delhi ke saare users nikalo, chahe kaise bhi likha ho",
    "points": [
     "'Delhi', 'delhi' aur 'DELHI' alag maane jaate hain (PostgreSQL, Oracle)",
@@ -3416,8 +3416,8 @@
   "topic": "Shop Reorder List",
   "sticker": "🛒",
   "hook": {
-   "say": "Maal khatam hone se pehle, SQL bata dega!",
-   "show": "Maal [[khatam]] hone se pehle SQL bata dega!"
+   "say": "Chai chadha di, aur doodh khatam? SQL raat ko hi bata deta!",
+   "show": "Chai chadha di, aur [[doodh khatam?]] SQL raat ko hi bata deta!"
   },
   "tables": [
    {
@@ -3455,8 +3455,8 @@
   "task": {
    "title": "Kya **mangwana**? 🛒",
    "say": [
-    "Milk sirf paanch bacha. Kam se kam bees chahiye. Toh mangwao!",
-    "Eggs ka bhi yahi haal hai."
+    "Dukaan mein Milk sirf paanch bacha, chahiye kam se kam bees. Mangwa le!",
+    "Eggs ka bhi yahi haal."
    ],
    "rows": [
     {
@@ -3464,7 +3464,7 @@
      "city": "5 / 20",
      "ok": false,
      "badge": "mangwao",
-     "at": "mangwao"
+     "at": "Mangwa"
     },
     {
      "name": "Bread",
@@ -3499,7 +3499,7 @@
     ],
     "say": [
      [
-      "Ab yahi SQL se. Likho: item, aur uska stock.",
+      "Ab yahi SQL se. Likh: item, aur uska stock.",
       "line 0 @item"
      ],
      [
@@ -3516,7 +3516,7 @@
       "run WHERE @andar,bahar,andar#2,bahar#2"
      ],
      [
-      "Ye rahi mangwane ki list!",
+      "Ye rahi list! Omelette bach gaya.",
       "note ok+rows @list: ✅ Milk aur Eggs mangwao!"
      ]
     ]
@@ -3524,7 +3524,7 @@
   ],
   "recap": {
    "title": "Column **vs** column",
-   "say": "Yaad rakho: WHERE mein ek column ko, doosre column se bhi mila sakte ho.",
+   "say": "WHERE mein ek column, doosre column se bhi compare hota hai. Save kar le, warna doodh lene tu jaayega!",
    "lines": [
     {
      "text": "**WHERE** mein",
@@ -3549,7 +3549,7 @@
    ]
   ],
   "caption": {
-   "head": "Maal khatam hone se pehle SQL bata dega! 🛒",
+   "head": "Chai chadha di, aur doodh khatam? SQL raat ko hi bata deta! 🛒",
    "ask": "Jin items ka stock minimum se kam hai wo nikalo",
    "points": [
     "stock = abhi kitna hai, min_stock = kam se kam kitna chahiye",
@@ -3568,8 +3568,8 @@
   "topic": "Average Daily Spend",
   "sticker": "🧮",
   "hook": {
-   "say": "Junior ne do kaam kiye, senior ne ek!",
-   "show": "Junior ne do kaam kiye, senior ne [[ek!]]"
+   "say": "Junior calculator dhoondh raha tha, senior ka jawab aa gaya!",
+   "show": "Junior calculator dhoondh raha tha, [[senior ka jawab]] aa gaya!"
   },
   "tables": [
    {
@@ -3599,7 +3599,7 @@
    "title": "Roz ka **average**? 🧮",
    "say": [
     "Teen din ka kharcha hai. Roz ka average kitna?",
-    "Total barah sau, bata teen. Matlab, chaar sau."
+    "Total barah sau, teen din mein baanta. Matlab, chaar sau."
    ],
    "rows": [
     {
@@ -3634,7 +3634,7 @@
     ],
     "say": [
      [
-      "Junior ka tareeka. Pehle SUM nikala, phir COUNT se bata.",
+      "Junior ka tareeka. SUM nikala, COUNT se divide kiya.",
       "line 0 @SUM"
      ],
      [
@@ -3648,7 +3648,7 @@
       "run SELECT @Jawab"
      ],
      [
-      "Sahi hai. Par hisaab khud karna pada.",
+      "Sahi hai. Par hisaab khud kiya, jaise trip ke baad.",
       "note gold @khud: 👶 Sahi hai, par mehnat zyada"
      ]
     ],
@@ -3673,11 +3673,11 @@
       "run FROM @teen"
      ],
      [
-      "AVG khud jodta hai, aur khud baant deta hai.",
+      "AVG khud jodta hai, khud baant deta hai.",
       "run SELECT @baant"
      ],
      [
-      "Wahi chaar sau, ek word mein!",
+      "Wahi chaar sau, ek word mein! Junior, calculator rakh de.",
       "note ok+rows @Wahi: 😎 Same jawab, bas AVG"
      ]
     ]
@@ -3685,7 +3685,7 @@
   ],
   "recap": {
    "title": "**AVG** kaafi hai",
-   "say": "Yaad rakho: average chahiye, toh SUM aur COUNT nahi. Seedha AVG likho.",
+   "say": "Average chahiye, toh SUM aur COUNT ki mehnat chhod. AVG likh, dimaag appraisal ke liye bacha!",
    "lines": [
     {
      "text": "SUM / COUNT ❌",
@@ -3710,7 +3710,7 @@
    ]
   ],
   "caption": {
-   "head": "Junior ne do kaam kiye, senior ne ek! 🧮",
+   "head": "Junior calculator dhoondh raha tha, senior ka jawab aa gaya! 🧮",
    "ask": "Teen din ka average kharcha nikalo",
    "points": [
     "Junior: SUM(amount) / COUNT(*)",
@@ -3729,8 +3729,8 @@
   "topic": "Refund Trap",
   "sticker": "💸",
   "hook": {
-   "say": "Refund ko bhi kamai mein jod diya!",
-   "show": "[[Refund]] ko bhi kamai mein jod diya!",
+   "say": "Refund diya, aur report boli, kamai badh gayi!",
+   "show": "Refund diya, aur report boli, [[kamai badh gayi!]]",
    "teaser": "income = 1400 ?"
   },
   "tables": [
@@ -3764,7 +3764,7 @@
   "task": {
    "title": "Asli **kamai** kitni? 💸",
    "say": [
-    "Dukaan ki asli kamai nikalni hai. Sale aayi, toh plus.",
+    "Dukaan ki asli kamai nikaalni hai. Sale aayi, toh plus.",
     "Refund diya, toh minus."
    ],
    "rows": [
@@ -3807,7 +3807,7 @@
     ],
     "say": [
      [
-      "Seedha amount ka SUM likha.",
+      "Seedha amount ka SUM laga diya.",
       "line 0 @amount"
      ],
      [
@@ -3816,7 +3816,7 @@
       "run FROM @saari"
      ],
      [
-      "SUM ne sab kuch jod diya. Chaudah sau.",
+      "SUM ne sab kuch jod diya. Chaudah sau, Boss khush!",
       "run SELECT @jod"
      ],
      [
@@ -3825,7 +3825,7 @@
       "mark bad 2 @Refund"
      ],
      [
-      "SUM ko nahi pata, kaunsa paisa aaya, kaunsa gaya.",
+      "SUM ko nahi pata, kya aaya, kya gaya. Bilkul meri tarah, salary day pe!",
       "note bad @pata: SUM = sab plus"
      ]
     ],
@@ -3839,7 +3839,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. CASE se refund ko minus bana do.",
+      "Ilaaj hai CASE. Refund dikhe, toh amount ko minus bana de.",
       "line 0 @CASE"
      ],
      [
@@ -3865,7 +3865,7 @@
   ],
   "recap": {
    "title": "**Refund** = minus",
-   "say": "Yaad rakho: SUM se pehle socho, kya sab plus hai? Nahi, toh CASE se minus karo.",
+   "say": "SUM se pehle soch, kya sab plus hai? Nahi, toh CASE se minus kar. Boss ko jhoothi khushi mat de!",
    "lines": [
     {
      "text": "Kya sab **plus** hai?",
@@ -3890,7 +3890,7 @@
    ]
   ],
   "caption": {
-   "head": "Refund ko bhi kamai mein jod diya! 💸",
+   "head": "Refund diya, aur report boli, kamai badh gayi! 💸",
    "ask": "Sale mein se refund ghata kar asli kamai nikalo",
    "points": [
     "SUM(amount) sab kuch jod deta hai, refund bhi",
@@ -3909,8 +3909,8 @@
   "topic": "Password Strength Check",
   "sticker": "🔐",
   "hook": {
-   "say": "Kiska password weak hai, SQL pakad lega!",
-   "show": "Kiska password [[weak]] hai, SQL pakad lega!"
+   "say": "Password cat ek do teen, aur bolta hai, account hack ho gaya!",
+   "show": "Password cat123, aur bolta hai, [[account hack]] ho gaya!"
   },
   "tables": [
    {
@@ -3974,7 +3974,7 @@
     ],
     "say": [
      [
-      "Pehle letter ginne padenge. Uske liye hai LENGTH.",
+      "Letter ginne hain, toh LENGTH ko bula.",
       "line 0 @letter"
      ],
      [
@@ -4001,7 +4001,7 @@
   ],
   "recap": {
    "title": "**LENGTH** + CASE",
-   "say": "Yaad rakho: letter ginne ho toh LENGTH, aur faisla karna ho toh CASE.",
+   "say": "LENGTH letter ginta hai, CASE faisla sunata hai. Us dost ko bhej jiska OTT password poora hostel jaanta hai!",
    "lines": [
     {
      "text": "**LENGTH** = letter gino",
@@ -4030,7 +4030,7 @@
    ]
   ],
   "caption": {
-   "head": "Kiska password weak hai, SQL pakad lega! 🔐",
+   "head": "Password cat123, aur bolta hai, account hack ho gaya! 🔐",
    "ask": "8 se kam letter wale password ko 'Weak' dikhao",
    "points": [
     "LENGTH(password) letter ginta hai",
@@ -4049,8 +4049,8 @@
   "topic": "Skip Two Cities",
   "sticker": "🚫",
   "hook": {
-   "say": "Do city hatani thi, ek bhi nahi hati!",
-   "show": "Do city hatani thi, [[ek bhi nahi]] hati!",
+   "say": "Do city ka gate band kiya, phir bhi sab andar!",
+   "show": "Do city ka gate band kiya, phir bhi [[sab andar!]]",
    "teaser": "4 ke 4 aa gaye!",
    "lines": [
     "SELECT name FROM customers",
@@ -4133,13 +4133,13 @@
     ],
     "say": [
      [
-      "Query pehle chaaron log laati hai.",
+      "Query ne chaaron log bula liye.",
       "line 0",
       "line 1 @chaaron",
-      "run FROM @laati"
+      "run FROM @bula"
      ],
      [
-      "Phir shart: Delhi na ho, ya Mumbai na ho.",
+      "Ab shart: Delhi na ho, ya Mumbai na ho.",
       "line 2 @shart"
      ],
      [
@@ -4147,9 +4147,9 @@
       "run WHERE @andar,andar#2,andar#3,andar#4"
      ],
      [
-      "Koi hata hi nahi! Aarav toh Delhi ka tha.",
-      "note bad @hata: ❌ 4 ke 4 aa gaye!",
-      "mark bad 0,2 @hata"
+      "Koi ruka hi nahi, jaise free ki shaadi! Aarav toh Delhi ka tha.",
+      "note bad @ruka: ❌ 4 ke 4 aa gaye!",
+      "mark bad 0,2 @ruka"
      ],
      [
       "Par wo Mumbai ka nahi hai. Toh doosri shart sahi, aur OR ko ek hi kaafi.",
@@ -4171,7 +4171,7 @@
     ],
     "say": [
      [
-      "Ilaaj aasan hai. OR hatao, AND lagao. Matlab, dono shart poori ho.",
+      "Ilaaj ye hai. OR hata, AND laga. Matlab, dono shart poori ho.",
       "line 2 @AND"
      ],
      [
@@ -4179,7 +4179,7 @@
       "run WHERE @bahar,andar,bahar#2,andar#2"
      ],
      [
-      "Ab dono city hat gayi!",
+      "Ab dono city bahar!",
       "note ok+rows @dono: ✅ Isha aur Neha bache!"
      ]
     ],
@@ -4194,7 +4194,7 @@
   ],
   "recap": {
    "title": "Hatana ho toh **AND**",
-   "say": "Yaad rakho: city hatani ho, toh AND. City chunni ho, toh OR.",
+   "say": "City hatani ho, toh AND. City chunni ho, toh OR. Hatane mein OR likha, toh poora mohalla andar!",
    "lines": [
     {
      "text": "Hatana? **AND**",
@@ -4237,7 +4237,7 @@
    ]
   ],
   "caption": {
-   "head": "Do city hatani thi, ek bhi nahi hati! 🚫",
+   "head": "Do city ka gate band kiya, phir bhi sab andar! 🚫",
    "ask": "Delhi aur Mumbai chhod ke baaki sab customers nikalo",
    "points": [
     "!= ke saath OR lagaya, toh sab andar aa jaate hain",
@@ -4256,8 +4256,8 @@
   "topic": "Flat Budget Match",
   "sticker": "🏠",
   "hook": {
-   "say": "Budget mein kaunsa flat, SQL batayega!",
-   "show": "[[Budget]] mein kaunsa flat, SQL batayega!"
+   "say": "Broker bole, budget badha lo. SQL tere budget ka flat dikhaye!",
+   "show": "Broker bole, budget badha lo. SQL [[tere budget]] ka flat dikhaye!"
   },
   "tables": [
    {
@@ -4329,7 +4329,7 @@
     ],
     "say": [
      [
-      "Ab yahi SQL se. Likho: kiska naam, aur kaunsa flat.",
+      "Ab SQL. Likh: kiska naam, aur kaunsa flat.",
       "line 0 @naam"
      ],
      [
@@ -4338,7 +4338,7 @@
       "run FROM @Aarav"
      ],
      [
-      "Ab flats ko JOIN karo. Shart: rent, budget se kam ya barabar.",
+      "Ab flats ko JOIN kar. Shart: rent, budget se kam ya barabar.",
       "line 2 @JOIN"
      ],
      [
@@ -4346,7 +4346,7 @@
       "run JOIN @jodi"
      ],
      [
-      "Teen option mil gaye!",
+      "Teen option mil gaye, brokerage zero!",
       "run SELECT @option",
       "note ok+rows @mil: ✅ Isha ke paas 2 option!"
      ]
@@ -4355,7 +4355,7 @@
   ],
   "recap": {
    "title": "JOIN mein **<=** bhi",
-   "say": "Yaad rakho: JOIN sirf barabar par nahi hota. Chhota, bada, sab chalta hai.",
+   "say": "JOIN sirf barabar pe nahi hota. Chhota, bada, sab chalta hai. Bas broker ki baaton mein mat aana!",
    "lines": [
     {
      "text": "JOIN sirf **=** nahi",
@@ -4384,7 +4384,7 @@
    ]
   ],
   "caption": {
-   "head": "Budget mein kaunsa flat, SQL batayega! 🏠",
+   "head": "Broker bole, budget badha lo. SQL tere budget ka flat dikhaye! 🏠",
    "ask": "Har insaan ke budget mein aane wale flat nikalo",
    "points": [
     "JOIN ... ON f.rent <= p.budget",
@@ -4403,8 +4403,8 @@
   "topic": "Price Range Filter",
   "sticker": "🎯",
   "hook": {
-   "say": "Junior ne price do baar likha, senior ne ek!",
-   "show": "Junior ne price do baar likha, senior ne [[ek!]]"
+   "say": "Budget do hazaar, aur dil dhaai hazaar ke Shoes pe!",
+   "show": "Budget ₹2000, aur dil [[₹2500 ke Shoes]] pe!"
   },
   "tables": [
    {
@@ -4438,7 +4438,7 @@
    "title": "Budget ke **beech** 🎯",
    "say": [
     "Aisa saamaan chahiye jo paanch sau se do hazaar ke beech ho.",
-    "Yaani Bag, aur Watch."
+    "Yaani Bag, aur Watch. Shoes sirf sapne mein."
    ],
    "rows": [
     {
@@ -4453,7 +4453,7 @@
      "city": "₹2500",
      "ok": false,
      "badge": "mehenga",
-     "at": "Watch++"
+     "at": "Shoes"
     },
     {
      "name": "Watch",
@@ -4467,7 +4467,7 @@
      "city": "₹400",
      "ok": false,
      "badge": "sasta",
-     "at": "Watch+++"
+     "at": "Shoes+"
     }
    ]
   },
@@ -4481,13 +4481,13 @@
     ],
     "say": [
      [
-      "Junior ka tareeka. Pehle chaaron item aaye.",
+      "Junior ka tareeka. Chaaron item bula liye.",
       "line 0",
-      "line 1 @Pehle",
+      "line 1 @Chaaron",
       "run FROM @item"
      ],
      [
-      "Phir shart: price paanch sau se upar, aur price do hazaar se neeche.",
+      "Ab shart: price paanch sau ya upar, aur price do hazaar ya neeche.",
       "line 2 @shart"
      ],
      [
@@ -4495,7 +4495,7 @@
       "run WHERE @andar,bahar,andar#2,bahar#2"
      ],
      [
-      "Sahi hai. Par price do baar likhna pada.",
+      "Sahi hai. Par price do baar likha, jaise exam mein page bharna ho.",
       "note gold @do: 👶 Sahi hai, par do shart"
      ]
     ],
@@ -4531,7 +4531,7 @@
   ],
   "recap": {
    "title": "**BETWEEN** yaad rakho",
-   "say": "Yaad rakho: beech ki value chahiye toh BETWEEN. Dono kinaare bhi shaamil hote hain.",
+   "say": "Beech ki value chahiye toh BETWEEN. Dono kinaare bhi shaamil, jaise sofe ke kone pe atke rishtedaar!",
    "lines": [
     {
      "text": "Beech ka chahiye?",
@@ -4570,7 +4570,7 @@
    ]
   ],
   "caption": {
-   "head": "Junior ne price do baar likha, senior ne ek! 🎯",
+   "head": "Budget ₹2000, aur dil ₹2500 ke Shoes pe! 🎯",
    "ask": "₹500 se ₹2000 ke beech ke items nikalo",
    "points": [
     "Junior: price >= 500 AND price <= 2000",

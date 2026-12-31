@@ -4,7 +4,8 @@ Everything is hand-written in voice_bank.json (no AI text); the live engine (qui
   python voice_quick.py --draw "Topic"      no AI: guessed voice times -> out/vq_<topic>/sheet.jpg (LOOK at it)
   python voice_quick.py "Topic" [n]         the real one (Gemini voice, Whisper word times, video)
 Entry: topic, title, ask, tables, lines, trick, comment (question in the caption), emoji, stick [[emoji, sentence, word]],
-say [{"say", "line"}]: line = null (hook) | the query line it belongs to | "ans" (answer card; must start with "Yaad rakh.").
+say [{"say", "line"}]: line = null (hook) | the query line it belongs to | "ans" (answer card, 6+ words; it comes on the 3rd word).
+Tone since 2026-12-31 (user): desi Gen Z, a joke tied to the table, every ending different.
 Extras of a sentence: "marks" = one word per RESULT row for the ✓ / ✗ (word#2 = its second time), "type_at" = the line is typed on this
 word, "select" = the SELECT step runs on this word, "cut" = the last table change of the line runs on this word.
 "deep": true = a famous question that needs a window function / subquery / ROLLUP / UNION (user 2026-12-30): longer lines, 4 result columns."""
@@ -234,7 +235,7 @@ def timeline(e, plan, lens, times):
                 v["t"] += move
         ready = max([seen(v) for v in blocks[i]] + [t + typed[i] + .3])
     ans = len(says) - 1
-    go = max(said + .3, ready - times[ans][2] + .3)     # the answer card comes on the word after "Yaad rakh."
+    go = max(said + .3, ready - times[ans][2] + .3)     # the answer card comes on the 3rd word
     start.append(go)
     chip["t"] = go + times[ans][2] - .1
     end = go + lens[ans] + .5 + Q.LOOP
@@ -259,7 +260,7 @@ def check_entry(e):
     order = [x["line"] for x in says[1:-1]]
     if says[0]["line"] is not None or says[-1]["line"] != "ans" or order != sorted(order) or order[0] != 0 or max(order) >= len(e["lines"]):
         er.append("order of the sentences")
-    if not says[-1]["say"].startswith("Yaad rakh. ") or len(e["topic"]) > 24:
+    if len(says[-1]["say"].split()) < 6 or len(e["topic"]) > 24:
         er.append("last sentence or topic")
     try:
         s, _, gaps = timeline(e, plan_of(e, 1), *guess(e))
