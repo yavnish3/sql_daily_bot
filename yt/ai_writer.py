@@ -77,14 +77,14 @@ def ask_gemini(prompt):
     return None
 
 
-def ask_backup(prompt):
+def ask_backup(prompt, timeout=120):
     for name, url, key_vars, models in BACKUPS:
         key = next((os.environ[v].strip() for v in key_vars if os.environ.get(v, "").strip()), "")
         if not key:
             continue
         for model in [m.strip() for m in models.split(",") if m.strip()]:
             try:
-                r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=120, json={
+                r = requests.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=timeout, json={
                     "model": model, "temperature": 0.9,
                     "messages": [{"role": "user", "content": prompt + "\n\nAnswer with ONLY the JSON object."}]})
                 if not r.ok:
