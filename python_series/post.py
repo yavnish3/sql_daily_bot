@@ -133,6 +133,9 @@ def delete_media(pid, media):
 def main():
     for d in ("scheduler", "yt"):
         sys.path.insert(0, os.path.join(HERE, "..", d))
+    from tg import paused
+    if paused():                        # "aaj band" on Telegram
+        return
     what, pid = job(datetime.now(timezone.utc))
     print(f"Python series: {what or 'nothing to do now'} {pid or ''}".rstrip(), flush=True)
     if not what:

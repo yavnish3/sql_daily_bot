@@ -325,8 +325,10 @@ def main():
     with open(POSTED, encoding="utf-8") as f:
         last = ([r["id"] for r in csv.DictReader(f)] or [""])[-1]
     sys.path.append(os.path.join(HERE, "..", "scheduler"))
-    from tg import stopped  # "Nahi" on Telegram
-    stop = stopped()
+    from tg import held, paused, stopped  # "Nahi" on Telegram
+    if paused() and "--force" not in sys.argv:
+        return
+    stop = stopped() | held()
     reels = [r for r in queue() if r["id"] not in posted and r["id"] not in stop]
     quicks = [r for r in quick_queue() if r["id"] not in posted and r["id"].removesuffix("-quick") not in stop]
     turns = [quicks, reels] if not last.endswith("-quick") else [reels, quicks]  # take turns

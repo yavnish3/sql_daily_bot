@@ -34,7 +34,7 @@ def main():
         missing.append("YT_CLIENT_JSON")
     ai = [n for n in ("GROQ_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEY_2") if os.environ.get(n, "").strip()]
     head = f"run at {now:%Y-%m-%d %H:%M} UTC\nmissing secrets: {missing or 'none'} | AI keys set: {ai}\n"
-    proc = subprocess.run([sys.executable, "-u", "upload_next.py"], cwd=HERE, capture_output=True, text=True)
+    proc = subprocess.run([sys.executable, "-u", "upload_next.py", *(["--force"] if "--force" in sys.argv else [])], cwd=HERE, capture_output=True, text=True)
     out = (proc.stdout or "") + (proc.stderr or "")
     print(out, flush=True)
     tail = "\n".join(l for l in out.splitlines() if not l.startswith((' "description"', '  "description"')))[-3000:]

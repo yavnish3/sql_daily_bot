@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from post_next import next_carousel
-from tg import stopped
+from tg import paused, stopped
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLOTS = {(1, 30): "quick", (3, 30): "reel", (15, 30): "quick", (17, 30): "reel"}  # UTC = IST 07:00 09:00 21:00 23:00 (user 2026-12-24: best hours 06-09 + 21-24)
@@ -89,6 +89,8 @@ def carousel_due():
 def main():
     now = datetime.now(timezone.utc)
     force = next((a for a in sys.argv[1:] if a in ("quick", "reel")), None)
+    if not force and paused():      # "aaj band" on Telegram
+        return
     kind, at = (force, now) if force else slot_kind(now)
     ok = True
     if not kind:

@@ -126,6 +126,15 @@ def last_time(rows, col="posted_at"):
     return max(ts) if ts else None
 
 
+def after_pause(t):
+    """The user can stop all posting for a day on Telegram ("aaj band"): the time counts from the end of that."""
+    from tg import load as telegram, paused
+    end = telegram().get("paused_until")
+    if t and paused():
+        return NOW
+    return max(t, min(NOW, datetime.fromisoformat(end))) if t and end else t
+
+
 def check_posting():
     # since 2026-12-24 quick reels at 07:00 + 21:00, full reels + carousels at 09:00 + 23:00 (longest gap 12 h):
     # any reel (full or quick) <= 17 h apart, carousels <= 23 h apart
@@ -136,7 +145,7 @@ def check_posting():
             ids = [r["id"] for r in part]
             dup += sorted({i for i in ids if ids.count(i) > 1})
             rows += part
-        t = last_time(rows)
+        t = after_pause(last_time(rows))
         if dup:
             bad(f"{name}s posted more than once: {dup}")
         if name == "Carousel":  # user 2026-12-22: no new carousels from SQL200; when SQL163-199 are all up, that is normal
@@ -154,7 +163,7 @@ def check_posting():
         txt = requests.get(f"https://raw.githubusercontent.com/{YT_REPO}/main/yt/yt_posted.csv",
                            params={"t": int(time.time())}, timeout=30).text
         rows = list(csv.DictReader(io.StringIO(txt)))
-        t = last_time(rows)
+        t = after_pause(last_time(rows))
         if t and NOW - t > timedelta(hours=6.5):
             bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected every ~5 h)")
         elif t:
