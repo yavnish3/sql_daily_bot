@@ -4,7 +4,7 @@
     stopped()             ids that the user stopped; asked by post_next.py, post_slot.py, python_series/post.py, yt/upload_next.py, generate.py
 
 Buttons: a small Cloudflare worker (not in this repo) answers a press at once, asks "sach mein?" before a stop and remembers it. The runs ask it
-just before they post. It also answers "status", stops the whole day ("aaj band"), keeps ideas, and the user's answers to comments (posted by the next pass).
+just before they post. It also answers "status", stops the whole day ("aaj band"), keeps ideas, and posts the user's answers to comments.
 If it does not answer, the stops saved by the last pass count. No answer from the user = the reel goes up in its turn.
 A problem with Telegram never stops a post. The repo is public: no chat id, token or video link in the state file or in the log
 (the address of every Telegram call holds the token, so errors are printed by name only)."""
@@ -68,7 +68,7 @@ def worker(path="stops", method="GET", tries=3, body=None):
         try:
             r = requests.request(method, f"{url}/{path}", headers={"Authorization": f"Bearer {key}"}, timeout=15, json=body)
             if r.ok:
-                return r.json() if method == "GET" or path.startswith("take") else {}
+                return r.json() if method == "GET" else {}
             print(f"Telegram buttons: {r.status_code}", flush=True)
         except Exception as e:  # noqa: BLE001
             print(f"Telegram buttons: {type(e).__name__}", flush=True)
@@ -284,34 +284,6 @@ def feed():
                                              "before": [(x.get("username") or "?", x.get("text") or "") for x in talk_here[:talk_here.index(c)]][-6:], "reel": up.get(m["id"], ""), "link": m.get("permalink", "")})
     FEED["comments"].sort(key=lambda c: c["at"])
     return FEED
-
-
-def replies():
-    """The user's answers from Telegram go under the comment. Taken off the list first: a public answer must never go out twice."""
-    import requests
-    token = os.environ.get("IG_ACCESS_TOKEN", "")
-    host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
-    for key, a in sorted((worker("replies") or {}).items()):
-        if not (key.startswith("rp:") and isinstance(a, dict)):
-            continue
-        # taken in one step, as it is now (the user may have changed it or taken it back); asked once, because a lost answer may have taken it already
-        got = worker(f"take?id={key}", "POST", tries=1)
-        if got is None:
-            say(f"⚠️ @{a['u']} ka jawab shayad nahi gaya. Uske comment par \"Badlo\" dabao, ya Instagram par dekh lo.")
-            worker("put", "POST", body={f"done:{key[3:]}": "failed"})
-            continue
-        a = got.get("value")
-        if not a:
-            continue
-        text = f"@{a['u']} {a['text']}" if a.get("inner") else a["text"]
-        try:
-            ok = requests.post(f"https://{host}/v23.0/{a['c']}/replies", data={"message": text, "access_token": token}, timeout=60).ok
-        except Exception as e:  # noqa: BLE001
-            print(f"Instagram: {type(e).__name__}", flush=True)
-            ok = False
-        worker("put", "POST", body={f"done:{key[3:]}": "ok" if ok else "failed"})
-        print("answer to a comment:", "posted" if ok else "failed", flush=True)
-        say(f"↩️ @{a['u']} ko jawab chala gaya." if ok else f"⚠️ @{a['u']} ko jawab nahi gaya (comment hat gaya ho sakta hai). Instagram par dekh lo:\n{a['text']}", quiet=ok)
 
 
 ANSWERS = """You suggest replies for the Instagram page @the30secdev. It teaches SQL and Python in short Hinglish reels to Indian students and freshers.
@@ -535,7 +507,7 @@ def main():
         s = {"known": sorted(queues()), "stopped": [], "summary": "", "alerts": [],
              "posted": sorted([f"ig:{p}" for p in instagram()] + [f"ca:{p}" for p in carousels()] + [f"yt:{p}" for p in youtube()])}
     s.setdefault("stopped", [])
-    for step in (lambda: read_buttons(s), lambda: new_reels(s, now), lambda: new_posts(s), lambda: problems(s), replies, lambda: comments(s, now), lambda: hits(s),
+    for step in (lambda: read_buttons(s), lambda: new_reels(s, now), lambda: new_posts(s), lambda: problems(s), lambda: comments(s, now), lambda: hits(s),
                  lambda: summary(s, now), lambda: status(s, now)):
         try:
             step()
