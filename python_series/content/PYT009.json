@@ -1,0 +1,19 @@
+{
+ "id": "PYT009",
+ "module": "Python for Data",
+ "topic": "input()",
+ "hook": "5 ka double 10 nahi, 55 aaya 😳",
+ "caption": "5 ka double 10 nahi, 55 aaya 😳\n\nTopic: input() 🐍\n\n✅ input() hamesha text deta hai\n✅ \"5\" * 2 = \"55\", kyunki text do baar likha jaata hai\n✅ int(input()) se asli number milta hai\n\n💡 Bunty ki tip: input() hamesha text deta hai. Poora number chahiye to int(input()), point wala chahiye to float(input()).\n\nPython for Data · Part 9\n\n💬 Comment karo: Tumhare liye kitni toffee: 5, 10 ya 55?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "toffee = int(input())",
+  "print(toffee * 2)"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT009",
+  "title": "input() in Python | Python for Beginners in Hindi #9 #shorts",
+  "description": "5 ka double 10 nahi, 55 aaya 😳\nAaj ka topic: input()\n\nIs Short mein seekho:\n✅ input() hamesha text deta hai\n✅ \"5\" * 2 = \"55\", kyunki text do baar likha jaata hai\n✅ int(input()) se asli number milta hai\n💡 input() hamesha text deta hai. Poora number chahiye to int(input()), point wala chahiye to float(input()).\n\n💻 Code:\ntoffee = int(input())\nprint(toffee * 2)\n\n💬 Comment karo: Tumhare liye kitni toffee: 5, 10 ya 55?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "input(),Python input(),Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2027-01-01"
+}
