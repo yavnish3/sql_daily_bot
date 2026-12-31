@@ -1,0 +1,19 @@
+{
+ "id": "PYT008",
+ "module": "Python for Data",
+ "topic": "print ke sep aur end",
+ "hook": "print ke 2 chhupe button 🎛️",
+ "caption": "print ke 2 chhupe button 🎛️\n\nTopic: print: sep aur end 🐍\n\n✅ sep = cheezon ke beech mein kya aaye\n✅ end = print khatam hone par kya lage\n✅ Kuch na likho to space aur nayi line\n\n💡 Masterji ki tip: Kuch na likho to sep = space, aur end = nayi line.\n\nPython for Data · Part 8\n\n💬 Comment karo: Tumhe sep aur end pehle se pata the?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "print(\"Loading\", end=\"...\")",
+  "print(\"Done\")"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT008",
+  "title": "print() sep and end in Python | Python for Beginners in Hindi #8 #shorts",
+  "description": "print ke 2 chhupe button 🎛️\nAaj ka topic: print: sep aur end\n\nIs Short mein seekho:\n✅ sep = cheezon ke beech mein kya aaye\n✅ end = print khatam hone par kya lage\n✅ Kuch na likho to space aur nayi line\n💡 Kuch na likho to sep = space, aur end = nayi line.\n\n💻 Code:\nprint(\"Loading\", end=\"...\")\nprint(\"Done\")\n\n💬 Comment karo: Tumhe sep aur end pehle se pata the?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "print sep aur end,Python print sep aur end,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2026-12-31"
+}
