@@ -6604,3 +6604,23 @@ Query line by line chalti hai, table saath saath badalta hai 👀
 Roz ek SQL interview question, Hinglish mein. Subscribe karo!
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP009,ABS in SQL | SQL Interview Question in Hindi #shorts,"Junior ki lambi CASE, senior ka chhota ABS! 🎮
+SQL interview question: Har game mein dono ke score ka farak nikalo
+
+Is Short mein seekho:
+✅ Junior: CASE WHEN ... THEN ... ELSE ... END
+✅ Senior: ABS(you - friend)
+✅ ABS minus ko plus bana deta hai
+
+💻 Query:
+SELECT game,
+  ABS(you - friend) AS gap
+FROM games
+
+💬 Comment karo: ABS pehle use kiya hai?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the_30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql abs function,sql absolute value,sql difference between columns,sql case when,junior vs senior developer,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"

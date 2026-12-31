@@ -1,32 +1,29 @@
-run at 2026-12-31 00:31 UTC
+run at 2026-12-31 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK026-quick
+TYP009: added to yt_videos.csv
+Next: TYP009
 {
  "snippet": {
-  "title": "COUNT(*) vs COUNT(col) SQL Query | SQL Interview Question #shorts",
+  "title": "ABS in SQL | SQL Interview Question in Hindi #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL query",
+   "SQL in Hindi",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
+   "sql abs function",
+   "sql absolute value",
+   "sql difference between columns",
+   "sql case when",
+   "junior vs senior developer",
    "data analyst interview",
    "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "MySQL",
+   "PostgreSQL",
+   "SQL shorts"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -39,8 +36,8 @@ Next: QUK026-quick
  }
 }
 Cover intro added (1s)
-Downloaded 3.1 MB, uploading to YouTube…
+Downloaded 10.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK026-quick: https://youtube.com/shorts/voqJvNAhu_s  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded TYP009: https://youtube.com/shorts/Gy8c8RZcRtg  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []
