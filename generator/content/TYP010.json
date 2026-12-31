@@ -1,0 +1,23 @@
+{
+ "id": "TYP010",
+ "part": null,
+ "type": "wrong_first",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Delhi Number Plate",
+ "hook": "Chalaan Delhi ka tha, kat gaya [[Isha]] ka!",
+ "cover_sticker": "🚗",
+ "caption": "Chalaan Delhi ka tha, kat gaya Isha ka! 🚗\n\nSQL interview question: Sirf DL se shuru hone wali number plate nikalo\n\n✅ '%DL%' = DL kahin bhi ho, beech mein bhi\n✅ 'DL%' = sirf DL se shuru\n✅ '%DL' = DL par khatam\n\n💬 Comment karo: Tumhari gaadi ka number kis state ka hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT owner, plate\nFROM vehicles\nWHERE plate LIKE 'DL%'"
+  }
+ ],
+ "yt": {
+  "id": "TYP010",
+  "title": "LIKE % Mistake in SQL | SQL Interview Question in Hindi #shorts",
+  "description": "Chalaan Delhi ka tha, kat gaya Isha ka! 🚗\nSQL interview question: Sirf DL se shuru hone wali number plate nikalo\n\nIs Short mein seekho:\n✅ '%DL%' = DL kahin bhi ho, beech mein bhi\n✅ 'DL%' = sirf DL se shuru\n✅ '%DL' = DL par khatam\n\n💻 Query:\nSELECT owner, plate\nFROM vehicles\nWHERE plate LIKE 'DL%'\n\n💬 Comment karo: Tumhari gaadi ka number kis state ka hai?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql like,sql like operator,sql wildcard,sql percent wildcard,sql starts with,sql common mistakes,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "format": "wrong_first",
+ "voice": "gemini",
+ "caption": "Chalaan Delhi ka tha, kat gaya Isha ka! 🚗\n\nSQL interview question: Sirf DL se shuru hone wali number plate nikalo\n\n✅ '%DL%' = DL kahin bhi ho, beech mein bhi\n✅ 'DL%' = sirf DL se shuru\n✅ '%DL' = DL par khatam\n\n💬 Comment karo: Tumhari gaadi ka number kis state ka hai?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Chalaan Delhi ka tha, kat gaya Isha ka!"
+  },
+  {
+   "id": "b1",
+   "say": "Traffic police ko sirf DL se shuru wali plate chahiye."
+  },
+  {
+   "id": "b1",
+   "say": "Yaani Aarav, aur Neha. Bas ye do."
+  },
+  {
+   "id": "b2",
+   "say": "Naake par chaaron gaadi rok li."
+  },
+  {
+   "id": "b2",
+   "say": "Shart rakhi: plate mein kahin bhi DL ho."
+  },
+  {
+   "id": "b2",
+   "say": "Aarav andar. Isha bhi andar. Rohan bahar. Neha andar."
+  },
+  {
+   "id": "b2",
+   "say": "Arre, Isha ki plate toh MH se shuru hai! Kuch toh gadbad hai!"
+  },
+  {
+   "id": "b2",
+   "say": "Beech mein DL dikha, aur hawaldar ne seeti maar di! Dono taraf percent, matlab kahin bhi."
+  },
+  {
+   "id": "b3",
+   "say": "Ilaaj aasan hai. Aage wala percent hata de."
+  },
+  {
+   "id": "b3",
+   "say": "Ab dobara check. Aarav andar. Isha bahar. Rohan bahar. Neha andar."
+  },
+  {
+   "id": "b3",
+   "say": "Isha ka chalaan cancel, sirf Delhi ki gaadi bachi!"
+  },
+  {
+   "id": "recap",
+   "say": "Percent sirf peeche, matlab shuru mein. Percent dono taraf, matlab kahin bhi. Ab hawaldar bhi tujhse SQL seekhega!"
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT owner, plate",
+     "FROM vehicles",
+     "WHERE plate LIKE 'DL%'"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   2.572
+  ],
+  [
+   2.572,
+   8.763
+  ],
+  [
+   8.763,
+   26.271
+  ],
+  [
+   26.271,
+   36.919
+  ],
+  [
+   36.919,
+   43.364
+  ]
+ ]
+}
