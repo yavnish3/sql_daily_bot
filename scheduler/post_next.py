@@ -329,4 +329,6 @@ def delete_from_cloudinary(kind, post_id, item, media):
 
 
 if __name__ == "__main__":
+    import clean
+    clean.install()     # no links in the public log
     main()

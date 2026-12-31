@@ -95,11 +95,7 @@ def publish(base, user_id, token, container_id):
         data={"creation_id": container_id, "access_token": token},
     ))
     media_id = data["id"]
-    info = check(requests.get(
-        f"{base}/{media_id}", params={"fields": "permalink", "access_token": token}
-    ))
     print(f"Published! Media ID: {media_id}")
-    print(f"Link: {info.get('permalink')}")
     return media_id
 
 

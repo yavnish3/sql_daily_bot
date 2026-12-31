@@ -357,7 +357,7 @@ def main():
     vid = video["id"]
     mark_posted(pid, vid)
     set_thumbnail(token, vid, media, pid.removesuffix("-quick"))
-    print(f"Uploaded {pid}: https://youtube.com/shorts/{vid}  "
+    print(f"Uploaded {pid}  "
           f"(privacy: {video.get('status', {}).get('privacyStatus')}, "
           f"upload: {video.get('status', {}).get('uploadStatus')})")
     if pid.endswith("-quick"):
@@ -367,4 +367,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.append(os.path.join(HERE, "..", "scheduler"))
+    import clean
+    clean.install()     # no links in the public log
     main()

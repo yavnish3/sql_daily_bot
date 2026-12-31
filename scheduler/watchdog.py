@@ -32,6 +32,8 @@ problems, fixes, oks = [], [], []
 
 
 def bad(msg):
+    from clean import clean
+    msg = clean(msg)    # goes into a public file and a public issue
     problems.append(msg)
     print("PROBLEM:", msg, flush=True)
 
@@ -758,4 +760,6 @@ def main():
 
 
 if __name__ == "__main__":
+    import clean
+    clean.install()     # no links in the public log
     main()

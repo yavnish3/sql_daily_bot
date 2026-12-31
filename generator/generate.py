@@ -1021,4 +1021,7 @@ def retry_missing_reels():
 
 
 if __name__ == "__main__":
+    sys.path.append(os.path.join(HERE, "..", "scheduler"))
+    import clean
+    clean.install()     # no links in the public log
     main()

@@ -112,7 +112,7 @@ def youtube(pid, post):
         Y.add_cover(path, media, pid, folder="python/thumbnails")
         vid = Y.upload(token, path, meta)["id"]
     mark(YT, pid, vid)
-    print(f"Uploaded {pid}: https://youtube.com/shorts/{vid}")
+    print(f"Uploaded {pid}")
     Y.set_thumbnail(token, vid, media, pid, folder="python/thumbnails")
     delete_media(pid, media)
 
@@ -146,4 +146,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.append(os.path.join(HERE, "..", "scheduler"))
+    import clean
+    clean.install()     # no links in the public log
     main()
