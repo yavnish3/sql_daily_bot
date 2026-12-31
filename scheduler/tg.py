@@ -320,6 +320,30 @@ def status(s, now):
     worker("put", "POST", body={"note:status": "\n".join(text), "note:next": [[p, made.get(p, ""), when(a, now)] for a, p in turns[:20]]})
 
 
+def stock(s, now):
+    """The text for "stock": reels that are ready, questions that are left, and until when they last."""
+    def bank(*path):
+        with open(os.path.join(ROOT, *path), encoding="utf-8") as f:
+            return json.load(f)
+    low = lambda x: str(x).strip().lower()
+    made, up = queues(), instagram()
+    quick = {low(t) for p, t in made.items() if p[:3] == "QUK"}
+    done = {low(r["topic"]) for r in rows("generator", "topics.csv")}
+    folder = os.path.join(ROOT, "python_series", "make", "scripts")
+    open_ = {"QUK": sum(low(q["topic"]) not in quick for q in bank("generator", "quick", "voice_bank.json")), "TYP": sum(q["id"] not in made for q in bank("generator", "type_bank.json")),
+             "SQL": sum(low(q["topic"]) not in done for q in bank("generator", "interview_bank.json")),
+             "PYT": sum(f.endswith(".json") and f[:-5] not in made for f in os.listdir(folder))}
+    text, warn = ["📦 Stock"], []
+    for kind, left in open_.items():
+        ready = sum(p[:3] == kind or (kind == "SQL" and p[:3] == "SPL") for p in made if p not in up and p not in s["stopped"])
+        end = now.astimezone(IST) + timedelta(days=(ready + left) // (2 if kind == "QUK" else 1))
+        text += ["", KIND[kind], f"{ready} reels taiyaar, {left} sawaal bache", f"Kareeb {end.day} {end:%b} tak chalega"]
+        if (end - now.astimezone(IST)).days < 14:
+            warn.append(KIND[kind])
+    text += ["", f"⚠️ Naye sawaal chahiye: {', '.join(warn)}. Claude ko bolo." if warn else "Sab mein 2 hafte se zyada ka maal hai ✅"]
+    worker("put", "POST", body={"note:stock": "\n".join(text), "note:topics": made})
+
+
 def new_posts(s):
     made, lines = queues(), []
     now_up = {f"ig:{p}": m for p, (m, _) in instagram().items()} | {f"ca:{p}": m for p, (m, _) in carousels().items()} \
@@ -402,7 +426,7 @@ def main():
              "posted": sorted([f"ig:{p}" for p in instagram()] + [f"ca:{p}" for p in carousels()] + [f"yt:{p}" for p in youtube()])}
     s.setdefault("stopped", [])
     for step in (lambda: read_buttons(s), lambda: new_reels(s, now), lambda: new_posts(s), lambda: problems(s), lambda: hits(s),
-                 lambda: summary(s, now), lambda: status(s, now)):
+                 lambda: summary(s, now), lambda: status(s, now), lambda: stock(s, now)):
         try:
             step()
         except Exception as e:  # noqa: BLE001 - one broken step must not stop the others
