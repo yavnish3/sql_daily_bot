@@ -260,7 +260,7 @@
   "TYP009"
  ],
  "stopped": [],
- "summary": "",
+ "summary": "2026-12-31",
  "alerts": [],
  "posted": [
   "ca:SQL001",
@@ -436,6 +436,7 @@
   "ca:SQL171",
   "ca:SQL172",
   "ca:SQL173",
+  "ca:SQL188",
   "ig:PYT001",
   "ig:PYT002",
   "ig:PYT003",
@@ -637,6 +638,7 @@
   "ig:SQL171",
   "ig:SQL172",
   "ig:SQL173",
+  "ig:SQL188",
   "ig:TYP001",
   "ig:TYP002",
   "ig:TYP003",
