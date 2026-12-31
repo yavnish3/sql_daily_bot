@@ -5,7 +5,7 @@ hand-written, no AI text: "talk" = who says what + "v" = what the screen shows (
     python make.py --check         no AI: every code block is run, every script is laid out with a guessed voice and checked
     python make.py --stills ID     no AI: a sheet of pictures in out/ID/
 
-One Gemini voice request a reel, a wrong line is recorded alone (two voices: Laomedeia = narrator + Pinky, Puck = Bunty + Boss + Masterji, Pinky and the boy Golu higher, Boss and Masterji lower).
+One Gemini voice request a reel, a wrong line is recorded alone (Laomedeia = narrator + Pinky, Sadachbia = Bunty (since 2026-12-31, each voice in its own request), Puck = Boss + Masterji, Pinky and the boy Golu higher, Boss and Masterji lower).
 A reel whose voice or picture is not right is not queued; the next run tries again."""
 import array, asyncio, base64, csv, json, os, re, shutil, subprocess, sys, wave
 from datetime import datetime, timedelta, timezone
@@ -153,7 +153,8 @@ def speak(lines, wav, tags=True):
     import requests
     from generate import gemini_keys
     who = lambda w: FEMALE if w in "NPK" else MALE
-    voice = lambda n: {"prebuiltVoiceConfig": {"voiceName": {FEMALE: "Laomedeia", MALE: "Puck"}[n]}}
+    man = "Sadachbia" if all(t["who"] != "X" and t["who"] != "M" for t in lines) else "Puck"  # Bunty sounds like a boy (user 2026-12-31)
+    voice = lambda n: {"prebuiltVoiceConfig": {"voiceName": {FEMALE: "Laomedeia", MALE: man}[n]}}
     used = sorted({who(t["who"]) for t in lines})
     two = len(used) == 2
     text = "\n".join((who(t["who"]) + ": " if two else "") + (f"[{t['mood']}] " if tags else "") + t["say"] for t in lines)
@@ -208,6 +209,26 @@ def alone(t, i, wd):
 
 
 def record(r, wd):
+    """-> (lens, word times). Bunty reels: one request for each voice (talking to Pinky in one request, his voice became as deep as before)."""
+    talk = r["talk"]
+    if not any(t["who"] == "B" for t in talk):
+        return record_one(r, wd)
+    lens, times = [0] * len(talk), [None] * len(talk)
+    for name, who in (("girl", "NPK"), ("bunty", "B"), ("boss", "XM")):
+        mine = [i for i, t in enumerate(talk) if t["who"] in who]
+        if not mine:
+            continue
+        d = f"{wd}/voice/{name}"
+        os.makedirs(d + "/voice", exist_ok=True)
+        print(f"  {name}: {len(mine)} lines", flush=True)
+        ls, ts = record_one({"talk": [talk[i] for i in mine]}, d)
+        for k, i in enumerate(mine):
+            lens[i], times[i] = ls[k], ts[k]
+            shutil.copy(f"{d}/voice/beat_{k}.mp3", f"{wd}/voice/beat_{i}.mp3")
+    return lens, times
+
+
+def record_one(r, wd):
     """-> (lens, word times). Every sentence must be heard as written and by the right voice; one or two wrong lines are recorded alone."""
     talk, full, why = r["talk"], wd + "/voice/full.wav", ""
     says = [t["say"] for t in talk]
@@ -224,16 +245,17 @@ def record(r, wd):
             print("  match", [round(x, 2) for x in score], "\n  pitch", [(t["who"], h) for t, h in zip(talk, hz)], flush=True)
             low = sorted(h for t, h in zip(talk, hz) if t["who"] in "BXM")
             high = sorted(h for t, h in zip(talk, hz) if t["who"] in "NPK")
-            low, high = low[len(low) // 2], high[len(high) // 2]
+            two = bool(low and high)    # one voice alone: nobody can take the other one's line
+            low, high = low[len(low) // 2] if low else 0, high[len(high) // 2] if high else 0
             mid = (low * high) ** .5
             bad = [i for i, (t, h) in enumerate(zip(talk, hz))
-                   if score[i] < T.OK_SCORE or h and (h > mid * 1.12 if t["who"] in "BXM" else h < mid / 1.12)]
+                   if score[i] < T.OK_SCORE or two and h and (h > mid * 1.12 if t["who"] in "BXM" else h < mid / 1.12)]
             # a line without its words: they may stand in the line before or after it, and would then be heard twice
             for i in [i for i in bad if score[i] < T.OK_SCORE]:
                 bad += [k for k in (i - 1, i + 1) if 0 <= k < len(says) and k not in bad and too_long(f"{wd}/voice/beat_{k}.mp3", says[k])]
             bad.sort()
             why = f"lines {bad} not as written or by the wrong speaker, voices {low} / {high} Hz"
-            if high > 1.2 * low and len(bad) <= 2:
+            if (not two or high > 1.2 * low) and len(bad) <= 2:
                 for i in list(bad):
                     print(f"  line {i} is recorded alone: {says[i]}", flush=True)
                     one = alone(talk[i], i, wd)
