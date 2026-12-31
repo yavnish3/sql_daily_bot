@@ -6592,3 +6592,15 @@ SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization ta
 Is video mein: Rising Temperature, Rising Temperature in SQL, SQL tutorial in Hindi, SQL for beginners, SQL interview questions, MySQL, PostgreSQL, DBMS
 
 #shorts #sql #sqlinhindi #risingtemperature #learnsql #sqltutorial #sqlforbeginners #sqlinterview #dataanalyst #mysql #postgresql #database #coding #programming","rising temperature, rising temperature in sql, sql rising temperature, rising temperature sql in hindi, sql interview prep, sql, sql in hindi, learn sql, sql tutorial, sql tutorial in hindi, sql for beginners, sql interview questions, sql interview questions and answers, sql queries, sql query, mysql, postgresql, sql server, database, dbms, rdbms, data analyst, data analytics, data engineer, sql course, sql full course, sql hindi, sql basics, learn sql in 30 seconds"
+QUK026-quick,COUNT(*) vs COUNT(col) SQL Query | SQL Interview Question #shorts,"COUNT(*) vs COUNT(col) | SQL Interview Question
+
+Ek hi table, do COUNT, aur jawab alag alag! 🤯
+✅ Sawaal: Har dept mein kitne log, aur kitno ko bonus?
+🧠 COUNT(*) counts rows · COUNT(col) skips NULL
+💬 Comment karo: COUNT(1) kya karega? Rows ginega ya nahi?
+
+Query line by line chalti hai, table saath saath badalta hai 👀
+
+Roz ek SQL interview question, Hinglish mein. Subscribe karo!
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
