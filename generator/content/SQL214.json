@@ -1,0 +1,223 @@
+{
+ "id": "SQL214",
+ "part": 214,
+ "module": "Interview Prep",
+ "topic": "Spotify Top Genre",
+ "next": "Google 2nd Top Salary",
+ "revisit_of": null,
+ "hook": "Spotify user ka [[Fav Genre]]?",
+ "cover_sticker": "🎵",
+ "slides": [
+  {
+   "type": "concept",
+   "title": "[[Sawaal]] aur logic",
+   "sticker": "❓",
+   "points": [
+    "Har user ka **fav genre** chahiye",
+    "**Socho:** Pehle genre plays gino",
+    "Phir user-wise plays ko **rank** do",
+    "Aakhir mein sirf **Rank 1** chuno"
+   ],
+   "note": "Aarav ne **Pop** 2 baar suna, toh wahi topper hai 🏆",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample: [[plays]] table",
+   "sticker": "📊",
+   "columns": [
+    "user_name",
+    "genre"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "Pop"
+    ],
+    [
+     "Aarav",
+     "Pop"
+    ],
+    [
+     "Aarav",
+     "Rock"
+    ],
+    [
+     "Isha",
+     "Lofi"
+    ],
+    [
+     "Isha",
+     "Lofi"
+    ],
+    [
+     "Isha",
+     "Pop"
+    ]
+   ],
+   "note": "Aarav ke 3 plays hain, Isha ke 3 plays hain 🎧",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Solution [[Query]]",
+   "sticker": "💻",
+   "file": "top_genre.sql",
+   "code": "WITH counts AS (\n  SELECT user_name, genre,\n  COUNT(*) AS cnt FROM plays\n  GROUP BY user_name, genre\n),\nranked AS (\n  SELECT user_name, genre,\n  RANK() OVER (\n    PARTITION BY user_name\n    ORDER BY cnt DESC) AS rnk\n  FROM counts\n)\nSELECT user_name, genre\nFROM ranked WHERE rnk = 1",
+   "note": "Ties handle karne ke liye **RANK()** best weapon hai 🥇",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🔍",
+   "points": [
+    "**counts**: Aarav Pop=2, Rock=1",
+    "**PARTITION**: User ke bundles bane",
+    "**ORDER BY**: Zyada plays = Rank 1",
+    "**WHERE**: Sirf Rank 1 (Winner) uthaya"
+   ],
+   "note": "Aarav: Pop (2) > Rock (1), isliye Pop ko **Rank 1** mila ✨",
+   "who": "INTERVIEW TIP"
+  },
+  {
+   "type": "table",
+   "title": "Table [[Dry Run]]",
+   "sticker": "🧪",
+   "columns": [
+    "USER",
+    "GENRE",
+    "CNT",
+    "RNK"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "Pop",
+     "2",
+     "1"
+    ],
+    [
+     "Aarav",
+     "Rock",
+     "1",
+     "2"
+    ],
+    [
+     "Isha",
+     "Lofi",
+     "2",
+     "1"
+    ],
+    [
+     "Isha",
+     "Pop",
+     "1",
+     "2"
+    ]
+   ],
+   "highlight": [
+    0,
+    2
+   ],
+   "note": "Har user ke liye **cnt DESC** karke ranking set ho gayi 📉",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "✅",
+   "columns": [
+    "user_name",
+    "genre"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "Pop"
+    ],
+    [
+     "Isha",
+     "Lofi"
+    ]
+   ],
+   "followup": {
+    "q": "Agar tie ho jaye toh?",
+    "a": "**RANK()** dono ko #1 rank dega, aur dono result mein dikhenge."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "WHERE COUNT(*) = MAX(COUNT(*))",
+   "right": "CTE ke andar **RANK()** filter use karo",
+   "why": "WHERE clause direct aggregates (COUNT) ko filter nahi kar sakta 🛑"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "Pehle user+genre ka **COUNT** nikalo",
+    "**RANK()** se topper ko #1 rank do",
+    "CTE query ko readable banati hai",
+    "**WHERE rnk = 1** se winner filter karo"
+   ]
+  }
+ ],
+ "caption": "Spotify user ka favourite genre? 🎵\n\nIs post mein:\n✅ COUNT(*) aggregation ka use\n✅ RANK() OVER partition logic\n✅ Multiple CTEs ka connection\n✅ Filtering with Rank = 1\n\n💬 Comment karo: Aarav ke kitne distinct genres hain?\n\nSQL Series · Part 214\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #spotify #dataanalytics #sqlinterview #windowfunctions #learnsql #sqlinhindi #coding #datascience #dataanalyst",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Spotify Top Genre",
+  "pattern": "most frequent per group (COUNT + RANK)",
+  "source": "interview guides: mode per group",
+  "ask": "Har user ka sabse zyada suna gaya genre",
+  "tables": [
+   {
+    "name": "plays",
+    "columns": [
+     "user_name",
+     "genre"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pop"
+     ],
+     [
+      "Aarav",
+      "Pop"
+     ],
+     [
+      "Aarav",
+      "Rock"
+     ],
+     [
+      "Isha",
+      "Lofi"
+     ],
+     [
+      "Isha",
+      "Lofi"
+     ],
+     [
+      "Isha",
+      "Pop"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH counts AS (",
+   "SELECT user_name, genre, COUNT(*) AS cnt",
+   "FROM plays",
+   "GROUP BY user_name, genre",
+   "),",
+   "ranked AS (",
+   "SELECT user_name, genre, RANK() OVER (PARTITION BY user_name ORDER BY cnt DESC) AS rnk",
+   "FROM counts",
+   ")",
+   "SELECT user_name, genre",
+   "FROM ranked",
+   "WHERE rnk = 1"
+  ]
+ }
+}

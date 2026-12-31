@@ -1,0 +1,1167 @@
+{
+ "format": "SCENARIO REEL",
+ "hook_formula": "[confession] Real talk: <X> mujhe interview mein phasa chuka hai",
+ "plan": "I used the SCENARIO format with the Spotify Top Genre problem to simulate a high-stakes interview question. The 'query' visual walkthrough with 12 lines explains the CTE logic step-by-step to ensure clarity on how to rank and filter data effectively.",
+ "theme": "candy",
+ "beats": [
+  {
+   "id": "hook",
+   "cap": "Real talk: Spotify top genre ne interview mein phasa diya No cap!",
+   "say": "Real talk: Spotify top genre ne interview mein phasa diya No cap!",
+   "teaser": {
+    "lines": [
+     "RANK() OVER (PARTITION BY",
+     "user_name ORDER BY cnt DESC)"
+    ],
+    "result": "Aarav: Pop ✅ (Rank 1)",
+    "bad": false
+   },
+   "cues": [
+    {
+     "word": "Spotify",
+     "do": "emoji",
+     "target": "🎧"
+    },
+    {
+     "word": "interview",
+     "do": "shake",
+     "target": 0
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "title": "The **Data**",
+   "visual": {
+    "type": "table",
+    "columns": [
+     "user_name",
+     "genre"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pop"
+     ],
+     [
+      "Aarav",
+      "Pop"
+     ],
+     [
+      "Isha",
+      "Lofi"
+     ],
+     [
+      "Isha",
+      "Pop"
+     ]
+    ],
+    "row_at": [
+     "table",
+     "Aarav",
+     "Isha",
+     "multiple"
+    ]
+   },
+   "cap": "Pehle plays table dekho bro. Aarav aur Isha ke multiple genre plays hain, humein inka favorite dhoondna hai.",
+   "say": "Pehle plays table dekho bro. Aarav aur Isha ke multiple genre plays hain, humein inka favorite dhoondna hai.",
+   "cues": [
+    {
+     "word": "bro",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "favorite",
+     "do": "kinetic",
+     "target": "TOP 1 🏆"
+    },
+    {
+     "word": "Aarav",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "The **Solution**",
+   "visual": {
+    "type": "query",
+    "file": "top_genre.sql",
+    "lines": [
+     {
+      "code": "SELECT user_name, genre, COUNT(*) AS cnt",
+      "at": "counts",
+      "explain": "CTE shuru, code readable banta hai Har genre ke plays gino"
+     },
+     {
+      "code": "FROM plays",
+      "at": "table",
+      "explain": "Source table plays select karo"
+     },
+     {
+      "code": "GROUP BY user_name, genre",
+      "at": "counts",
+      "explain": "User-wise grouping zaroori hai Pehla logic step complete"
+     },
+     {
+      "code": "SELECT user_name, genre, RANK() OVER (PARTITION BY user_name ORDER BY cnt DESC) AS rnk",
+      "at": "RANK()",
+      "explain": "Ranking ke liye doosra CTE Topper ko rank 1 do"
+     },
+     {
+      "code": "FROM counts",
+      "at": "counts",
+      "explain": "Counts wala data use karo Logic part done"
+     },
+     {
+      "code": "SELECT user_name, genre",
+      "at": "select",
+      "explain": "Final result columns select karo"
+     },
+     {
+      "code": "FROM ranked",
+      "at": "filter",
+      "explain": "Ranked table se data lo"
+     },
+     {
+      "code": "WHERE rnk = 1",
+      "at": "winners",
+      "explain": "Sirf winners ko filter karo"
+     }
+    ],
+    "tables": [
+     {
+      "name": "plays",
+      "columns": [
+       "user_name",
+       "genre"
+      ],
+      "rows": [
+       [
+        "Aarav",
+        "Pop"
+       ],
+       [
+        "Aarav",
+        "Pop"
+       ],
+       [
+        "Aarav",
+        "Rock"
+       ],
+       [
+        "Isha",
+        "Lofi"
+       ],
+       [
+        "Isha",
+        "Lofi"
+       ],
+       [
+        "Isha",
+        "Pop"
+       ]
+      ]
+     }
+    ],
+    "full_lines": [
+     "WITH counts AS (",
+     "SELECT user_name, genre, COUNT(*) AS cnt",
+     "FROM plays",
+     "GROUP BY user_name, genre",
+     "),",
+     "ranked AS (",
+     "SELECT user_name, genre, RANK() OVER (PARTITION BY user_name ORDER BY cnt DESC) AS rnk",
+     "FROM counts",
+     ")",
+     "SELECT user_name, genre",
+     "FROM ranked",
+     "WHERE rnk = 1"
+    ],
+    "live": {
+     "phases": [
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, genre, COUNT(*) AS cnt",
+        "FROM plays",
+        "GROUP BY user_name, genre"
+       ],
+       "t_line": [
+        0.5,
+        3.55,
+        5.6
+       ],
+       "d_line": [
+        2.6,
+        0.65,
+        1.625
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "GROUP BY",
+        "SELECT"
+       ],
+       "notes": [
+        "CTE shuru, code readable banta hai Har genre k",
+        "Source table plays select karo",
+        "User-wise grouping zaroori hai Pehla logic ste"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.45,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "genre"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Aarav",
+            "Pop"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "Pop"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Aarav",
+            "Rock"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Isha",
+            "Lofi"
+           ]
+          },
+          {
+           "id": "k4",
+           "v": [
+            "Isha",
+            "Lofi"
+           ]
+          },
+          {
+           "id": "k5",
+           "v": [
+            "Isha",
+            "Pop"
+           ]
+          }
+         ],
+         "t": 4.6,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "GROUP BY",
+         "t": 7.47,
+         "li": 2
+        },
+        {
+         "do": "r_group",
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 2,
+          "k4": 2,
+          "k5": 3
+         },
+         "t": 7.47,
+         "li": 2
+        },
+        {
+         "do": "r_collapse",
+         "cols": [
+          "user_name",
+          "genre",
+          "cnt"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Aarav",
+            "Rock",
+            "1"
+           ],
+           "g": 1
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Isha",
+            "Pop",
+            "1"
+           ],
+           "g": 3
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Aarav",
+            "Pop",
+            "2"
+           ],
+           "g": 0
+          },
+          {
+           "id": "p3",
+           "v": [
+            "Isha",
+            "Lofi",
+            "2"
+           ],
+           "g": 2
+          }
+         ],
+         "groups": {
+          "k0": 0,
+          "k1": 0,
+          "k2": 1,
+          "k3": 2,
+          "k4": 2,
+          "k5": 3
+         },
+         "hav": false,
+         "t": 8.78,
+         "li": 2
+        },
+        {
+         "t": 9.33,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 11.53,
+         "do": "chip",
+         "text": "4 rows",
+         "cols": [
+          "user_name",
+          "genre",
+          "cnt"
+         ],
+         "rows": [
+          [
+           "Isha",
+           "Pop",
+           "1"
+          ],
+          [
+           "Aarav",
+           "Pop",
+           "2"
+          ],
+          [
+           "Isha",
+           "Lofi",
+           "2"
+          ],
+          [
+           "Aarav",
+           "Rock",
+           "1"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "plays",
+         "cols": [
+          "user_name",
+          "genre"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "Pop"
+          ],
+          [
+           "Aarav",
+           "Pop"
+          ],
+          [
+           "Aarav",
+           "Rock"
+          ],
+          [
+           "Isha",
+           "Lofi"
+          ],
+          [
+           "Isha",
+           "Lofi"
+          ],
+          [
+           "Isha",
+           "Pop"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH counts AS (",
+       "file": "🧩 counts AS (",
+       "res_name": "counts",
+       "cte_tis": [],
+       "n0": 0
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, genre, RANK() OVER (PARTITION BY user_name ORDER BY cnt DESC) AS rnk",
+        "FROM counts"
+       ],
+       "t_line": [
+        0.5,
+        3.55
+       ],
+       "d_line": [
+        2.6,
+        0.7150000000000001
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "SELECT"
+       ],
+       "notes": [
+        "Ranking ke liye doosra CTE Topper ko rank 1 do",
+        "Counts wala data use karo Logic part done"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 4.52,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 4.52,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "genre",
+          "cnt"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Aarav",
+            "Pop",
+            "2"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Isha",
+            "Lofi",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Isha",
+            "Pop",
+            "1"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Aarav",
+            "Rock",
+            "1"
+           ]
+          }
+         ],
+         "t": 4.67,
+         "li": 1
+        },
+        {
+         "t": 5.67,
+         "do": "step",
+         "name": "SELECT",
+         "li": 1
+        },
+        {
+         "t": 5.67,
+         "do": "hl_select",
+         "li": 1
+        },
+        {
+         "do": "r_reshape",
+         "cols": [
+          "user_name",
+          "genre",
+          "rnk"
+         ],
+         "rows": [
+          {
+           "id": "p0",
+           "v": [
+            "Aarav",
+            "Pop",
+            "1"
+           ]
+          },
+          {
+           "id": "p1",
+           "v": [
+            "Aarav",
+            "Rock",
+            "2"
+           ]
+          },
+          {
+           "id": "p2",
+           "v": [
+            "Isha",
+            "Lofi",
+            "1"
+           ]
+          },
+          {
+           "id": "p3",
+           "v": [
+            "Isha",
+            "Pop",
+            "2"
+           ]
+          }
+         ],
+         "t": 6.02,
+         "li": 1
+        },
+        {
+         "t": 7.87,
+         "do": "chip",
+         "text": "4 rows",
+         "cols": [
+          "user_name",
+          "genre",
+          "rnk"
+         ],
+         "rows": [
+          [
+           "Isha",
+           "Lofi",
+           "1"
+          ],
+          [
+           "Isha",
+           "Pop",
+           "2"
+          ],
+          [
+           "Aarav",
+           "Pop",
+           "1"
+          ],
+          [
+           "Aarav",
+           "Rock",
+           "2"
+          ]
+         ],
+         "li": 1
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "counts",
+         "cols": [
+          "user_name",
+          "genre",
+          "cnt"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "Pop",
+           "2"
+          ],
+          [
+           "Isha",
+           "Lofi",
+           "2"
+          ],
+          [
+           "Isha",
+           "Pop",
+           "1"
+          ],
+          [
+           "Aarav",
+           "Rock",
+           "1"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH counts AS ( … ), ranked AS (",
+       "file": "🧩 ranked AS (",
+       "res_name": "ranked",
+       "cte_tis": [
+        0
+       ],
+       "n0": 3
+      },
+      {
+       "order": [
+        0
+       ],
+       "lines": [
+        "SELECT user_name, genre",
+        "FROM ranked",
+        "WHERE rnk = 1"
+       ],
+       "t_line": [
+        0.5,
+        2.45,
+        4.56
+       ],
+       "d_line": [
+        1.495,
+        0.7150000000000001,
+        0.845
+       ],
+       "intro": 0,
+       "k": 1.0,
+       "steps": [
+        "FROM",
+        "WHERE",
+        "SELECT"
+       ],
+       "notes": [
+        "Final result columns select karo",
+        "Ranked table se data lo",
+        "Sirf winners ko filter karo"
+       ],
+       "base": 0,
+       "level": "",
+       "lc": null,
+       "aliases": {},
+       "wrap": 36,
+       "dense": 7,
+       "question": "",
+       "q0": 0.6,
+       "qchar": 0.042,
+       "events": [
+        {
+         "do": "step",
+         "name": "FROM",
+         "t": 3.41,
+         "li": 1
+        },
+        {
+         "do": "focus",
+         "table": 0,
+         "t": 3.41,
+         "li": 1
+        },
+        {
+         "do": "r_init",
+         "cols": [
+          "user_name",
+          "genre",
+          "rnk"
+         ],
+         "rows": [
+          {
+           "id": "k0",
+           "v": [
+            "Aarav",
+            "Pop",
+            "1"
+           ]
+          },
+          {
+           "id": "k1",
+           "v": [
+            "Aarav",
+            "Rock",
+            "2"
+           ]
+          },
+          {
+           "id": "k2",
+           "v": [
+            "Isha",
+            "Lofi",
+            "1"
+           ]
+          },
+          {
+           "id": "k3",
+           "v": [
+            "Isha",
+            "Pop",
+            "2"
+           ]
+          }
+         ],
+         "t": 3.56,
+         "li": 1
+        },
+        {
+         "do": "step",
+         "name": "WHERE",
+         "t": 5.66,
+         "li": 2
+        },
+        {
+         "do": "r_filter",
+         "gone": [
+          "k1",
+          "k3"
+         ],
+         "marks": [
+          false,
+          true,
+          false,
+          true
+         ],
+         "t": 5.66,
+         "li": 2
+        },
+        {
+         "t": 9.61,
+         "do": "step",
+         "name": "SELECT",
+         "li": 2
+        },
+        {
+         "t": 9.61,
+         "do": "hl_select",
+         "li": 2
+        },
+        {
+         "do": "r_cols",
+         "drop": [
+          2
+         ],
+         "order": [
+          0,
+          1
+         ],
+         "remap": {
+          "k0": "p0",
+          "k2": "p1"
+         },
+         "cols": [
+          "user_name",
+          "genre"
+         ],
+         "t": 9.96,
+         "li": 2
+        },
+        {
+         "t": 11.81,
+         "do": "chip",
+         "text": "Aarav Pop · Isha Lofi",
+         "cols": [
+          "user_name",
+          "genre"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "Pop"
+          ],
+          [
+           "Isha",
+           "Lofi"
+          ]
+         ],
+         "li": 2
+        }
+       ],
+       "dur": 9999,
+       "loop": 0.7,
+       "title": "",
+       "sub": "",
+       "n": null,
+       "trick": "",
+       "tables": [
+        {
+         "name": "ranked",
+         "cols": [
+          "user_name",
+          "genre",
+          "rnk"
+         ],
+         "rows": [
+          [
+           "Aarav",
+           "Pop",
+           "1"
+          ],
+          [
+           "Aarav",
+           "Rock",
+           "2"
+          ],
+          [
+           "Isha",
+           "Lofi",
+           "1"
+          ],
+          [
+           "Isha",
+           "Pop",
+           "2"
+          ]
+         ]
+        }
+       ],
+       "bottom": 1900,
+       "tag": " ",
+       "head": "WITH counts AS ( … ), ranked AS ( … )",
+       "file": "query.sql",
+       "res_name": "",
+       "cte_tis": [
+        0
+       ],
+       "n0": 5
+      }
+     ]
+    }
+   },
+   "cap": "Pehle counts CTE mein plays se genre plays gino. Phir, ranked CTE mein RANK() function lagao jo har user ke bundle mein highest plays ko #1 rank dega. CTE use karne se code literally readable banta hai. Last mein, sirf Rank one ko filter karke winners select karo.",
+   "say": "Pehle counts CTE mein plays se genre plays gino. Phir, ranked CTE mein RANK() function lagao jo har user ke bundle mein highest plays ko #1 rank dega. CTE use karne se code literally readable banta hai. Last mein, sirf Rank one ko filter karke winners select karo.",
+   "cues": [
+    {
+     "word": "literally",
+     "do": "flash"
+    },
+    {
+     "word": "readable",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "winners",
+     "do": "emoji",
+     "target": "🥇"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "How it **Works**",
+   "visual": {
+    "type": "demo",
+    "name": "counts",
+    "columns": [
+     "user",
+     "genre",
+     "cnt"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Pop",
+      "2"
+     ],
+     [
+      "Aarav",
+      "Rock",
+      "1"
+     ],
+     [
+      "Isha",
+      "Lofi",
+      "2"
+     ],
+     [
+      "Isha",
+      "Pop",
+      "1"
+     ]
+    ],
+    "steps": [
+     {
+      "op": "add_col",
+      "name": "rnk",
+      "values": [
+       1,
+       2,
+       1,
+       2
+      ],
+      "sql": "RANK() OVER...",
+      "at": "topper",
+      "note": "Aarav: Pop (2) > Rock (1)"
+     },
+     {
+      "op": "highlight",
+      "rows": [
+       0,
+       2
+      ],
+      "at": "topper"
+     },
+     {
+      "op": "highlight",
+      "table": 1,
+      "rows": [
+       0
+      ],
+      "note": "Ye raha result 👀",
+      "at": "hai."
+     }
+    ]
+   },
+   "cap": "RANK() topper ko lowkey #1 rank deta hai. Aarav ke Pop ke 2 plays the, toh wahi topper hai.",
+   "say": "RANK() topper ko lowkey #1 rank deta hai. Aarav ke Pop ke 2 plays the, toh wahi topper hai.",
+   "cues": [
+    {
+     "word": "lowkey",
+     "do": "flash"
+    },
+    {
+     "word": "topper",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "Aarav",
+     "do": "emoji",
+     "target": "👀"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "Final **Result**",
+   "visual": {
+    "type": "kinetic",
+    "lines": [
+     {
+      "text": "Aarav: Pop 🎵",
+      "at": "Pop"
+     },
+     {
+      "text": "Isha: Lofi 🧘‍♀️",
+      "at": "Lofi"
+     },
+     {
+      "text": "CLEAN LOGIC ✨",
+      "at": "logic"
+     }
+    ]
+   },
+   "cap": "Result dekho, Aarav ka Pop aur Isha ka Lofi clear winners hain, full on clean logic.",
+   "say": "Result dekho, Aarav ka Pop aur Isha ka Lofi clear winners hain, full on clean logic.",
+   "cues": [
+    {
+     "word": "winners",
+     "do": "emoji",
+     "target": "🔥"
+    },
+    {
+     "word": "logic",
+     "do": "flash"
+    },
+    {
+     "word": "Isha",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "galti",
+   "title": "Galti Mat **Karna**",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "label": "Galat ❌",
+     "at": "WHERE",
+     "points": [
+      {
+       "text": "WHERE COUNT(*) = MAX",
+       "at": "aggregate"
+      }
+     ]
+    },
+    "right": {
+     "label": "Sahi ✅",
+     "at": "CTE",
+     "points": [
+      {
+       "text": "CTE + RANK()",
+       "at": "rank"
+      }
+     ]
+    }
+   },
+   "cap": "WHERE mein aggregate filter mat lagana, query error degi, hamesha CTE plus rank filter use karo.",
+   "say": "WHERE mein aggregate filter mat lagana, query error degi, hamesha CTE plus rank filter use karo.",
+   "cues": [
+    {
+     "word": "error",
+     "do": "shake",
+     "target": 1
+    },
+    {
+     "word": "aggregate",
+     "do": "zoom",
+     "target": 1
+    },
+    {
+     "word": "filter",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "Recap **Checklist**",
+   "visual": {
+    "type": "checklist",
+    "items": [
+     {
+      "text": "Pehle plays COUNT gino",
+      "at": "count"
+     },
+     {
+      "text": "RANK() for topper #1",
+      "at": "rank"
+     },
+     {
+      "text": "Filter WHERE rnk = 1",
+      "at": "filter"
+     }
+    ]
+   },
+   "cap": "Counts gino, rank do, aur winner filter karo. SQL boss mode on!",
+   "say": "Counts gino, rank do, aur winner filter karo. SQL boss mode on!",
+   "cues": [
+    {
+     "word": "winner",
+     "do": "flash"
+    },
+    {
+     "word": "boss",
+     "do": "kinetic",
+     "target": "FULL ON ✅"
+    },
+    {
+     "word": "rank",
+     "do": "zoom",
+     "target": 1
+    }
+   ]
+  }
+ ],
+ "caption": "SQL Interview Question: top genre per user (Spotify)\nSpotify ko har user ka favorite genre dhoondna hai 🎧\n✅ Pehle user-genre count nikalo\n✅ RANK() use karke top counts ko #1 rank do\n✅ WHERE rnk = 1 se winner filter karo\n💬 Comment karo: RANK aur DENSE_RANK mein kya farak hai?\nSQL Series · Part 214\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n#sql #database #spotify #datascience #engineering",
+ "beat_times": [
+  [
+   0.0,
+   4.2
+  ],
+  [
+   4.2,
+   10.65
+  ],
+  [
+   10.65,
+   44.86
+  ],
+  [
+   44.86,
+   51.86
+  ],
+  [
+   51.86,
+   57.16
+  ],
+  [
+   57.16,
+   62.59
+  ],
+  [
+   62.59,
+   67.61
+  ]
+ ],
+ "voice": "gemini"
+}

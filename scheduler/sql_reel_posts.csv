@@ -2381,3 +2381,12 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+SQL214,Interview Prep,Spotify Top Genre,,Part 214 | Spotify Top Genre,"SQL Interview Question: top genre per user (Spotify)
+Spotify ko har user ka favorite genre dhoondna hai 🎧
+✅ Pehle user-genre count nikalo
+✅ RANK() use karke top counts ko #1 rank do
+✅ WHERE rnk = 1 se winner filter karo
+💬 Comment karo: RANK aur DENSE_RANK mein kya farak hai?
+SQL Series · Part 214
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+#sql #database #spotify #datascience #engineering",
