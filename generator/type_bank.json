@@ -1225,7 +1225,7 @@
       "run WHERE @andar,andar#2,bahar,andar#3"
      ],
      [
-      "Arre, Isha ki plate toh MH se shuru hai!",
+      "Arre, Isha ki plate toh MH se shuru hai! Kuch toh gadbad hai!",
       "note bad @Isha: ❌ MH ki gaadi aa gayi!",
       "mark bad 1 @Isha"
      ],
@@ -1405,7 +1405,7 @@
       "note gold @pehle: Pehli sahi shart jeetti hai"
      ],
      [
-      "Report card taiyaar! Rohan ka phone, switch off.",
+      "Report card taiyaar! Rohan ka aura, minus!",
       "run SELECT @Report",
       "note ok+rows @taiyaar: ✅ Report card ready!"
      ]
@@ -1588,7 +1588,7 @@
       "run WHERE @andar,andar#2,bahar,bahar#2"
      ],
      [
-      "Aarav ko discount mila, screenshot family group mein!",
+      "Aarav ko discount mila, paisa hi paisa hoga!",
       "note ok+rows @discount: ✅ Dono ko discount!"
      ]
     ],
@@ -1759,7 +1759,7 @@
       "run ORDER @badi"
      ],
      [
-      "Space War sabse upar, cousin ki Love Trip sabse neeche!",
+      "Space War sabse upar, cousin ki Love Trip sabse neeche. Gazab bezzati!",
       "note ok+rows @Space: ✅ Space War, 4.5 star!"
      ]
     ],
@@ -1935,7 +1935,7 @@
       "run WHERE @andar,andar#2,andar#3,bahar"
      ],
      [
-      "Wahi jawab, aadhi query, nayi chai!",
+      "Wahi jawab, aadhi query, just looking like a wow!",
       "note ok+rows @Wahi: 😎 Same jawab, ek IN mein"
      ]
     ],
@@ -2011,8 +2011,8 @@
   "topic": "Two Rahuls",
   "sticker": "👥",
   "hook": {
-   "say": "Do Rahul ne haath uthaya, SQL ne ek gina!",
-   "show": "2 Rahul ne haath uthaya, SQL ne [[ek]] gina!",
+   "say": "Rahul, naam toh suna hi hoga! Par kaunsa Rahul?",
+   "show": "Rahul, naam toh suna hi hoga! Par [[kaunsa]] Rahul?",
    "teaser": "Rahul = 1000 ?",
    "lines": [
     "SELECT name, SUM(amount)",
@@ -2212,7 +2212,7 @@
    ]
   ],
   "caption": {
-   "head": "2 Rahul ne haath uthaya, SQL ne ek gina! 👥",
+   "head": "Rahul, naam toh suna hi hoga! Par kaunsa Rahul? 👥",
    "ask": "Har customer ka total payment nikalo",
    "points": [
     "GROUP BY name: same naam wale sab ek ho jaate hain",
@@ -3165,7 +3165,7 @@
       "reveal @paanch,Isha,Rohan: CASE WHEN units <= 100 THEN 5 ELSE 8 END | rate"
      ],
      [
-      "Ab unit guna rate. Bill taiyaar, rona shuru!",
+      "Ab unit guna rate. Bill taiyaar, emotional damage!",
       "run SELECT @guna",
       "note ok+rows @taiyaar: ✅ Sabka bill ready!"
      ]
@@ -3820,7 +3820,7 @@
       "run SELECT @jod"
      ],
      [
-      "Galat! Refund ka paisa toh wapas gaya tha.",
+      "Galat! Plot twist, Refund ka paisa toh wapas gaya tha.",
       "note bad @Galat: ❌ Refund bhi jud gaya!",
       "mark bad 2 @Refund"
      ],
@@ -3987,7 +3987,7 @@
       "reveal @chhe,das,chhe#2: LENGTH(password) | letters"
      ],
      [
-      "Ab CASE bolega, strong ya weak. Do log pakde gaye!",
+      "Ab CASE bolega, strong ya weak. Do log pakde gaye! Dekh raha hai Binod?",
       "run SELECT @CASE",
       "note ok @pakde: 🔐 Aarav aur Rohan weak!"
      ]
@@ -4179,7 +4179,7 @@
       "run WHERE @bahar,andar,bahar#2,andar#2"
      ],
      [
-      "Ab dono city bahar!",
+      "Ab dono city bahar. Khatam, tata, bye bye!",
       "note ok+rows @dono: ✅ Isha aur Neha bache!"
      ]
     ],
@@ -4346,7 +4346,7 @@
       "run JOIN @jodi"
      ],
      [
-      "Teen option mil gaye, brokerage zero!",
+      "Teen option mil gaye, brokerage zero! Mogambo khush hua!",
       "run SELECT @option",
       "note ok+rows @mil: ✅ Isha ke paas 2 option!"
      ]
@@ -4520,7 +4520,7 @@
       "run WHERE @andar,bahar,andar#2,bahar#2"
      ],
      [
-      "Wahi jawab, seedhi si line!",
+      "Wahi jawab, seedhi si line! So beautiful, so elegant!",
       "note ok+rows @Wahi: 😎 Same jawab, BETWEEN se"
      ]
     ],
