@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.dirname(HERE)
 sys.path[:0] = [HERE, GEN, os.path.join(GEN, "quick")]
 import make_reel as M  # noqa: E402
+import moving_id  # noqa: E402
 import quick_reel as Q  # noqa: E402
 
 BANK = os.path.join(GEN, "type_bank.json")
@@ -664,6 +665,7 @@ async def render(scene, dur, wd):
 
     async def part(p, j):
         b, pg = await open_page(p, scene, errors)
+        await moving_id.put(pg, places)
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(M.FPS), "-c:v", "mjpeg", "-i", "-",
                                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium", "-r", str(M.FPS),
                                f"{wd}/p{j}.mp4"], stdin=subprocess.PIPE)
@@ -681,6 +683,7 @@ async def render(scene, dur, wd):
         ff.wait()
         await b.close()
     async with async_playwright() as p:
+        places = await moving_id.plan(lambda: open_page(p, scene, []), dur)
         await asyncio.gather(*[part(p, j) for j in range(k)])
     if errors:  # a broken animation must never be uploaded
         raise RuntimeError(f"page error: {errors[0][:300]}")

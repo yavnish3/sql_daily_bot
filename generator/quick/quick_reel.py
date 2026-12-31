@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.dirname(HERE)
 sys.path.insert(0, GEN)
 sys.path.insert(0, os.path.join(GEN, "reel"))
+import moving_id  # noqa: E402
 
 FPS = 30
 JOINISH = ("FROM", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "CROSS JOIN")
@@ -706,14 +707,19 @@ def build_events(plan, db, intro_at=None, line_min=None, countdown=True, max_dur
 async def capture(html, out_mp4, dur):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+        async def ready(errors):
+            b = await p.chromium.launch()
+            pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            await pg.goto("file://" + html)
+            await pg.evaluate("document.fonts.ready.then(() => true)")
+            await pg.wait_for_function("window.ready === true")
+            await pg.wait_for_timeout(300)
+            return b, pg
+        places = await moving_id.plan(lambda: ready([]), dur)
         errors = []
-        pg.on("pageerror", lambda e: errors.append(str(e)))
-        await pg.goto("file://" + html)
-        await pg.evaluate("document.fonts.ready.then(() => true)")
-        await pg.wait_for_function("window.ready === true")
-        await pg.wait_for_timeout(300)
+        b, pg = await ready(errors)
+        await moving_id.put(pg, places)
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg",
                                "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21", "-preset", "medium",
                                "-r", str(FPS), out_mp4], stdin=subprocess.PIPE)

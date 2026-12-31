@@ -1517,15 +1517,21 @@ async def render_thumb(data, out_jpg):
 
 
 async def capture(scene, out_mp4, cover_jpg, dur):
+    import moving_id
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch()
-        pg = await b.new_page(viewport={"width": 1080, "height": 1920})
-        await pg.goto("file://" + scene)
-        await pg.evaluate("document.fonts.ready.then(() => true)")
-        await pg.wait_for_function("[...document.querySelectorAll('iframe.lvf')].every(f => f.contentWindow && f.contentWindow.ready && f.contentDocument.fonts.status === 'loaded')",
-                                   timeout=60000)  # live tables (user 2026-12-23)
-        await pg.wait_for_timeout(800)
+        async def ready():
+            b = await p.chromium.launch()
+            pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+            await pg.goto("file://" + scene)
+            await pg.evaluate("document.fonts.ready.then(() => true)")
+            await pg.wait_for_function("[...document.querySelectorAll('iframe.lvf')].every(f => f.contentWindow && f.contentWindow.ready && f.contentDocument.fonts.status === 'loaded')",
+                                       timeout=60000)  # live tables (user 2026-12-23)
+            await pg.wait_for_timeout(800)
+            return b, pg
+        places = await moving_id.plan(ready, dur)
+        b, pg = await ready()
+        await moving_id.put(pg, places)
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe",
                                "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264",
                                "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
