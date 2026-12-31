@@ -181,3 +181,13 @@ Ek hi table, do COUNT, aur jawab alag alag! 🤯
 📌 Save karo · Follow karo @the30secdev
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics",27.37,1.1
+QUK027,Empty Department,"Empty Department | SQL Interview Question
+Ek department aisa hai, jisme koi kaam hi nahi karta! 👻
+
+✅ Sawaal: Kis department mein koi nahi hai?
+🧠 LEFT JOIN + IS NULL = find what is missing
+
+💬 Comment karo: LEFT JOIN ke alawa NOT EXISTS se kaun kar lega?
+📌 Save karo · Follow karo @the30secdev
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",31.13,1.1

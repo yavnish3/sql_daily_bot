@@ -1,0 +1,83 @@
+{
+ "qid": "QUK027",
+ "n": 27,
+ "topic": "Empty Department",
+ "title": "Which dept is [[empty]]?",
+ "sub": "",
+ "ask": "Kis department mein koi nahi hai?",
+ "question": "Kis department mein koi nahi hai?",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "departments",
+   "columns": [
+    "dept_id",
+    "dept_name"
+   ],
+   "rows": [
+    [
+     10,
+     "IT"
+    ],
+    [
+     20,
+     "Sales"
+    ],
+    [
+     30,
+     "HR"
+    ]
+   ]
+  },
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept_id"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     10
+    ],
+    [
+     "Sara",
+     10
+    ],
+    [
+     "Rohan",
+     20
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT d.dept_name",
+  "FROM departments d",
+  "LEFT JOIN employees e ON d.dept_id = e.dept_id",
+  "WHERE e.name IS NULL"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "LEFT JOIN + IS NULL = find what is missing",
+ "caption": "Empty Department | SQL Interview Question\nEk department aisa hai, jisme koi kaam hi nahi karta! 👻\n\n✅ Sawaal: Kis department mein koi nahi hai?\n🧠 LEFT JOIN + IS NULL = find what is missing\n\n💬 Comment karo: LEFT JOIN ke alawa NOT EXISTS se kaun kar lega?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "Ek department aisa hai, jisme koi kaam hi nahi karta!",
+  "Uska naam nikaalna hai. Interview ka pakka sawaal.",
+  "Shuru departments se, kyunki wahi poori list hai.",
+  "LEFT JOIN lagao. Jiska koi employee nahi, wahan NULL aayega.",
+  "Ab bas NULL wali row rakho. IT bahar, Sales bahar, HR pakda gaya!",
+  "Yaad rakh. Jo missing hai use dhoondna ho, toh LEFT JOIN aur IS NULL. Save kar le!"
+ ],
+ "voice": true,
+ "made": "2026-12-31",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 31.13,
+ "uploaded": true
+}
