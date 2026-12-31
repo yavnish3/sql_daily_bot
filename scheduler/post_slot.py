@@ -16,6 +16,8 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
+from post_next import next_carousel
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLOTS = {(1, 30): "quick", (3, 30): "reel", (15, 30): "quick", (17, 30): "reel"}  # UTC = IST 07:00 09:00 21:00 23:00 (user 2026-12-24: best hours 06-09 + 21-24)
 EARLY, LATE = timedelta(minutes=15), timedelta(hours=3)
@@ -77,9 +79,10 @@ def carousel_due():
     if not todo:
         return None
     reels, done = posted("reel"), posted("carousel")
-    if todo[0] not in reels:
+    pid = next_carousel(todo)
+    if not pid:
         return None
-    return todo[0] if not done or max(reels.values()) > max(done.values()) else None
+    return pid if not done or max(reels.values()) > max(done.values()) else None
 
 
 def main():

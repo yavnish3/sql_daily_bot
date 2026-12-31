@@ -185,7 +185,11 @@ def check_queues():
     reels = read_csv(os.path.join(HERE, "sql_reel_posts.csv"))
     posted = {r["id"] for r in read_csv(os.path.join(HERE, "posted.csv"))}
     todo = [r["id"] for r in reels if r["id"] not in posted]
-    missing = [p for p in todo[:4] if not head(f"{base}/video/upload/insta/reel/{p}.mp4")]
+    from post_next import classic_order  # 23:00 follows classic_order.txt, 09:00 the TYP reels
+    place = classic_order()
+    todo.sort(key=lambda p: (not p.startswith("TYP"), place.get(p, len(place)), p))
+    todo_next = [p for p in todo if p.startswith("TYP")][:2] + [p for p in todo if not p.startswith("TYP")][:4]
+    missing = [p for p in todo_next if not head(f"{base}/video/upload/insta/reel/{p}.mp4")]
     if missing:
         bad(f"next reels have no video on Cloudinary: {missing}")
     else:

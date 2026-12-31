@@ -60,10 +60,29 @@ def fill_hashtags(caption, post_id=""):
 NEW_TYPE = "TYP"  # TYP001, TYP002, ... = the new main-reel types (wrong query first / result first / junior vs senior)
 
 
+def classic_order():
+    """scheduler/classic_order.txt: the Classic Reels the user wants first (2026-12-31); id -> place."""
+    path = os.path.join(HERE, "classic_order.txt")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        ids = [l.strip() for l in f if l.strip() and not l.startswith("#")]
+    return {pid: n for n, pid in enumerate(ids)}
+
+
+def next_carousel(todo):
+    """The waiting carousel whose own reel went up first (reels no longer go by number); None = its reel must go up first."""
+    path = os.path.join(HERE, POSTED["reel"])
+    with open(path, encoding="utf-8") as f:
+        reels = [r["id"] for r in csv.DictReader(f)]  # the file is in posting order
+    return next((pid for pid in reels if pid in set(todo)), None)
+
+
 def pick(todo, morning=False):
     """user 2026-12-25: 09:00 posts a new-type reel, 23:00 the SQLxxx stock; when one kind runs out the other fills in."""
     new = sorted(p for p in todo if p.startswith(NEW_TYPE))
-    stock = sorted(p for p in todo if not p.startswith(NEW_TYPE))
+    place = classic_order()
+    stock = sorted((p for p in todo if not p.startswith(NEW_TYPE)), key=lambda p: (place.get(p, len(place)), p))
     order = new + stock if morning else stock + new
     return order[0] if order else None
 
@@ -202,7 +221,10 @@ def main():
     if not todo:
         print(f"Nothing to post: every {kind} is already posted.")
         return
-    post_id = pick(todo, "--morning" in args) if kind == "reel" else todo[0]
+    post_id = pick(todo, "--morning" in args) if kind == "reel" else next_carousel(todo) if kind == "carousel" else todo[0]
+    if not post_id:
+        print("No carousel to post: each one waits for its own reel.")
+        return
     item = queue[post_id]
     original = item
     if kind == "reel":
