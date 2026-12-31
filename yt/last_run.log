@@ -1,41 +1,32 @@
-run at 2026-12-31 15:30 UTC
+run at 2026-12-31 19:31 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-SQL160: AI text
-SQL160: added to yt_videos.csv
-Next: SQL160
+Next: QUK028-quick
 {
  "snippet": {
-  "title": "Candidate Key vs Super Key in SQL | SQL Interview Question in Hindi #shorts",
+  "title": "Unique Cities SQL Query | SQL Interview Question #shorts",
   "tags": [
-   "sql interview",
-   "candidate key",
-   "super key",
-   "primary key",
-   "sql hindi tutorial",
-   "sql interview questions",
-   "sql basics",
-   "sql interview prep",
-   "candidate key vs super key",
-   "unique key sql",
-   "minimal super key",
-   "sql concepts short",
-   "sql for beginners",
-   "sql interview tips",
-   "sql interview hindi",
-   "database keys",
-   "relational database",
-   "sql short video",
-   "sql quick guide",
-   "sql interview cheat sheet",
-   "sql exam prep",
-   "sql interview desi",
-   "sql interview preparation",
-   "sql key concepts",
-   "sql",
-   "mysql",
-   "dbms"
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -48,8 +39,8 @@ Next: SQL160
  }
 }
 Cover intro added (1s)
-Downloaded 14.7 MB, uploading to YouTube…
+Downloaded 2.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL160: https://youtube.com/shorts/eyHaE4pJQ8w  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL160']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL160']
+Uploaded QUK028-quick  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
