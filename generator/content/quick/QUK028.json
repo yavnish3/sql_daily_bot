@@ -1,0 +1,68 @@
+{
+ "qid": "QUK028",
+ "n": 28,
+ "topic": "Unique Cities",
+ "title": "Remove [[duplicates]]",
+ "sub": "",
+ "ask": "Har city sirf ek baar dikhao",
+ "question": "Har city sirf ek baar dikhao",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "customers",
+   "columns": [
+    "name",
+    "city"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "Delhi"
+    ],
+    [
+     "Sara",
+     "Pune"
+    ],
+    [
+     "John",
+     "Delhi"
+    ],
+    [
+     "Meera",
+     "Mumbai"
+    ],
+    [
+     "Rohan",
+     "Pune"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT DISTINCT city",
+  "FROM customers",
+  "ORDER BY city"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "DISTINCT keeps each value once",
+ "caption": "Unique Cities | SQL Interview Question\nPaanch customer, toh paanch city? Galat! Yahin sab phisalte hain. 🏙️\n\n✅ Sawaal: Har city sirf ek baar dikhao\n🧠 DISTINCT keeps each value once\n\n💬 Comment karo: DISTINCT ke bina, GROUP BY se kaun likh lega?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "Paanch customer, toh paanch city? Galat! Yahin sab phisalte hain.",
+  "Har city ka naam bas ek baar chahiye.",
+  "Delhi do baar, Pune do baar. Jaise mess mein wahi aloo!",
+  "DISTINCT aaya, duplicate khatam, tata, bye bye! Bachi teen city.",
+  "ORDER BY city, toh naam A se Z.",
+  "Repeat nahi chahiye? SELECT ke baad DISTINCT. Kaash mess ke menu par bhi chalta!"
+ ],
+ "voice": true,
+ "made": "2027-01-01",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 24.3,
+ "uploaded": true
+}

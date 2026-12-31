@@ -191,3 +191,13 @@ Ek department aisa hai, jisme koi kaam hi nahi karta! 👻
 📌 Save karo · Follow karo @the30secdev
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics",31.13,1.1
+QUK028,Unique Cities,"Unique Cities | SQL Interview Question
+Paanch customer, toh paanch city? Galat! Yahin sab phisalte hain. 🏙️
+
+✅ Sawaal: Har city sirf ek baar dikhao
+🧠 DISTINCT keeps each value once
+
+💬 Comment karo: DISTINCT ke bina, GROUP BY se kaun likh lega?
+📌 Save karo · Follow karo @the30secdev
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",24.3,1.1
