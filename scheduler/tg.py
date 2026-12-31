@@ -379,8 +379,15 @@ def tube(s, now):
     views = {p: got[up[p][0]] for p in new if up[p][0] in got}
     # what comes next, as in upload_next.py: Quick and full reels take turns, Challenge before Classic; a new one waits HOLD or for the OK
     said, ig = worker() or {}, instagram()
-    free = lambda p, at: p in s.get("known", []) and (said.get(p) == "ok" or at.timestamp() - s.get("sent", {}).get(p, 0) >= HOLD) and (p[:3] != "SPL" or p in ig)
-    todo = sorted((p for p in made if p not in up and p not in s["stopped"] and p[:3] != "PYT"), key=lambda p: (p[:3] not in ("TYP", "SPL"), p))
+    # the reels of the coming Generate runs count too (Quick at 00 and 10, a Challenge at 05 while fewer than 4 wait), from HOLD after they are made
+    bank, runs = to_make(), [(now.astimezone(IST) + timedelta(days=d)).replace(hour=h, minute=0, second=0, microsecond=0) for d in (0, 1) for h in (0, 5, 10)]
+    runs = [a for a in runs if a > now]
+    soon = dict(zip([p for p, _ in bank["QUK"]], [a for a in runs if a.hour in (0, 10)]))
+    if sum(p[:3] == "TYP" and p not in ig and p not in s["stopped"] for p in made) < 4:
+        soon |= dict(zip([p for p, _ in bank["TYP"][:1]], [a for a in runs if a.hour == 5]))
+    name = {**{p: x for ids in bank.values() for p, x in ids}, **made}
+    free = lambda p, at: at >= soon[p] + timedelta(seconds=HOLD, minutes=30) if p in soon else p in s.get("known", []) and (said.get(p) == "ok" or at.timestamp() - s.get("sent", {}).get(p, 0) >= HOLD) and (p[:3] != "SPL" or p in ig)
+    todo = sorted((p for p in [*made, *soon] if p not in up and p not in s["stopped"] and p[:3] != "PYT"), key=lambda p: (p[:3] not in ("TYP", "SPL"), p))
     pause = datetime.fromisoformat(s["pause"]) if s.get("pause") else now
     turns = {a.replace(hour=23): p for a, p in plan(s["stopped"], now, s.get("pause")) if p[:3] == "PYT"} | {
         now.astimezone(IST).replace(hour=23, minute=0, second=0, microsecond=0): p for p in ig if p[:3] == "PYT" and p not in up}
@@ -404,7 +411,7 @@ def tube(s, now):
     text = ["▶️ YouTube", "", "Aaj gayi (views):", *([f"{up[p][1]:%H:%M}  {line(p)}" for p in today] or ["abhi koi nahi"]), "",
             f"Pichhle 7 din: {len(new)} Shorts, kul {sum(views.values()):,} views"]
     text += ["", "Sabse achhi 5:", *[f"{n}. {line(p)}" for n, p in enumerate(sorted(views, key=views.get, reverse=True)[:5], 1)]] if views else []
-    text += ["", "Agli (andaza):", *[f"{clock(a)}  {p} {made.get(p, '')}" for a, p in nxt[:6]]] if nxt else []
+    text += ["", "Agli:", *[f"{clock(a)}  {p} {name.get(p, '')}" for a, p in nxt[:6]]] if nxt else []
     text += ["", f"👥 Subscribers: {int(me.get('subscriberCount', 0)):,}", f"Channel ke kul views: {int(me.get('viewCount', 0)):,}", "", f"(hisaab {now.astimezone(IST):%d %b %H:%M} tak ka)"]
     worker("put", "POST", body={"note:youtube": "\n".join(text)})
 
