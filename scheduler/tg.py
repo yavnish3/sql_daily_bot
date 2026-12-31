@@ -153,12 +153,12 @@ def youtube():
     return out
 
 
-def plan(stop, now, pause=""):
-    """[(time, id)] of the reels that wait, in the order in which the posting runs will take them."""
+def plan(stop, now, pause="", more=()):
+    """[(time, id)] of the reels that wait, in the order in which the posting runs will take them. more = ids that are not made yet."""
     sys.path.insert(0, HERE)
     from post_next import classic_order
     done, place, todo = instagram(), classic_order(), {}
-    for pid in queues():
+    for pid in [*queues(), *more]:
         if pid not in done and pid not in stop:
             todo.setdefault("SQL" if pid[:3] == "SPL" else pid[:3], []).append(pid)
     if "PYT" in todo:       # the Python order is fixed: nothing jumps over a stopped reel
@@ -323,28 +323,41 @@ def status(s, now):
     worker("put", "POST", body={"note:empty": empty, "note:status": "\n".join(text), "note:next": [[p, made.get(p, ""), when(a, now)] for a, p in turns[:20]]})
 
 
-def stock(s, now):
-    """The text for "stock": reels that are ready, questions that are left, and until when they last."""
+def to_make():
+    """kind -> [(id, topic)] of the questions that wait in the banks, in the order in which they are made (a new Quick / Classic gets its id then: here the next free ones)."""
     def bank(*path):
         with open(os.path.join(ROOT, *path), encoding="utf-8") as f:
             return json.load(f)
-    low = lambda x: str(x).strip().lower()
-    made, up = queues(), instagram()
-    quick = {low(t) for p, t in made.items() if p[:3] == "QUK"}
-    done = {low(r["topic"]) for r in rows("generator", "topics.csv")}
-    folder = os.path.join(ROOT, "python_series", "make", "scripts")
-    open_ = {"QUK": sum(low(q["topic"]) not in quick for q in bank("generator", "quick", "voice_bank.json")), "TYP": sum(q["id"] not in made for q in bank("generator", "type_bank.json")),
-             "SQL": sum(low(q["topic"]) not in done for q in bank("generator", "interview_bank.json")),
-             "PYT": sum(f.endswith(".json") and f[:-5] not in made for f in os.listdir(folder))}
+    low, made = lambda x: str(x).strip().lower(), queues()
+    folder, scripts = os.path.join(ROOT, "generator", "content", "quick"), os.path.join(ROOT, "python_series", "make", "scripts")
+    quick = [bank(folder, f) for f in os.listdir(folder) if re.fullmatch(r"QUK\d+\.json", f)]
+    voiced, done = {q.get("topic") for q in quick if q.get("voice")}, {low(r["topic"]) for r in rows("generator", "topics.csv")}
+    free = lambda kind: max((int(p[3:]) for p in made if p[:3] == kind), default=0) + 1
+    new = lambda kind, topics: [(f"{kind}{n:03d}", x) for n, x in enumerate(topics, free(kind))]
+    return {"QUK": new("QUK", [q["topic"] for q in bank("generator", "quick", "voice_bank.json") if q["topic"] not in voiced]),
+            "TYP": [(q["id"], q["topic"]) for q in bank("generator", "type_bank.json") if q["id"] not in made],
+            "SQL": new("SQL", [q["topic"] for q in bank("generator", "interview_bank.json") if low(q["topic"]) not in done]),
+            "PYT": [(p, bank(scripts, p + ".json")["topic"]) for p in sorted(f[:-5] for f in os.listdir(scripts) if f.endswith(".json")) if p not in made]}
+
+
+def stock(s, now):
+    """The texts for "stock" (reels that are ready, questions that are left, until when they last) and "topics" (the next 7 days)."""
+    made, up, todo = queues(), instagram(), to_make()
     text, warn = ["📦 Stock"], []
-    for kind, left in open_.items():
+    for kind, left in todo.items():
         ready = sum(p[:3] == kind or (kind == "SQL" and p[:3] == "SPL") for p in made if p not in up and p not in s["stopped"])
-        end = now.astimezone(IST) + timedelta(days=(ready + left) // (2 if kind == "QUK" else 1))
-        text += ["", KIND[kind], f"{ready} reels taiyaar, {left} sawaal bache", f"Kareeb {end.day} {end:%b} tak chalega"]
+        end = now.astimezone(IST) + timedelta(days=(ready + len(left)) // (2 if kind == "QUK" else 1))
+        text += ["", KIND[kind], f"{ready} reels taiyaar, {len(left)} sawaal bache", f"Kareeb {end.day} {end:%b} tak chalega"]
         if (end - now.astimezone(IST)).days < 14:
             warn.append(KIND[kind])
     text += ["", f"⚠️ Naye sawaal chahiye: {', '.join(warn)}. Claude ko bolo." if warn else "Sab mein 2 hafte se zyada ka maal hai ✅"]
-    worker("put", "POST", body={"note:stock": "\n".join(text), "note:topics": made})
+    more = {p: x for ids in todo.values() for p, x in ids}
+    turns, days = [(a, p) for a, p in plan(s["stopped"], now, s.get("pause"), more) if a <= now + timedelta(days=7)], "Som Mangal Budh Guru Shukra Shani Ravi".split()
+    week = ["🗓 Agle 7 din ke topics", "(✅ ban chuki, 🕐 abhi banegi)"]
+    for kind in todo:
+        week += ["", KIND[kind]] + [f"{a.day} {a:%b} {days[a.weekday()]}, {a.hour % 12 or 12} {'AM' if a.hour < 12 else 'PM'}: {'✅' if p in made else '🕐'} {({**more, **made})[p]}"
+                                    for a, p in turns if p[:3] == kind or (kind == "SQL" and p[:3] == "SPL")]
+    worker("put", "POST", body={"note:stock": "\n".join(text), "note:week": "\n".join(week), "note:topics": made})
 
 
 def new_posts(s):
