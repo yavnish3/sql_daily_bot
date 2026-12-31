@@ -360,6 +360,55 @@ def stock(s, now):
     worker("put", "POST", body={"note:stock": "\n".join(text), "note:week": "\n".join(week), "note:topics": made})
 
 
+def tube(s, now):
+    """The text for "youtube": views of the Shorts, what went up today and what comes next. Two small calls; the daily limit of the API is nearly used up by the uploads."""
+    import requests
+    if not os.environ.get("YT_REFRESH_TOKEN"):
+        return
+    sys.path.insert(0, os.path.join(ROOT, "yt"))
+    from upload_next import access_token
+    made, up = queues(), {}
+    for r in rows("yt", "yt_posted.csv") + rows("python_series", "posted_youtube.csv"):
+        if r.get("posted_at"):
+            up[r["id"].removesuffix("-quick")] = (r["video_id"], datetime.fromisoformat(r["posted_at"]).astimezone(IST))
+    new = sorted((p for p in up if now - up[p][1] < timedelta(days=7)), key=lambda p: up[p][1])[-50:]
+    head = {"Authorization": f"Bearer {access_token()}"}
+    get = lambda what, **q: requests.get(f"https://www.googleapis.com/youtube/v3/{what}", params={"part": "statistics", **q}, headers=head, timeout=30).json()["items"]
+    me = get("channels", mine="true")[0]["statistics"]
+    got = {v["id"]: int(v["statistics"].get("viewCount", 0)) for v in get("videos", id=",".join(up[p][0] for p in new))} if new else {}
+    views = {p: got[up[p][0]] for p in new if up[p][0] in got}
+    # what comes next, as in upload_next.py: Quick and full reels take turns, Challenge before Classic; a new one waits HOLD or for the OK
+    said, ig = worker() or {}, instagram()
+    free = lambda p, at: p in s.get("known", []) and (said.get(p) == "ok" or at.timestamp() - s.get("sent", {}).get(p, 0) >= HOLD) and (p[:3] != "SPL" or p in ig)
+    todo = sorted((p for p in made if p not in up and p not in s["stopped"] and p[:3] != "PYT"), key=lambda p: (p[:3] not in ("TYP", "SPL"), p))
+    pause = datetime.fromisoformat(s["pause"]) if s.get("pause") else now
+    turns = {a.replace(hour=23): p for a, p in plan(s["stopped"], now, s.get("pause")) if p[:3] == "PYT"} | {
+        now.astimezone(IST).replace(hour=23, minute=0, second=0, microsecond=0): p for p in ig if p[:3] == "PYT" and p not in up}
+    quick, nxt = max(rows("yt", "yt_posted.csv"), key=lambda r: r["posted_at"])["id"].endswith("-quick"), []
+    for a in ((now.astimezone(IST) + timedelta(days=d)).replace(hour=h, minute=0, second=0, microsecond=0) for d in (0, 1) for h in (1, 6, 11, 16, 21, 23)):
+        if a <= now or a < pause:
+            continue
+        if a.hour == 23:
+            p = turns.get(a)
+        else:
+            can = [p for p in todo if free(p, a)]
+            p = next((p for p in can if (p[:3] == "QUK") != quick), next(iter(can), None))
+            if p:
+                todo.remove(p)
+                quick = p[:3] == "QUK"
+        if p:
+            nxt.append((a, p))
+    line = lambda p: f"{p} {made.get(p, '')}: {views.get(p, '?')}"
+    today = [p for p in new if up[p][1].date() == now.astimezone(IST).date()]
+    clock = lambda a: f"{'aaj' if a.date() == now.astimezone(IST).date() else 'kal' if (a.date() - now.astimezone(IST).date()).days == 1 else f'{a.day} {a:%b}'} {a:%H:%M}"
+    text = ["▶️ YouTube", "", "Aaj gayi (views):", *([f"{up[p][1]:%H:%M}  {line(p)}" for p in today] or ["abhi koi nahi"]), "",
+            f"Pichhle 7 din: {len(new)} Shorts, kul {sum(views.values()):,} views"]
+    text += ["", "Sabse achhi 5:", *[f"{n}. {line(p)}" for n, p in enumerate(sorted(views, key=views.get, reverse=True)[:5], 1)]] if views else []
+    text += ["", "Agli (andaza):", *[f"{clock(a)}  {p} {made.get(p, '')}" for a, p in nxt[:6]]] if nxt else []
+    text += ["", f"👥 Subscribers: {int(me.get('subscriberCount', 0)):,}", f"Channel ke kul views: {int(me.get('viewCount', 0)):,}", "", f"(hisaab {now.astimezone(IST):%d %b %H:%M} tak ka)"]
+    worker("put", "POST", body={"note:youtube": "\n".join(text)})
+
+
 def new_posts(s):
     made, lines = queues(), []
     now_up = {f"ig:{p}": m for p, (m, _) in instagram().items()} | {f"ca:{p}": m for p, (m, _) in carousels().items()} \
@@ -447,10 +496,10 @@ def main():
              "posted": sorted([f"ig:{p}" for p in instagram()] + [f"ca:{p}" for p in carousels()] + [f"yt:{p}" for p in youtube()])}
     s.setdefault("stopped", [])
     for step in (lambda: read_buttons(s), lambda: new_reels(s, now), lambda: new_posts(s), lambda: problems(s), lambda: hits(s),
-                 lambda: summary(s, now), lambda: status(s, now), lambda: stock(s, now)):
+                 lambda: summary(s, now), lambda: status(s, now), lambda: stock(s, now), lambda: tube(s, now)):
         try:
             step()
-        except Exception as e:  # noqa: BLE001 - one broken step must not stop the others
+        except (Exception, SystemExit) as e:  # noqa: BLE001 - one broken step must not stop the others
             print(f"step failed: {type(e).__name__} in line {e.__traceback__.tb_next.tb_lineno if e.__traceback__.tb_next else '?'}", flush=True)
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(s, f, indent=1)
