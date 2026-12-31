@@ -39,8 +39,12 @@ def queue():
     resp = requests.get(QUEUE_URL, timeout=30)
     resp.raise_for_status()
     rows = list(csv.DictReader(io.StringIO(resp.content.decode("utf-8-sig"))))
+    # special reels (SPLxxx, user 2026-12-31) go up on Instagram first, YouTube follows
+    with open(os.path.join(HERE, "..", "scheduler", "posted.csv"), encoding="utf-8") as f:
+        ig = {r["id"] for r in csv.DictReader(f)}
+    rows = [r for r in rows if not r["id"].startswith("SPL") or r["id"] in ig]
     # the new-type reels (TYPxxx, user 2026-12-25) go before the older SQLxxx stock
-    return sorted(rows, key=lambda r: (not r["id"].startswith("TYP"), r["id"]))
+    return sorted(rows, key=lambda r: (not r["id"].startswith(("TYP", "SPL")), r["id"]))
 
 
 VIDEOS = os.path.join(HERE, "yt_videos.csv")
@@ -50,7 +54,7 @@ def type_row(pid):
     """New-type reels (TYPxxx): title / description / tags are hand-written with the question."""
     try:
         with open(os.path.join(HERE, "..", "generator", "content", f"{pid}.json"), encoding="utf-8") as f:
-            return json.load(f).get("yt") if pid.startswith("TYP") else None
+            return json.load(f).get("yt") if pid.startswith(("TYP", "SPL")) else None
     except (OSError, ValueError):
         return None
 

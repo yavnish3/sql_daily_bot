@@ -1,0 +1,15 @@
+{
+ "id": "SPL001",
+ "part": null,
+ "type": "roadmap",
+ "module": "Roadmap",
+ "topic": "SQL Roadmap 30 Days",
+ "caption": "30 din mein SQL set, poora plan yahin hai 🔥\n\n📅 Hafta 1: Data se dosti\n1 SELECT, LIMIT\n2 WHERE, AND / OR\n3 IN, BETWEEN\n4 LIKE\n5 ORDER BY, DISTINCT\n6 NULL, COALESCE\n7 10 sawaal\n\n📊 Hafta 2: Hisaab kitaab\n8 COUNT, SUM, AVG\n9 MIN, MAX\n10 GROUP BY\n11 HAVING, query ka order\n12 CASE\n13 Date, text functions\n14 10 sawaal\n\n💍 Hafta 3: Table ki shaadi\n15 Primary, foreign key\n16 INNER JOIN\n17 LEFT JOIN\n18 SELF JOIN, UNION\n19 Subquery\n20 CTE\n21 10 sawaal\n\n👑 Hafta 4: Boss level\n22 ROW_NUMBER\n23 RANK, DENSE_RANK\n24 LAG, LEAD\n25 Running total\n26 Top N, duplicate hatao\n27 Index, EXPLAIN\n28 10 sawaal\n\n🧠 Din 29-30: 20 interview sawaal\n\n⏱ Roz lagbhag 1 ghanta kaafi hai.\n\n💬 Comment karo: Aaj tumhara kaunsa din hai?\n\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlroadmap #learnsql #dataanalyst #sqlinhindi",
+ "slides": [],
+ "yt": {
+  "id": "SPL001",
+  "title": "SQL Roadmap for Beginners | 30 Day Plan in Hindi #shorts",
+  "description": "SQL roadmap in Hindi: 30 din ka poora plan, basic se interview tak.\n\n📅 Hafta 1: Data se dosti\n1 SELECT, LIMIT\n2 WHERE, AND / OR\n3 IN, BETWEEN\n4 LIKE\n5 ORDER BY, DISTINCT\n6 NULL, COALESCE\n7 10 sawaal\n\n📊 Hafta 2: Hisaab kitaab\n8 COUNT, SUM, AVG\n9 MIN, MAX\n10 GROUP BY\n11 HAVING, query ka order\n12 CASE\n13 Date, text functions\n14 10 sawaal\n\n💍 Hafta 3: Table ki shaadi\n15 Primary, foreign key\n16 INNER JOIN\n17 LEFT JOIN\n18 SELF JOIN, UNION\n19 Subquery\n20 CTE\n21 10 sawaal\n\n👑 Hafta 4: Boss level\n22 ROW_NUMBER\n23 RANK, DENSE_RANK\n24 LAG, LEAD\n25 Running total\n26 Top N, duplicate hatao\n27 Index, EXPLAIN\n28 10 sawaal\n\n🧠 Din 29-30: 20 interview sawaal\n\n⏱ Roz lagbhag 1 ghanta kaafi hai.\n\n💬 Comment karo: Aaj tumhara kaunsa din hai?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlroadmap #sqlinhindi #learnsql #dataanalyst #shorts",
+  "tags": "SQL roadmap,SQL roadmap for beginners,SQL roadmap in Hindi,SQL 30 day plan,learn SQL in 30 days,how to learn SQL,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,SQL interview questions,data analyst roadmap,SQL for data analyst,SQL joins,window functions,MySQL,PostgreSQL,SQL shorts"
+ }
+}

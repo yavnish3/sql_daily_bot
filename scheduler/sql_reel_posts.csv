@@ -2390,3 +2390,50 @@ Spotify ko har user ka favorite genre dhoondna hai 🎧
 SQL Series · Part 214
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 #sql #database #spotify #datascience #engineering",
+SPL001,Roadmap,SQL Roadmap 30 Days,,"SQL Roadmap 30 Days | 30 din mein SQL set, poora plan yahin hai 🔥","30 din mein SQL set, poora plan yahin hai 🔥
+
+📅 Hafta 1: Data se dosti
+1 SELECT, LIMIT
+2 WHERE, AND / OR
+3 IN, BETWEEN
+4 LIKE
+5 ORDER BY, DISTINCT
+6 NULL, COALESCE
+7 10 sawaal
+
+📊 Hafta 2: Hisaab kitaab
+8 COUNT, SUM, AVG
+9 MIN, MAX
+10 GROUP BY
+11 HAVING, query ka order
+12 CASE
+13 Date, text functions
+14 10 sawaal
+
+💍 Hafta 3: Table ki shaadi
+15 Primary, foreign key
+16 INNER JOIN
+17 LEFT JOIN
+18 SELF JOIN, UNION
+19 Subquery
+20 CTE
+21 10 sawaal
+
+👑 Hafta 4: Boss level
+22 ROW_NUMBER
+23 RANK, DENSE_RANK
+24 LAG, LEAD
+25 Running total
+26 Top N, duplicate hatao
+27 Index, EXPLAIN
+28 10 sawaal
+
+🧠 Din 29-30: 20 interview sawaal
+
+⏱ Roz lagbhag 1 ghanta kaafi hai.
+
+💬 Comment karo: Aaj tumhara kaunsa din hai?
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #sqlroadmap #learnsql #dataanalyst #sqlinhindi",
