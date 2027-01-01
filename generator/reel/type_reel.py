@@ -17,6 +17,7 @@ Cues of a spoken sentence ("word#2" = the 2nd time that word is said):
     "reveal @a,b,c: CASE ... | header"   an extra column, one value per row
 """
 import asyncio
+import base64
 import copy
 import json
 import os
@@ -429,8 +430,8 @@ def live_beat(spec, q, clock, st):
                 done = t1 + 1.6
             elif d == "r_limit":
                 done = t + 1.5
-            elif d == "r_cols" and not e["drop"]:
-                done = t + .1
+            elif d == "r_cols":  # the columns turn red, then leave (1.15 s): the scene waits for it
+                done = t + (2 if e["drop"] else .1)
         if todo and todo[0] == "SELECT" and "SELECT" not in cued:  # nobody talks about it: right after the clause before it
             done = run("SELECT", done)
         return done
@@ -476,6 +477,8 @@ def live_beat(spec, q, clock, st):
                 ri["cols"] = ri["cols"] + [head.strip()]
                 for r in ri["rows"]:
                     r["v"] = r["v"] + [vals[int(r["id"][1:])]]
+                for c in (e for e in sp["events"] if e["do"] == "r_cols"):  # a helper the query does not select leaves with SELECT
+                    c["drop"] = c["drop"] + [len(ri["cols"]) - 1]
                 t0 = max(ready, when[0])
                 extra.append({"do": "reveal", "abs": True, "col": len(ri["cols"]) - 1, "t": round(t0 + LEAD, 3),
                               "go": [round(max(x, t0) - t0, 3) for x in when]})
@@ -538,7 +541,7 @@ def build(spec, lens, times):
     add("hook", 0, e + .15, ws)
     hook = {"id": "hook", "cap": h["say"], "say": h["say"], "cues": []}
     if kind == "wrong_first":
-        hook["teaser"] = {"lines": h.get("lines") or show_lines(spec["queries"][0]), "result": h["teaser"], "bad": True}
+        hook["teaser"] = {"lines": h.get("lines") or show_lines(spec["queries"][0]), "result": h["teaser"], "bad": True, "all": True}
     B.append(hook)
     # the task in plain words, one row per person / thing
     st = beats[-1]["end"]
@@ -622,14 +625,83 @@ def caption_of(spec):
                       "Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!", "", c["tags"]])
 
 
+def fonts():
+    """The three fonts as one <style>, inside the page: nothing to download, also in the iframes."""
+    d = os.path.join(GEN, "quick", "fonts")
+    css = open(os.path.join(d, "fonts.css"), encoding="utf-8").read()
+    return "<style>" + re.sub(r"url\(fonts/([\w.]+)\)", lambda m: "url(data:font/woff2;base64,"
+                              + base64.b64encode(open(os.path.join(d, m[1]), "rb").read()).decode() + ")", css) + "</style>"
+
+
+def after_fonts(html):
+    """The scripts measure the text: they run only when the fonts are there (a missing font = the system font, never a stop)."""
+    return html.replace("<script>", '<script type="x">').replace("</body></html>", """<script>(async () => {
+await Promise.all(['800 50px "Bricolage Grotesque"', '500 30px Inter', '700 30px Inter', '500 30px "JetBrains Mono"', '700 30px "JetBrains Mono"'].map(f => document.fonts.load(f).catch(() => 0)));
+document.querySelectorAll('script[type=x]').forEach(o => { const s = document.createElement('script'); s.textContent = o.textContent; document.body.append(s); }); })();</script></body></html>""")
+
+
+def swap(html, a, b):
+    if a not in html:
+        raise RuntimeError(f"the page changed, not found: {a[:60]}")
+    return html.replace(a, b, 1)
+
+
+def code_layout(q):
+    """Query lines -> rows on screen, and the biggest letters that fit (live table, type_live.html)."""
+    segs = []
+    for l in q["lines"]:
+        cut = sorted(i for i in (l.find(b) for b in q.get("brk") or []) if i > 0)
+        if not cut and len(l) > 26 and not q.get("only"):  # a long line breaks before ON / AND / OR
+            cut = [m.start() + 1 for m in re.finditer(r" (ON|AND|OR) ", l) if "BETWEEN" not in l]
+        ps = [0, *cut, len(l)]
+        segs.append([("  " if k else "") + l[a:b].rstrip() for k, (a, b) in enumerate(zip(ps, ps[1:]))])
+    flat = lambda: [x for s in segs for x in s]
+    while not q.get("only") and len(flat()) < 6 and max(map(len, flat())) > 34:  # still long: break the longest row once more
+        s = max(segs, key=lambda s: max(map(len, s)))
+        j = max(range(len(s)), key=lambda j: len(s[j]))
+        at = [m.start() for m in re.finditer(r" (WHEN|THEN|ELSE|AS|FROM|WHERE|AND|OR|ON|OVER) |, ", s[j]) if m.start() > 8]
+        at = [i + (s[j][i] == ",") for i in at if s[j][i] != "," or s[j][:i].count("(") == s[j][:i].count(")")]
+        at = at or [m.start() + 1 for m in re.finditer(", ", s[j]) if s[j][:m.start()].count("'") % 2 == 0]
+        if not at:
+            break
+        i = min(at, key=lambda i: max(i, len(s[j]) - i + 3))
+        s[j:j + 1] = [s[j][:i], ("    " if j else "  ") + s[j][i:].strip()]
+    flat = flat()
+    fs = min(58, int(960 / (max(map(len, flat)) * .6)))
+    lh = min(round(fs * 1.55), 440 // len(flat))
+    return {"segs": segs, "efs": min(fs, int(lh / 1.25)), "lh": lh, "dense": 99}
+
+
+def live_look(html, spec, k, words):
+    """The live table page of query k with the Challenge look."""
+    q, wrong = spec["queries"][k], bool(spec["queries"][k].get("wrong"))
+    fix = spec["type"] == "wrong_first" and not wrong
+    jr = spec["type"] == "junior_senior"
+    tag = "❌ GALAT QUERY" if wrong else "✅ SAHI QUERY" if fix else ("👶 JUNIOR", "😎 SENIOR")[min(k, 1)] if jr else ""
+    more = {"typ": True, **code_layout(q), "bottom": 1605, "tag": tag, "tone": "#FF5C7A" if wrong or jr and not k else "#5CFFB0",
+            "last": k == len(spec["queries"]) - 1, "words": [[round(w["t"] + LEAD, 3), w["w"]] for w in words]}
+    html = re.sub(r'<link href="https://fonts.googleapis[^>]*>', "", html)
+    html = swap(html, "--head:'Space Grotesk',", "--head:'Bricolage Grotesque',")
+    html = swap(html, "--mono:'DM Mono',", "--mono:'JetBrains Mono',")
+    html = swap(html, "\nconst PAL = ", "\nObject.assign(S, " + json.dumps(more, ensure_ascii=False).replace("</", "<\\/") + ");\nconst PAL = ")
+    html = swap(html, "</body></html>", open(os.path.join(HERE, "type_live.html"), encoding="utf-8").read() + "</body></html>")
+    return after_fonts(swap(html, "<style>", fonts() + "<style>"))
+
+
 def write_scene(spec, tl, B, more, wd):
-    for f in ("reel_lib.js", "reel_base.css", "gsap.min.js"):
+    for f in ("reel_base.css", "gsap.min.js"):
         shutil.copy(os.path.join(HERE, f), wd)
     html = open(os.path.join(HERE, "scene.html"), encoding="utf-8").read().replace("</style></head>", CSS, 1)
+    live = {i: [live_look(h, spec, int(i[1:]) - 2, next(b["words"] for b in tl["beats"] if b["id"] == i)) for h in hs]
+            for i, hs in M.live_pages(B).items()}
     caps = [[w["w"] for w in b["words"]] for b in tl["beats"]]
     html = (html.replace("__TL__", json.dumps(tl, ensure_ascii=False)).replace("__CAPS__", json.dumps(caps, ensure_ascii=False))
             .replace("__REEL__", json.dumps({"post": {**post_of(spec), "part": int(spec["id"][3:])}, "beats": B, **more}, ensure_ascii=False))
-            .replace("__LIVE__", json.dumps(M.live_pages(B), ensure_ascii=False).replace("</", "<\\/")))
+            .replace("__LIVE__", json.dumps(live, ensure_ascii=False).replace("</", "<\\/").replace("<script", "<\\u0073cript")))
+    html = re.sub(r'<link [^>]*(fonts.googleapis|fonts.gstatic)[^>]*>', "", html)
+    html = swap(html, '<script src="reel_lib.js"></script>', "<script>" + open(os.path.join(HERE, "reel_lib.js"), encoding="utf-8").read() + "</script>")
+    html = swap(html, "</body></html>", open(os.path.join(HERE, "type_look.html"), encoding="utf-8").read() + "</body></html>")
+    html = after_fonts(swap(html, "<style>", fonts() + "<style>"))
     path = os.path.join(wd, "scene.html")
     open(path, "w", encoding="utf-8").write(html)
     return path
@@ -641,9 +713,21 @@ async def open_page(p, scene, errors):
     pg.on("pageerror", lambda e: errors.append(str(e)))
     await pg.goto("file://" + os.path.abspath(scene))
     await pg.evaluate("document.fonts.ready.then(() => true)")
+    if "window.looked = true" in open(scene, encoding="utf-8").read():  # type_look.html; the Python reels use this function too
+        await pg.wait_for_function("window.looked === true", timeout=60000)
     await pg.wait_for_function("[...document.querySelectorAll('iframe.lvf')].every(f => f.contentWindow && f.contentWindow.ready"
                                " && f.contentDocument.fonts.status === 'loaded')", timeout=60000)
     await pg.wait_for_timeout(700)
+    return b, pg
+
+
+async def plain_page(p, scene):
+    """For the look at the empty places: no dots, no rays, nothing dimmed. Code box, rows and cards are white here = never empty,
+    so the page name does not stand next to a code line or in a table row."""
+    b, pg = await open_page(p, scene, [])
+    await pg.evaluate("window.PLAIN = true")
+    for f in pg.frames:
+        await f.add_style_tag(content="#ed,.rr,.t .r,.who,.tz,.kl.key>span{background:#fff!important}")
     return b, pg
 
 
@@ -692,7 +776,7 @@ async def render(scene, dur, wd):
         ff.wait()
         await b.close()
     async with async_playwright() as p:
-        places = await moving_id.plan(lambda: open_page(p, scene, []), dur)
+        places = await moving_id.plan(lambda: plain_page(p, scene), dur)
         await asyncio.gather(*[part(p, j) for j in range(k)])
     if errors:  # a broken animation must never be uploaded
         raise RuntimeError(f"page error: {errors[0][:300]}")
@@ -804,7 +888,7 @@ def main():
             wd = os.path.join(out, f"type_{s['id']}")
             os.makedirs(wd, exist_ok=True)
             tl, B, _, more, _ = check(s)
-            pts = [round(tl["beats"][0]["end"] - .3, 1)]
+            pts = [round(tl["beats"][0]["end"] - 1, 1)]
             for b, x in zip(B[1:], tl["beats"][1:]):
                 k = 5 if (b.get("visual") or {}).get("type") == "query" else 1
                 pts += [round(x["start"] + (x["end"] - x["start"]) * (j + 1) / k - .4, 1) for j in range(k)]

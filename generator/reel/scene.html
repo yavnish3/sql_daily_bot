@@ -284,7 +284,7 @@ R.beats.forEach((b, bi) => {
       document.body.classList.add('noemo');  // no emoji sticker on the problem card
     } else if (tz) {  // payoff on screen from 0.3 s: the answer (or the trap) before anyone can scroll away
       h += `<div class="tz${tz.bad ? ' bad' : ''}" id="${id}-tz"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;${tz.bad ? 'galat.sql' : 'answer.sql'}</div>` +
-        tz.lines.slice(0, 3).map(l => `<span class="cl">${hl(l)}</span>`).join('') +
+        tz.lines.slice(0, tz.all ? 9 : 3).map(l => `<span class="cl">${hl(l)}</span>`).join('') +
         (tz.result ? `<div class="tr" id="${id}-tr">${tz.bad ? '❌' : '▶'} ${esc(tz.result)}</div>` : '') + `</div>`;
       els.push({ sel: `#${id}-tz`, kind: 'teaser' }, { sel: `#${id}-e` });
       h = h.replace('class="ivs"', 'class="ivs" style="top:1120px"');  // stamp below the teaser card

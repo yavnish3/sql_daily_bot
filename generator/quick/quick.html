@@ -96,7 +96,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 <div id="handle">@the30secdev</div>
 <script src="gsap.min.js"></script>
 <script>
-const S = __SPEC__;
+const S = __SPEC__;   // S.typ: a Challenge reel (type_live.html)
 const PAL = ['#3DF5FF', '#FF4FD8', '#FFC857', '#5CFFB0', '#B18CFF', '#FF9A3C'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const $ = s => document.querySelector(s), area = $('#area');
@@ -116,6 +116,8 @@ const hlsql = l => esc(l).replace(/'[^']*'/g, m => `<span class="st">${m}</span>
   .replace(/\b(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|AS|IS|NULL|IN|DESC|ASC|CASE|WHEN|THEN|ELSE|END)\b/g, '<span class="kw">$1</span>')
   .replace(/\b(COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE)\b/g, '<span class="fn">$1</span>')
   .replace(S.say ? /\b(UNION|ALL|OVER|PARTITION|ROLLUP|CAST|RANK|DENSE_RANK|LAG)\b/g : /(?!)/, '<span class="kw">$1</span>')   // voice Quick Reels only
+  .replace(S.typ ? /\b(LIKE|BETWEEN|EXISTS|UNION|ALL|INTERVAL|OVER)\b/g : /(?!)/, '<span class="kw">$1</span>')
+  .replace(S.typ ? /\b([A-Z_]{3,})(?=\()/g : /(?!)/, (m, f) => /^(COUNT|SUM|AVG|MIN|MAX|ROUND|COALESCE|AND|WHEN|THEN)$/.test(f) ? m : `<span class="fn">${f}</span>`)
   .replace(/(^|[^\w.#])(\d+)\b/g, '$1<span class="nu">$2</span>');
 
 // ---- editor on top
@@ -145,7 +147,7 @@ const DENSE = S.dense && NR > S.dense ? .86 : 1;  // a long query: slightly tigh
 const VOICE = !!S.say;   // a Quick Reel with a voice (voice_quick.py): its intro is as long as the first sentence
 const QUICK = !S.dimSrc;  // a Quick SQL reel (the main reel's live table sets dimSrc)
 // user 2026-12-24: quick reels drop the heading (tag / title / sub) on the query screen - the query and tables move up
-const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = VOICE ? 296 : QUICK ? ((S.steps || []).length ? 190 : 140) : (S.steps || []).length ? 400 : 350;
+const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = S.typ ? 240 : VOICE ? 296 : QUICK ? ((S.steps || []).length ? 190 : 140) : (S.steps || []).length ? 400 : 350;
 if (QUICK) $('#steps').style.top = VOICE ? '226px' : '120px';   // voice: the topic + the question stand above (voice_look.html)
 if (QUICK && ((S.intro || 0) < 2 || VOICE)) {  // the topic card sits where the editor will come; a question bar stays on top later
   if (!VOICE) $('#intro').style.top = '150px';   // with a voice its captions sit above the card (voice_layer.html)
@@ -168,7 +170,7 @@ SEG.forEach((sg, i) => sg.forEach((l, k) => $('#ed').insertAdjacentHTML('beforee
 $('#note').style.top = (edTop + (PRE ? edHFull : edH) + 22) + 'px';
 // ---- live RESULT (middle) + source tables (bottom)
 // voice (user 2027-01-01): bigger rows as long as the page has room for them
-const BIG = (() => { if (!VOICE) return 1; const sh = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do)), a = Math.max(1, ...sh.map(e => e.rows.length)), b = Math.max(...S.tables.map(t => t.rows.length)), n = S.tables.length, rh = n === 1 ? 64 : n === 2 ? 58 : 50;
+const BIG = (() => { if (!VOICE && !S.typ) return 1; const sh = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do)), a = Math.max(1, ...sh.map(e => e.rows.length)), b = Math.max(...S.tables.map(t => t.rows.length)), n = S.tables.length, rh = n === 1 ? 64 : n === 2 ? 58 : 50;
   const room = 1920 - 310 - (edTop + edH + 130) - (100 + a * 8 + 8 + 60 + 92 + b * 6 + 6); return Math.max(1, Math.min(1.4, room / (a * 60 + b * rh))); })();
 const RR = Math.round(60 * BIG), shapes = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do));
 const RMAX = Math.max(1, ...shapes.map(e => e.rows.length));
@@ -282,7 +284,7 @@ function build() {
     SEG[i].forEach((sg, k) => {
       const len = sg.length, ds = d * len / total, id = '#l' + i + (k ? '_' + k : '');
       if (S.only && !(i === S.only[0] && (S.only[1] == null || k === S.only[1]))) { tl.set(id, { clipPath: 'inset(0px 0% -12px 0px)' }, 0); return; }
-      if (S.only) { document.querySelector(id).style.cssText += ';background:rgba(92,255,176,.22);border-radius:10px;padding:8px 14px 8px 0;margin-top:-8px'; ts = t; }
+      if (S.only) { document.querySelector(id).style.cssText += ';background:rgba(92,255,176,.22);border-radius:10px;padding:8px 14px 8px 0;margin-top:-8px'; if (!S.typ || !k) ts = t; }
       tl.set('#cur', { opacity: 1, top: 86 + (ROW[i] + k) * LH - 4, left: 40 }, ts);
       tl.to('#cur', { left: 40 + len * cw, duration: ds, ease: `steps(${len})` }, ts);
       tl.to(id, { clipPath: 'inset(0px 0% -12px 0px)', duration: ds, ease: `steps(${len})` }, ts);
@@ -341,7 +343,8 @@ function build() {
       showShape(L, e, t, null, true);
       if (S.dimSrc) L.to('#area .t', { opacity: .45, duration: .5 }, t + 1.6);  // main reel: eyes on the RESULT (user 2026-12-24)
     } else if (e.do === 'r_reshape') {
-      fadeShape(L, t); showShape(L, e, t + .35, null, /^k/.test((e.rows[0] || {}).id || ''));
+      const own = S.typ && !/^(links|cross)$/.test((S.events.slice(0, k).filter(x => /^(r_init|r_reshape|r_collapse|links|cross)$/.test(x.do)).pop() || {}).do);   // only the columns change: no flight from the source table
+      fadeShape(L, t); showShape(L, e, t + (own ? .15 : .35), null, !own && /^k/.test((e.rows[0] || {}).id || ''));
     } else if (e.do === 'links') {
       const st = Math.min(.38, 2.2 / Math.max(1, e.pairs.length));
       e.pairs.forEach(([a, b], i) => {

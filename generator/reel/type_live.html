@@ -1,0 +1,111 @@
+<!-- Challenge reels (TYP) only: the look of the live table page (quick.html in an iframe). type_reel.py puts this at its end; S.typ = true switches it on.
+ It wraps window.renderFrame: 1 the editor grows, captions + note cards under it   2 big tables -> RESULT -> the rows that are left are the answer
+ 3 the spoken word and the running clause light up, the tables step back while code is typed   4 shake on a cross, confetti on the answer
+ parent.PLAIN (moving_id.py looks for empty places): nothing dimmed, no shake, no confetti -->
+<style>
+*{font-variant-ligatures:none!important}   /* >= must stay two signs, as it is typed */
+#ed .bar{left:30px;top:16px;font:700 30px/46px var(--mono);color:#fff}#ed .bar i{width:20px;height:20px}
+#ed .bar b{font-weight:700;color:#0B0716;border-radius:12px;padding:0 18px;margin-left:6px;white-space:nowrap}
+#ed{overflow:hidden}.ln{font-weight:600;padding-right:14px}.kw,.fn{font-weight:700}
+#edb,#okb{position:absolute;border-radius:33px;padding:5px;z-index:2;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}#okb{border-radius:20px;opacity:0}
+#hl{border-left:8px solid #FFC857;left:12px!important;width:1010px!important;border-radius:10px 14px 14px 10px!important}
+.ln .tk{display:inline-block;border-radius:10px;transform-origin:50% 60%}.ln .tk:first-child,.ln>span:first-child>.tk:first-child{transform-origin:0 60%}
+#askq{top:158px!important;left:40px!important;right:40px!important;font:800 54px/1.15 var(--head)!important;letter-spacing:-.02em;white-space:nowrap}
+#cap{position:absolute;left:20px;right:20px;height:80px;text-align:center;font:800 70px/80px var(--head);letter-spacing:-.025em;color:#fff;-webkit-text-stroke:14px #0B0716;paint-order:stroke fill;z-index:60;white-space:nowrap}
+#cap b{color:#FFD23F;font-weight:800}#cap b.x{color:#FF5C7A}
+#red{position:absolute;inset:0;box-shadow:inset 0 0 170px #FF3B3B;opacity:0;z-index:50;pointer-events:none}#fxc{position:absolute;inset:0;z-index:70;pointer-events:none}
+#ok{position:absolute;left:0;right:0;text-align:center;font:800 42px/1 var(--mono);color:#5CFFB0;letter-spacing:.12em;opacity:0;text-shadow:0 0 40px #5CFFB0aa}
+#res .nm{font-size:33px!important;letter-spacing:.08em}.t .nm{font-size:30px!important}.rr,.t .r{letter-spacing:-.01em}
+[id^=vnote]{font:800 46px/1.2 var(--head)!important;letter-spacing:-.02em;white-space:nowrap}[id^=vnote] span{padding:10px 28px 13px!important}
+</style>
+<div id="red"></div><div id="cap"></div><div id="ok">✅ ANSWER</div><canvas id="fxc" width="1080" height="1920"></canvas>
+<script>
+(() => { const old = window.renderFrame, LOW = 1605, CAP = 80, NOTE = 88, cl = p => Math.min(1, Math.max(0, p));
+ const io = p => { p = cl(p); return p < .5 ? 4 * p * p * p : 1 - (2 - 2 * p) ** 3 / 2; }, bk = p => { p = cl(p) - 1; return p * p * (2.2 * p + 1.2) + 1; }, mix = (a, b, p) => a + (b - a) * p;
+ const nm = w => w.replace(/[^A-Za-z0-9_]/g, ''), plain = () => { try { return !!window.parent.PLAIN; } catch (e) { return false; } };
+ // the bar says what kind of query this is
+ if (S.tag) { $('#ed .bar').innerHTML = `<i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>&nbsp;<b style="background:${S.tone}">${esc(S.tag)}</b>`; }
+ for (const [s, z0, w] of [['#askq', 54, 1000]]) { const e = $(s), r = document.createRange(); r.selectNodeContents(e); for (let z = z0; z > 34 && r.getBoundingClientRect().width > w; z -= 2) e.style.setProperty('font-size', z + 'px', 'important'); }
+ ['#cur'].forEach(s => $(s).style.height = EFS * 1.06 + 'px'); $('#hl').style.marginTop = EFS / 2 + 10 - LH / 2 + 'px';
+ document.body.insertAdjacentHTML('beforeend', '<div id="edb"></div><div id="okb"></div>');
+ // captions: at most 4 words, the one being said is lit
+ const C = []; { let g = []; S.words.forEach(([t, w], j) => { g.push([t, w]); const n = S.words[j + 1]; if (!n || /[.!?,:]$/.test(w) || n[0] - t > 1.2 || g.length == 4 || g.map(q => q[1]).join(' ').length + n[1].length > 21) { C.push({ g, z: n ? n[0] : t + 2 }); g = []; } }); }
+ // every word of the code can light up
+ const L = S.lines.map((_, i) => { const out = []; document.querySelectorAll(`#l${i},[id^=l${i}_]`).forEach(l => { const tw = document.createTreeWalker(l, 4), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
+  ns.forEach(n => n.replaceWith(...n.textContent.split(/(\w+)/).filter(Boolean).map(x => { if (!/\w/.test(x)) return document.createTextNode(x); const s = document.createElement('span'); s.className = 'tk'; s.textContent = x; out.push(s); return s; }))); }); return out; });
+ const same = (a, b) => { if (b.length < 4) return a == b; a = a.toLowerCase(); b = b.toLowerCase(); return a == b || (Math.min(a.length, b.length) >= 5 && (a.startsWith(b) || b.startsWith(a))); };
+ const ev = S.events, shape = e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do), lineEls = S.lines.map((_, i) => [...document.querySelectorAll(`#l${i},[id^=l${i}_]`)]);
+ let D = null;
+ function init() {   // the times are final only after retime()
+  const T = S.t_line, end = T.map((x, i) => x + (S.d_line[i] || 1)), typed = i => !S.only || i == S.only[0], first = (ev.find(e => shape(e)) || {}).t ?? 1e9;
+  // which line is lit: the one being typed, then the clause that runs
+  const lit = []; T.forEach((t, i) => typed(i) && lit.push([t, i]));
+  ev.filter(e => e.do == 'step').forEach(e => { const i = S.lines.findIndex(l => new RegExp('^(LEFT |CROSS |INNER )?' + e.name + '\\b').test(l)); if (i >= 0) lit.push([e.t, i]); }); lit.sort((a, b) => a[0] - b[0]);
+  // spoken word -> the same word in the line it belongs to, else anywhere in the code that is there; never before it is typed
+  const hits = []; S.words.forEach(([t, w]) => { const k = nm(w); if (!k) return; const vis = T.map((a, i) => i).filter(i => !typed(i) || T[i] <= t + .3), cur = (lit.filter(x => x[0] <= t + .3).pop() || [0, 0])[1];
+   const find = ii => ii.flatMap(i => L[i].filter(x => same(x.textContent, k))); let f = vis.includes(cur) ? find([cur]) : []; if (!f.length) f = find(vis); if (!f.length) return;
+   const i = L.findIndex(l => l.includes(f[0])), all = lineEls[i].map(x => x.textContent).join(''), z = f[0].textContent, at = typed(i) ? T[i] + (S.d_line[i] || 1) * (all.indexOf(z) + z.length) / all.length : 0; if (at - t < 1.2) hits.push([Math.max(t, at), f]); });
+  // the RESULT on screen after every change -> how big a row may be
+  const st = []; let rows = [], cols = [], heads = [], g = 0;
+  const put = t => { const e = document.getElementById(`g${g}r0`), pad = e ? (parseFloat(e.style.paddingLeft) || 0) + (parseFloat(e.style.paddingRight) || 0) : 0;
+   st.push({ t, w: 880 - pad, n: Math.max(1, rows.length), nc: Math.max(1, cols.length), long: Math.max(1, ...rows.flatMap(r => cols.map(j => (s => s.length * (/^(?=.*[A-Z])[A-Z0-9_%-]+$/.test(s) ? 1.2 : 1))(r.v[j] == null ? 'NULL' : String(r.v[j]))))), hl: Math.max(1, ...cols.map(j => heads[j].length)) }); };
+  ev.forEach(e => { const k = K;
+   if (shape(e)) { g++; rows = e.rows; heads = e.cols.map(String); cols = heads.map((_, j) => j); put(e.t + .2); }
+   else if (e.do == 'r_filter') { const m = rows.length, t2 = e.t + ((e.mo ? e.mo[m - 1] / k + .2 : m * .22) + .5) * k; rows = rows.filter(r => !e.gone.includes(r.id)); if (e.gone.length) put(t2 + (e.gone.length * .15 + 1.35) * k); }
+   else if (e.do == 'r_limit') { rows = rows.filter(r => e.keep.includes(r.id)); put(e.t + 1.25 * k); }
+   else if (e.do == 'r_cols') { cols = cols.filter(j => !(e.drop || []).includes(j)); if (e.remap) rows = rows.map(r => ({ ...r, id: e.remap[r.id] ?? r.id })); if ((e.drop || []).length) put(e.t + .7 * k); } });
+  if (!st.length) st.push({ t: 0, w: 880, n: 1, nc: 1, long: 8, hl: 8 });
+  // the source tables are there only while something uses them (the copy, a JOIN, a lit row); then the RESULT gets their room
+  const shp = ev.filter(e => shape(e) || ['links', 'cross'].includes(e.do)), seen = e => { const c = s => ((document.querySelector(`#t${s.t}r${s.r} span`) || {}).textContent), now = rows.map(r => String(r.v[0])); return e.rows.length >= e.src.length && e.src.every(s => now.includes(c(s))); },      // the same row is lit in the RESULT: no need for the source table
+   use = ev.filter(e => e.do == 'r_init' || e.do == 'r_reshape' && !shape(shp[shp.indexOf(e) - 1]) || ['links', 'cross', 'flash'].includes(e.do) || e.src && e.src.length && !seen(e) || e.arcs && e.arcs.length);
+  const till = e => e.t + (e.do == 'verdict' ? 3.2 : e.rows ? (1.1 + .12 * e.rows.length) * K : e.pairs ? 4 : 1.8), U = [];
+  use.forEach(e => { const late = ['verdict', 'flash'].includes(e.do); if (!U.length) U.push([-1e9, till(e)]); else if (!late || e.t - .5 - U[U.length - 1][1] < 4) U[U.length - 1][1] = Math.max(U[U.length - 1][1], till(e)); else U.push([e.t - .55, till(e)]); });
+  const notes = ev.filter(e => e.do == 'verdict' && e.note), good = notes.filter(e => e.ok && e.tone != 'gold'), A = S.wrong || !good.length ? 1e9 : Math.max(good[good.length - 1].t, st[st.length - 1].t + .35);
+  U.forEach(u => { const n = S.only ? NR : S.lines.reduce((s, _, i) => s + (T[i] <= u[1] || !i ? SEG[i].length : 0), 0); u[2] = edTop + 86 + n * LH + 16 + 16 + CAP + 14 + (notes.length && notes[0].t < u[1] ? NOTE : 0) + 6; u[3] = Math.min(1, (LOW - u[2]) / areaH); });
+  // hits: a cross shakes the page
+  const shk = []; let ids = []; ev.forEach(e => { if (shape(e)) ids = e.rows.map(r => r.id); if (e.do == 'r_filter') { ids.forEach((id, i) => e.gone.includes(id) && shk.push([e.t + (e.mo ? e.mo[i] : i * .22 * K), .6])); ids = ids.filter(i => !e.gone.includes(i)); } if (e.do == 'verdict' && !e.ok && e.tone != 'gold') shk.push([e.t, 1]); });
+  const mood = [[0, S.wrong ? 'bad' : S.only ? 'ok' : ''], ...ev.filter(e => e.do == 'verdict').map(e => [e.t, e.tone == 'gold' ? 'gold' : e.ok ? 'ok' : 'bad'])];
+  const tabs = [...document.querySelectorAll('#area .t')], src = tabs.map(x => [...x.querySelectorAll('.r')]);
+  const fit = tabs.map((x, k) => { const c = src[k].map(r => [...r.querySelectorAll('span')].map(s => s.textContent.length)); return (x.offsetWidth / c[0].length - 26) / (Math.max(...c.flat()) * .6); });
+  const link = Math.max(-1, ...ev.filter(e => ['links', 'cross'].includes(e.do)).map(e => e.t));
+  D = { U, link, T, end, typed, first, lit, hits, st, A, notes, shk, mood, tabs, src, fit, srcN: Math.max(...src.map(x => x.length)), srcF: src.map(x => parseFloat(x[0].style.fontSize)) };
+ }
+ let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, conf = Array.from({ length: 80 }, () => [rnd() < .5 ? -20 : 1100, 620 + rnd() * 300, rnd() * 900 + 260, -(rnd() * 900 + 350), rnd() * 9, PAL[rnd() * 6 | 0], 12 + rnd() * 16]), fx = $('#fxc').getContext('2d');
+ window.renderFrame = t => { old(t); if (!D) { init(); document.querySelectorAll('.rr,.t,.t .r,#ed,#area').forEach(x => gsap.getProperty(x, 'x')); }      // GSAP remembers the places now; later it would count our own translate twice
+  const P = plain(), I = S.intro, ed = $('#ed');
+  // 1. the editor grows line by line; caption and note card stand right under it
+  let n = 0; S.lines.forEach((_, i) => { n += SEG[i].length * (S.only || !i ? 1 : io((t - D.T[i] + .28) / .3)); });
+  const h = 86 + n * LH + 16, hEnd = 86 + NR * LH + 16, nt = D.notes.length ? io((t - D.notes[0].t + .25) / .3) : 0, under = edTop + h + 16, base = under + CAP + 14 + NOTE * nt + 6, baseEnd = edTop + hEnd + 16 + CAP + 14 + (D.notes.length ? NOTE : 0) + 6;
+  ed.style.height = h + 'px'; const cap = $('#cap'); cap.style.top = under + 'px'; document.querySelectorAll('[id^=vnote]').forEach(x => x.style.top = under + CAP + 12 + 'px');
+  const c = C.find(c => t >= c.g[0][0] - .03 && t < c.z);
+  if (!c) cap.textContent = ''; else { let a = 0; c.g.forEach((q, i) => { if (t >= q[0] - .02) a = i; }); cap.innerHTML = c.g.map((q, i) => i == a ? `<b class="${/^(nahi|bahar|gayab|galat|fail|minus)\W*$/i.test(q[1]) ? 'x' : ''}">${esc(q[1])}</b>` : esc(q[1])).join(' '); cap.style.transform = `scale(${.8 + .2 * bk((t - c.g[0][0] + .03) / .18)})`; }
+  const m = new DOMMatrix(getComputedStyle(ed).transform), md = (D.mood.filter(x => x[0] <= t).pop() || [0, ''])[1], col = { bad: '#FF3B3B 66%,#FF8FA3 84%,#FF3B3B 94%', ok: '#1FB877 66%,#5CFFB0 84%,#3DF5FF 94%', gold: '#FF9A3C 66%,#FFD23F 84%,#FFF2B8 94%' }[md] || '#FF3B3B 66%,#FFD23F 82%,#3DF5FF 94%';
+  $('#edb').style.cssText = `left:17px;top:${edTop - 3 + m.m42}px;width:1046px;height:${h + 6}px;opacity:${+getComputedStyle(ed).opacity};background:conic-gradient(from ${t * 120}deg,#0000 0 48%,${col},#0000)`;
+  // 2. big source tables -> small under the RESULT -> gone; fewer rows = bigger rows
+  const u = D.U.filter(u => u[0] <= t).pop() || D.U[0], sc0 = u[3], p2 = io((t - D.first + .5) / .45), big = 1 - p2, g = 1 - io((t - u[0]) / .5) * (1 - io((t - u[1]) / .5)), sc = mix(sc0, 1, g), res = $('#res');
+  area.style.transform = `scale(${sc})`; area.style.top = base + 'px'; area.style.translate = `0 ${-tTop * big * sc}px`; res.style.opacity = t < D.first - .1 ? 0 : 1;
+  const roomS = (LOW - u[2] - 92 * sc) / sc / D.srcN - 8, rs = mix(RH, Math.max(RH, Math.min(150, roomS)), big);
+  D.tabs.forEach((x, k) => { x.style.filter = g > 0 ? `opacity(${1 - g})` : ''; D.src[k].forEach((r, i) => { r.style.height = rs + 'px'; r.style.translate = `0 ${i * (rs - RH)}px`; r.style.fontSize = mix(D.srcF[k], Math.max(D.srcF[k], Math.min(rs * .46, D.fit[k], 66)), big) + 'px'; }); });
+  $('#links').style.opacity = 1 - g;
+  const size = s => { const avail = LOW - baseEnd - 110, hh = Math.min(s.n == 1 ? 220 : 170, avail / s.n - 10); return { h: Math.max(RR, hh), f: Math.min(hh * .5, (s.w / s.nc - 24) / (s.long * .62), 110), hf: Math.min(38, (s.w / s.nc - 8) / (s.hl * .61)) }; };
+  let k = D.st.findIndex(s => s.t > t); k = (k < 0 ? D.st.length : k) - 1; const cur = D.st[Math.max(0, k)], a = size(D.st[Math.max(0, k - 1)]), z = size(cur), p = io((t - cur.t) / .5), H = mix(RR, mix(a.h, z.h, p), g);
+  document.querySelectorAll('.rr').forEach(r => { const f0 = +(r.dataset.f || (r.dataset.f = parseFloat(r.style.fontSize))), y = parseFloat(r.style.top); r.style.height = H + 'px'; r.style.translate = `0 ${(y - 8) * ((H + 8) / (RR + 8) - 1)}px`; r.style.fontSize = mix(f0, Math.max(f0, mix(a.f, z.f, p)), g) + 'px'; });
+  document.querySelectorAll('.rh').forEach(r => { const f0 = +(r.dataset.f || (r.dataset.f = parseFloat(r.style.fontSize))); r.style.fontSize = mix(f0, Math.max(f0, mix(a.hf, z.hf, p)), g) + 'px'; });
+  // a RESULT with few rows: the source tables move up to it
+  const gap = s => s.t > D.link + 1 || D.link < 0 ? (RMAX - s.n) * (RR + 8) : 0, up = mix(gap(D.st[Math.max(0, k - 1)]), gap(cur), p) * p2; D.tabs.forEach(x => x.style.translate = `0 ${g * 200 - up}px`); if (up > 1 && D.link >= 0) $('#links').style.opacity = 0;
+  // the rows that are left ARE the answer
+  const fin = bk((t - D.A + .1) / .5), on = t > D.A - .1 ? cl(fin) : 0, ok = $('#ok'), ob = $('#okb'); ok.style.top = base - 4 + 'px'; ok.style.opacity = cl(on * 2 - 1); ok.style.transform = `scale(${.5 + .5 * fin})`; $('#res .nm').style.opacity = cl(1 - on * 2);
+  const S0 = (1080 - 1080 * sc) / 2; ob.style.cssText = `left:${S0 + 84 * sc}px;top:${base + 102 * sc}px;width:${892 * sc}px;height:${(cur.n * (H + 8) + 4) * sc}px;opacity:${on};background:conic-gradient(from ${Math.max(0, t - D.A) * 160}deg,#5CFFB0,#3DF5FF,#FFD23F,#FF3B3B,#5CFFB0)`;
+  // 3. the running line is lit, the spoken word lights up, the tables step back while code is typed
+  const li = D.lit.filter(x => x[0] <= t), now = li[li.length - 1], pr = li[li.length - 2] || now, hl = $('#hl');
+  if (now && t < D.A) { const q = io((t - now[0]) / .22); hl.style.opacity = 1; hl.style.top = 86 + mix(ROW[pr[1]], ROW[now[1]], q) * LH - 10 + 'px'; hl.style.height = mix(SEG[pr[1]].length, SEG[now[1]].length, q) * LH + 'px'; } else hl.style.opacity = 0;
+  hl.style.background = `rgba(255,200,87,${.15 + .05 * Math.sin(t * 5)})`;
+  lineEls.forEach((l, i) => l.forEach(x => { x.style.opacity = !now || t >= D.A || i == now[1] ? 1 : .72; }));
+  L.flat().forEach(x => { x.style.transform = x.style.background = x.style.boxShadow = x.style.color = ''; });
+  D.hits.forEach(([at, f]) => { const p = (t - at) / .95; if (p < 0 || p > 1) return; const q = Math.min(1, p * 7) * Math.min(1, (1 - p) * 5), rgb = S.wrong ? '176,32,58' : '20,130,85'; f.forEach(x => { x.style.transform = `scale(${1 + .08 * q})`; if (q > .3) x.style.color = '#fff'; const l = x.closest('.ln'); l.style.opacity = Math.max(+l.style.opacity, .72 + .28 * q); x.style.background = `rgba(${rgb},${.9 * q})`; x.style.boxShadow = `0 0 0 5px rgba(${rgb},${.9 * q})`; }); });
+  const ty = Math.max(0, ...D.T.map((a, i) => D.typed(i) ? cl((t - a + .15) / .25) * (1 - cl((t - D.end[i] + .05) / .25)) : 0)); area.style.filter = ty > .01 && !P ? `brightness(${1 - .5 * ty}) saturate(${1 - .4 * ty})` : '';
+  // 4. shake, red edge, confetti
+  const s = P ? null : D.shk.filter(x => t >= x[0] && t < x[0] + .28).pop(), q = s ? (1 - (t - s[0]) / .28) * s[1] : 0; if (s) { area.style.translate = `${Math.sin(t * 95) * 12 * q}px ${-tTop * big * sc}px`; } ['#ed', '#edb'].forEach(x => $(x).style.translate = s ? `${Math.sin(t * 95) * 12 * q}px 0` : ''); $('#red').style.opacity = q * .45;
+  fx.clearRect(0, 0, 1080, 1920); const cf = t - D.A - .1; if (S.last && !P && cf > 0 && cf < 2.2) conf.forEach(([x, y, vx, vy, r, col, z]) => { fx.globalAlpha = Math.min(1, (2.2 - cf) * 2); fx.save(); fx.translate(x + (x < 0 ? 1 : -1) * vx * cf * .8, y + vy * cf + 1150 * cf * cf); fx.rotate(r + cf * 8); fx.fillStyle = col; fx.fillRect(-z / 2, -z / 4, z, z / 2); fx.restore(); }); fx.globalAlpha = 1;
+ }; })();
+</script>

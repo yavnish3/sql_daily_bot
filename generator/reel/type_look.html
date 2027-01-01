@@ -1,0 +1,76 @@
+<!-- Challenge reels (TYP) only: the look of the page around the live table (scene.html). type_reel.py puts this at its end.
+ Opening: rays, emoji, yellow topic slab, big title, the card of scene.html; then the slab flies up and stays on top.
+ window.PLAIN (moving_id.py looks for empty places): no dots, no rays -->
+<style>
+*{font-variant-ligatures:none!important}
+:root{--head:'Bricolage Grotesque',system-ui,sans-serif;--text:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+#bg,#cap,.hk,.ivs,.emo,.burst,#h-hook,#flash,.hdr .step{display:none!important}
+#bgc{position:absolute;inset:0;z-index:-1}.lvf{transform:translateY(150px)}
+#tp{position:absolute;left:40px;top:48px;z-index:40;white-space:nowrap;transform-origin:0 0;background:#FFD23F;color:#0B0716;font:800 52px/1 var(--head);letter-spacing:-.025em;padding:14px 26px 18px;border-radius:20px;overflow:hidden;box-shadow:0 14px 50px #FFD23F33}
+#tp i{position:absolute;top:-20%;bottom:-20%;width:90px;background:linear-gradient(90deg,#fff0,#ffffffcc,#fff0);transform:skewX(-20deg)}
+#segs{top:20px}#cdt{top:54px;font-family:var(--mono)}
+#rays{position:absolute;left:-460px;top:-650px;width:2000px;height:2000px;z-index:-1;-webkit-mask:radial-gradient(circle,#000 6%,#0000 46%)}
+#gp{position:absolute;left:0;right:0;top:140px;display:flex;gap:14px;justify-content:center;font:700 30px/1 var(--mono);letter-spacing:.01em;white-space:nowrap}
+#gp span{padding:14px 22px 15px;border-radius:99px;background:#1A1230;border:2px solid #ffffff2e;color:#fff}#gp span.f{background:#FF3B3B;border-color:#FF3B3B}
+#ge{position:absolute;left:0;right:0;text-align:center;line-height:1.1;filter:drop-shadow(0 24px 44px #000a)}
+#gt{position:absolute;left:40px;right:40px;text-align:center;font:800 150px/.97 var(--head);letter-spacing:-.035em;word-spacing:.05em;color:#fff;text-wrap:balance;text-shadow:0 12px 60px #0008}
+#gt span{display:inline-block;transform-origin:50% 70%}#gt b{color:#FFD23F;font-weight:800}
+.tz{left:60px!important;width:960px!important;padding:78px 34px 26px;rotate:0deg}.tz .bar{font:700 30px var(--mono);color:#fff}.tz .bar i{width:20px;height:20px}
+.tz .tr{font:800 48px/1.15 var(--head)!important;letter-spacing:-.02em;text-align:center}.tz .cl{font-weight:600}.cl .k{color:#FF4FD8}.cl .s{color:#FFC857}.cl .nm{color:#3DF5FF}
+.pz .pg{font:700 46px/1.3 var(--text);text-align:center}.pz .pg b{font:600 30px var(--mono)}.vz2{padding:0!important}.vz2 .vq{border-radius:28px}.vz2 .vq b{font:800 46px/1.1 var(--head)}
+.hdr{left:40px;width:1000px;top:190px;text-align:center}.kw.t{font-size:96px}.kw .ln{padding:0 0 22px;margin-bottom:-22px}
+.who{left:40px;width:1000px;border-width:3px;padding:0 36px}.who b,.who span,.who i{flex:none;width:auto;font-family:var(--text);white-space:nowrap;letter-spacing:-.01em}.who span{text-align:center}.who i{text-align:center;font-style:normal}
+.kl{left:30px;width:1020px;text-align:center;line-height:1.1}.kl.s2,.kl.s3{color:#fff!important}.kl.key>span{display:inline-block;background:#FFD23F;color:#0B0716;border-radius:32px;padding:26px 40px 32px;box-shadow:0 20px 60px #FFD23F44}.kl.key b{color:#C4001A}
+#cp{position:absolute;left:20px;right:20px;height:90px;text-align:center;font:800 78px/90px var(--head);letter-spacing:-.025em;color:#fff;-webkit-text-stroke:14px #0B0716;paint-order:stroke fill;z-index:60;white-space:nowrap}#cp b{color:#FFD23F}
+</style>
+<canvas id="bgc" width="1080" height="1920"></canvas><div id="rays"></div><div id="tp"><span></span><i></i></div><div id="cp"></div>
+<script>
+(() => { const $ = s => document.querySelector(s), cl = p => Math.min(1, Math.max(0, p)), io = p => { p = cl(p); return p < .5 ? 4 * p * p * p : 1 - (2 - 2 * p) ** 3 / 2; }, hump = p => p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p) * (1 - p * .4), bk = p => { p = cl(p) - 1; return p * p * (2.2 * p + 1.2) + 1; };
+ const old = window.renderFrame, LOW = 1600, hb = TL.beats[0], HE = hb.end, root = $('#v-hook .vzi'), tz = $('#hook-tz');
+ FIT.length = 0;      // scene.html's own scaling: the places are set here
+ // ---- opening
+ root.insertAdjacentHTML('beforeend', `<div id="gp"><span class="f">${esc(FTAG)}</span><span>🎯 SQL INTERVIEW QUESTION</span></div><div id="ge">${esc(P.cover_sticker || '🔥')}</div><div id="gt"></div>`);
+ const gt = $('#gt'), ge = $('#ge'), tp = $('#tp'); gt.innerHTML = String(P.hook).split(/(\[\[.+?\]\])/).filter(Boolean).map(x => { const m = /^\[\[(.+)\]\]$/.exec(x), s = (m ? m[1] : x).split(/(\s+)/).map(w => w.trim() ? `<span>${esc(w)}</span>` : ' ').join(''); return m ? `<b>${s}</b>` : s; }).join('');
+ const gw = [...gt.querySelectorAll('span')]; tp.querySelector('span').textContent = P.topic; for (let z = 52; z > 34 && tp.offsetWidth > (CDT.secs ? 760 : 980); z -= 2) tp.style.fontSize = z + 'px';
+ const w0 = tp.offsetWidth, h0 = tp.offsetHeight, s0 = Math.min(1.7, 940 / w0), x0 = 540 - w0 * s0 / 2, sh = h0 * s0; let y0 = 0;
+ const text = tz ? [...tz.querySelectorAll('.cl')] : [], grid = tz && tz.querySelector('.pg');
+ const fitCard = k => { if (!tz) return; if (text.length) { const L = Math.max(...text.map(l => l.textContent.length)), f = Math.min(54, 860 / (L * .6)) * k; text.forEach(l => { l.style.fontSize = f + 'px'; l.style.lineHeight = f * 1.36 + 'px'; }); }
+  if (grid) { let f = 50 * k; grid.style.fontSize = f + 'px'; while (f > 24 && [...grid.children].some(c => c.scrollWidth > c.clientWidth + 1)) grid.style.fontSize = (f -= 2) + 'px'; } };
+ out: for (const k of [1, .9, .8, .7]) { fitCard(k); for (const [em, z1] of [[200, 96], [160, 92], [130, 88], [100, 84], [80, 76], [12, 66]]) { for (let z = 150; z >= z1; z -= 4) { gt.style.fontSize = z + 'px'; if (gw.some(w => w.offsetWidth > 980)) continue;
+   const need = 222 + em * 1.1 + 24 + sh + 34 + gt.offsetHeight + 44 + (tz ? tz.offsetHeight : 0); if (need > LOW) continue;
+   const gap = Math.min(40, (LOW - need) / 4); ge.style.fontSize = (em > 12 ? em : 0) + 'px'; ge.style.top = 222 + gap * .5 + 'px'; y0 = 222 + em * 1.1 + 24 + gap; gt.style.top = y0 + sh + 34 + gap + 'px'; if (tz) tz.style.top = y0 + sh + 34 + gt.offsetHeight + 44 + gap * 2 + 'px'; break out; } } }
+ // the words of the title beat when they are said
+ const nw = w => w.toLowerCase().replace(/[^a-z0-9]/g, ''), at = gw.map(() => null); { let j = 0; gw.forEach((g, i) => { const k = nw(g.textContent); for (let q = j; k && q < hb.words.length; q++) if (nw(hb.words[q].w) == k) { at[i] = hb.words[q].t; j = q + 1; break; } }); }
+ // ---- the other scenes: title on top, content fills the page, caption under it
+ const capY = {}, boxes = {};
+ R.beats.forEach((b, bi) => { const v = b.visual || {}, id = b.id, H = $(`#h-${id}`), T = H && H.querySelector('.kw.t'); if (!bi || v.type == 'query') return;
+  if (T) for (let z = id == 'recap' ? 124 : 100; z > 60; z -= 4) { T.style.fontSize = z + 'px'; if (T.querySelector('.ln>span').offsetWidth <= 980 && T.offsetHeight < 300) break; }
+  let y = H.offsetTop + H.offsetHeight + 50; const same = s => String(s || '').replace(/[*\s]/g, '').toLowerCase();
+  if (v.type == 'who') { const rows = [...document.querySelectorAll(`#v-${id} .who`)], n = rows.length, h = Math.min(215, (1440 - y) / n - 22); y += Math.max(0, (1440 - y - n * (h + 22)) * .45);
+   const P3 = rows.map(r => [...r.children]); rows.forEach((r, k) => { r.style.top = y + k * (h + 22) + 'px'; r.style.height = h + 'px'; });
+   for (let f = Math.min(66, h * .42); f > 26; f -= 2) { P3.forEach(c => { c.forEach((x, j) => { x.style.width = 'auto'; x.style.fontSize = f * [1, .92, .86][j] + 'px'; }); c[2].style.padding = `${f * .2}px ${f * .45}px`; }); const w = [0, 1, 2].map(j => Math.max(...P3.map(c => c[j].offsetWidth)));
+    if (w[0] + w[1] + w[2] <= 870) { const sp = (922 - w[0] - w[1] - w[2]) / 2; P3.forEach(c => { c[0].style.width = w[0] + 'px'; c[1].style.width = w[1] + sp * 2 + 'px'; c[2].style.minWidth = w[2] + 'px'; }); break; } }
+   boxes[id] = rows; capY[id] = y + n * (h + 22) + 30; }
+  if (v.type == 'kinetic') { let ls = [...document.querySelectorAll(`#v-${id} .kl`)]; if (ls.length > 1) ls.forEach((e, k) => { if (same(v.lines[k].text) == same(b.title)) e.style.display = 'none'; }); ls = ls.filter(e => e.style.display != 'none');
+   ls.forEach(e => e.innerHTML = `<span>${e.innerHTML}</span>`); let z = 124; for (; z > 54; z -= 4) { ls.forEach(e => e.style.setProperty('font-size', z + 'px', 'important')); if (ls.every(e => e.firstChild.offsetWidth <= 900)) break; } ls[ls.length - 1].classList.add('key');
+   const gp = z * 1.1 + 44, tot = ls.length * gp + 50; y = Math.max(230, 800 - (H.offsetHeight + 70 + tot) / 2); H.style.top = y + 'px'; y += H.offsetHeight + 70; ls.forEach((e, k) => e.style.top = y + k * gp + 'px'); capY[id] = Math.min(1480, y + tot + 60); } });
+ // ---- captions of the scenes without a live table
+ const G = []; TL.beats.forEach((b, bi) => { if (!capY[b.id]) return; let g = []; b.words.forEach((w, j) => { g.push([w.t, w.w]); const n = b.words[j + 1]; if (!n || /[.!?,:]$/.test(w.w) || g.length == 4 || g.map(q => q[1]).join(' ').length + n.w.length > 20) { G.push({ g, z: n ? n.t : b.end - .2, y: capY[b.id] }); g = []; } }); });
+ const bg = $('#bgc').getContext('2d'), rays = $('#rays'), cp = $('#cp'); let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, dust = Array.from({ length: 46 }, () => [rnd() * 1080, rnd() * 1920, 1.5 + rnd() * 3.5, 14 + rnd() * 34, rnd() * 6]);
+ document.body.style.background = 'none'; document.documentElement.style.background = '#0A0812';
+ window.renderFrame = t => { old(t); $('#stage').style.transform = '';      // no slow zoom
+  R.beats.forEach((b, i) => { $(`#v-${b.id}`).style.translate = ''; if (i) $(`#h-${b.id}`).style.visibility = t + .35 < TL.beats[i].start ? 'hidden' : ''; });
+  bg.fillStyle = '#0A0812'; bg.fillRect(0, 0, 1080, 1920);
+  [['#FF3B3B', 230, 620, 1, '36'], ['#FFD23F', 900, 1250, 1.7, '22'], ['#7C4DFF', 480, 1750, 2.3, '38']].forEach(([c, x, y, k, o]) => { const a = x + Math.sin(t * .5 * k + k) * 190, b = y + Math.cos(t * .4 * k) * 210, g = bg.createRadialGradient(a, b, 0, a, b, 640); g.addColorStop(0, c + o); g.addColorStop(1, c + '00'); bg.fillStyle = g; bg.fillRect(0, 0, 1080, 1920); });
+  (window.PLAIN ? [] : dust).forEach(([x, y, r, v, p]) => { bg.globalAlpha = .15 + .35 * Math.sin(t * 1.6 + p) ** 2; bg.fillStyle = '#fff'; bg.beginPath(); bg.arc(x + Math.sin(t + p) * 14, ((y - t * v) % 1920 + 1920) % 1920, r, 0, 7); bg.fill(); }); bg.globalAlpha = 1;
+  const inn = 1 - io((t - HE + .7) / .45), b = hump((t - .12) / .5) * inn, s = (1 + (s0 - 1) * inn) * (1 + .12 * b);
+  tp.style.transform = `translate(${(x0 - 40) * inn - w0 * s0 * .06 * b}px,${(y0 - 48) * inn - h0 * s0 * .06 * b}px) scale(${s}) rotate(${-2.5 * inn}deg)`; tp.querySelector('i').style.left = -30 + ((t - .35) % 3.2) / .7 * 130 + '%';
+  rays.style.opacity = inn; rays.style.background = window.PLAIN ? 'none' : `repeating-conic-gradient(from ${t * 14}deg,#FF3B3B3a 0 9deg,#0000 9deg 20deg)`;
+  const gone = 1 - cl((t - HE + .72) / .12); $('#gp').style.opacity = ge.style.opacity = gone;      // the slab flies over their place
+  const near = hb.words.map(x => x.t).filter(x => x <= t).pop() ?? 0; ge.style.transform = `translateY(${Math.sin(t * 3.2) * 10}px) scale(${1 + .1 * hump((t - near) / .28)}) rotate(${Math.sin(t * 2.3) * 7}deg)`;
+  gw.forEach((w, i) => { const p = hump((t - (at[i] ?? 1e9)) / .4); w.style.transform = `translateY(${-14 * p}px) scale(${1 + .07 * p})`; });
+  const c = G.find(c => t >= c.g[0][0] - .03 && t < c.z); if (!c) cp.textContent = ''; else { let a = 0; c.g.forEach((q, i) => { if (t >= q[0] - .02) a = i; }); cp.style.top = c.y + 'px'; cp.innerHTML = c.g.map((q, i) => i == a ? `<b>${esc(q[1])}</b>` : esc(q[1])).join(' '); cp.style.transform = `scale(${.8 + .2 * bk((t - c.g[0][0] + .03) / .18)})`; }
+  // task rows: the one being spoken about glows
+  R.beats.forEach(b => (boxes[b.id] || []).forEach((r, k) => { const m = b.visual.mt[k], ok = b.visual.rows[k].ok, q = m > 900 ? 0 : cl((t + .35 - m) / .25); r.style.borderColor = q ? (ok ? `rgba(92,255,176,${.15 + .6 * q})` : `rgba(255,92,122,${.15 + .6 * q})`) : ''; r.style.boxShadow = q ? `0 0 ${50 * hump((t + .35 - m) / 1.2)}px ${ok ? '#5CFFB0' : '#FF5C7A'}` : ''; }));
+ }; window.looked = true; })();
+</script>
