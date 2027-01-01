@@ -2,6 +2,7 @@
  "id": "PYT020",
  "topic": "+= shortcut",
  "kind": "Shortcut",
+ "cover": 1,
  "hook": "total = total + x likhna band karo ✋",
  "talk": [
   {

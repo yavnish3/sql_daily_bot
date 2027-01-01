@@ -383,7 +383,28 @@ def timeline(r, lens, times):
     end = last["t0"] if last["who"] == "N" else round(max(last["end"] + .3, need), 3)
     dur = round(last["end"] + 1.8 if last["who"] == "N" else end + 2.9, 2)
     hook = r["hook"]
-    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "next": next_label(r["n"]), "pair": pair, "s": S, "dur": dur, "endAt": end}
+    return {"id": r["id"], "n": r["n"], "hook": hook, "hookLines": 1 if len(hook) <= 22 else 2, "label": r["label"], "learn": r["learn"], "next": next_label(r["n"]), "pair": pair, "s": S, **results(r), "dur": dur, "endAt": end}
+
+
+def results(r):
+    """For look.html, from any script: the result on the first screen (hk), the outputs that are wrong (red), the right one at the end.
+    Wrong = an error; or, in a "Galti" reel, the first output when a later block ends with the same line but prints something else,
+    or when the hook shows it with a shocked face. In doubt not wrong: a right result must never be red. hk = None: the old first screen."""
+    shown = ["\n".join(t["v"]["code"]["l"]) for t in r["talk"] if (t["v"].get("code") or {}).get("out") or (t["v"].get("code") or {}).get("err")]
+    blocks = sorted((b for b in zip(r["code"], r["out"]) if b[0] in shown), key=lambda b: shown.index(b[0]))     # as the viewer sees them
+    outs = [o.split("\n")[-1] if "Error" in o else o for _, o in blocks]
+    code = [c.split("\n") for c, _ in blocks]
+    bad = [o for o in outs if "Error" in o]
+    if outs and r["kind"].startswith("Galti") and outs[0] not in bad and outs[0] != outs[-1]:
+        same = any(c[-1] == code[0][-1] and o != outs[0] and "Error" not in o for c, o in zip(code[1:], outs[1:]))
+        loud = outs[0] in r["hook"].split() and re.search("[😱😵😳🤯]", r["hook"])
+        bad += [outs[0]] if same or loud else []
+    k = next((k for k, o in enumerate(outs[:2]) if o in bad), 0)
+    if isinstance(r.get("cover"), int):              # the script names the block of its hook (the cover shows it too)
+        k = next((j for j, c in enumerate(code) if "\n".join(c) == r["code"][r["cover"]]), k)
+    silent = any("print" in c and not o for c, o in zip(r["code"], r["out"]))      # the hook may be about the code that prints nothing
+    fits = bool(outs) and not silent and outs[k].strip() and len(code[k]) <= 5 and outs[k].count("\n") <= 3
+    return {"hk": {"l": code[k], "out": outs[k], "bad": outs[k] in bad} if fits else None, "bad": bad, "good": outs[-1] if outs else ""}
 
 
 def when(s, ref, pid):
@@ -465,11 +486,13 @@ def sounds(d):
 
 def scene(d, wd):
     p = wd + "/scene.html"
-    open(p, "w", encoding="utf-8").write(open(H + "/scene.html", encoding="utf-8").read().replace("__D__", json.dumps(d, ensure_ascii=False)))
+    html = open(H + "/scene.html", encoding="utf-8").read().replace("__D__", json.dumps(d, ensure_ascii=False))
+    html = re.sub(r'<link [^>]*fonts.googleapis[^>]*>', lambda _: T.fonts(), html, count=1)   # the fonts are inside the page
+    open(p, "w", encoding="utf-8").write(html.replace("</body></html>", open(H + "/look.html", encoding="utf-8").read() + "</body></html>"))
     return p
 
 
-async def look(p, d, wd, sheet=False, cover=None):
+async def look(p, d, wd, sheet=False, cover=None, strict=False):
     """Opens the scene at many moments: nothing may be cut, overlap or fail. Returns the problems; can save a sheet and the cover."""
     from playwright.async_api import async_playwright
     errors, bad, fs = [], [], []
@@ -483,6 +506,10 @@ async def look(p, d, wd, sheet=False, cover=None):
             if sheet:
                 fs.append(f"{wd}/still_{len(fs):02}.jpg")
                 await pg.screenshot(path=fs[-1], type="jpeg", quality=80)
+        err = await pg.evaluate("window.lookErr || ''")
+        if err:                                     # look.html went back to the old look by itself: a reel, but --check says it
+            print(f"  new look failed, old look used: {err}", flush=True)
+            bad += [f"look: {err}"] if strict else []
         if cover:
             try:
                 import py_cover
@@ -515,7 +542,7 @@ def preview(pid, sheet=True):
     d = timeline(r, *guess(r))
     d["env"] = [[.6 if (k // 3) % 2 else .2 for k in range(int((s["end"] - s["start"]) * 30))] for s in d["s"]]
     sounds(d)
-    return d["dur"], asyncio.run(look(scene(d, wd), d, wd, sheet, wd + "/cover.jpg"))
+    return d["dur"], asyncio.run(look(scene(d, wd), d, wd, sheet, wd + "/cover.jpg", strict=True))
 
 
 # ---------------------------------------------------------------- the texts
