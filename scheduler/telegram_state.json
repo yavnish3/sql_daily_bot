@@ -38,6 +38,7 @@
   "QUK027",
   "QUK028",
   "QUK029",
+  "QUK030",
   "SPL001",
   "SQL001",
   "SQL002",
@@ -266,7 +267,9 @@
  ],
  "stopped": [],
  "summary": "2027-01-01",
- "alerts": [],
+ "alerts": [
+  "last carousel was posted # h ago (expected every <= # h)"
+ ],
  "posted": [
   "ca:SQL001",
   "ca:SQL002",
@@ -868,7 +871,8 @@
   "PYT009": 1798749186,
   "TYP010": 1798760041,
   "PYT010": 1798770754,
-  "QUK029": 1798777969
+  "QUK029": 1798777969,
+  "QUK030": 1798828430
  },
  "runs": [],
  "comments_at": "2026-12-31T03:54:33+00:00",
