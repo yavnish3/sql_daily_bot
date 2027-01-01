@@ -265,7 +265,7 @@
   "TYP010"
  ],
  "stopped": [],
- "summary": "2026-12-31",
+ "summary": "2027-01-01",
  "alerts": [],
  "posted": [
   "ca:SQL001",
@@ -473,6 +473,7 @@
   "ig:QUK025",
   "ig:QUK026",
   "ig:QUK027",
+  "ig:SPL001",
   "ig:SQL001",
   "ig:SQL002",
   "ig:SQL003",
