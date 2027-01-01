@@ -1,30 +1,36 @@
-run at 2027-01-01 10:30 UTC
+run at 2027-01-01 15:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-TYP010: added to yt_videos.csv
-Next: TYP010
+SQL162: AI text
+SQL162: added to yt_videos.csv
+Next: SQL162
 {
  "snippet": {
-  "title": "LIKE % Mistake in SQL | SQL Interview Question in Hindi #shorts",
+  "title": "Repeat Customers SQL Query | SQL Interview Question in Hindi #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL in Hindi",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "sql like",
-   "sql like operator",
-   "sql wildcard",
-   "sql percent wildcard",
-   "sql starts with",
-   "sql common mistakes",
-   "data analyst interview",
-   "SQL practice",
-   "MySQL",
-   "PostgreSQL",
-   "SQL shorts"
+   "repeat customers sql",
+   "sql repeat customers",
+   "sql interview repeat cust",
+   "sql group by having",
+   "sql distinct dates",
+   "sql interview questions hindi",
+   "sql tutorial hindi",
+   "sql basics india",
+   "group by sql hindi",
+   "having clause sql",
+   "sql interview tips",
+   "sql interview prep",
+   "data analyst sql",
+   "backend sql interview",
+   "sql for beginners",
+   "sql query examples",
+   "sql short tutorial",
+   "sql interview practice",
+   "sql interview cheat sheet",
+   "sql interview hacks",
+   "sql query hindi",
+   "repeat customers"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -37,8 +43,8 @@ Next: TYP010
  }
 }
 Cover intro added (1s)
-Downloaded 13.9 MB, uploading to YouTube…
+Downloaded 16.0 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded TYP010  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded SQL162  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL162']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL162']

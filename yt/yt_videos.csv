@@ -6746,3 +6746,41 @@ WHERE plate LIKE 'DL%'
 📸 Instagram: @the30secdev
 
 #sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql like,sql like operator,sql wildcard,sql percent wildcard,sql starts with,sql common mistakes,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+SQL162,Repeat Customers SQL Query | SQL Interview Question in Hindi #shorts,"Lekin repeat customers ko SQL se kaise dhundo? 🤔
+GROUP BY aur HAVING ka use karke interview ready ho jao.
+SQL in Hindi se simple example dekhte hain!
+
+📌 SQL Series Part 162: Repeat Customers  (Interview Prep)
+
+Is Short mein seekho:
+✅ customer id ke liye GROUP BY lagao
+✅ DISTINCT dates se repeat orders count karo
+✅ HAVING COUNT(DISTINCT dt) ›= 2 condition lagao
+✅ Galti: HAVING COUNT(id) ›= 2 na use karo
+✅ Interview mein is query ka dry run zaroori
+
+💻 Example query:
+SELECT c_id
+FROM orders
+GROUP BY c_id
+HAVING 
+  COUNT(DISTINCT dt) ›= 2;
+
+❌ Common mistake: HAVING COUNT(id) ›= 2
+✔️ Sahi tareeka: HAVING COUNT(DISTINCT dt) ›= 2
+💡 Kyun: COUNT(id) unhe bhi pakad lega jo ek hi din 10 order karke chale gaye 🛑
+
+➡️ Next video: CTE vs Temp Table
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 Repeat Customers in SQL interview tips, SQL in Hindi, repeat customers query, GROUP BY HAVING ka use, SQL interview preparation
+
+#shorts #sql #sqlinhindi #repeatcustomers #sqlinterview #sqltips #interviewprep #coding #programming #databases #dataanalysis #tech #learnsql #indiancoders #sqltutorial","repeat customers sql, sql repeat customers, sql interview repeat cust, sql group by having, sql distinct dates, sql interview questions hindi, sql tutorial hindi, sql basics india, group by sql hindi, having clause sql, sql interview tips, sql interview prep, data analyst sql, backend sql interview, sql for beginners, sql query examples, sql short tutorial, sql interview practice, sql interview cheat sheet, sql interview hacks, sql query hindi, repeat customers"
