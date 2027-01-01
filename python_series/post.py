@@ -1,7 +1,7 @@
 """Python series (PYT001, ...): its own queue, records, Cloudinary folder (python/), workflow and cron job, apart from the SQL reels
-(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 13:00, 22:00 and 23:00 IST; no sleeping, no self-restart):
-the next reel goes to Instagram at 13:00 and at 22:00 (two a day, user 2027-01-02), one in each slot; the 23:00 run uploads a reel that is already on
-Instagram to YouTube (one a day: its API limit), or makes up for a 22:00 post that failed.
+(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 13:00, 14:00, 22:00 and 23:00 IST; no sleeping, no self-restart):
+the next reel goes to Instagram at 13:00 and at 22:00 (two a day, user 2027-01-02), one in each slot; the 14:00 and 23:00 runs upload a reel that is
+already on Instagram to YouTube (two a day; with the 4 SQL ones that is its API limit of 6), or make up for the Instagram post before them that failed.
 
     python post.py [--dry-run]
 
@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 IST = timezone(timedelta(hours=5, minutes=30))
 SLOTS = ((12 * 60 + 45, 17 * 60), (21 * 60 + 45, 24 * 60))      # minutes of the IST day: one Instagram reel in each
+YT_GAP = timedelta(hours=3, minutes=30)                         # a second start never uploads twice (the API limit)
 IG, YT = os.path.join(HERE, "posted_instagram.csv"), os.path.join(HERE, "posted_youtube.csv")
 
 
@@ -63,9 +64,9 @@ def job(now):
     todo, s = waiting(now), slot(now)
     if todo and s and not posted_in(s, now):
         return "instagram", todo[0]
-    if s == SLOTS[0]:
-        return None, None               # YouTube has its own run at 23:00
-    on_yt = {r["id"] for r in rows(YT)}
+    on_yt, last = {r["id"] for r in rows(YT)}, max((datetime.fromisoformat(r["posted_at"]) for r in rows(YT)), default=None)
+    if last and now - last < YT_GAP:
+        return None, None
     left = [r["id"] for r in rows(IG) if r["id"] not in on_yt]
     return ("youtube", left[0]) if left else (None, None)
 

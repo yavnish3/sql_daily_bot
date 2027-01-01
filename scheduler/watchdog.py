@@ -164,8 +164,8 @@ def check_posting():
                            params={"t": int(time.time())}, timeout=30).text
         rows = list(csv.DictReader(io.StringIO(txt)))
         t = after_pause(last_time(rows))
-        if t and NOW - t > timedelta(hours=6.5):
-            bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected every ~5 h)")
+        if t and NOW - t > timedelta(hours=10):      # none between 21:00 and 06:00 IST
+            bad(f"last YouTube Short was {(NOW - t).total_seconds() / 3600:.1f} h ago (expected every 5 h, 9 h at night)")
         elif t:
             ok(f"last YouTube Short {(NOW - t).total_seconds() / 3600:.1f} h ago ({len(rows)} uploaded)")
         log = requests.get(f"https://raw.githubusercontent.com/{YT_REPO}/main/yt/last_run.log",

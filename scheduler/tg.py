@@ -398,13 +398,13 @@ def tube(s, now):
     free = lambda p, at: at >= soon[p] + timedelta(seconds=HOLD, minutes=30) if p in soon else p in s.get("known", []) and (said.get(p) == "ok" or at.timestamp() - s.get("sent", {}).get(p, 0) >= HOLD) and (p[:3] != "SPL" or p in ig)
     todo = sorted((p for p in [*made, *soon] if p not in up and p not in s["stopped"] and p[:3] != "PYT"), key=lambda p: (p[:3] not in ("TYP", "SPL"), p))
     pause = datetime.fromisoformat(s["pause"]) if s.get("pause") else now
-    # Python: at 23:00 the first reel that is on Instagram and not here (two a day go up there, one here)
+    # Python: at 14:00 and 23:00 the first reel that is on Instagram and not here
     python = [(datetime.fromisoformat(ig[p][1]), p) for p in sorted(ig) if p[:3] == "PYT" and p not in up] + [x for x in plan(s["stopped"], now, s.get("pause")) if x[1][:3] == "PYT"]
     quick, nxt = max(rows("yt", "yt_posted.csv"), key=lambda r: r["posted_at"])["id"].endswith("-quick"), []
-    for a in ((now.astimezone(IST) + timedelta(days=d)).replace(hour=h, minute=0, second=0, microsecond=0) for d in (0, 1) for h in (1, 6, 11, 16, 21, 23)):
+    for a in ((now.astimezone(IST) + timedelta(days=d)).replace(hour=h, minute=0, second=0, microsecond=0) for d in (0, 1) for h in (6, 11, 14, 16, 21, 23)):
         if a <= now or a < pause:
             continue
-        if a.hour == 23:
+        if a.hour in (14, 23):
             p = python.pop(0)[1] if python and python[0][0] < a else None
         else:
             can = [p for p in todo if free(p, a)]
