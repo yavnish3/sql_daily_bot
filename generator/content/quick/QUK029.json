@@ -1,0 +1,76 @@
+{
+ "qid": "QUK029",
+ "n": 29,
+ "topic": "Costliest Department",
+ "title": "Most [[expensive]] dept?",
+ "sub": "",
+ "ask": "Kis department par sabse zyada kharcha hai?",
+ "question": "Kis department par sabse zyada kharcha hai?",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "employees",
+   "columns": [
+    "name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "IT",
+     95000
+    ],
+    [
+     "Sara",
+     "IT",
+     71000
+    ],
+    [
+     "John",
+     "HR",
+     74000
+    ],
+    [
+     "Rohan",
+     "Sales",
+     61000
+    ],
+    [
+     "Meera",
+     "Sales",
+     57000
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT dept, SUM(salary) AS total_salary",
+  "FROM employees",
+  "GROUP BY dept",
+  "ORDER BY total_salary DESC"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "SUM + GROUP BY = one total per group",
+ "caption": "Costliest Department | SQL Interview Question\nItna paisa ja kahan raha hai? Boss ke sawaal par sab chup! 💸\n\n✅ Sawaal: Kis department par sabse zyada kharcha hai?\n🧠 SUM + GROUP BY = one total per group\n\n💬 Comment karo: Average salary nikaalni ho toh kya badlega?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "Itna paisa ja kahan raha hai? Boss ke sawaal par sab chup!",
+  "Har department ki total salary nikaal.",
+  "Table mein paanch log, teen department.",
+  "GROUP BY se har department ka group bana, SUM ne salary jod di.",
+  "ORDER BY total, DESC. IT sabse mehnga, HR sabse sasta! IT bole, paisa hi paisa hoga!",
+  "Har group ka total? SUM ke saath GROUP BY. Ab flatmate se rent bhi maang le!"
+ ],
+ "voice": true,
+ "made": "2027-01-01",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 26.27,
+ "uploaded": true
+}
