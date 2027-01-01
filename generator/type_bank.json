@@ -1323,8 +1323,8 @@
   "topic": "Report Card Grades",
   "sticker": "📝",
   "hook": {
-   "say": "SQL bana rishtedaar: beta, marks kitne?",
-   "show": "SQL bana rishtedaar: beta, [[marks]] kitne?"
+   "say": "Grade ki shart ulti likhi, toh topper ko bhi B mil jaayega!",
+   "show": "Shart ulti likhi, toh [[topper ko bhi B!]]"
   },
   "tables": [
    {
@@ -1649,8 +1649,8 @@
   "topic": "Movie Rating Chart",
   "sticker": "🍿",
   "hook": {
-   "say": "Cousin bola Love Trip, SQL bola paise bacha!",
-   "show": "Cousin bola Love Trip, SQL bola [[paise bacha]]!"
+   "say": "Cousin bola Love Trip best hai, par rating mein sabse neeche nikli!",
+   "show": "Cousin ki best movie, rating mein [[sabse neeche!]]"
   },
   "tables": [
    {
@@ -2011,8 +2011,8 @@
   "topic": "Two Rahuls",
   "sticker": "👥",
   "hook": {
-   "say": "Rahul, naam toh suna hi hoga! Par kaunsa Rahul?",
-   "show": "Rahul, naam toh suna hi hoga! Par [[kaunsa]] Rahul?",
+   "say": "Do alag Rahul ka paisa, SQL ne ek hi Rahul ko de diya!",
+   "show": "2 Rahul ka paisa, SQL ne [[ek ko]] de diya!",
    "teaser": "Rahul = 1000 ?",
    "lines": [
     "SELECT name, SUM(amount)",
@@ -2231,8 +2231,8 @@
   "topic": "Sale Price List",
   "sticker": "🛍️",
   "hook": {
-   "say": "Bees percent off dekha, maths ka paper yaad aa gaya!",
-   "show": "[[20% off]] dekha, maths ka paper yaad aa gaya!"
+   "say": "Sab par bees percent off, par naya price kisi ko nahi pata!",
+   "show": "Sab par 20% off, par [[naya price]] kisko pata?"
   },
   "tables": [
    {
@@ -2374,8 +2374,8 @@
   "topic": "Website Visitors",
   "sticker": "👀",
   "hook": {
-   "say": "Ghanti paanch baar baji, mehmaan sirf teen the!",
-   "show": "Ghanti 5 baar baji, mehmaan sirf [[3]] the!",
+   "say": "Website par ek banda teen baar aaya, SQL ne teen log gin liye!",
+   "show": "1 banda 3 baar aaya, SQL ne [[3 log]] gine!",
    "teaser": "visitors = 5 ?"
   },
   "tables": [
@@ -2567,8 +2567,8 @@
   "topic": "Match Schedule",
   "sticker": "🏆",
   "hook": {
-   "say": "Schedule par teeno team lad padi, SQL umpire ban gaya!",
-   "show": "[[Schedule]] par teeno team lad padi, SQL umpire ban gaya!"
+   "say": "Match schedule banaya, aur Delhi ka match Delhi se hi lag gaya!",
+   "show": "Schedule banaya, [[Delhi ka match]] Delhi se hi!"
   },
   "tables": [
    {
@@ -2704,8 +2704,8 @@
   "topic": "Missing Phone Number",
   "sticker": "📵",
   "hook": {
-   "say": "Crush ne number nahi diya? Likh: No Phone!",
-   "show": "Crush ne number nahi diya? Likh: [[No Phone!]]"
+   "say": "Ek phone number khaali tha, aur junior poori CASE likhne baith gaya!",
+   "show": "1 number khaali, junior ne [[poori CASE]] likhi!"
   },
   "tables": [
    {
@@ -3416,8 +3416,8 @@
   "topic": "Shop Reorder List",
   "sticker": "🛒",
   "hook": {
-   "say": "Chai chadha di, aur doodh khatam? SQL raat ko hi bata deta!",
-   "show": "Chai chadha di, aur [[doodh khatam?]] SQL raat ko hi bata deta!"
+   "say": "Doodh khatam hone ko hai, aur dukaan wale ko khabar hi nahi!",
+   "show": "Doodh khatam hone ko hai, aur [[khabar hi nahi!]]"
   },
   "tables": [
    {
@@ -3568,8 +3568,8 @@
   "topic": "Average Daily Spend",
   "sticker": "🧮",
   "hook": {
-   "say": "Junior calculator dhoondh raha tha, senior ka jawab aa gaya!",
-   "show": "Junior calculator dhoondh raha tha, [[senior ka jawab]] aa gaya!"
+   "say": "Bas average chahiye tha, aur junior SUM, COUNT, calculator sab le aaya!",
+   "show": "Bas average chahiye, junior [[SUM, COUNT]] le aaya!"
   },
   "tables": [
    {
@@ -4256,8 +4256,8 @@
   "topic": "Flat Budget Match",
   "sticker": "🏠",
   "hook": {
-   "say": "Broker bole, budget badha lo. SQL tere budget ka flat dikhaye!",
-   "show": "Broker bole, budget badha lo. SQL [[tere budget]] ka flat dikhaye!"
+   "say": "Budget pandrah hazaar, aur broker dikha raha hai baais hazaar ka flat!",
+   "show": "Budget ₹15000, broker dikhaye [[₹22000 ka flat!]]"
   },
   "tables": [
    {
@@ -4403,8 +4403,8 @@
   "topic": "Price Range Filter",
   "sticker": "🎯",
   "hook": {
-   "say": "Budget do hazaar, aur dil dhaai hazaar ke Shoes pe!",
-   "show": "Budget ₹2000, aur dil [[₹2500 ke Shoes]] pe!"
+   "say": "Paanch sau se do hazaar ka filter, aur price do baar likhna pada!",
+   "show": "₹500 se ₹2000 ka filter, price [[2 baar]] likha!"
   },
   "tables": [
    {
@@ -4772,8 +4772,8 @@
   "topic": "Trip Expense Split",
   "sticker": "🏖️",
   "hook": {
-   "say": "Trip ka hisaab, SQL chutki mein karega!",
-   "show": "[[Trip ka hisaab,]] SQL chutki mein karega!"
+   "say": "Trip par Aarav ne nau sau diye, Rohan ne zero! Ab kaun kitna dega?",
+   "show": "Aarav ne ₹900 diye, Rohan ne [[₹0!]] Kaun dega?"
   },
   "tables": [
    {
@@ -5464,8 +5464,8 @@
   "topic": "Email ID Maker",
   "sticker": "📧",
   "hook": {
-   "say": "Sabki email ID, SQL khud banayega!",
-   "show": "Sabki [[email ID]] SQL khud banayega!"
+   "say": "Poore office ki email ID, aur tu ek ek karke type kar raha hai?",
+   "show": "Poore office ki email ID, tu [[ek ek karke]] likhega?"
   },
   "tables": [
    {
@@ -5778,8 +5778,8 @@
   "topic": "Egg Box Count",
   "sticker": "🥚",
   "hook": {
-   "say": "Junior ki lambi CASE, senior ka ek CEIL!",
-   "show": "Junior ki lambi CASE, senior ka [[CEIL!]]"
+   "say": "Ande ke dabbe ginne the, aur junior ki CASE khatam hi nahi hoti!",
+   "show": "Ande ke dabbe ginne the, [[itni lambi CASE?]]"
   },
   "tables": [
    {
@@ -5966,8 +5966,8 @@
   "topic": "Month Order Trap",
   "sticker": "📅",
   "hook": {
-   "say": "April pehle, January baad mein!",
-   "show": "April pehle, [[January]] baad mein!",
+   "say": "Mahine line se lagaye, phir bhi April January se pehle aa gaya!",
+   "show": "Mahine sort kiye, phir bhi [[April]] pehle!",
    "teaser": "Apr, Feb, Jan ?!"
   },
   "tables": [
@@ -6168,8 +6168,8 @@
   "topic": "Bike Mileage",
   "sticker": "🏍️",
   "hook": {
-   "say": "Bike ka mileage, SQL nikaal dega!",
-   "show": "Bike ka [[mileage]] SQL nikaal dega!"
+   "say": "Bullet ne chhe litre petrol piya, aur chali sirf do sau das kilometre!",
+   "show": "Bullet: 6 litre petrol, chali [[sirf 210 km!]]"
   },
   "tables": [
    {
@@ -6522,8 +6522,8 @@
   "topic": "Birthday This Month",
   "sticker": "🎂",
   "hook": {
-   "say": "February mein kiska birthday, SQL batayega!",
-   "show": "February mein kiska [[birthday,]] SQL batayega!"
+   "say": "February ke birthday chahiye, par date mein saal bhi ghusa hua hai!",
+   "show": "February ke birthday, par date mein [[saal bhi!]]"
   },
   "tables": [
    {
@@ -6855,8 +6855,8 @@
   "topic": "First Letter Filter",
   "sticker": "🔠",
   "hook": {
-   "say": "Junior ke do LIKE, senior ka ek LEFT!",
-   "show": "Junior ke do LIKE, senior ka ek [[LEFT!]]"
+   "say": "Har letter ke liye naya LIKE? Junior ki query badhti hi ja rahi hai!",
+   "show": "Har letter ka [[naya LIKE?]] Query badhti hi gayi!"
   },
   "tables": [
    {
@@ -7217,8 +7217,8 @@
   "topic": "Snack Combo List",
   "sticker": "☕",
   "hook": {
-   "say": "Chai Samosa, Coffee Pakoda, saare combo SQL se!",
-   "show": "Saare [[combo]] ek query mein!"
+   "say": "Menu ke combo haath se likhe, aur Coffee Pakoda hi chhoot gaya!",
+   "show": "Combo haath se likhe, [[Coffee Pakoda]] chhoot gaya!"
   },
   "tables": [
    {
@@ -7786,8 +7786,8 @@
   "topic": "Hide Phone Number",
   "sticker": "🙊",
   "hook": {
-   "say": "Phone number chhupao, SQL se!",
-   "show": "[[Phone number]] chhupao, SQL se!"
+   "say": "Report share ki, aur sabke poore phone number leak ho gaye!",
+   "show": "Report share ki, [[phone number leak]] ho gaye!"
   },
   "tables": [
    {
@@ -8097,8 +8097,8 @@
   "topic": "Delivery Days Count",
   "sticker": "🚚",
   "hook": {
-   "say": "Parcel kitne din mein aaya, SQL ginega!",
-   "show": "Parcel [[kitne din]] mein aaya, SQL ginega!"
+   "say": "Sabse late parcel kaunsa? Table mein toh sirf do date padi hain!",
+   "show": "Parcel late kaunsa? Bas [[2 date]] hain!"
   },
   "tables": [
    {
@@ -8434,8 +8434,8 @@
   "topic": "Game Leaderboard",
   "sticker": "🎮",
   "hook": {
-   "say": "Game ka leaderboard, SQL se banao!",
-   "show": "Game ka [[leaderboard]] SQL se banao!"
+   "say": "Isha ka score sabse zyada, phir bhi list mein Aarav upar baitha hai!",
+   "show": "Isha ka top score, phir bhi list mein [[Aarav upar!]]"
   },
   "tables": [
    {
@@ -8776,8 +8776,8 @@
   "topic": "Expense Share Percent",
   "sticker": "🥧",
   "hook": {
-   "say": "Junior ki query ke andar query, senior ka OVER!",
-   "show": "Junior ki query mein query, senior ka [[OVER!]]"
+   "say": "Kharche ka percent nikaalna tha, aur table do baar padhni padi!",
+   "show": "Percent nikaalna tha, table [[2 baar]] padhni padi!"
   },
   "tables": [
    {
@@ -9144,8 +9144,8 @@
   "topic": "Piggy Bank Total",
   "sticker": "🐷",
   "hook": {
-   "say": "Gullak mein kab kitna tha, SQL batayega!",
-   "show": "[[Gullak]] mein kab kitna tha, SQL batayega!"
+   "say": "Gullak ka SUM kiya, ek hi number aaya! Har din ka total kahan?",
+   "show": "SUM se ek hi number! [[Har din ka]] total kahan?"
   },
   "tables": [
    {
@@ -9482,8 +9482,8 @@
   "topic": "Homework Not Done",
   "sticker": "📚",
   "hook": {
-   "say": "Kisne homework nahi kiya, SQL pakad lega!",
-   "show": "Kisne [[homework]] nahi kiya, SQL pakad lega!"
+   "say": "Homework na karne wale dhundhne hain, par list mein unka naam hi nahi!",
+   "show": "Homework nahi kiya, toh list mein [[naam hi nahi!]]"
   },
   "tables": [
    {
@@ -9652,8 +9652,8 @@
   "topic": "Equals Null Trap",
   "sticker": "📵",
   "hook": {
-   "say": "Phone khaali tha, SQL ne koi nahi dhundha!",
-   "show": "Phone khaali tha, SQL ko [[koi nahi]] mila!",
+   "say": "Isha ka phone number khaali hai, par SQL bola koi khaali nahi!",
+   "show": "Isha ka number khaali, SQL bola [[koi nahi!]]",
    "teaser": "0 rows ?!"
   },
   "tables": [
@@ -10143,8 +10143,8 @@
   "topic": "Third Highest Salary",
   "sticker": "🥉",
   "hook": {
-   "say": "Teesri sabse badi salary! Junior phasa, senior nikla!",
-   "show": "[[Teesri]] sabse badi salary nikalo!"
+   "say": "Teesri badi salary nikaal li, dasvi maangi toh junior phas gaya!",
+   "show": "Teesri salary nikli, 10vi par junior [[phas gaya!]]"
   },
   "tables": [
    {
@@ -10329,8 +10329,8 @@
   "topic": "Who Is The Boss",
   "sticker": "🧑‍💼",
   "hook": {
-   "say": "Kiska boss kaun, ek hi table se!",
-   "show": "Kiska [[boss]] kaun? Ek hi table se!"
+   "say": "Table mein boss ka naam nahi, bas id hai! Ab kiska boss kaun?",
+   "show": "Boss ka naam nahi, [[bas id hai!]] Kiska boss kaun?"
   },
   "tables": [
    {
@@ -10674,8 +10674,8 @@
   "topic": "Earns More Than Boss",
   "sticker": "🤑",
   "hook": {
-   "say": "Boss se zyada salary kiski? SQL batayega!",
-   "show": "[[Boss se zyada]] salary kiski?"
+   "say": "Boss se zyada salary kiski? Boss bhi usi table mein hai, phas gaya na!",
+   "show": "[[Boss se zyada]] salary? Boss bhi usi table mein!"
   },
   "tables": [
    {
@@ -11021,8 +11021,8 @@
   "topic": "Dept Top Salary",
   "sticker": "🏢",
   "hook": {
-   "say": "Har department ki sabse badi salary!",
-   "show": "Har [[department]] ki sabse badi salary!"
+   "say": "Har department ki top salary maangi thi, tune bas ek hi nikaali!",
+   "show": "Har dept ki top salary maangi, [[ek hi mili!]]"
   },
   "tables": [
    {
@@ -11177,8 +11177,8 @@
   "topic": "Dept Average Salary",
   "sticker": "⚖️",
   "hook": {
-   "say": "Apni salary, aur department ka average saath mein!",
-   "show": "Apni salary + dept ka [[average]] saath mein!"
+   "say": "Department average ke liye junior ki query har bande par dobara chali!",
+   "show": "Dept average ke liye query [[har bande par]] chali!"
   },
   "tables": [
    {
@@ -11559,8 +11559,8 @@
   "topic": "Hotter Than Yesterday",
   "sticker": "🌡️",
   "hook": {
-   "say": "Kal se zyada garmi kis din? SQL batayega!",
-   "show": "[[Kal se zyada]] garmi kis din?"
+   "say": "Kal se zyada garmi kis din? Kal ka temperature toh doosri row mein hai!",
+   "show": "Kal ka temperature [[doosri row]] mein hai!"
   },
   "tables": [
    {
@@ -11897,8 +11897,8 @@
   "topic": "Odd Roll Number",
   "sticker": "🔢",
   "hook": {
-   "say": "Sirf odd roll number wale bachche nikalo!",
-   "show": "Sirf [[odd]] roll number nikalo!"
+   "say": "Sirf odd roll number chahiye the, tune poori class bhej di!",
+   "show": "Sirf [[odd]] roll number maange, poori class aayi!"
   },
   "tables": [
    {
@@ -12225,8 +12225,8 @@
   "topic": "Year Filter Speed",
   "sticker": "🚀",
   "hook": {
-   "say": "Dono sahi, par senior wali query tez kyun?",
-   "show": "Dono sahi, par senior wali [[tez]] kyun?"
+   "say": "WHERE mein YEAR lagaya, jawab sahi aaya, par index bekaar ho gaya!",
+   "show": "WHERE mein YEAR lagaya, [[index bekaar]] ho gaya!"
   },
   "tables": [
    {
@@ -12396,8 +12396,8 @@
   "topic": "Items In One Line",
   "sticker": "📋",
   "hook": {
-   "say": "Saare items ek hi line mein, comma ke saath!",
-   "show": "Saare items [[ek line]] mein!"
+   "say": "Pizza alag row, Coke alag row! Aarav ki list ek line mein chahiye!",
+   "show": "Pizza alag row, Coke alag! [[Ek line]] mein lao!"
   },
   "tables": [
    {
@@ -12739,8 +12739,8 @@
   "topic": "First Login Date",
   "sticker": "🔑",
   "hook": {
-   "say": "Pehli baar app kab khola? SQL batayega!",
-   "show": "[[Pehli baar]] app kab khola?"
+   "say": "Aarav ka pehla login ek March ka tha, tune teen March bhej diya!",
+   "show": "Pehla login 1 March ka, [[3 March]] kyun bheja?"
   },
   "tables": [
    {
@@ -13060,8 +13060,8 @@
   "topic": "Two Seats Together",
   "sticker": "🎬",
   "hook": {
-   "say": "Movie mein do seat saath mein chahiye!",
-   "show": "Movie mein [[2 seat]] saath mein chahiye!"
+   "say": "Teen seat khaali hain, par do dost saath mein kahan baithenge?",
+   "show": "3 seat khaali, par 2 dost [[saath mein]] kahan?"
   },
   "tables": [
    {
@@ -13216,8 +13216,8 @@
   "topic": "Men Women Count",
   "sticker": "🚻",
   "hook": {
-   "say": "Men aur women ki ginti, ek hi row mein!",
-   "show": "Men aur women ki ginti [[ek row]] mein!"
+   "say": "Men, women ki ginti ek row mein chahiye, GROUP BY ne do bana di!",
+   "show": "Ginti ek row mein chahiye, GROUP BY ne [[2 di!]]"
   },
   "tables": [
    {
@@ -13545,8 +13545,8 @@
   "topic": "Fizz Buzz SQL",
   "sticker": "🥤",
   "hook": {
-   "say": "Fizz Buzz, par SQL mein! Kar paoge?",
-   "show": "[[FizzBuzz]] par SQL mein! Kar paoge?"
+   "say": "Pandrah par Fizz Buzz aana tha, galat order mein sirf Fizz aaya!",
+   "show": "Galat order likha, toh 15 par [[sirf Fizz!]]"
   },
   "tables": [
    {
@@ -13868,8 +13868,8 @@
   "topic": "Palindrome Checker",
   "sticker": "🪞",
   "hook": {
-   "say": "Naman ulta likho, phir bhi Naman! SQL pakdega!",
-   "show": "[[naman]] ulta likho, phir bhi naman!"
+   "say": "Naman ulta bhi Naman! Aise word SQL se dhundhne mein atak gaya?",
+   "show": "[[naman]] ulta bhi naman! Dhundhne mein atka?"
   },
   "tables": [
    {
@@ -14169,8 +14169,8 @@
   "topic": "Yearly Joining Count",
   "sticker": "📈",
   "hook": {
-   "say": "Kis saal kitne log join hue? SQL batayega!",
-   "show": "Kis [[saal]] kitne log join hue?"
+   "say": "Har saal ki joining ginni thi, GROUP BY date ne sabko alag kar diya!",
+   "show": "Date se group kiya, [[saal ki ginti]] gayab!"
   },
   "tables": [
    {
@@ -14311,8 +14311,8 @@
   "topic": "Daily Steps Change",
   "sticker": "👟",
   "hook": {
-   "say": "Kal se kitne kadam zyada? Senior ka ek word!",
-   "show": "Kal se kitne [[kadam]] zyada?"
+   "say": "Kal se kitne kadam badhe? Junior ne query ke andar query ghusa di!",
+   "show": "Kal se kitne kadam badhe? [[Query mein query!]]"
   },
   "tables": [
    {
@@ -14682,8 +14682,8 @@
   "topic": "Email Domain Finder",
   "sticker": "📮",
   "hook": {
-   "say": "Email ke at ke baad kya hai? SQL kaatega!",
-   "show": "Email mein [[@ ke baad]] kya hai?"
+   "say": "Email se sirf company chahiye thi, par poora email aa gaya!",
+   "show": "Email se sirf [[company]] chahiye, poora email aaya!"
   },
   "tables": [
    {
@@ -15028,8 +15028,8 @@
   "topic": "Count Letter A",
   "sticker": "🍌",
   "hook": {
-   "say": "Banana mein kitne A hain? SQL ginega!",
-   "show": "banana mein kitne [[a]] hain?"
+   "say": "Banana ke A ginne hain, par COUNT toh row ginta hai, letter nahi!",
+   "show": "Banana ke A ginne hain, par COUNT [[row ginta hai!]]"
   },
   "tables": [
    {
@@ -15329,8 +15329,8 @@
   "topic": "Name Capital Fix",
   "sticker": "🔤",
   "hook": {
-   "say": "Ulte pulte naam, SQL ek line mein theek!",
-   "show": "Ulte pulte naam, SQL [[theek]] karega!"
+   "say": "Aarav ka pehla letter chhota, baaki sab bada! Ye list kaun bhejega?",
+   "show": "aARAV, ISHA, rohan! [[Ye list]] kaun bhejega?"
   },
   "tables": [
    {
@@ -15469,8 +15469,8 @@
   "topic": "Who Ordered List",
   "sticker": "🍕",
   "hook": {
-   "say": "Aarav do baar kyun aaya? Senior ka IN dekho!",
-   "show": "Order kisne kiya? Senior ka [[IN]] dekho!"
+   "say": "JOIN lagaya, aur Aarav list mein do baar aa gaya!",
+   "show": "JOIN lagaya, Aarav [[do baar]] aa gaya!"
   },
   "tables": [
    {
@@ -15843,8 +15843,8 @@
   "topic": "Weekend Orders",
   "sticker": "🎊",
   "hook": {
-   "say": "Saturday Sunday ke order, SQL nikaalega!",
-   "show": "[[Weekend]] ke order SQL nikaalega!"
+   "say": "Weekend ke order chahiye, par table mein bas date hai, din nahi!",
+   "show": "Weekend ke order chahiye, par [[din ka naam]] nahi!"
   },
   "tables": [
    {
@@ -15985,8 +15985,8 @@
   "topic": "Triangle Check",
   "sticker": "📐",
   "hook": {
-   "say": "Kya ye teen lines triangle banayengi?",
-   "show": "Kya ye 3 lines [[triangle]] banayengi?"
+   "say": "Teen lines mili, triangle samajh liya! Blue wala toh banta hi nahi!",
+   "show": "3 lines thi, par Blue ka [[triangle nahi]] bana!"
   },
   "tables": [
    {
@@ -16136,8 +16136,8 @@
   "topic": "Quarter Finder",
   "sticker": "🧮",
   "hook": {
-   "say": "Kaunsa quarter? Junior maths kare, senior ek word!",
-   "show": "Kaunsa [[quarter?]] Senior ka ek word!"
+   "say": "Quarter nikalne ke liye maths lagayi, ab samajhne wala koi nahi!",
+   "show": "Quarter ke liye maths lagayi, [[samjhe kaun?]]"
   },
   "tables": [
    {
@@ -16318,8 +16318,8 @@
   "topic": "Queue Token Number",
   "sticker": "🎫",
   "hook": {
-   "say": "Clinic ka token number, SQL dega!",
-   "show": "Clinic ka [[token]] number SQL dega!"
+   "say": "Isha sabse pehle aayi, par list mein Aarav pehle! Token kisko milega?",
+   "show": "Isha pehle aayi, list mein [[Aarav pehle!]]"
   },
   "tables": [
    {
@@ -16463,8 +16463,8 @@
   "topic": "Exam Gap Days",
   "sticker": "📖",
   "hook": {
-   "say": "Agle paper mein kitne din? SQL batayega!",
-   "show": "Agle [[paper]] mein kitne din?"
+   "say": "Paper ke beech ka gap ginna hai, par agli date neeche wali row mein!",
+   "show": "Paper ka gap ginna hai, [[agli date]] neeche hai!"
   },
   "tables": [
    {

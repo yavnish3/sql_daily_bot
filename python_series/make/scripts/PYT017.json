@@ -7,7 +7,7 @@
   {
    "who": "B",
    "mood": "nervous",
-   "say": "Terah log, ek auto mein teen. Kitne auto?",
+   "say": "Terah log, ek auto mein teen. Divide kiya, aur auto ka tukda aa gaya!",
    "show": "print(13 / 3) screen par",
    "v": {
     "code": {

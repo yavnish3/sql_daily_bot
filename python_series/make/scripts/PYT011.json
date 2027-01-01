@@ -2,12 +2,12 @@
  "id": "PYT011",
  "topic": "Data types",
  "kind": "Samjho",
- "hook": "Ye scanner har value ka type pakad leta hai 🔍",
+ "hook": "\"24\" dikhta number hai, asal mein kya? 🔍",
  "talk": [
   {
    "who": "N",
    "mood": "excited",
-   "say": "Python ke paas ek scanner hai, har cheez ka data type pakad leta hai!",
+   "say": "Dikhta number hai, nikalta kuch aur! Ye scanner asli data type pakad lega!",
    "show": "Airport jaisa scanner, upar type() likha. Upar hook",
    "v": {
     "scan": [

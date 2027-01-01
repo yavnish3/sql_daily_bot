@@ -7,7 +7,7 @@
   {
    "who": "B",
    "mood": "playful",
-   "say": "Pinky, sach mein sach joda, toh kya aaya?",
+   "say": "Pinky, True mein True joda, yaani sach mein sach, aur number aa gaya!",
    "show": "print(True + True) screen par",
    "v": {
     "code": {

@@ -7,7 +7,7 @@
   {
    "who": "B",
    "mood": "playful",
-   "say": "Dhaai laddoo bache hain. Round kar, teen mere!",
+   "say": "Dhaai ko round kiya, toh teen laddoo mere! Par Python kuch aur bola!",
    "show": "print(round(2.5)) screen par, Bunty khush",
    "v": {
     "code": {

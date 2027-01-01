@@ -7,7 +7,7 @@
   {
    "who": "N",
    "mood": "excited",
-   "say": "Maths wali ye line Python mein seedhi chalti hai!",
+   "say": "Age check ke liye do shart? Maths wali line Python mein seedhi chalti hai!",
    "show": "print(18 < age < 60) ka result: True",
    "v": {
     "code": {
