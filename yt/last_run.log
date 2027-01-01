@@ -1,46 +1,32 @@
-run at 2027-01-01 00:30 UTC
+run at 2027-01-01 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Not on YouTube yet, the user has just got them: TYP010
-  AI answer missing or invalid (attempt 1)
-  AI answer missing or invalid (attempt 2)
-SQL161: AI unavailable, template text
-SQL161: added to yt_videos.csv
-Next: SQL161
+Next: QUK029-quick
 {
  "snippet": {
-  "title": "Department With Highest Average Salary SQL Query | SQL Interview Question in Hindi #shorts",
+  "title": "Costliest Department SQL Query | SQL Interview Question #shorts",
   "tags": [
-   "highest avg salary dept",
-   "highest avg salary dept in sql",
-   "sql highest avg salary dept",
-   "highest avg salary dept sql in hindi",
-   "sql interview prep",
-   "sql",
-   "sql in hindi",
-   "learn sql",
-   "sql tutorial",
-   "sql tutorial in hindi",
-   "sql for beginners",
-   "sql interview questions",
-   "sql interview questions and answers",
-   "sql queries",
-   "sql query",
-   "mysql",
-   "postgresql",
-   "sql server",
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
    "database",
-   "dbms",
-   "rdbms",
+   "MySQL",
+   "PostgreSQL",
    "data analyst",
-   "data analytics",
-   "data engineer",
-   "sql course",
-   "sql full course",
-   "sql hindi",
-   "sql basics",
-   "shorts"
+   "data analyst interview",
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -53,8 +39,8 @@ Next: SQL161
  }
 }
 Cover intro added (1s)
-Downloaded 14.6 MB, uploading to YouTube…
+Downloaded 3.3 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL161  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL161']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL161']
+Uploaded QUK029-quick  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
