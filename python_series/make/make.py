@@ -280,7 +280,7 @@ def final_voice(r, mp4):
     finally:
         T.sentences = sentences
     try:
-        heard = [{"w": w} for w in groq_text(mp4).split()]
+        heard = T.spoken([{"w": w, "t": 0, "e": 0} for w in groq_text(mp4).split()])
     except Exception:  # noqa: BLE001 - no second opinion: stay strict
         raise first
     hit, k, per = T.align([w for s in says for w in s.split()], heard), 0, []

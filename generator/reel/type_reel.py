@@ -105,6 +105,18 @@ def align(script, heard):
     return out
 
 
+def spoken(words):
+    """Whisper writes "paanch point paanch" as 5.5: one written word -> the three spoken ones, the time shared between them."""
+    out = []
+    for w in words:
+        m = re.fullmatch(r"\W*(\d+)[.'’](\d+)\W*", w["w"])
+        for k, x in enumerate([str(int(m[1])), "point", str(int(m[2]))] if m else []):
+            step = (w["e"] - w["t"]) / 3
+            out.append({"w": x, "t": round(w["t"] + k * step, 3), "e": round(w["t"] + (k + 1) * step, 3)})
+        out += [] if m else [w]
+    return out
+
+
 def whisper(wav, model="whisper-large-v3"):
     """Every spoken word with its time. Short overlapping windows: on a long file Whisper sometimes skips 10 s."""
     import requests
@@ -141,7 +153,7 @@ def whisper(wav, model="whisper-large-v3"):
         for s in ([a + k * 6 for k in range(int((b - a) // 6) + 1)] if b - a > 2.2 and total - a > 1.5 else []):
             lo, hi = max(a + .3, s), min(b - .15, s + 6)
             out += [w for w in one(max(0, s - 1), 8.0) if lo <= w["t"] < hi]
-    return sorted(out, key=lambda w: w["t"])
+    return spoken(sorted(out, key=lambda w: w["t"]))
 
 
 def silences(wav, d=.1):
