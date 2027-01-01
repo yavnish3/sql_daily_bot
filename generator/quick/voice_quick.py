@@ -412,10 +412,16 @@ def make(e, n, out_root):
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", video], check=True)
     T.check_final(spec, video)
     plan["voice_name"], plan["cover_at"] = name, 1.1
+    jpg = f"{wd}/{plan['qid']}.jpg"
     try:
-        plan["cover_jpg"] = Q.quick_cover(plan, f"{wd}/{plan['qid']}.jpg")
-    except Exception as x:  # noqa: BLE001 - no designed cover: the topic-card frame is used instead
-        print(f"  quick cover failed ({x})", flush=True)
+        import cover  # generator/reel, on the path since type_reel
+        plan["cover_jpg"] = cover.quick_cover(plan, e["emoji"], jpg)
+    except Exception as x:  # noqa: BLE001 - the new cover failed: the old design; that one too: the topic-card frame is used instead
+        print(f"  new cover failed ({x})", flush=True)
+        try:
+            plan["cover_jpg"] = Q.quick_cover(plan, jpg)
+        except Exception as x2:  # noqa: BLE001
+            print(f"  quick cover failed ({x2})", flush=True)
     return video, plan
 
 

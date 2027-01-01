@@ -29,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 GEN = os.path.dirname(HERE)
 sys.path[:0] = [HERE, GEN, os.path.join(GEN, "quick")]
+import cover  # noqa: E402
 import make_reel as M  # noqa: E402
 import moving_id  # noqa: E402
 import quick_reel as Q  # noqa: E402
@@ -606,6 +607,14 @@ def post_of(spec):
             "slides": [{"type": "code", "code": "\n".join(q["lines"])}]}
 
 
+def cover_of(spec, out_jpg):
+    try:
+        cover.type_cover(spec, out_jpg)
+    except Exception as e:  # noqa: BLE001 - the new cover failed: the old design, never a reel without a cover
+        print(f"  new cover failed ({e}), using the old one", flush=True)
+        asyncio.run(M.render_thumb(M.thumb_data(post_of(spec)), out_jpg))
+
+
 def caption_of(spec):
     c = spec["caption"]
     return "\n".join([c["head"], "", f"SQL interview question: {c['ask']}", "", *["✅ " + p for p in c["points"]], "",
@@ -731,16 +740,16 @@ def make(spec, out_root):
     scene = write_scene(spec, tl, B, more, wd)
     print("  rendering frames...", flush=True)
     asyncio.run(render(scene, tl["duration"], wd))
-    final, cover = f"{wd}/{spec['id']}.mp4", f"{wd}/{spec['id']}.jpg"
+    final, jpg = f"{wd}/{spec['id']}.mp4", f"{wd}/{spec['id']}.jpg"
     M.mix(wd, {**tl, "beats": sorted(pieces, key=lambda x: x["i"])}, f"{wd}/silent.mp4", final)
-    asyncio.run(M.render_thumb(M.thumb_data(post_of(spec)), cover))
+    cover_of(spec, jpg)
     check_final(spec, final)
     sc = {"format": spec["type"], "voice": voice, "caption": caption_of(spec),
           "beats": [{"id": b, "say": s} for b, s in sentences(spec)] + [{"id": "query", "visual": {"type": "query", "full_lines": show_lines(spec["queries"][-1])}}],
           "beat_times": [[b["start"], b["end"]] for b in tl["beats"]]}
     json.dump({"post": {**post_of(spec), "yt": yt_of(spec)}, "script": sc}, open(f"{wd}/saved.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)  # generate.py uploads the reel and saves these two
-    return final, cover, sc
+    return final, jpg, sc
 
 
 def yt_of(spec):
@@ -800,7 +809,7 @@ def main():
                 k = 5 if (b.get("visual") or {}).get("type") == "query" else 1
                 pts += [round(x["start"] + (x["end"] - x["start"]) * (j + 1) / k - .4, 1) for j in range(k)]
             asyncio.run(shots(write_scene(s, tl, B, more, wd), pts, f"{wd}/sheet.jpg"))
-            asyncio.run(M.render_thumb(M.thumb_data(post_of(s)), f"{wd}/{s['id']}.jpg"))
+            cover_of(s, f"{wd}/{s['id']}.jpg")
             print(f"  {wd}/sheet.jpg {pts}")
         return
     for s in todo if ids else []:

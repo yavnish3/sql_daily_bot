@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- cover of the voice Quick and the Challenge reels (cover.py fills __FONTS__ and __COVER__); Classic reels keep thumb.html.
+ The old dark cover (pill, hook + emoji, topic, code), with the yellow topic slab and a big code window. The profile grid shows y 240-1680. -->
+<html><head><meta charset="utf-8"><style>__FONTS__
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;color:#fff}
+#bg,#rays{position:absolute;inset:0}
+#rays{opacity:.07;-webkit-mask:radial-gradient(circle at 30% 22%,#000 5%,#0000 60%)}
+#pill{position:absolute;left:60px;top:262px;white-space:nowrap;font:800 38px/1 Inter;letter-spacing:.01em;padding:16px 30px 17px;border-radius:40px}
+#hook{position:absolute;left:60px;top:352px;width:970px;letter-spacing:-.025em;word-spacing:.04em;line-height:1.02;text-wrap:balance}
+#hook span{display:inline-block;white-space:nowrap}#hook b{color:#FFC857;font-weight:800}
+#hook i{font-style:normal;font-size:.86em;margin-left:.2em;font-family:'Apple Color Emoji','Noto Color Emoji',sans-serif}
+#slab{position:absolute;left:60px;white-space:nowrap;background:#FFC857;color:#0B0716;letter-spacing:-.025em;line-height:1;padding:15px 30px 21px;border-radius:22px;transform:rotate(-2deg);transform-origin:0 50%;z-index:2}
+#ed{position:absolute;left:40px;width:1000px;border-radius:34px;background:#120C22;border:3px solid;box-shadow:0 24px 70px #000a;overflow:hidden}
+#bar{height:84px;display:flex;align-items:center;gap:14px;padding-left:36px;border-bottom:2px solid #ffffff1c;font:700 32px/1 'JetBrains Mono',monospace;color:#9A90BC}
+#bar i{width:24px;height:24px;border-radius:50%}#bar i:nth-child(3){margin-right:14px}
+#code{position:absolute;left:0;right:0;font-family:'JetBrains Mono',monospace;font-weight:700;color:#F2EEFF;white-space:pre;font-variant-ligatures:none}
+#code p{padding-left:42px;border-left:10px solid #0000}
+#code p.key{background:#FFC85729;border-color:#FFC857}
+.kw{color:#FF6FDF}.st{color:#FFC857}.nu{color:#3DF5FF}.fn{color:#5CFFB0}.cut{color:#9A90BC}
+#me{position:absolute;left:0;right:0;top:1745px;text-align:center;font-size:42px;color:#ffffffb0}
+</style></head><body>
+<div id="bg"></div><div id="rays"></div><div id="pill"></div><div id="hook"></div><div id="slab"></div>
+<div id="ed"><div id="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>query.sql</div><div id="code"></div></div>
+<div id="me">@the30secdev</div>
+<script>
+const T = __COVER__;  // {pill, hook with [[words]], emoji, topic, codes: [{px, rows: [[text, key]]}] best first, colors: [pill, pill text, glow 2, background]}
+const $ = s => document.getElementById(s), [C1, CT, C2, BG] = T.colors, LOW = 1640;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const KW = /^(SELECT|DISTINCT|FROM|LEFT|RIGHT|INNER|CROSS|JOIN|ON|AND|OR|NOT|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|AS|IS|NULL|IN|DESC|ASC|CASE|WHEN|THEN|ELSE|END|UNION|ALL|OVER|PARTITION|ROLLUP|ROWS|PRECEDING|BETWEEN|LIKE|EXISTS|INT)$/;
+const paint = l => l.replace(/'[^']*'|[A-Za-z_][\w]*|\d+(\.\d+)?|[^\w']+/g, (w, _, at) => { const c = w[0] == "'" ? 'st' : /^\d/.test(w) ? 'nu' : KW.test(w) && !(w == 'LEFT' && l[at + 4] == '(') ? 'kw' : /^[A-Z_]{3,}$/.test(w) ? 'fn' : ''; return c ? `<span class="${c}">${esc(w)}</span>` : esc(w); });
+$('bg').style.background = `radial-gradient(circle at 8% 14%,${C1}59,#0000 46%),radial-gradient(circle at 100% 92%,${C2}20,#0000 50%),${BG}`;
+$('rays').style.background = `repeating-conic-gradient(from 4deg at 30% 22%,#fff 0 8deg,#0000 8deg 20deg)`;
+$('pill').textContent = T.pill; $('pill').style.background = C1; $('pill').style.color = CT; $('ed').style.borderColor = C1 + '99'; $('slab').textContent = T.topic;
+// never alone on a line: a sign after the marked words, the emoji, "1 / 2", a last "0", the number in "3 days"
+const text = T.hook.replace(/\]\]([?!,.:;]+)/g, '$1]]').replace(/ ([/=]) /g, '\u00a0$1\u00a0').replace(/ \+ (\d) /g, '\u00a0+ $1\u00a0').replace(/ (\d\]\])/, '\u00a0$1').replace(/ (\S)$/, '\u00a0$1').replace(/(\[\[(?:.*? )?\d) /g, '$1\u00a0');
+$('hook').innerHTML = text.split(/(\[\[.+?\]\])/).filter(Boolean).map(x => { const m = /^\[\[(.+)\]\]$/.exec(x);
+  const w = (m ? m[1] : x).split(/( +)/).map(w => w.trim() ? `<span>${esc(w)}</span>` : ' ').join(''); return m ? `<b>${w}</b>` : w; }).join('');
+[...$('hook').querySelectorAll('span')].pop().insertAdjacentHTML('beforeend', `<i>${T.emoji}</i>`);
+const fit = (el, hi, lo, ok) => { for (let z = hi; z >= lo; z -= 2) { el.style.fontSize = z + 'px'; if (ok()) return true; } return false; };
+function layout() {
+  const h = $('hook'), s = $('slab'), bad = [], words = [...h.querySelectorAll('span')];
+  if (!fit(h, 146, 84, () => h.offsetHeight <= 384 && words.every(w => w.offsetWidth <= 970))) bad.push('hook');
+  if (!fit(s, 74, 44, () => s.offsetWidth <= 940)) bad.push('topic');
+  s.style.top = 352 + h.offsetHeight + 34 + 'px';
+  const top = s.offsetTop + s.offsetHeight + 24, room = LOW - top, free = room - 84 - 44;
+  const c = T.codes.find(c => c.rows.length * c.px * 1.34 <= free);
+  if (!c) bad.push('code'); else {
+    const lh = Math.min(c.px * 1.75, free / c.rows.length), code = $('code');
+    code.style.fontSize = c.px + 'px'; code.innerHTML = c.rows.map(([t, k]) => `<p class="${k ? 'key' : ''}" style="line-height:${lh}px">${t == '...' ? '<span class="cut">...</span>' : paint(t)}</p>`).join('');
+    code.style.top = 84 + (room - 84 - lh * c.rows.length) / 2 - 3 + 'px';
+    if ([...code.children].some(p => p.scrollWidth > 994)) bad.push('code width');
+    window.info = [parseFloat(h.style.fontSize), c.px, c.rows.length, c.rows.some(r => r[0] == '...')];
+  }
+  $('ed').style.top = top + 'px'; $('ed').style.height = room + 'px';
+  window.bad = bad; window.ready = true;
+}
+Promise.all(["800 90px 'Bricolage Grotesque'", "700 60px 'JetBrains Mono'", '800 38px Inter'].map(f => document.fonts.load(f, 'A₹'))).then(layout, layout);
+</script></body></html>
