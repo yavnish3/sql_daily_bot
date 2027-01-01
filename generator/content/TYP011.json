@@ -1,0 +1,23 @@
+{
+ "id": "TYP011",
+ "part": null,
+ "type": "result_first",
+ "module": "Interview Prep",
+ "interview": true,
+ "topic": "Report Card Grades",
+ "hook": "Shart ulti likhi, toh [[topper ko bhi B!]]",
+ "cover_sticker": "📝",
+ "caption": "SQL bana rishtedaar: beta, marks kitne? 📝\n\nSQL interview question: Marks ke hisaab se A, B, C grade do\n\n✅ CASE WHEN = SQL ka if else\n✅ Upar se neeche check hota hai, pehli sahi shart jeetti hai\n✅ Isliye badi shart (>= 80) sabse pehle\n\n💬 Comment karo: School mein tumhara grade kya aata tha?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "slides": [
+  {
+   "type": "code",
+   "code": "SELECT name, CASE WHEN marks >= 80 THEN 'A' WHEN marks >= 50 THEN 'B' ELSE 'C' END AS grade\nFROM students"
+  }
+ ],
+ "yt": {
+  "id": "TYP011",
+  "title": "CASE WHEN in SQL | SQL Interview Question in Hindi #shorts",
+  "description": "SQL bana rishtedaar: beta, marks kitne? 📝\nSQL interview question: Marks ke hisaab se A, B, C grade do\n\nIs Short mein seekho:\n✅ CASE WHEN = SQL ka if else\n✅ Upar se neeche check hota hai, pehli sahi shart jeetti hai\n✅ Isliye badi shart (>= 80) sabse pehle\n\n💻 Query:\nSELECT name,\n  CASE WHEN marks >= 80 THEN 'A'\n  WHEN marks >= 50 THEN 'B'\n  ELSE 'C' END AS grade\nFROM students\n\n💬 Comment karo: School mein tumhara grade kya aata tha?\n\n🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts",
+  "tags": "SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql case when,sql if else,sql grade query,sql student marks query,sql case statement example,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"
+ }
+}

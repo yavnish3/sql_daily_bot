@@ -1,0 +1,70 @@
+{
+ "format": "result_first",
+ "voice": "gemini",
+ "caption": "SQL bana rishtedaar: beta, marks kitne? 📝\n\nSQL interview question: Marks ke hisaab se A, B, C grade do\n\n✅ CASE WHEN = SQL ka if else\n✅ Upar se neeche check hota hai, pehli sahi shart jeetti hai\n✅ Isliye badi shart (>= 80) sabse pehle\n\n💬 Comment karo: School mein tumhara grade kya aata tha?\n\nSQL Interview Series\nSave karo 📌 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Grade ki shart ulti likhi, toh topper ko bhi B mil jaayega!"
+  },
+  {
+   "id": "b1",
+   "say": "Assi ya upar, toh A. Pachaas ya upar, toh B. Baaki sab, C."
+  },
+  {
+   "id": "b2",
+   "say": "SELECT mein naam likh, phir CASE."
+  },
+  {
+   "id": "b2",
+   "say": "Students table se teeno bachche aa gaye."
+  },
+  {
+   "id": "b2",
+   "say": "CASE har bachche ke marks dekhta hai. Aarav, A. Isha, B. Rohan, C."
+  },
+  {
+   "id": "b2",
+   "say": "Check upar se neeche hota hai. Jo shart pehle mili, wahi grade."
+  },
+  {
+   "id": "b2",
+   "say": "Report card taiyaar! Rohan ka aura, minus!"
+  },
+  {
+   "id": "recap",
+   "say": "CASE matlab SQL ka if else. Badi shart pehle likh, warna topper ko bhi B mil jaayega!"
+  },
+  {
+   "id": "query",
+   "visual": {
+    "type": "query",
+    "full_lines": [
+     "SELECT name,",
+     "  CASE WHEN marks >= 80 THEN 'A'",
+     "  WHEN marks >= 50 THEN 'B'",
+     "  ELSE 'C' END AS grade",
+     "FROM students"
+    ]
+   }
+  }
+ ],
+ "beat_times": [
+  [
+   0,
+   3.402
+  ],
+  [
+   3.402,
+   9.625
+  ],
+  [
+   9.625,
+   27.122
+  ],
+  [
+   27.122,
+   32.726
+  ]
+ ]
+}
