@@ -1,0 +1,18 @@
+{
+ "id": "PYT011",
+ "module": "Python for Data",
+ "topic": "Data types",
+ "hook": "\"24\" dikhta number hai, asal mein kya? 🔍",
+ "caption": "\"24\" dikhta number hai, asal mein kya? 🔍\n\nTopic: Data types 🐍\n\n✅ int = poora number, float = point wala\n✅ str = quotes mein jo bhi ho\n✅ bool = sirf True ya False\n\n💡 Bunty ki tip: Hisaab galat aaye to pehle type() se dekho, number quotes mein to nahi hai.\n\nPython for Data · Part 11\n\n💬 Comment karo: \"24\" int hai ya string? Comment mein batao\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "print(type(\"24\"))"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT011",
+  "title": "Data Types in Python | Python for Beginners in Hindi #11 #shorts",
+  "description": "\"24\" dikhta number hai, asal mein kya? 🔍\nAaj ka topic: Data types\n\nIs Short mein seekho:\n✅ int = poora number, float = point wala\n✅ str = quotes mein jo bhi ho\n✅ bool = sirf True ya False\n💡 Hisaab galat aaye to pehle type() se dekho, number quotes mein to nahi hai.\n\n💻 Code:\nprint(type(\"24\"))\n\n💬 Comment karo: \"24\" int hai ya string? Comment mein batao\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Data types,Python Data types,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2027-01-02"
+}
