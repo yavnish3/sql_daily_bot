@@ -1,0 +1,172 @@
+<!-- the look of the voice Quick Reels (user 2027-01-01), after voice_layer.html. Each block wraps window.renderFrame of the one before:
+ 1 background, question in the empty RESULT, shake / sparkle / confetti   2 structure: the editor grows, big tables -> RESULT -> the row that is left is the answer
+ 3 topic screen; the yellow topic slab then stays on top   4 code: bigger, the spoken word lights up, the tables step back while it is typed   5 long silences run faster
+ window.PLAIN (moving_id.py looks for empty places): no dots, no rays, nothing dimmed -->
+<style>
+#glow,#grid{display:none}#bgc{position:absolute;inset:0;width:1080px;height:1920px;z-index:-1}body{background:none}html{background:#0B0716}
+#ask{position:absolute;left:60px;right:60px;text-align:center;opacity:0}#ask b{display:block;font:800 92px/1 var(--head)}#ask p{font:800 66px/1.15 var(--head);letter-spacing:-.02em;color:#fff;margin-top:6px;text-wrap:balance}
+#red{position:absolute;inset:0;box-shadow:inset 0 0 170px #FF5C7A;opacity:0;z-index:50;pointer-events:none}#fxc{position:absolute;inset:0;z-index:70;pointer-events:none}
+</style><canvas id="bgc" width="1080" height="1920"></canvas><div id="red"></div><canvas id="fxc" width="1080" height="1920"></canvas>
+<script>
+(() => { const old = window.renderFrame, bg = $('#bgc').getContext('2d'), fx = $('#fxc').getContext('2d'), I = S.intro;
+ const back = p => { p = Math.min(1, Math.max(0, p)) - 1; return p * p * (2.9 * p + 1.9) + 1; };
+ // 3. no empty RESULT: the question stands there, big, until the first rows come
+ const first = window.FIRST = (S.events.find(e => /^r_/.test(e.do)) || {}).t || I + 2, res = $('#res .nm'), top0 = parseFloat(area.style.top) + 10;
+ document.body.insertAdjacentHTML('beforeend', `<div id="ask" style="top:${top0 + 40}px"><p>🤔 ${esc(S.question)}</p></div>`); const ask = $('#ask');
+ // 4. hits: every cross shakes the page, every tick sparkles; confetti with the answer
+ const hits = []; let ids = []; S.events.forEach(e => { if (e.rows && /^r_/.test(e.do)) ids = e.rows.map(r => r.id); if (e.do == 'r_filter') ids.forEach((id, i) => hits.push([e.t + (e.mo ? e.mo[i] : i * .22 * K), e.gone.includes(id), i])); });
+ let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, conf = Array.from({ length: 90 }, () => [rnd() < .5 ? -20 : 1100, 560 + rnd() * 300, rnd() * 900 + 260, -(rnd() * 900 + 350), rnd() * 9, PAL[rnd() * 6 | 0], 12 + rnd() * 16]), dust = Array.from({ length: 46 }, () => [rnd() * 1080, rnd() * 1920, 1.5 + rnd() * 3.5, 14 + rnd() * 34, rnd() * 6]);
+ const lines = S.lines.map((_, i) => [...document.querySelectorAll(`#l${i},[id^=l${i}_]`)]), sel = (S.events.find(e => e.do == 'hl_select') || {}).t ?? 1e9;
+ window.renderFrame = t => { old(t);
+  bg.fillStyle = '#0B0716'; bg.fillRect(0, 0, 1080, 1920);
+  [['#FF4FD8', 250, 620, 1], ['#3DF5FF', 900, 1250, 1.7], ['#7C4DFF', 480, 1750, 2.3]].forEach(([c, x, y, k]) => { const a = x + Math.sin(t * .5 * k + k) * 190, b = y + Math.cos(t * .4 * k) * 210, g = bg.createRadialGradient(a, b, 0, a, b, 640); g.addColorStop(0, c + '38'); g.addColorStop(1, c + '00'); bg.fillStyle = g; bg.fillRect(0, 0, 1080, 1920); });
+  (window.PLAIN ? [] : dust).forEach(([x, y, r, v, p]) => { bg.globalAlpha = .15 + .35 * Math.sin(t * 1.6 + p) ** 2; bg.fillStyle = '#fff'; bg.beginPath(); bg.arc(x + Math.sin(t + p) * 14, ((y - t * v) % 1920 + 1920) % 1920, r, 0, 7); bg.fill(); }); bg.globalAlpha = 1;
+  const a = Math.min(1, Math.max(0, (t - I) / .2)) * Math.min(1, Math.max(0, (first - .05 - t) / .2)); ask.style.opacity = a; ask.style.transform = `scale(${.8 + .2 * back((t - I) / .35) + Math.sin(t * 4) * .012})`; res.style.opacity = t < first ? 0 : 1;
+  const now = t > sel ? 0 : S.t_line.reduce((k, x, i) => t >= x ? i : k, -1); lines.forEach((l, i) => l.forEach(x => { x.style.opacity = i == now || now < 0 ? 1 : .72; x.style.filter = i == now ? 'drop-shadow(0 0 9px #FFC85788)' : ''; })); $('#hl').style.background = `rgba(255,200,87,${.17 + .07 * Math.sin(t * 6)})`;
+  const h = hits.filter(x => x[1] && t >= x[0] && t < x[0] + .28).pop(), q = h ? 1 - (t - h[0]) / .28 : 0; ['#area', '#ed'].forEach(s => $(s).style.translate = h ? `${Math.sin(t * 95) * 13 * q}px ${Math.cos(t * 80) * 7 * q}px` : ''); $('#red').style.opacity = q * .8;
+  fx.clearRect(0, 0, 1080, 1920); hits.filter(x => !x[1] && t >= x[0] && t < x[0] + .8).forEach(([at]) => { const p = (t - at) / .8, y = (() => { const m = [...document.querySelectorAll('.rr .mk')].filter(x => x.textContent == '✓' && +getComputedStyle(x).opacity > .3).pop(); const b = m && m.parentNode.getBoundingClientRect(); return b ? b.top + b.height / 2 : -999; })(); for (let k = 0; k < 16; k++) { const an = k / 16 * 6.283, d = 60 + 230 * (1 - (1 - p) ** 3); fx.globalAlpha = 1 - p; fx.fillStyle = k % 2 ? '#5CFFB0' : '#FFC857'; fx.beginPath(); fx.arc(540 + Math.cos(an) * d * 1.9, y + Math.sin(an) * d * .6, 9 * (1 - p) + 2, 0, 7); fx.fill(); } });
+  const c = t - CHIP_T - .15; if (c > 0 && c < 2.4) conf.forEach(([x, y, vx, vy, r, col, z]) => { fx.globalAlpha = Math.min(1, (2.4 - c) * 2); fx.save(); fx.translate(x + (x < 0 ? 1 : -1) * vx * c * .8, y + vy * c + 1150 * c * c); fx.rotate(r + c * 8); fx.fillStyle = col; fx.fillRect(-z / 2, -z / 4, z, z / 2); fx.restore(); }); fx.globalAlpha = 1;
+ }; })();
+</script>
+<style>
+#ans,#dim{display:none!important}#area .t{z-index:1}#area .t:has(.nul){z-index:2}#area .t~.t{z-index:1}
+#ed{overflow:hidden}#edb,#okb{position:absolute;border-radius:34px;padding:5px;z-index:2;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#okb{border-radius:22px;opacity:0}
+#ok{position:absolute;left:0;right:0;text-align:center;font:800 54px/1 var(--mono);color:#5CFFB0;letter-spacing:.14em;opacity:0;text-shadow:0 0 40px #5CFFB0aa}
+#trk{position:absolute;left:60px;right:60px;text-align:center;opacity:0}#trk span{display:inline-block;background:#FFC857;color:#0B0716;font:800 64px/1.2 var(--head);letter-spacing:-.01em;border-radius:30px;padding:36px 44px;text-wrap:balance;box-shadow:0 20px 60px #FFC85744}
+</style><div id="edb"></div><div id="okb"></div><div id="ok">✅ ANSWER</div><div id="trk"><span></span></div>
+<script>
+(() => { const old = window.renderFrame, I = S.intro, A = CHIP_T, E0 = S.dur - (S.loop || .7), LOW = 1640;
+ const io = p => { p = Math.min(1, Math.max(0, p)); return p < .5 ? 4 * p * p * p : 1 - (2 - 2 * p) ** 3 / 2; }, bk = p => { p = Math.min(1, Math.max(0, p)) - 1; return p * p * (2.2 * p + 1.2) + 1; }, mix = (a, b, p) => a + (b - a) * p;
+ $('#trk span').innerHTML = '🧠 ' + esc(S.trick || '').split(' · ').join('<br>');
+ // the RESULT on screen: when it changes its rows / columns -> how big a row may be
+ const st = []; let rows = [], cols = [];
+ const put = t => st.push({ t, n: Math.max(1, rows.length), nc: Math.max(1, cols.length), long: Math.max(1, ...rows.flatMap(r => cols.map(j => (s => s.length * (/^[A-Z]+$/.test(s) ? 1.2 : 1))(r.v[j] == null ? 'NULL' : String(r.v[j]))))), hl: Math.max(1, ...cols.map(j => heads[j].length)) }); let heads = [];
+ S.events.forEach(e => { const k = K;
+  if (['r_init', 'r_reshape', 'r_collapse'].includes(e.do)) { rows = e.rows; heads = e.cols.map(String); cols = heads.map((_, j) => j); put(e.t + .2); }
+  else if (e.do == 'r_filter') { const m = rows.length, t2 = e.t + ((e.mo ? e.mo[m - 1] / k + .2 : m * .22) + .5) * k; rows = rows.filter(r => !e.gone.includes(r.id)); if (e.gone.length) put(t2 + (e.gone.length * .15 + 1.35) * k); }
+  else if (e.do == 'r_limit') { rows = rows.filter(r => e.keep.includes(r.id)); put(e.t + 1.25 * k); }
+  else if (e.do == 'r_cols') { cols = cols.filter(j => !(e.drop || []).includes(j)); if ((e.drop || []).length) put(e.t + .7 * k); if (e.remap) rows = rows.map(r => ({ ...r, id: e.remap[r.id] ?? r.id })); } });
+ const last = Math.max(...S.events.filter(e => ['r_init', 'r_reshape', 'links', 'flash', 'cross'].includes(e.do)).map(e => e.t)), lastShape = S.events.filter(e => e.do === 'r_init' || e.do === 'r_reshape').pop();
+ const OUT = (lastShape && lastShape.t >= last - .1 ? lastShape.t + (.95 + .12 * lastShape.rows.length) * K : last + 1.2);      // the source tables are used up
+ const tabs = [...document.querySelectorAll('#area .t')], src = tabs.map(x => [...x.querySelectorAll('.r')]), srcN = Math.max(...src.map(x => x.length)), srcF = tabs.map((x, k) => parseFloat(src[k][0].style.fontSize));
+ const fit = tabs.map((x, k) => { const c = src[k].map(r => [...r.querySelectorAll('span')].map(s => s.textContent.length)); return (x.offsetWidth / c[0].length - 26) / (Math.max(...c.flat()) * .6); });
+ const edFull = edH, top0 = parseFloat(area.style.top), sc = scale;
+ const ask = $('#ask'), askH = ask.offsetHeight + 60;
+ // text as big as its cell: the values decide, not a long column name; on a page that was scaled down the small labels grow back
+ const head = x => { const c = [...x.children], w = (x.clientWidth - parseFloat(getComputedStyle(x).paddingLeft) - parseFloat(getComputedStyle(x).paddingRight)) / c.length; return Math.max(parseFloat(getComputedStyle(x).fontSize), Math.min(28 / Math.min(1, sc), (w - 12) / (Math.max(...c.map(s => s.textContent.length)) * .62))); };
+ tabs.forEach((x, k) => { srcF[k] = Math.max(srcF[k], Math.min(fit[k], RH * .6, FS / Math.min(1, sc))); const d = x.querySelector('.hd'); d.style.fontSize = head(d) + 'px'; });
+ const cell = new Map(), room = r => { let c = cell.get(r); if (!c) { const f = parseFloat(getComputedStyle(r).fontSize); cell.set(r, c = [...r.querySelectorAll('span')].map(s => { const g = document.createRange(); g.selectNodeContents(s); return [s, g.getBoundingClientRect().width / (r.getBoundingClientRect().width / r.offsetWidth) / f]; })); } return Math.min(...c.map(([s, q]) => +getComputedStyle(s).opacity > .1 && s.clientWidth > 60 ? (s.clientWidth - 22) / q : 999)); };
+ let once = 0;
+ const endN = (S.events.find(e => e.do === 'chip') || { rows: [] }).rows.length; if (endN > 2) $('#trk span').style.cssText = `font-size:${endN > 3 ? 46 : 52}px;padding:20px 34px 22px;border-radius:24px`;     // many rows: a smaller strip
+ const trkH = $('#trk').offsetHeight + 44;
+ window.renderFrame = t => {
+  let n = 0; S.lines.forEach((_, i) => { n += SEG[i].length * (i ? io((t - S.t_line[i] + .28) / .3) : 1); });
+  const h = 86 + n * LH + 20, ed = $('#ed'); $('#note').style.top = edTop + h + 22 + 'px';      // first: the caption reads this place
+  document.querySelectorAll('.rr,.t,.t .r,#area,#ed').forEach(x => x.style.translate = '');      // GSAP would add it to its own transform (rows jumped at LIMIT)
+  old(t); if (!once++) document.querySelectorAll('.rh').forEach(x => x.style.fontSize = head(x) + 'px');
+  const on = io((t - I + .3) / .45) * (1 - io((t - E0) / .3)), fin = bk((t - A + .1) / .55) * (1 - io((t - E0) / .3));
+  // 1. the editor grows line by line
+  ed.style.height = h + 'px'; if (t > I && t < S.t_line[0] + 1) ed.style.opacity = Math.max(+getComputedStyle(ed).opacity, Math.min(1, (t - I) / .2));
+  const edo = +getComputedStyle(ed).opacity, b = $('#edb'), m = new DOMMatrix(getComputedStyle(ed).transform); b.style.cssText = `left:57px;top:${edTop - 3 + m.m42}px;width:966px;height:${h + 6}px;opacity:${edo * .9};background:conic-gradient(from ${t * 130}deg,#0000 0 52%,#FF4FD8 68%,#FFC857 82%,#3DF5FF 94%,#0000)`;
+  const base = edTop + h + 130;
+  // 2. big source tables -> small under the RESULT -> gone
+  const p2 = io((t - FIRST + .5) / .45), gone = io((t - OUT) / .45) * (1 - io((t - E0) / .1)), big = on * (1 - p2), cs = mix(sc, 1, Math.max(big, gone));
+  area.style.transform = `scale(${cs})`;
+  area.style.top = mix(top0, base, on) + 'px';
+  ask.style.top = base + 6 + 'px';
+  const lift = (tTop - askH) * big; area.style.translate = `0 ${-lift * cs}px`; $('#res').style.translate = `0 ${lift}px`;
+  const roomS = (LOW - base - askH - 100) / srcN - 6, rs = mix(RH, Math.max(RH, Math.min(190, roomS)), big);
+  tabs.forEach((x, k) => { x.style.opacity = 1 - gone; x.style.translate = `0 ${gone * 110}px`; const e = Math.min(1, Math.max(0, t / .5 - k * .25)); x.style.perspective = '900px';
+   src[k].forEach((r, i) => { r.style.height = rs + 'px'; r.style.translate = `0 ${i * (rs - RH)}px`; r.style.fontSize = mix(srcF[k], Math.max(srcF[k], Math.min(rs * .46, fit[k], 72)), big) + 'px'; }); });
+  $('#links').style.opacity = 1 - gone;
+  // 3. the RESULT takes the room; fewer rows = bigger rows
+  const size = s => { const f = A - .3 <= s.t, avail = LOW - (edTop + edFull + 130) - 104, h = Math.min(s.n == 1 ? 250 : 150, avail / s.n - 10); return { h: Math.max(RR, h), f: Math.min(h * .58, (940 / s.nc - 24) / (s.long * .62), 150), hf: Math.min(40, (940 / s.nc - 8) / (s.hl * .6)) }; };
+  let k = st.findIndex(s => s.t > t); k = (k < 0 ? st.length : k) - 1; const cur = st[Math.max(0, k)], prev = st[Math.max(0, k - 1)], p = io((t - cur.t) / .5), a = size(prev), z = size(cur), g = gone;
+  const H = mix(RR, mix(a.h, z.h, p), g), trick = fin;
+  const H2 = cur.n > 1 ? mix(H, Math.min(H, (LOW - base - 46 - 104 - trkH) / cur.n - 10), Math.min(1, trick)) : H;
+  const q = bk((t - A - .5) / .5) * (1 - io((t - E0) / .3)), nn = mix(prev.n, cur.n, p), free = LOW - base - (104 + nn * (H2 + 8)) * cs - 260, sh = Math.max(Math.max(0, Math.min(190, free * .5)) * g, 46 * Math.min(1, Math.max(0, fin)));
+  area.style.top = parseFloat(area.style.top) + sh + 'px';
+  document.querySelectorAll('.rr').forEach(r => { const f0 = +(r.dataset.f || (r.dataset.f = parseFloat(r.style.fontSize))), y = parseFloat(r.style.top); r.style.height = H2 + 'px'; r.style.translate = `0 ${(y - 8) * ((H2 + 8) / (RR + 8) - 1)}px`; if (+getComputedStyle(r).opacity > .01) r.style.fontSize = Math.min(H2 * .62, room(r), mix(Math.max(f0, Math.min(RR * .6, f0 / Math.min(1, sc))), Math.max(f0, mix(a.f, z.f, p)), g)) + 'px'; });
+  document.querySelectorAll('.rh').forEach(r => { const f0 = +(r.dataset.f || (r.dataset.f = parseFloat(r.style.fontSize))); r.style.fontSize = mix(f0, Math.max(f0, mix(a.hf, z.hf, p)), g) + 'px'; });
+  // 4. the rows that are left ARE the answer
+  const low = base + sh + (100 + 8 + cur.n * (H2 + 8)) * cs, ok = $('#ok'), tr = $('#trk'), ob = $('#okb');
+  ok.style.top = base + sh - 38 + 'px'; ok.style.opacity = Math.min(1, fin); ok.style.transform = `scale(${.5 + .5 * fin})`; if (fin > .02) $('#res .nm').style.opacity = 0;
+  const shine = Math.max(0, t - A); ob.style.cssText = `left:${70 - 6}px;top:${base + sh + 102 * cs}px;width:${952}px;height:${(cur.n * (H2 + 8) + 4) * cs}px;opacity:${Math.min(1, fin)};background:conic-gradient(from ${shine * 200}deg,#5CFFB0,#3DF5FF,#FFC857,#FF4FD8,#5CFFB0)`;
+  tr.style.top = low + (endN > 2 ? 30 : 44) + 'px'; tr.style.opacity = Math.min(1, Math.max(0, q)); tr.style.transform = `translateY(${(1 - q) * 90}px) scale(${.7 + .3 * q + Math.sin(t * 5) * .008})`;
+  // words come out of a blur
+  const c = $('#cap'); c.querySelectorAll('b').forEach(x => x.style.textShadow = '0 0 34px currentColor');
+ }; })();
+</script>
+<style>
+#intro,#qbar,#tag,#title,#sub{display:none!important}
+#cap{font-weight:800;letter-spacing:-.025em}
+#tp{position:absolute;left:60px;top:58px;z-index:40;white-space:nowrap;transform-origin:0 0;background:#FFC857;color:#0B0716;font:800 54px/1 var(--head);letter-spacing:-.025em;padding:14px 26px 18px;border-radius:20px;overflow:hidden;box-shadow:0 14px 50px #FFC85733}
+#tp i{position:absolute;top:-20%;bottom:-20%;width:90px;background:linear-gradient(90deg,#fff0,#ffffffcc,#fff0);transform:skewX(-20deg)}
+#tq{position:absolute;left:64px;top:160px;white-space:nowrap;font:600 38px/1.2 var(--text);letter-spacing:-.01em;color:#D9D2F5;opacity:0;z-index:39}
+#go{position:absolute;inset:0;z-index:30;text-align:center}
+#rays{position:absolute;left:-460px;top:-650px;width:2000px;height:2000px;-webkit-mask:radial-gradient(circle,#000 6%,#0000 46%)}
+#gp{position:absolute;left:0;right:0;top:112px;display:flex;gap:16px;justify-content:center;font:700 31px/1 var(--mono);letter-spacing:.02em}
+#gp span{padding:15px 24px 16px;border-radius:99px;background:#1A1230;border:2px solid #ffffff2e;color:#fff}
+#ge{position:absolute;left:0;right:0;top:205px;font-size:230px;line-height:1.1;filter:drop-shadow(0 24px 44px #000a)}
+#gt{position:absolute;left:40px;right:40px;top:650px;font:800 160px/.95 var(--head);letter-spacing:-.035em;color:#fff;text-wrap:balance;text-shadow:0 12px 60px #0008}
+#gt span{display:inline-block}#gt b{color:#FFC857;font-weight:800}
+#gq{position:absolute;left:60px;right:60px;font:700 50px/1.25 var(--text);letter-spacing:-.02em;color:#CFC5F5;text-wrap:balance}
+#ask p{letter-spacing:-.035em!important;font-size:76px!important;line-height:1.05!important}
+.rr,.t .r{letter-spacing:-.01em}.t .r span{text-align:center!important;padding-left:0!important;padding-right:0!important}.t .r .nul{transform:translate(50%,-50%)!important;right:0!important}.ln{font-weight:600}.ln,#aqy,#cap{font-variant-ligatures:none}.kw{font-weight:700}#steps .sc{font-size:28px!important}#res .nm{font-size:33px!important}.t .nm{font-size:30px!important}
+</style>
+<div id="go"><div id="rays"></div><div id="gp"></div><div id="ge"></div><div id="gt"></div><div id="gq"></div></div><div id="tp"><span></span><i></i></div><div id="tq"></div>
+<script>
+(() => { const old = window.renderFrame, I = S.intro, E0 = S.dur - (S.loop || .7), cl = p => Math.min(1, Math.max(0, p));
+ const io = p => { p = cl(p); return p < .5 ? 4 * p * p * p : 1 - (2 - 2 * p) ** 3 / 2; }, hump = p => p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p) * (1 - p * .4);
+ $('#tp span').textContent = S.topic; $('#tq').textContent = S.question; $('#ge').textContent = S.emoji; $('#gq').textContent = S.question;
+ $('#gp').innerHTML = `<span>🎯 SQL INTERVIEW Q #${S.n}</span><span style="color:${LVC[S.level]}">${LVE[S.level]} ${S.level.toUpperCase()}</span>`;
+ const gt = $('#gt'); gt.innerHTML = esc(S.title).split(/(\[\[.+?\]\])/).filter(Boolean).map(x => { const m = /^\[\[(.+)\]\]$/.exec(x), s = (m ? m[1] : x).split(/(\s+)/).map(w => w.trim() ? `<span>${w}</span>` : ' ').join(''); return m ? `<b>${s}</b>` : s; }).join('');
+ const gw = [...gt.querySelectorAll('span')];
+ const tp = $('#tp'), tq = $('#tq'); for (let z = 54; z > 34 && tp.offsetWidth > 730; z -= 2) tp.style.fontSize = z + 'px'; for (let z = 38; z > 24 && tq.offsetWidth > 950; z--) tq.style.fontSize = z + 'px';
+ const w0 = tp.offsetWidth, h0 = tp.offsetHeight, s0 = Math.min(1.75, 900 / w0), pulse = Math.min(.14, 1030 / (w0 * s0) - 1), x0 = 540 - w0 * s0 / 2, sh = h0 * s0;
+ const tabTop = parseFloat(area.style.top) + tTop * scale, tabEnd = tabTop + tH * scale, ge = $('#ge'), gq = $('#gq'); let y0, tb, down = 0;
+ for (const [em, mt] of [[230, 330], [190, 300], [150, 280], [110, 250], [80, 220], [0, 200]]) { ge.style.fontSize = em + 'px'; y0 = em ? 205 + em * 1.1 + 12 : 225; gt.style.top = y0 + sh + 30 + 'px';
+  for (let z = 190; z >= 80; z -= 4) { gt.style.fontSize = z + 'px'; if (gt.offsetHeight <= mt && gw.every(w => w.offsetWidth <= 980)) break; }
+  tb = gt.offsetTop + gt.offsetHeight; gq.style.top = tb + 34 + 'px'; down = Math.max(0, tb + 34 + gq.offsetHeight + 52 + 104 - tabTop); if (tabEnd + down <= 1690) break; }
+ const qb = tb + 34 + gq.offsetHeight, rays = $('#rays'), cap = $('#cap'), stk = $('#stk'), beat = S.say[0].ws.map(x => x[0]);
+ window.renderFrame = t => { old(t);
+  const out = io((t - I + .35) / .5) * (1 - io((t - E0) / .35)), inn = 1 - out, go = $('#go'), q = cl((t - I + .35) / .25) * (1 - cl((t - E0 - .1) / .25));
+  go.style.opacity = 1 - q; go.style.transform = `translateY(${-90 * q}px) scale(${1 + .06 * q})`;
+  // the topic slab: big in the middle, then it flies up and stays on top
+  const b = hump((t - .12) / .5) * inn, s = (1 + (s0 - 1) * inn) * (1 + pulse * b), dx = (x0 - 60) * inn - w0 * (s0 * pulse / 2 * b), dy = (y0 - 58) * inn - h0 * s0 * pulse / 2 * b;
+  tp.style.transform = `translate(${dx}px,${dy}px) scale(${s}) rotate(${-2.5 * inn}deg)`; tp.querySelector('i').style.left = -30 + ((t - .35) % 3.2) / .7 * 130 + '%';
+  rays.style.background = window.PLAIN ? 'none' : `repeating-conic-gradient(from ${t * 14}deg,#FF4FD83a 0 9deg,#0000 9deg 20deg)`;
+  const near = beat.filter(x => x <= t).pop() ?? 0, k = hump((t - near) / .28);
+  $('#ge').style.transform = `translateY(${Math.sin(t * 3.2) * 14}px) scale(${1 + .1 * k}) rotate(${Math.sin(t * 2.3) * 7}deg)`;
+  gw.forEach((w, i) => { const p = hump((t - .3 - i * .13) / .42); w.style.transform = `translateY(${-34 * p}px) scale(${1 + .09 * p})`; });
+  tq.style.opacity = cl((t - window.FIRST + .1) / .3) * (1 - cl((t - E0) / .2));
+  area.style.top = parseFloat(area.style.top) + down * inn + 'px';
+  if (t < I - .1) cap.style.top = qb + 52 + 'px'; if (t < S.t_line[0] + .3) stk.style.opacity = 0;
+ }; })();
+</script>
+<style>#hl{border-left:8px solid #FFC857;left:12px!important;width:936px!important;border-radius:10px 14px 14px 10px!important}
+.ln .tk{display:inline-block;border-radius:10px;transform-origin:50% 60%}</style>
+<script>
+(() => { const old = window.renderFrame, cl = p => Math.min(1, Math.max(0, p)), nm = w => w.toLowerCase().replace(/[^a-z0-9_]/g, '');
+ // every word of the code can light up
+ const L = S.lines.map((_, i) => { const out = []; document.querySelectorAll(`#l${i},[id^=l${i}_]`).forEach(l => { const tw = document.createTreeWalker(l, 4), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
+  ns.forEach(n => n.replaceWith(...n.textContent.split(/(\w+)/).filter(Boolean).map(x => { if (!/\w/.test(x)) return document.createTextNode(x); const s = document.createElement('span'); s.className = 'tk'; s.textContent = x; out.push(s); return s; }))); }); return out; });
+ const same = (a, b) => a == b || (Math.min(a.length, b.length) >= 5 && (a.startsWith(b) || b.startsWith(a)));
+ // spoken word -> the same word in the line it belongs to (answer: in the whole query)
+ const hits = [], end = S.t_line.map((x, i) => x + (S.d_line[i] || 1)); S.say.forEach(s => s.ws.forEach(([t, w]) => { if (t < S.t_line[0]) return; const i = t >= CHIP_T - 1.5 ? -1 : S.t_line.reduce((k, x, j) => t >= x - .3 ? j : k, 0), k = nm(w); if (k.length < 2) return;
+  const f = (i < 0 ? L.flat() : L[i]).filter(x => same(nm(x.textContent), k)); if (f.length) hits.push([i < 0 ? t : Math.max(t, 0), f, i < 0 ? 1.5 : .95]); }));
+ hits.forEach(h => { const i = L.findIndex(l => l.includes(h[1][0])), all = [...document.querySelectorAll(`#l${i},[id^=l${i}_]`)].map(x => x.textContent).join(''), w = h[1][h[1].length - 1]; const k = all.indexOf(w.textContent) + w.textContent.length; h[0] = Math.max(h[0], S.t_line[i] + (S.d_line[i] || 1) * k / all.length); });      // never before it is typed
+ window.HITS = hits.map(h => [h[0], h[1].map(x => x.textContent).join(' ')]);
+ window.renderFrame = t => { old(t);
+  L.flat().forEach(x => { x.style.transform = x.style.background = x.style.boxShadow = x.style.color = ''; });
+  hits.forEach(([a, f, d]) => { const p = (t - a) / d; if (p < 0 || p > 1) return; const q = Math.min(1, p * 7) * Math.min(1, (1 - p) * 5); f.forEach(x => { x.style.transform = `scale(${1 + .05 * q})`; if (q > .3) x.style.color = '#fff'; const l = x.closest('.ln'); l.style.opacity = Math.max(+l.style.opacity || 0, .72 + .28 * q); x.style.background = `rgba(20,130,85,${.9 * q})`; x.style.boxShadow = `0 0 0 2px rgba(20,130,85,${.9 * q}),0 0 34px rgba(92,255,176,${.55 * q})`; }); });
+  // typing: the tables step back; the tables move: they are clear again
+  const ty = Math.max(0, ...S.t_line.map((a, i) => cl((t - a + .15) / .2) * (1 - cl((t - end[i] + .05) / .25)))); area.style.filter = ty > .01 && !window.PLAIN ? `brightness(${1 - .55 * ty}) saturate(${1 - .5 * ty})` : ''; $('#ask').style.filter = ty > .01 ? `brightness(${1 - .45 * ty})` : '';
+  const ed = $('#ed'); ed.style.boxShadow = `0 30px 80px rgba(0,0,0,.6),0 0 ${90 * ty}px rgba(255,79,216,${.45 * ty})`;
+ }; })();
+</script>
+<script>
+(() => { const old = window.renderFrame; if (!S.warp) return;      // [[from, to, speed]] in the times of the spec; voice and sounds are moved the same way in voice_quick.py
+ window.renderFrame = t => { for (const [a, b, k] of S.warp) { if (t < (b - a) / k) return old(a + t * k); t -= (b - a) / k; } return old(S.dur - .001); }; })();
+</script>

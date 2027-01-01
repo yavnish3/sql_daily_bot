@@ -716,7 +716,11 @@ async def capture(html, out_mp4, dur):
             await pg.wait_for_function("window.ready === true")
             await pg.wait_for_timeout(300)
             return b, pg
-        places = await moving_id.plan(lambda: ready([]), dur)
+        async def plain():      # voice_look.html: no moving dots, nothing dimmed while the empty places are looked for
+            b, pg = await ready([])
+            await pg.evaluate("window.PLAIN = true")
+            return b, pg
+        places = await moving_id.plan(plain, dur)
         errors = []
         b, pg = await ready(errors)
         await moving_id.put(pg, places)

@@ -133,7 +133,7 @@ const segs = l => {
   if (cur) out.push(cur);
   return out.map((x, k) => k ? '  ' + x : x);
 };
-const SEG = S.lines.map(segs), ROW = []; let NR = 0; SEG.forEach(x => { ROW.push(NR); NR += x.length; });
+const SEG = S.segs || S.lines.map(segs), ROW = []; let NR = 0; SEG.forEach(x => { ROW.push(NR); NR += x.length; });
 // a CTE (main reel): its lines are typed first, then fold into ONE line so the main query + tables get the room
 // a CTE step (main reel): the CTEs so far sit folded in ONE line on top of the code (user 2026-12-24)
 const HEAD = S.head ? 1 : 0;
@@ -145,8 +145,8 @@ const DENSE = S.dense && NR > S.dense ? .86 : 1;  // a long query: slightly tigh
 const VOICE = !!S.say;   // a Quick Reel with a voice (voice_quick.py): its intro is as long as the first sentence
 const QUICK = !S.dimSrc;  // a Quick SQL reel (the main reel's live table sets dimSrc)
 // user 2026-12-24: quick reels drop the heading (tag / title / sub) on the query screen - the query and tables move up
-const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = QUICK ? ((S.steps || []).length ? 190 : 140) : (S.steps || []).length ? 400 : 350;
-if (QUICK) $('#steps').style.top = '120px';
+const LH = Math.round((S.lh || 56) * DENSE), edH = 86 + NR * LH + 20, edTop = VOICE ? 296 : QUICK ? ((S.steps || []).length ? 190 : 140) : (S.steps || []).length ? 400 : 350;
+if (QUICK) $('#steps').style.top = VOICE ? '226px' : '120px';   // voice: the topic + the question stand above (voice_look.html)
 if (QUICK && ((S.intro || 0) < 2 || VOICE)) {  // the topic card sits where the editor will come; a question bar stays on top later
   if (!VOICE) $('#intro').style.top = '150px';   // with a voice its captions sit above the card (voice_layer.html)
   $('#qbar').textContent = '🎯 ' + (S.question || S.title || '');
@@ -167,13 +167,16 @@ SEG.forEach((sg, i) => sg.forEach((l, k) => $('#ed').insertAdjacentHTML('beforee
 
 $('#note').style.top = (edTop + (PRE ? edHFull : edH) + 22) + 'px';
 // ---- live RESULT (middle) + source tables (bottom)
-const RR = 60, shapes = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do));
+// voice (user 2027-01-01): bigger rows as long as the page has room for them
+const BIG = (() => { if (!VOICE) return 1; const sh = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do)), a = Math.max(1, ...sh.map(e => e.rows.length)), b = Math.max(...S.tables.map(t => t.rows.length)), n = S.tables.length, rh = n === 1 ? 64 : n === 2 ? 58 : 50;
+  const room = 1920 - 310 - (edTop + edH + 130) - (100 + a * 8 + 8 + 60 + 92 + b * 6 + 6); return Math.max(1, Math.min(1.4, room / (a * 60 + b * rh))); })();
+const RR = Math.round(60 * BIG), shapes = S.events.filter(e => ['r_init', 'r_reshape', 'r_collapse'].includes(e.do));
 const RMAX = Math.max(1, ...shapes.map(e => e.rows.length));
 const resH = 100 + RMAX * (RR + 8) + 8;
 area.insertAdjacentHTML('beforeend', `<div id="res"><div class="nm">${S.res_name ? '🧩 ' + esc(S.res_name) : 'RESULT'} · <b id="rc">0 rows</b></div><div id="rb" style="height:${RMAX * (RR + 8) + 8}px"></div></div>`);
 const n = S.tables.length;
 const W = n === 1 ? 900 : n === 2 ? 490 : 326, GAP = n === 1 ? 0 : n === 2 ? 30 : 26;  // user 2026-12-23: bigger source tables
-const RH = n === 1 ? 64 : n === 2 ? 58 : 50, FS = n === 1 ? 36 : n === 2 ? 30 : 26;
+const RH = Math.round((n === 1 ? 64 : n === 2 ? 58 : 50) * BIG), FS = Math.round((n === 1 ? 36 : n === 2 ? 30 : 26) * Math.min(1.25, BIG));
 const left0 = (1080 - (n * W + (n - 1) * GAP)) / 2, tTop = resH + (S.events.some(e => e.do === 'countdown') ? 104 : 60);   // room for the guess line
 const isNum = v => /^-?\d+(\.\d+)?$/.test(v), isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
 const tIcon = nm => { const n = nm.toLowerCase();
@@ -198,13 +201,13 @@ S.order.forEach((ti, k) => {
       `<b class="nul">NULL</b></div>`).join('') + `</div></div>`);
 });
 const tH = Math.max(...S.tables.map(t => 40 + 46 + t.rows.length * (RH + 6) + 6));
-const areaTop = edTop + edH + ((S.notes || []).length ? (S.scn ? 150 : 110) : S.ask ? 150 : 40), areaH = tTop + tH, avail = (S.bottom || 1920 - 310) - areaTop;
+const areaTop = edTop + edH + ((S.notes || []).length ? (S.scn ? 150 : VOICE ? 130 : 110) : S.ask ? 150 : 40), areaH = tTop + tH, avail = (S.bottom || 1920 - 310) - areaTop;
 const scale = Math.min(S.maxScale || (n > 1 || S.events.some(e => e.do === 'r_filter') ? 1 : 1.1), avail / areaH);   // at 1.1 the ✓/✗ marks and two side-by-side tables would leave the screen
 area.style.top = areaTop + 'px'; area.style.transform = `scale(${scale})`;
 
 // RESULT rows: an element per (generation, row id); `el[id]` is the row now on screen for that id
 let gen = 0, el = {}, curIds = [];
-const rfs = c => c <= 2 ? 40 : c === 3 ? 36 : c === 4 ? 32 : c === 5 ? 28 : 25;
+const rfs = c => (c <= 2 ? 40 : c === 3 ? (VOICE ? 38 : 36) : c === 4 ? (VOICE ? 36 : 32) : c === 5 ? 28 : 25) * Math.min(1.2, BIG);
 const ypos = i => 8 + i * (RR + 8);
 function mkShape(e, colorOf) {
   gen += 1;

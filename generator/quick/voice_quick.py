@@ -16,7 +16,8 @@ sys.path[:0] = [HERE, GEN, os.path.join(GEN, "reel")]
 import quick_reel as Q  # noqa: E402
 BANK = os.path.join(HERE, "voice_bank.json")
 A_DAY = 2          # 07:00 and 21:00; a third quick run of the day is only the spare one
-CAP_ANS = 1330     # where the captions sit on the answer card
+QUIET = 2.1        # a longer silence between two sentences runs faster, at most FASTER times (user 2027-01-01)
+FASTER = 1.8
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 today = lambda: datetime.datetime.now(IST).strftime("%Y-%m-%d")
@@ -241,11 +242,66 @@ def timeline(e, plan, lens, times):
     end = go + lens[ans] + .5 + Q.LOOP
     for x in ev:
         x["t"] = round(x["t"], 2)
-    s.update(events=sorted(ev, key=lambda x: x["t"]), t_line=[round(t, 2) for t in T], intro=round(T[0] - .5, 2), dur=round(end, 2), capAns=CAP_ANS)
+    s.update(events=sorted(ev, key=lambda x: x["t"]), t_line=[round(t, 2) for t in T], intro=round(T[0] - .5, 2), dur=round(end, 2))
     s["say"] = [{"from": round(a, 2), "to": round(a + d, 2), "ws": [[round(a + t, 2), w] for t, w in zip(ts, ws)]}
                 for a, d, ts, ws in zip(start, lens, times, W)]
     s["stick"] = [[m, round(start[k] + at(W[k], times[k], w), 2)] for m, k, w in e["stick"]]
-    return s, start, [round(b - a - d, 1) for a, d, b in zip(start, lens, start[1:])]
+    s["topic"], s["emoji"], s["level"] = e["topic"], e["emoji"], plan["level"]
+    s["efs"], s["lh"], s["segs"] = code_rows(s["lines"])
+    s["warp"] = quiet(s["dur"], start, lens)
+    return s, start, [round(out(s, b) - out(s, a + d), 1) for a, d, b in zip(start, lens, start[1:])]
+
+
+def quiet(dur, start, lens):
+    """[[from, to, speed]]: the silent pauses that are too long run faster, everything else stays at 1."""
+    w, at0 = [], 0.0
+    for a, d, b in zip(start, lens, start[1:]):
+        a, b = a + d + .1, b - .1          # never touch the voice itself
+        k = min(FASTER, (b - a) / (QUIET - .2)) if b - a > QUIET - .2 else 1
+        if k > 1.05:
+            w += [[round(at0, 3), round(a, 3), 1], [round(a, 3), round(b, 3), round(k, 4)]]
+            at0 = round(b, 3)
+    return w + [[round(at0, 3), dur, 1]]
+
+
+def out(s, t):
+    """Time in the spec -> time in the finished video."""
+    o = 0.0
+    for a, b, k in s["warp"]:
+        if t <= b:
+            return o + (t - a) / k
+        o += (b - a) / k
+    return o
+
+
+def code_rows(lines):
+    """The code as big as it fits: (font px, line height, rows of every line). A long line breaks before ON / AND / OVER ..., not anywhere."""
+    for px, lh, most in ((46, 68, 5), (42, 62, 6), (38, 56, 7), (34, 50, 99)):
+        segs = [split(x, int(880 / (px * .6))) for x in lines]
+        if sum(map(len, segs)) <= most:
+            break
+    return px, lh, segs
+
+
+def split(line, w):
+    got, rest = [], line
+    while len(rest) + (2 if got else 0) > w:
+        room = w - (2 if got else 0)
+        ends = [m.start() for m in re.finditer(" ", rest[:room + 1]) if rest[:m.start()].count("'") % 2 == 0 and m.start() > 0]
+        if not ends:
+            raise ValueError(f"no place to break: {rest}")
+        far = [p for p in ends if p >= room * .25]
+        depth = lambda p: rest[:p].count("(") - rest[:p].count(")")
+        kw = lambda p, words: re.match(rf" \(?({words})\b", rest[p:])
+        tiers = ([p for p in far if p >= room * .4 and rest[p - 1] == "," and depth(p) == 0],                      # between two columns
+                 [p for p in far if kw(p, "ON|AND|OR|OVER|FROM|WHERE|WHEN|ELSE|ORDER BY|PARTITION BY|GROUP BY|ROWS|IN|NOT|AS|SELECT")],
+                 [p for p in far if kw(p, "THEN")],
+                 [p for p in far if not re.search(r"([-+/*=<>]|THEN|WHEN|AS|BY)$", rest[:p])], ends)
+        p = next(x for x in tiers if x)[-1]
+        got.append(rest[:p])
+        rest = rest[p + 1:]
+    got.append(rest)
+    return [("  " if i else "") + x for i, x in enumerate(got)]
 
 
 def check_entry(e):
@@ -264,8 +320,9 @@ def check_entry(e):
         er.append("last sentence or topic")
     try:
         s, _, gaps = timeline(e, plan_of(e, 1), *guess(e))
-        if s["dur"] > 45 or max(gaps) > 4:
-            er.append(f"{s['dur']} s, pauses {gaps}")
+        d = out(s, s["dur"])
+        if d > 45 or max(gaps) > 4:
+            er.append(f"{d:.1f} s, pauses {gaps}")
     except Exception as x:  # noqa: BLE001
         return er + [f"{type(x).__name__}: {x}"], None, None
     return er, s, gaps
@@ -309,12 +366,23 @@ def joined(wd, lens):
 
 
 def page(s, wd):
-    h = open(os.path.join(HERE, "quick.html"), encoding="utf-8").read()
-    layer = open(os.path.join(HERE, "voice_layer.html"), encoding="utf-8").read()
+    read = lambda f: open(os.path.join(HERE, f), encoding="utf-8").read()
+    h = read("quick.html")
     if "</body></html>" not in h:
         raise RuntimeError("quick.html has no end tag")
-    h = h.replace("</body></html>", layer + "</body></html>").replace("__SPEC__", json.dumps(s, ensure_ascii=False))
+    for a, b in (("--head:'Space Grotesk',", "--head:'Bricolage Grotesque',"), ("--mono:'DM Mono',", "--mono:'JetBrains Mono',")):
+        if a not in h:
+            raise RuntimeError("quick.html: font line changed")
+        h = h.replace(a, b)
+    h = h.replace("<style>", "<style>" + read("fonts/fonts.css"), 1)
+    h = h.replace("</body></html>", read("voice_layer.html") + read("voice_look.html"))
+    # the scripts measure the text: they run only when the fonts are there (a font that does not come = the system font, never a stop)
+    h = h.replace("<script>", '<script type="x">') + """<script>(async () => {
+await Promise.all(['800 50px "Bricolage Grotesque"', '500 30px Inter', '700 30px Inter', '500 30px "JetBrains Mono"', '700 30px "JetBrains Mono"'].map(f => document.fonts.load(f).catch(() => 0)));
+document.querySelectorAll('script[type=x]').forEach(o => { const s = document.createElement('script'); s.textContent = o.textContent; document.body.append(s); }); })();</script></body></html>"""
     shutil.copy(os.path.join(GEN, "reel", "gsap.min.js"), wd)
+    shutil.copytree(os.path.join(HERE, "fonts"), f"{wd}/fonts", dirs_exist_ok=True)
+    h = h.replace("__SPEC__", json.dumps(s, ensure_ascii=False).replace("</", "<\\/"))
     open(f"{wd}/quick.html", "w", encoding="utf-8").write(h)
     return f"{wd}/quick.html"
 
@@ -327,27 +395,34 @@ def make(e, n, out_root):
     os.makedirs(wd, exist_ok=True)
     lens, times, name, spec = voice(e, wd)
     s, start, gaps = timeline(e, plan, lens, times)
-    print(f"  {plan['qid']}: {s['dur']} s, voice {name}, pauses {gaps}", flush=True)
-    if not 15 <= s["dur"] <= 50 or max(gaps) > 6:
-        raise RuntimeError(f"timing: {s['dur']} s, pauses {gaps}")
-    asyncio.run(Q.capture(page(s, wd), f"{wd}/silent.mp4", s["dur"]))
-    Q.mix_sfx([(t, x, g * .55) for t, x, g in Q.sound_events({**s, "question": ""})], s["dur"], f"{wd}/sfx.wav")
+    dur = round(out(s, s["dur"]), 2)
+    print(f"  {plan['qid']}: {dur} s, voice {name}, pauses {gaps}", flush=True)
+    if not 15 <= dur <= 50 or max(gaps) > 6:
+        raise RuntimeError(f"timing: {dur} s, pauses {gaps}")
+    asyncio.run(Q.capture(page(s, wd), f"{wd}/silent.mp4", dur))
+    Q.mix_sfx(sounds(s), dur, f"{wd}/sfx.wav")
     inp, fl, k = [], [], len(start)
     for i, t in enumerate(start):
         inp += ["-i", f"{wd}/voice/beat_{i}.mp3"]
-        fl.append(f"[{i + 2}:a]adelay={int(t * 1000)}:all=1[v{i}]")
-    out = f"{wd}/{plan['qid']}.mp4"
+        fl.append(f"[{i + 2}:a]adelay={int(out(s, t) * 1000)}:all=1[v{i}]")
+    video = f"{wd}/{plan['qid']}.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{wd}/silent.mp4", "-i", f"{wd}/sfx.wav", *inp, "-filter_complex", ";".join(fl) + ";" +
                     "".join(f"[v{i}]" for i in range(k)) + f"amix=inputs={k}:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5,aresample=44100[v];"
-                    f"[1:a][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,afade=t=out:st={s['dur'] - .4:.2f}:d=0.4[a]",
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", out], check=True)
-    T.check_final(spec, out)
+                    f"[1:a][v]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,afade=t=out:st={dur - .4:.2f}:d=0.4[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", video], check=True)
+    T.check_final(spec, video)
     plan["voice_name"], plan["cover_at"] = name, 1.1
     try:
         plan["cover_jpg"] = Q.quick_cover(plan, f"{wd}/{plan['qid']}.jpg")
     except Exception as x:  # noqa: BLE001 - no designed cover: the topic-card frame is used instead
         print(f"  quick cover failed ({x})", flush=True)
-    return out, plan
+    return video, plan
+
+
+def sounds(s):
+    chip = next(x["t"] for x in s["events"] if x["do"] == "chip")
+    ev = Q.sound_events({**s, "question": ""}) + [(.3, "bubble-1", .45), (s["intro"] + .2, "cartoon-pop-up-appearance", .5), (chip, "party-popper-pop-with-air-rush", .8)]
+    return sorted((round(out(s, t), 3), x, g * .55) for t, x, g in ev)
 
 
 async def shots(html, ts, wd):
@@ -372,9 +447,9 @@ def draw(e, n=1):
     wd = os.path.join(GEN, "out", "vq_" + re.sub(r"\W+", "_", e["topic"]))
     os.makedirs(wd, exist_ok=True)
     s, _, gaps = timeline(e, plan_of(e, n), *guess(e))
-    asyncio.run(shots(page(s, wd), [round(.3 + i * (s["dur"] - .4) / 23, 2) for i in range(24)], wd))
+    asyncio.run(shots(page(s, wd), [round(.3 + i * (out(s, s["dur"]) - .4) / 23, 2) for i in range(24)], wd))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wd + "/s_%02d.jpg", "-vf", "scale=300:-1,tile=8x3", "-frames:v", "1", wd + "/sheet.jpg"], check=True)
-    print(e["topic"], s["dur"], "s, pauses", gaps, wd + "/sheet.jpg")
+    print(e["topic"], round(out(s, s["dur"]), 1), "s, pauses", gaps, wd + "/sheet.jpg")
 
 
 if __name__ == "__main__":
@@ -384,7 +459,7 @@ if __name__ == "__main__":
         for i, e in enumerate(bank(), 1):
             er, s, gaps = check_entry(e)
             bad += bool(er)
-            print(i, e["topic"], *([f"~{s['dur']} s", "pauses", gaps] if s else []), "OK" if not er else "\n   " + "\n   ".join(er))
+            print(i, e["topic"], *([f"~{out(s, s['dur']):.1f} s", "pauses", gaps] if s else []), "OK" if not er else "\n   " + "\n   ".join(er))
         sys.exit(1 if bad else 0)
     e = next(x for x in bank() if x["topic"].lower() == args[-1 if args[0] == "--draw" else 0].lower())
     if args[0] == "--draw":
