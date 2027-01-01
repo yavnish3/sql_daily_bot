@@ -1,6 +1,6 @@
 <!-- the look of the voice Quick Reels (user 2027-01-01), after voice_layer.html. Each block wraps window.renderFrame of the one before:
  1 background, question in the empty RESULT, shake / sparkle / confetti   2 structure: the editor grows, big tables -> RESULT -> the row that is left is the answer
- 3 topic screen; the yellow topic slab then stays on top   4 code: bigger, the spoken word lights up, the tables step back while it is typed   5 long silences run faster
+ 3 topic screen; the yellow topic slab then stays on top   4 code: bigger, the spoken word lights up, the tables only go to 86 % light, code lines stay full, small glow (user 2027-01-01: words looked blurred)   5 long silences run faster
  window.PLAIN (moving_id.py looks for empty places): no dots, no rays, nothing dimmed -->
 <style>
 #glow,#grid{display:none}#bgc{position:absolute;inset:0;width:1080px;height:1920px;z-index:-1}body{background:none}html{background:#0B0716}
@@ -15,14 +15,14 @@
  document.body.insertAdjacentHTML('beforeend', `<div id="ask" style="top:${top0 + 40}px"><p>🤔 ${esc(S.question)}</p></div>`); const ask = $('#ask');
  // 4. hits: every cross shakes the page, every tick sparkles; confetti with the answer
  const hits = []; let ids = []; S.events.forEach(e => { if (e.rows && /^r_/.test(e.do)) ids = e.rows.map(r => r.id); if (e.do == 'r_filter') ids.forEach((id, i) => hits.push([e.t + (e.mo ? e.mo[i] : i * .22 * K), e.gone.includes(id), i])); });
- let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, conf = Array.from({ length: 90 }, () => [rnd() < .5 ? -20 : 1100, 560 + rnd() * 300, rnd() * 900 + 260, -(rnd() * 900 + 350), rnd() * 9, PAL[rnd() * 6 | 0], 12 + rnd() * 16]), dust = Array.from({ length: 46 }, () => [rnd() * 1080, rnd() * 1920, 1.5 + rnd() * 3.5, 14 + rnd() * 34, rnd() * 6]);
+ let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, conf = Array.from({ length: 90 }, () => [rnd() < .5 ? -20 : 1100, 560 + rnd() * 300, rnd() * 900 + 260, -(rnd() * 900 + 350), rnd() * 9, PAL[rnd() * 6 | 0], 12 + rnd() * 16]), dust = Array.from({ length: 20 }, () => [rnd() * 1080, rnd() * 1920, 1.5 + rnd() * 3.5, 14 + rnd() * 34, rnd() * 6]);
  const lines = S.lines.map((_, i) => [...document.querySelectorAll(`#l${i},[id^=l${i}_]`)]), sel = (S.events.find(e => e.do == 'hl_select') || {}).t ?? 1e9;
  window.renderFrame = t => { old(t);
   bg.fillStyle = '#0B0716'; bg.fillRect(0, 0, 1080, 1920);
   [['#FF4FD8', 250, 620, 1], ['#3DF5FF', 900, 1250, 1.7], ['#7C4DFF', 480, 1750, 2.3]].forEach(([c, x, y, k]) => { const a = x + Math.sin(t * .5 * k + k) * 190, b = y + Math.cos(t * .4 * k) * 210, g = bg.createRadialGradient(a, b, 0, a, b, 640); g.addColorStop(0, c + '38'); g.addColorStop(1, c + '00'); bg.fillStyle = g; bg.fillRect(0, 0, 1080, 1920); });
   (window.PLAIN ? [] : dust).forEach(([x, y, r, v, p]) => { bg.globalAlpha = .15 + .35 * Math.sin(t * 1.6 + p) ** 2; bg.fillStyle = '#fff'; bg.beginPath(); bg.arc(x + Math.sin(t + p) * 14, ((y - t * v) % 1920 + 1920) % 1920, r, 0, 7); bg.fill(); }); bg.globalAlpha = 1;
   const a = Math.min(1, Math.max(0, (t - I) / .2)) * Math.min(1, Math.max(0, (first - .05 - t) / .2)); ask.style.opacity = a; ask.style.transform = `scale(${.8 + .2 * back((t - I) / .35) + Math.sin(t * 4) * .012})`; res.style.opacity = t < first ? 0 : 1;
-  const now = t > sel ? 0 : S.t_line.reduce((k, x, i) => t >= x ? i : k, -1); lines.forEach((l, i) => l.forEach(x => { x.style.opacity = i == now || now < 0 ? 1 : .72; x.style.filter = i == now ? 'drop-shadow(0 0 9px #FFC85788)' : ''; })); $('#hl').style.background = `rgba(255,200,87,${.17 + .07 * Math.sin(t * 6)})`;
+  const now = t > sel ? 0 : S.t_line.reduce((k, x, i) => t >= x ? i : k, -1); lines.forEach((l, i) => l.forEach(x => { x.style.opacity = 1; })); $('#hl').style.background = `rgba(255,200,87,${.17 + .07 * Math.sin(t * 6)})`;
   const h = hits.filter(x => x[1] && t >= x[0] && t < x[0] + .28).pop(), q = h ? 1 - (t - h[0]) / .28 : 0; ['#area', '#ed'].forEach(s => $(s).style.translate = h ? `${Math.sin(t * 95) * 13 * q}px ${Math.cos(t * 80) * 7 * q}px` : ''); $('#red').style.opacity = q * .8;
   fx.clearRect(0, 0, 1080, 1920); hits.filter(x => !x[1] && t >= x[0] && t < x[0] + .8).forEach(([at]) => { const p = (t - at) / .8, y = (() => { const m = [...document.querySelectorAll('.rr .mk')].filter(x => x.textContent == '✓' && +getComputedStyle(x).opacity > .3).pop(); const b = m && m.parentNode.getBoundingClientRect(); return b ? b.top + b.height / 2 : -999; })(); for (let k = 0; k < 16; k++) { const an = k / 16 * 6.283, d = 60 + 230 * (1 - (1 - p) ** 3); fx.globalAlpha = 1 - p; fx.fillStyle = k % 2 ? '#5CFFB0' : '#FFC857'; fx.beginPath(); fx.arc(540 + Math.cos(an) * d * 1.9, y + Math.sin(an) * d * .6, 9 * (1 - p) + 2, 0, 7); fx.fill(); } });
   const c = t - CHIP_T - .15; if (c > 0 && c < 2.4) conf.forEach(([x, y, vx, vy, r, col, z]) => { fx.globalAlpha = Math.min(1, (2.4 - c) * 2); fx.save(); fx.translate(x + (x < 0 ? 1 : -1) * vx * c * .8, y + vy * c + 1150 * c * c); fx.rotate(r + c * 8); fx.fillStyle = col; fx.fillRect(-z / 2, -z / 4, z, z / 2); fx.restore(); }); fx.globalAlpha = 1;
@@ -32,7 +32,7 @@
 #ans,#dim{display:none!important}#area .t{z-index:1}#area .t:has(.nul){z-index:2}#area .t~.t{z-index:1}
 #ed{overflow:hidden}#edb,#okb{position:absolute;border-radius:34px;padding:5px;z-index:2;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 #okb{border-radius:22px;opacity:0}
-#ok{position:absolute;left:0;right:0;text-align:center;font:800 54px/1 var(--mono);color:#5CFFB0;letter-spacing:.14em;opacity:0;text-shadow:0 0 40px #5CFFB0aa}
+#ok{position:absolute;left:0;right:0;text-align:center;font:800 54px/1 var(--mono);color:#5CFFB0;letter-spacing:.14em;opacity:0;text-shadow:0 0 16px #5CFFB055}
 #trk{position:absolute;left:60px;right:60px;text-align:center;opacity:0}#trk span{display:inline-block;background:#FFC857;color:#0B0716;font:800 64px/1.2 var(--head);letter-spacing:-.01em;border-radius:30px;padding:36px 44px;text-wrap:balance;box-shadow:0 20px 60px #FFC85744}
 </style><div id="edb"></div><div id="okb"></div><div id="ok">✅ ANSWER</div><div id="trk"><span></span></div>
 <script>
@@ -95,7 +95,7 @@
   const shine = Math.max(0, t - A); ob.style.cssText = `left:${70 - 6}px;top:${base + sh + 102 * cs}px;width:${952}px;height:${(cur.n * (H2 + 8) + 4) * cs}px;opacity:${Math.min(1, fin)};background:conic-gradient(from ${shine * 200}deg,#5CFFB0,#3DF5FF,#FFC857,#FF4FD8,#5CFFB0)`;
   tr.style.top = low + (endN > 2 ? 30 : 44) + 'px'; tr.style.opacity = Math.min(1, Math.max(0, q)); tr.style.transform = `translateY(${(1 - q) * 90}px) scale(${.7 + .3 * q + Math.sin(t * 5) * .008})`;
   // words come out of a blur
-  const c = $('#cap'); c.querySelectorAll('b').forEach(x => x.style.textShadow = '0 0 34px currentColor');
+  const c = $('#cap'); c.querySelectorAll('b').forEach(x => x.style.textShadow = '0 0 16px color-mix(in srgb, currentColor 35%, transparent)');
  }; })();
 </script>
 <style>
@@ -158,12 +158,11 @@
   const f = (i < 0 ? L.flat() : L[i]).filter(x => same(nm(x.textContent), k)); if (f.length) hits.push([i < 0 ? t : Math.max(t, 0), f, i < 0 ? 1.5 : .95]); }));
  hits.forEach(h => { const i = L.findIndex(l => l.includes(h[1][0])), all = [...document.querySelectorAll(`#l${i},[id^=l${i}_]`)].map(x => x.textContent).join(''), w = h[1][h[1].length - 1]; const k = all.indexOf(w.textContent) + w.textContent.length; h[0] = Math.max(h[0], S.t_line[i] + (S.d_line[i] || 1) * k / all.length); });      // never before it is typed
  window.HITS = hits.map(h => [h[0], h[1].map(x => x.textContent).join(' ')]);
+ const c01 = x => Math.max(0, Math.min(1, x));
  window.renderFrame = t => { old(t);
+  const ty = Math.max(0, ...S.t_line.map((a, i) => c01((t - a + .15) / .2) * (1 - c01((t - end[i] + .05) / .25)))); $("#area").style.filter = ty > .01 && !window.PLAIN ? `brightness(${1 - .14 * ty})` : '';
   L.flat().forEach(x => { x.style.transform = x.style.background = x.style.boxShadow = x.style.color = ''; });
-  hits.forEach(([a, f, d]) => { const p = (t - a) / d; if (p < 0 || p > 1) return; const q = Math.min(1, p * 7) * Math.min(1, (1 - p) * 5); f.forEach(x => { x.style.transform = `scale(${1 + .05 * q})`; if (q > .3) x.style.color = '#fff'; const l = x.closest('.ln'); l.style.opacity = Math.max(+l.style.opacity || 0, .72 + .28 * q); x.style.background = `rgba(20,130,85,${.9 * q})`; x.style.boxShadow = `0 0 0 2px rgba(20,130,85,${.9 * q}),0 0 34px rgba(92,255,176,${.55 * q})`; }); });
-  // typing: the tables step back; the tables move: they are clear again
-  const ty = Math.max(0, ...S.t_line.map((a, i) => cl((t - a + .15) / .2) * (1 - cl((t - end[i] + .05) / .25)))); area.style.filter = ty > .01 && !window.PLAIN ? `brightness(${1 - .55 * ty}) saturate(${1 - .5 * ty})` : ''; $('#ask').style.filter = ty > .01 ? `brightness(${1 - .45 * ty})` : '';
-  const ed = $('#ed'); ed.style.boxShadow = `0 30px 80px rgba(0,0,0,.6),0 0 ${90 * ty}px rgba(255,79,216,${.45 * ty})`;
+  hits.forEach(([a, f, d]) => { const p = (t - a) / d; if (p < 0 || p > 1) return; const q = Math.min(1, p * 7) * Math.min(1, (1 - p) * 5); f.forEach(x => { x.style.transform = `scale(${1 + .05 * q})`; if (q > .3) x.style.color = '#fff'; const l = x.closest('.ln'); l.style.opacity = Math.max(+l.style.opacity || 0, .72 + .28 * q); x.style.background = `rgba(20,130,85,${.9 * q})`; x.style.boxShadow = `0 0 0 2px rgba(20,130,85,${.9 * q}),0 0 12px rgba(92,255,176,${.3 * q})`; }); });
  }; })();
 </script>
 <script>

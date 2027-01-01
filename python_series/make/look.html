@@ -66,7 +66,7 @@ Promise.all(['800 50px "Bricolage Grotesque"','700 30px Inter','800 30px Inter',
   red.style.opacity=hit?.75*(1-(t-hit[0])/.42):0;
   // 3. the line that is typed or explained stays bright, the spoken word lights up
   const box=on?cd:wn&&!end?wn:null;CSS.highlights.delete('say');CSS.highlights.delete('sayb');say.style.opacity=0;
-  if(box){const ls=[...box.querySelectorAll('.ln')],act=ls.filter(l=>l.matches('.on,.bad'));ls.forEach(l=>{if(!l.matches('.dim'))l.style.opacity=!PL&&act.length&&!act.includes(l)?.6:1});
+  if(box){const ls=[...box.querySelectorAll('.ln')],act=ls.filter(l=>l.matches('.on,.bad'));ls.forEach(l=>{if(!l.matches('.dim'))l.style.opacity=1});
    const ws=x.words;for(let j=ws.length-1;j>=0&&!PL;j--){const k=ws[j];if(t<k.t-.02)continue;if(t>k.t+Math.max(.5,((ws[j+1]||{t:x.end}).t-k.t)))break;
     const raw=cw(k.w).replace(/[!?,.:]+$/,'').toLowerCase();if(!/^[a-z_]{2,}$|^\d+$/.test(raw)||STOP.test(raw))continue;
     const re=new RegExp('(?<![\\w.])'+raw+'(?![\\w.])','i');let found=null;

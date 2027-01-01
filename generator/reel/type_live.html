@@ -1,6 +1,6 @@
 <!-- Challenge reels (TYP) only: the look of the live table page (quick.html in an iframe). type_reel.py puts this at its end; S.typ = true switches it on.
  It wraps window.renderFrame: 1 the editor grows, captions + note cards under it   2 big tables -> RESULT -> the rows that are left are the answer
- 3 the spoken word and the running clause light up, the tables step back while code is typed   4 shake on a cross, confetti on the answer
+ 3 the spoken word and the running clause light up   4 shake on a cross, confetti on the answer
  parent.PLAIN (moving_id.py looks for empty places): nothing dimmed, no shake, no confetti -->
 <style>
 *{font-variant-ligatures:none!important}   /* >= must stay two signs, as it is typed */
@@ -14,7 +14,7 @@
 #cap{position:absolute;left:20px;right:20px;height:80px;text-align:center;font:800 70px/80px var(--head);letter-spacing:-.025em;color:#fff;-webkit-text-stroke:14px #0B0716;paint-order:stroke fill;z-index:60;white-space:nowrap}
 #cap b{color:#FFD23F;font-weight:800}#cap b.x{color:#FF5C7A}
 #red{position:absolute;inset:0;box-shadow:inset 0 0 170px #FF3B3B;opacity:0;z-index:50;pointer-events:none}#fxc{position:absolute;inset:0;z-index:70;pointer-events:none}
-#ok{position:absolute;left:0;right:0;text-align:center;font:800 42px/1 var(--mono);color:#5CFFB0;letter-spacing:.12em;opacity:0;text-shadow:0 0 40px #5CFFB0aa}
+#ok{position:absolute;left:0;right:0;text-align:center;font:800 42px/1 var(--mono);color:#5CFFB0;letter-spacing:.12em;opacity:0;text-shadow:0 0 16px #5CFFB055}
 #res .nm{font-size:33px!important;letter-spacing:.08em}.t .nm{font-size:30px!important}.rr,.t .r{letter-spacing:-.01em}
 [id^=vnote]{font:800 46px/1.2 var(--head)!important;letter-spacing:-.02em;white-space:nowrap}[id^=vnote] span{padding:10px 28px 13px!important}
 </style>
@@ -96,14 +96,14 @@
   // the rows that are left ARE the answer
   const fin = bk((t - D.A + .1) / .5), on = t > D.A - .1 ? cl(fin) : 0, ok = $('#ok'), ob = $('#okb'); ok.style.top = base - 4 + 'px'; ok.style.opacity = cl(on * 2 - 1); ok.style.transform = `scale(${.5 + .5 * fin})`; $('#res .nm').style.opacity = cl(1 - on * 2);
   const S0 = (1080 - 1080 * sc) / 2; ob.style.cssText = `left:${S0 + 84 * sc}px;top:${base + 102 * sc}px;width:${892 * sc}px;height:${(cur.n * (H + 8) + 4) * sc}px;opacity:${on};background:conic-gradient(from ${Math.max(0, t - D.A) * 160}deg,#5CFFB0,#3DF5FF,#FFD23F,#FF3B3B,#5CFFB0)`;
-  // 3. the running line is lit, the spoken word lights up, the tables step back while code is typed
+  // 3. the running line is lit, the spoken word lights up (code lines stay full, the tables only go to 86 % light: words looked blurred, user 2027-01-01)
   const li = D.lit.filter(x => x[0] <= t), now = li[li.length - 1], pr = li[li.length - 2] || now, hl = $('#hl');
   if (now && t < D.A) { const q = io((t - now[0]) / .22); hl.style.opacity = 1; hl.style.top = 86 + mix(ROW[pr[1]], ROW[now[1]], q) * LH - 10 + 'px'; hl.style.height = mix(SEG[pr[1]].length, SEG[now[1]].length, q) * LH + 'px'; } else hl.style.opacity = 0;
   hl.style.background = `rgba(255,200,87,${.15 + .05 * Math.sin(t * 5)})`;
-  lineEls.forEach((l, i) => l.forEach(x => { x.style.opacity = !now || t >= D.A || i == now[1] ? 1 : .72; }));
+  lineEls.forEach((l, i) => l.forEach(x => { x.style.opacity = 1; }));
+  const ty = Math.max(0, ...D.T.map((a, i) => D.typed(i) ? cl((t - a + .15) / .25) * (1 - cl((t - D.end[i] + .05) / .25)) : 0)); area.style.filter = ty > .01 && !P ? `brightness(${1 - .14 * ty})` : '';
   L.flat().forEach(x => { x.style.transform = x.style.background = x.style.boxShadow = x.style.color = ''; });
   D.hits.forEach(([at, f]) => { const p = (t - at) / .95; if (p < 0 || p > 1) return; const q = Math.min(1, p * 7) * Math.min(1, (1 - p) * 5), rgb = S.wrong ? '176,32,58' : '20,130,85'; f.forEach(x => { x.style.transform = `scale(${1 + .08 * q})`; if (q > .3) x.style.color = '#fff'; const l = x.closest('.ln'); l.style.opacity = Math.max(+l.style.opacity, .72 + .28 * q); x.style.background = `rgba(${rgb},${.9 * q})`; x.style.boxShadow = `0 0 0 5px rgba(${rgb},${.9 * q})`; }); });
-  const ty = Math.max(0, ...D.T.map((a, i) => D.typed(i) ? cl((t - a + .15) / .25) * (1 - cl((t - D.end[i] + .05) / .25)) : 0)); area.style.filter = ty > .01 && !P ? `brightness(${1 - .5 * ty}) saturate(${1 - .4 * ty})` : '';
   // 4. shake, red edge, confetti
   const s = P ? null : D.shk.filter(x => t >= x[0] && t < x[0] + .28).pop(), q = s ? (1 - (t - s[0]) / .28) * s[1] : 0; if (s) { area.style.translate = `${Math.sin(t * 95) * 12 * q}px ${-tTop * big * sc}px`; } ['#ed', '#edb'].forEach(x => $(x).style.translate = s ? `${Math.sin(t * 95) * 12 * q}px 0` : ''); $('#red').style.opacity = q * .45;
   fx.clearRect(0, 0, 1080, 1920); const cf = t - D.A - .1; if (S.last && !P && cf > 0 && cf < 2.2) conf.forEach(([x, y, vx, vy, r, col, z]) => { fx.globalAlpha = Math.min(1, (2.2 - cf) * 2); fx.save(); fx.translate(x + (x < 0 ? 1 : -1) * vx * cf * .8, y + vy * cf + 1150 * cf * cf); fx.rotate(r + cf * 8); fx.fillStyle = col; fx.fillRect(-z / 2, -z / 4, z, z / 2); fx.restore(); }); fx.globalAlpha = 1;
