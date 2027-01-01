@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 STATE = os.path.join(HERE, "telegram_state.json")   # written only by telegram.yml: known, sent, stopped, pause, posted, runs, alerts, hits, week, summary
 IST = timezone(timedelta(hours=5, minutes=30))
-SLOTS = {7: "QUK", 9: "TYP", 21: "QUK", 22: "PYT", 23: "SQL"}     # IST hours of the uploads (post_slot.py, python_reel.yml)
+SLOTS = {7: "QUK", 9: "TYP", 13: "PYT", 21: "QUK", 22: "PYT", 23: "SQL"}     # IST hours of the uploads (post_slot.py, python_reel.yml)
 RUNS = ("Generate", "Post slot", "Post reel", "YouTube upload", "Python reel", "Python make")     # the same list as in telegram.yml
 KIND = {"QUK": "⚡ Quick", "TYP": "🎯 Challenge", "SQL": "📚 Classic", "SPL": "⭐ Special", "PYT": "🐍 Python"}
 FOLDER = {"QUK": "insta/quick", "PYT": "python/reel"}
@@ -189,7 +189,7 @@ def when(at, now):
     d = (at.date() - now.astimezone(IST).date()).days
     word = "aaj" if d == 0 else "kal" if d == 1 else f"{at.day} {at:%b}"
     h = at.hour % 12 or 12
-    return f"{word} {'subah' if at.hour < 12 else 'raat'} {h} baje"
+    return f"{word} {'subah' if at.hour < 12 else 'dopahar' if at.hour < 16 else 'raat'} {h} baje"
 
 
 # ---------------------------------------------------------------- one pass
@@ -355,7 +355,7 @@ def stock(s, now):
     text, warn = ["📦 Stock"], []
     for kind, left in todo.items():
         ready = sum(p[:3] == kind or (kind == "SQL" and p[:3] == "SPL") for p in made if p not in up and p not in s["stopped"])
-        end = now.astimezone(IST) + timedelta(days=(ready + len(left)) // (2 if kind == "QUK" else 1))
+        end = now.astimezone(IST) + timedelta(days=(ready + len(left)) // (2 if kind in ("QUK", "PYT") else 1))
         text += ["", KIND[kind], f"{ready} reels taiyaar, {len(left)} sawaal bache", f"Kareeb {end.day} {end:%b} tak chalega"]
         if (end - now.astimezone(IST)).days < 14:
             warn.append(KIND[kind])
@@ -398,14 +398,14 @@ def tube(s, now):
     free = lambda p, at: at >= soon[p] + timedelta(seconds=HOLD, minutes=30) if p in soon else p in s.get("known", []) and (said.get(p) == "ok" or at.timestamp() - s.get("sent", {}).get(p, 0) >= HOLD) and (p[:3] != "SPL" or p in ig)
     todo = sorted((p for p in [*made, *soon] if p not in up and p not in s["stopped"] and p[:3] != "PYT"), key=lambda p: (p[:3] not in ("TYP", "SPL"), p))
     pause = datetime.fromisoformat(s["pause"]) if s.get("pause") else now
-    turns = {a.replace(hour=23): p for a, p in plan(s["stopped"], now, s.get("pause")) if p[:3] == "PYT"} | {
-        now.astimezone(IST).replace(hour=23, minute=0, second=0, microsecond=0): p for p in ig if p[:3] == "PYT" and p not in up}
+    # Python: at 23:00 the first reel that is on Instagram and not here (two a day go up there, one here)
+    python = [(datetime.fromisoformat(ig[p][1]), p) for p in sorted(ig) if p[:3] == "PYT" and p not in up] + [x for x in plan(s["stopped"], now, s.get("pause")) if x[1][:3] == "PYT"]
     quick, nxt = max(rows("yt", "yt_posted.csv"), key=lambda r: r["posted_at"])["id"].endswith("-quick"), []
     for a in ((now.astimezone(IST) + timedelta(days=d)).replace(hour=h, minute=0, second=0, microsecond=0) for d in (0, 1) for h in (1, 6, 11, 16, 21, 23)):
         if a <= now or a < pause:
             continue
         if a.hour == 23:
-            p = turns.get(a)
+            p = python.pop(0)[1] if python and python[0][0] < a else None
         else:
             can = [p for p in todo if free(p, a)]
             p = next((p for p in can if (p[:3] == "QUK") != quick), next(iter(can), None))

@@ -34,19 +34,20 @@ def posted():
 
 
 def turn(pid, now=None):
-    """The day the reel goes up if all goes well (one a day at 22:00 IST), e.g. "30 Dec"."""
+    """The day the reel goes up if all goes well (two a day, 13:00 and 22:00 IST), e.g. "30 Dec"."""
     now, up = now or datetime.now(IST), posted()
-    today = now.date()
-    if now.hour >= 23 or any(datetime.fromisoformat(t).astimezone(IST).date() == today for t in up.values()):
-        today += timedelta(days=1)
+    last = max((datetime.fromisoformat(t).astimezone(IST) for t in up.values()), default=now - timedelta(days=2))
+    slots = [d for d in (now.replace(hour=h, minute=0, second=0, microsecond=0) + timedelta(days=n) for n in range(400) for h in (13, 22))
+             if d > now - timedelta(minutes=30) and abs(d - last) > timedelta(minutes=90)]
     for r in rows():
         if r["id"] in up:
             continue
-        today = max(today, datetime.strptime(r["not_before"], "%Y-%m-%d").date())
+        while f"{slots[0]:%Y-%m-%d}" < r["not_before"]:
+            slots.pop(0)
         if r["id"] == pid:
             break
-        today += timedelta(days=1)
-    return f"{today.day} {today:%b}"
+        slots.pop(0)
+    return f"{slots[0].day} {slots[0]:%b}"
 
 
 def asked(state):

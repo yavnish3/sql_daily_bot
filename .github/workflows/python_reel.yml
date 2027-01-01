@@ -1,7 +1,7 @@
 name: Python reel
 
 # The Python series, apart from the SQL reels: one short run, one job (Instagram or YouTube), then exit.
-# Started only by its own cron-job.org job at 22:00 and 23:00 IST. No sleeping, no self-restart.
+# Started only by its own cron-job.org job at 13:00, 22:00 (Instagram) and 23:00 (YouTube) IST. No sleeping, no self-restart.
 on:
   workflow_dispatch:
 

@@ -1,6 +1,7 @@
 """Python series (PYT001, ...): its own queue, records, Cloudinary folder (python/), workflow and cron job, apart from the SQL reels
-(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 22:00 and 23:00 IST; no sleeping, no self-restart):
-the next reel goes to Instagram (one a day, evening), any other run uploads a reel that is already on Instagram to YouTube.
+(user 2026-12-27). One short run, one job, then exit (started by cron-job.org at 13:00, 22:00 and 23:00 IST; no sleeping, no self-restart):
+the next reel goes to Instagram at 13:00 and at 22:00 (two a day, user 2027-01-02), one in each slot; the 23:00 run uploads a reel that is already on
+Instagram to YouTube (one a day: its API limit), or makes up for a 22:00 post that failed.
 
     python post.py [--dry-run]
 
@@ -17,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IST = timezone(timedelta(hours=5, minutes=30))
+SLOTS = ((12 * 60 + 45, 17 * 60), (21 * 60 + 45, 24 * 60))      # minutes of the IST day: one Instagram reel in each
 IG, YT = os.path.join(HERE, "posted_instagram.csv"), os.path.join(HERE, "posted_youtube.csv")
 
 
@@ -29,8 +31,18 @@ def day(at):
     return f"{at.astimezone(IST):%Y-%m-%d}"
 
 
-def posted_on(at):
-    return any(day(datetime.fromisoformat(r["posted_at"])) == day(at) for r in rows(IG))
+def minute(at):
+    return at.astimezone(IST).hour * 60 + at.astimezone(IST).minute
+
+
+def slot(at):
+    return next((s for s in SLOTS if s[0] <= minute(at) < s[1]), None)
+
+
+def posted_in(s, at):
+    """Did a reel go up today since this slot began? (a second start of the same slot posts nothing)"""
+    times = [datetime.fromisoformat(r["posted_at"]) for r in rows(IG)]
+    return any(day(t) == day(at) and minute(t) >= s[0] for t in times)
 
 
 def waiting(at):
@@ -48,9 +60,11 @@ def waiting(at):
 
 def job(now):
     """("instagram" | "youtube", id) or (None, None)."""
-    todo, evening = waiting(now), 21 * 60 + 45 <= now.astimezone(IST).hour * 60 + now.astimezone(IST).minute
-    if todo and evening and not posted_on(now):
+    todo, s = waiting(now), slot(now)
+    if todo and s and not posted_in(s, now):
         return "instagram", todo[0]
+    if s == SLOTS[0]:
+        return None, None               # YouTube has its own run at 23:00
     on_yt = {r["id"] for r in rows(YT)}
     left = [r["id"] for r in rows(IG) if r["id"] not in on_yt]
     return ("youtube", left[0]) if left else (None, None)
