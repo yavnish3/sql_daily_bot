@@ -1,0 +1,65 @@
+{
+ "qid": "QUK030",
+ "n": 30,
+ "topic": "RANK vs DENSE_RANK",
+ "title": "[[RANK]] or [[DENSE_RANK]]?",
+ "sub": "",
+ "ask": "Do topper ke baad John ki rank kya hogi?",
+ "question": "Do topper ke baad John ki rank kya hogi?",
+ "level": "Medium",
+ "tables": [
+  {
+   "name": "results",
+   "columns": [
+    "student",
+    "marks"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     95
+    ],
+    [
+     "Sara",
+     95
+    ],
+    [
+     "John",
+     90
+    ],
+    [
+     "Meera",
+     80
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT student, RANK() OVER (ORDER BY marks DESC) AS rnk, DENSE_RANK() OVER (ORDER BY marks DESC) AS dense",
+  "FROM results",
+  "ORDER BY rnk, student"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "RANK skips · DENSE_RANK does not",
+ "caption": "RANK vs DENSE_RANK | SQL Interview Question\nDo topper aa gaye. Ab John ghar pe second bole ya third? 🏆\n\n✅ Sawaal: Do topper ke baad John ki rank kya hogi?\n🧠 RANK skips · DENSE_RANK does not\n\n💬 Comment karo: ROW_NUMBER yahan John ko kya dega?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "Do topper aa gaye. Ab John ghar pe second bole ya third?",
+  "Marks se rank deni hai, do tareeke se.",
+  "Aarav aur Sara ke marks barabar, dono ghar mithai!",
+  "RANK bola, John third. Ek number chhod diya! Gazab bezzati hai yaar!",
+  "DENSE RANK bola, John second. Koi number nahi chhoota!",
+  "Topper sabse upar, jaise coaching ke poster mein.",
+  "RANK number chhodta hai, DENSE RANK nahi. Appraisal mein DENSE RANK hi maangna!"
+ ],
+ "voice": true,
+ "made": "2027-01-02",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 29.14,
+ "uploaded": true
+}

@@ -211,3 +211,13 @@ Itna paisa ja kahan raha hai? Boss ke sawaal par sab chup! 💸
 📌 Save karo · Follow karo @the30secdev
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics",26.27,1.1
+QUK030,RANK vs DENSE_RANK,"RANK vs DENSE_RANK | SQL Interview Question
+Do topper aa gaye. Ab John ghar pe second bole ya third? 🏆
+
+✅ Sawaal: Do topper ke baad John ki rank kya hogi?
+🧠 RANK skips · DENSE_RANK does not
+
+💬 Comment karo: ROW_NUMBER yahan John ko kya dega?
+📌 Save karo · Follow karo @the30secdev
+
+#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",29.14,1.1
