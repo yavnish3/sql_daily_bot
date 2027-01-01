@@ -16,7 +16,7 @@ import type_reel as T
 OUT, QUEUE = os.path.join(H, "out"), os.path.join(H, "..", "reels.csv")
 FEMALE, MALE = "Narrator", "Bunty"
 PITCH = {"N": 1, "P": 1.05, "B": 1, "X": .86, "M": .83, "K": 1.17}     # N narrator, P Pinky, B Bunty, X Boss, M Masterji, K Golu
-TEMPO, HOLD, A_DAY = 1.1, 2.2, 2           # user 2026-12-28: voice 1.1 (1.14 was fast, 1.0 slow), finished code stands still for HOLD s; 2 reels a day; the third run of the day only makes up for a failed one
+TEMPO, HOLD, A_DAY = 1.1, 2.2, 3           # user 2026-12-28: voice 1.1 (1.14 was fast, 1.0 slow), finished code stands still for HOLD s; user 2027-01-02: 3 reels a day, one in each run (2 go up, 1 for the stock)
 OWN_OK = 3                                 # for the first reels the user gets a mail (ok = ask, ../ok_mail.py): "nahi" stops one, no answer = it goes up
 M.TAG_WORDS = tuple(set(M.TAG_WORDS) | {"angry", "curious", "nervous", "narrator"})
 norm = lambda w: re.sub(r"[^a-z]", "", w.lower())
