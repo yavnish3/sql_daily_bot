@@ -75,6 +75,8 @@ def sound_key(w):
 
 
 def alike(a, b):
+    if b in COUNT[:11] and re.sub(r"\W", "", str(a).lower()) == "zero one two three four five six seven eight nine ten".split()[COUNT.index(b)]:
+        return 1    # the script says "three", Whisper wrote 3
     a, b = sound_key(a), sound_key(b)
     d = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -105,15 +107,28 @@ def align(script, heard):
     return out
 
 
+COUNT = ("zero ek do teen chaar paanch chhe saat aath nau das gyarah barah terah chaudah pandrah solah satrah atharah unnees bees ikkees baais teis "
+         "chaubees pachees chhabbees sattais atthais untees tees ikattees battees taintees chauntees paintees chhattees saintees adtees untaalees "
+         "chaalis iktaalis bayaalis taintaalis chavaalis paintaalis chhiyaalis saintaalis adtaalis unchaas pachaas ikyaavan baavan tirpan chauvan "
+         "pachpan chhappan sattavan atthavan unsath saath iksath baasath tirsath chausath painsath chhiyasath sadsath adsath unhattar sattar ikhattar "
+         "bahattar tihattar chauhattar pachhattar chhihattar satahattar athahattar unaasi assi ikyaasi bayaasi tiraasi chauraasi pachaasi chhiyaasi "
+         "sataasi athaasi navaasi nabbe ikyaanve baanve tiraanve chauraanve pachaanve chhiyaanve sattaanve atthaanve ninyaanve").split()
+
+
+def in_words(n):
+    """1300 -> terah sau, 70000 -> sattar hazaar, 2025 -> do hazaar pachees (below 1 lakh)."""
+    a, n = (n // 1000, n % 1000) if n >= 2000 or n // 100 == 10 else (0, n)
+    return ([COUNT[a], "hazaar"] if a else []) + ([COUNT[n // 100], "sau"] if n >= 100 else []) + ([COUNT[n % 100]] if n % 100 or not (a or n) else [])
+
+
 def spoken(words):
-    """Whisper writes "paanch point paanch" as 5.5: one written word -> the three spoken ones, the time shared between them."""
+    """Whisper writes numbers in digits (5.5 = paanch point paanch, 1,300 = terah sau): one written word -> the spoken ones, the time shared between them."""
     out = []
     for w in words:
-        m = re.fullmatch(r"\W*(\d+)[.'’](\d+)\W*", w["w"])
-        for k, x in enumerate([str(int(m[1])), "point", str(int(m[2]))] if m else []):
-            step = (w["e"] - w["t"]) / 3
-            out.append({"w": x, "t": round(w["t"] + k * step, 3), "e": round(w["t"] + (k + 1) * step, 3)})
-        out += [] if m else [w]
+        m = re.fullmatch(r"\W*(\d{1,2},\d{3}|\d{1,5})(?:[.'’](\d+))?\W*", w["w"])
+        say = in_words(int(m[1].replace(",", ""))) + (["point", str(int(m[2]))] if m[2] else []) if m else []
+        step = (w["e"] - w["t"]) / max(1, len(say))
+        out += [{"w": x, "t": round(w["t"] + k * step, 3), "e": round(w["t"] + (k + 1) * step, 3)} for k, x in enumerate(say)] or [w]
     return out
 
 
