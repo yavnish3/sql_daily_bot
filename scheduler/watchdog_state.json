@@ -12,8 +12,10 @@
   "SQL097",
   "SQL098"
  ],
- "last_run": "2027-01-01 20:01 IST",
- "notified": [],
+ "last_run": "2027-01-02 00:03 IST",
+ "notified": [
+  "last carousel was posted # h ago (expected every <= # h)"
+ ],
  "qa_seen": [
   "SQL082:none",
   "SQL083:05e8c81210fe",
