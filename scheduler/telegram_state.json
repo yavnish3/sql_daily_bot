@@ -264,11 +264,13 @@
   "TYP007",
   "TYP008",
   "TYP009",
-  "TYP010"
+  "TYP010",
+  "TYP011"
  ],
  "stopped": [],
  "summary": "2027-01-01",
  "alerts": [
+  "failed runs in the last # h# Python make x# (latest #)",
   "last carousel was posted # h ago (expected every <= # h)"
  ],
  "posted": [
@@ -875,7 +877,8 @@
   "PYT010": 1798770754,
   "QUK029": 1798777969,
   "QUK030": 1798828430,
-  "PYT011": 1798836820
+  "PYT011": 1798836820,
+  "TYP011": 1798846418
  },
  "runs": [
   53195363930
