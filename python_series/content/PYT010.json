@@ -1,0 +1,21 @@
+{
+ "id": "PYT010",
+ "module": "Python for Data",
+ "topic": "Indentation",
+ "hook": "1 space zyada, poora code band 😵",
+ "caption": "1 space zyada, poora code band 😵\n\nTopic: Indentation 🐍\n\n✅ if ke andar ki har line barabar space par\n✅ 1 space zyada = IndentationError\n✅ 4 space rakho, Tab aur space mix mat karo\n\n💡 Masterji ki tip: Har level par 4 space rakho, aur Tab aur space ko kabhi mix mat karo.\n\nPython for Data · Part 10\n\n💬 Comment karo: Space ki galti ne tumhara kitna time khaya?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "total = 500",
+  "if total > 100:",
+  "    print(\"Free delivery\")",
+  "    print(\"Thank you\")"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT010",
+  "title": "Indentation in Python | Python for Beginners in Hindi #10 #shorts",
+  "description": "1 space zyada, poora code band 😵\nAaj ka topic: Indentation\n\nIs Short mein seekho:\n✅ if ke andar ki har line barabar space par\n✅ 1 space zyada = IndentationError\n✅ 4 space rakho, Tab aur space mix mat karo\n💡 Har level par 4 space rakho, aur Tab aur space ko kabhi mix mat karo.\n\n💻 Code:\ntotal = 500\nif total > 100:\n    print(\"Free delivery\")\n    print(\"Thank you\")\n\n💬 Comment karo: Space ki galti ne tumhara kitna time khaya?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "Indentation,Python Indentation,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2027-01-01"
+}
