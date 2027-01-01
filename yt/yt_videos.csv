@@ -6726,3 +6726,23 @@ Query line by line chalti hai, table saath saath badalta hai 👀
 Roz ek SQL interview question, Hinglish mein. Subscribe karo!
 
 #sql #sqlinterview #dataanalyst #learnsql #dataanalytics #shorts","SQL,SQL interview questions,SQL query,SQL tutorial,learn SQL,SQL for beginners,SQL interview,LeetCode SQL,database,MySQL,PostgreSQL,data analyst,data analyst interview,SQL practice,SQL shorts,coding interview,data engineer interview,DBMS,tech interview,SQL in 30 seconds"
+TYP010,LIKE % Mistake in SQL | SQL Interview Question in Hindi #shorts,"Chalaan Delhi ka tha, kat gaya Isha ka! 🚗
+SQL interview question: Sirf DL se shuru hone wali number plate nikalo
+
+Is Short mein seekho:
+✅ '%DL%' = DL kahin bhi ho, beech mein bhi
+✅ 'DL%' = sirf DL se shuru
+✅ '%DL' = DL par khatam
+
+💻 Query:
+SELECT owner, plate
+FROM vehicles
+WHERE plate LIKE 'DL%'
+
+💬 Comment karo: Tumhari gaadi ka number kis state ka hai?
+
+🚀 The 30 Sec Dev: roz SQL seekho, simple Hinglish mein.
+🔔 Subscribe karo: @the_30sec_dev
+📸 Instagram: @the30secdev
+
+#sql #sqlinterview #sqlinhindi #learnsql #dataanalyst #shorts","SQL,SQL interview questions,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,sql like,sql like operator,sql wildcard,sql percent wildcard,sql starts with,sql common mistakes,data analyst interview,SQL practice,MySQL,PostgreSQL,SQL shorts"

@@ -1,32 +1,30 @@
-run at 2027-01-01 05:30 UTC
+run at 2027-01-01 10:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK029-quick
+TYP010: added to yt_videos.csv
+Next: TYP010
 {
  "snippet": {
-  "title": "Costliest Department SQL Query | SQL Interview Question #shorts",
+  "title": "LIKE % Mistake in SQL | SQL Interview Question in Hindi #shorts",
   "tags": [
    "SQL",
    "SQL interview questions",
-   "SQL query",
+   "SQL in Hindi",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
-   "MySQL",
-   "PostgreSQL",
-   "data analyst",
+   "sql like",
+   "sql like operator",
+   "sql wildcard",
+   "sql percent wildcard",
+   "sql starts with",
+   "sql common mistakes",
    "data analyst interview",
    "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "MySQL",
+   "PostgreSQL",
+   "SQL shorts"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -39,8 +37,8 @@ Next: QUK029-quick
  }
 }
 Cover intro added (1s)
-Downloaded 3.3 MB, uploading to YouTube…
+Downloaded 13.9 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK029-quick  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded TYP010  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []
