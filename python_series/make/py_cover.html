@@ -1,0 +1,77 @@
+<!-- cover of the Python reels, drawn by py_cover.py over the scene of the reel (campus / classroom, people at the desk).
+ Today's centred layout + a PYTHON sign and a code window with the real result. Everything inside y 240-1680 (the 3:4 profile grid). -->
+<style>
+#w.cv>*:not(#g1):not(#g2):not(#room):not(#table):not(.pp):not(.nt):not(#hd):not(#cv){display:none!important}
+#cv{position:absolute;inset:0;text-align:center;font-family:'Bricolage Grotesque';font-weight:800}
+#cv .py{position:absolute;left:0;right:0;top:254px;display:flex;justify-content:center}
+#cv .py b{font:800 62px/1 'Bricolage Grotesque';letter-spacing:.02em;padding:14px 30px 20px;background:#2F6FA8;color:#fff;border-radius:24px 0 0 24px}
+#cv .py b+b{background:#FFD43B;color:#0B1B38;border-radius:0 24px 24px 0;letter-spacing:-.01em}
+#cv .tp{position:absolute;left:40px;right:40px;top:364px;color:#FFD43B;text-wrap:balance;line-height:1.02;letter-spacing:-.03em;text-shadow:0 7px 0 rgba(4,12,32,.55)}
+#cv .hk{position:absolute;left:40px;right:40px;line-height:1.06;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 5px 0 rgba(4,12,32,.55)}
+#cv .hk s{text-decoration:none;white-space:nowrap}
+#cv .hk .c{color:#7CC4FF}#cv .hk .r{color:#FF6B81}#cv .hk .g{color:#5CFFB0}
+#cv .bx0{position:absolute;left:44px;width:992px;border-radius:32px;padding:6px;background:linear-gradient(100deg,#4B8BBE 0 50%,#FFD43B 50%);box-shadow:0 18px 50px #000a}
+#cv .in{height:100%;border-radius:27px;background:#0B1226;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+#cv .tb{height:66px;flex:none;background:#17223F;display:flex;align-items:flex-end;padding:0 24px;font:700 32px/1 'JetBrains Mono'}
+#cv .tb span{background:#0B1226;color:#FFD43B;border-top:5px solid #FFD43B;border-radius:14px 14px 0 0;padding:10px 24px 14px;height:56px}
+#cv .tb i{margin-left:auto;align-self:center;font:800 28px/1 Inter;color:#0B1B38;background:#5CFFB0;border-radius:12px;padding:8px 18px 9px}
+#cv .cd0{flex:1;display:flex;flex-direction:column;justify-content:center}
+#cv .l0{font-family:'JetBrains Mono';font-weight:700;font-variant-ligatures:none;white-space:pre;color:#fff;display:flex}
+#cv .l0 u{text-decoration:none;color:#56658C;width:1.5em;flex:none;text-align:right;margin-right:.55em}
+#cv .kw{color:#6DB8FF}#cv .st{color:#7DF0B2}#cv .fn{color:#FFD43B}#cv .nu{color:#FFA657}#cv .co{color:#93A4C8}
+#cv .rs{flex:none;border-top:3px solid #2C3A60;background:#07101F;color:#5CFFB0;font-family:'JetBrains Mono';font-weight:800;font-variant-ligatures:none;padding:10px 30px 16px}
+#cv .rs small{display:block;font:500 30px/1.3 'JetBrains Mono';color:#8FA0C8}#cv .rs small em{font-style:normal;color:#6DB8FF}
+#cv .rs div{white-space:pre-wrap;line-height:1.12;overflow-wrap:anywhere}
+#cv .rs.bad{background:#3A0F1C;border-color:#FF4D5E;color:#FF8EA0}#cv .rs.none div{color:#93A4C8;font-weight:500}
+#cv .li{font-family:'Bricolage Grotesque';color:#fff;padding:0 40px;white-space:nowrap;line-height:1;overflow:hidden;flex:none}#cv .li em{font-style:normal;color:#FFD43B}
+</style>
+<script>
+window.pyCover=C=>{   // {n, label, hook, file, code: [lines], out: [lines], error, bad, list: [[left, text]]}
+ const w=$('w'),bad=[],ZP=.9;renderFrame(0);w.classList.add('cv');
+ for(const id of ALL){const on=PAIR.includes(id),z=ZP*SZ(id);put($(id),on?(RT(id)?795:285)-200*z:0,on?FL+OFF(id)-440*z:0,z,0,on?1:0);if(!on)continue;mood(id,1,(V[0].m||{})[id]||{M:'stern',K:'scared'}[id]||'smile',0);$(id).querySelector('.pr').textContent='';$(id).querySelector('.hn').style.opacity=0}
+ [['nL',PAIR[0]],['nR',PAIR[1]]].forEach(([n,id])=>{$(n).textContent=NAME[id];$(n).className='nt'});
+ const cv=document.createElement('div');cv.id='cv';w.append(cv);
+ const KW=/^(if|elif|else|for|while|in|not|and|or|is|import|from|as|def|return|class|True|False|None|lambda|try|except|with|break|continue|pass)$/;
+ const col=l=>{let o='',m;const re=/#.*|[fr]?"""|[fr]?"(?:\\.|[^"\\])*"?|[fr]?'(?:\\.|[^'\\])*'?|\b\d[\d_]*(?:\.\d+)?\b|[A-Za-z_]\w*|\s+|./gu;while(m=re.exec(l)){const x=m[0],nx=l.slice(re.lastIndex),c=x[0]=='#'?'co':/^[fr]?["']/.test(x)?'st':/^\d/.test(x)?'nu':KW.test(x)?'kw':/^[A-Za-z_]/.test(x)&&/^\s*\(/.test(nx)?'fn':'';o+=c?`<span class="${c}">${esc(x)}</span>`:esc(x)}return o};
+ let tri=false;const rows=C.code.map(l=>{const q=(l.match(/"""/g)||[]).length,was=tri;if(q%2)tri=!tri;return was?(k=>k<0?`<span class="st">${esc(l)}</span>`:`<span class="st">${esc(l.slice(0,k+3))}</span>`+col(l.slice(k+3)))(l.indexOf('"""')):q==1?(k=>col(l.slice(0,k))+`<span class="st">${esc(l.slice(k))}</span>`)(l.indexOf('"""')):col(l)});
+ const res=C.out.join('\n'),toks=new Set(C.code.join('\n').match(/[A-Za-z_]\w*|\d+(?:\.\d+)?/g)||[]),sure=s=>/^(\d|[a-z_]+\()/.test(s)||/["<>*]/.test(s)||/^=$/.test(s)||/^(True|False)$/.test(s);
+ const ws=C.hook.split(' ').map(x=>{const p=x.replace(/^[,.!?:;]+|[,.!?:;]+$/g,''),c=p&&p==res&&!C.hook.includes('?')|0||p&&p==res&&C.hook.includes('bola')?(C.bad?'r':'g'):sure(p)&&(p.match(/[A-Za-z_]\w*|\d+(?:\.\d+)?/g)||['=']).every(k=>k=='='||toks.has(k))?'c':'';return[x,c]});
+ ws.forEach((q,i)=>{const a=ws[i-1],b=ws[i+1];if(!q[1]&&a&&b&&a[1]&&b[1]&&toks.has(q[0]))q[1]='c'});ws.forEach((q,i)=>{if(/^=$/.test(q[0])&&!((ws[i-1]||[])[1]&&(ws[i+1]||[])[1]))q[1]=''});
+ // a number alone stays with its word, the emoji with the last word
+ const tail=ws.map(([x,c],i)=>(c?`<span class="${c}">${esc(x)}</span>`:esc(x))+(i==ws.length-1?'':i==ws.length-2||/^\d+$/.test(x)?'\u00a0':' ')).join('');
+ cv.innerHTML=`<div class="py"><b>🐍 PYTHON</b><b>PART ${C.n}</b></div><div class="tp"><span>${esc(C.label)}</span></div><div class="hk">${tail}</div><div class="bx0"><div class="in"><div class="tb"><span>${esc(C.file)}</span>${C.list?'':'<i>▶ Run</i>'}</div></div></div>`;
+ const q=s=>cv.querySelector(s),tp=q('.tp'),hk=q('.hk'),bx=q('.bx0'),inn=q('.in'),LOW=FL-440*ZP-4+(MK?14:22);
+ const fit=(hi,lo,f)=>{for(let z=hi;z>=lo;z-=2)if(f(z))return z;return 0},T0=364;
+ // 1. the code: as big as it can be beside a topic of 128 and a hook of 88 px; the box is only as high as its content
+ const body=document.createElement('div');body.className='cd0';inn.append(body);let H=0;
+ const ROOM=LOW-T0-138-190-52-66-12;
+ if(C.list){const n=C.list.length;body.innerHTML=C.list.map(([a,b])=>`<div class="li"><span><em>${esc(a)}</em> ${esc(b)}</span></div>`).join('');const e=[...body.querySelectorAll('.li span')];
+  const z=fit(Math.floor(Math.min(60,(ROOM-44)/n/1.24)),34,f=>{e.forEach(x=>x.style.fontSize=f+'px');return e.every(x=>x.offsetWidth<=890)});if(!z)bad.push('list');
+  body.querySelectorAll('.li').forEach(x=>x.style.height=x.style.lineHeight=z*1.24+'px');H=66+n*z*1.24+18}
+ else{const L=C.code.length,cols=Math.max(...C.code.map(l=>[...l].length)),num=L>1;let ok=0;
+  const rs=document.createElement('div');rs.className='rs'+(C.bad?' bad':'')+(res?'':' none');inn.append(rs);const big=C.out.length==1&&!C.error&&res.length<=14,wide=Math.max(1,...C.out.map(l=>[...l].length));
+  for(let z=Math.min(78,Math.floor((num?875:925)/((cols+(num?2.05/.6:.5))*.6)));z>=30&&!ok;z-=2)for(const cmd of[1,0]){
+   const left=ROOM-L*z*1.28-14-29-(cmd?39:0),f=!res?Math.min(44,left/1.15):C.error?fit(50,36,g=>{rs.innerHTML=`<div style="font-size:${g}px">${esc(res)}</div>`;return rs.firstChild.offsetHeight<=left}):Math.min(big?88:66,left/C.out.length/1.12,900/(wide*.602));
+   if(f<(C.error||!res?36:Math.min(z*.85,44)))continue;
+   const lh=L>3?1.26:1.34;body.innerHTML=rows.map(r=>`<div class="l0" style="font-size:${z}px;line-height:${z*lh}px">${r}</div>`).join('');
+   body.querySelectorAll('.l0').forEach((e,i)=>e.innerHTML=(num?`<u>${i+1}</u>`:'<u style="width:.5em;margin:0"></u>')+`<span>${rows[i]}</span>`);
+   rs.innerHTML=(cmd?`<small><em>$</em> python ${esc(C.file)}</small>`:'')+`<div style="font-size:${f}px">${res?esc(res):'(kuch print nahi hua)'}</div>`;H=66+L*z*lh+22+rs.offsetHeight;ok=z;break}
+  if(!ok)bad.push('code')}
+ // 2. topic and hook take the room that is left; code of many lines gets a tighter box before the hook gets small
+ let free=LOW-12-H-T0,best=null;tp.style.whiteSpace='nowrap';const most=fit(124,60,z=>{tp.style.fontSize=z+'px';return tp.firstChild.offsetWidth<=980});
+ const words=t=>t.split(' ').length;
+ const text=()=>{best=null;free=LOW-12-H-T0;for(const ln of[1,2]){if(ln==2&&(words(C.label)<2||C.label.length<9))continue;
+  for(let t=ln==1?214:170;t>=(ln==1?most:120);t-=4){tp.style.whiteSpace=ln==1?'nowrap':'normal';tp.style.fontSize=t+'px';if(tp.firstChild.offsetWidth>980||tp.offsetHeight>t*1.02*ln+4)continue;
+   const h=fit(132,76,z=>{hk.style.fontSize=z+'px';return hk.offsetHeight<=z*1.06*3+4&&hk.scrollWidth<=hk.clientWidth&&tp.offsetHeight+hk.offsetHeight+24+34+26<=free});
+   if(!h)continue;const v=Math.min(t,170)*.7+Math.min(h,108)*2.4+h*.5+(ln==1?12:0);if(!best||v>best.v)best={v,t,h,ln}}}};
+ text();
+ if((!best||best.h<92)&&!C.list){const rs=q('.rs'),ls=[...body.querySelectorAll('.l0')],z=ls.length?parseFloat(ls[0].style.fontSize):0,sm=rs.querySelector('small'),d=rs.querySelector('div');
+  for(const k of[()=>sm&&sm.remove(),()=>ls.forEach(e=>e.style.lineHeight=z*1.18+'px'),()=>{rs.style.padding='8px 30px 12px';d.style.fontSize=Math.min(parseFloat(d.style.fontSize),C.error?42:50)+'px'}]){
+   k();H=66+ls.reduce((a,e)=>a+e.offsetHeight,0)+14+rs.offsetHeight;text();if(best&&best.h>=92)break}}
+ if(!best)bad.push('text');else{tp.style.whiteSpace=best.ln==1?'nowrap':'normal';tp.style.fontSize=best.t+'px';hk.style.fontSize=best.h+'px';
+  const g=Math.max(0,free-tp.offsetHeight-hk.offsetHeight-24-34-26)/4;tp.style.top=T0+g+'px';hk.style.top=T0+g+tp.offsetHeight+24+g+'px';bx.style.top=hk.offsetTop+hk.offsetHeight+34+g+'px';bx.style.height=H+12+'px';
+  window.cvInfo=[C.list?0:parseFloat(body.querySelector('.l0').style.fontSize),Math.round(H),best.h,best.t,best.ln,Math.round(g)]}
+ cv.querySelectorAll('.l0 span').forEach(e=>{if(e.getBoundingClientRect().right>1028)bad.push('code width')});if(inn.scrollHeight>inn.clientHeight+1)bad.push('box height');
+ return bad};
+window.pyCoverOff=()=>{$('w').classList.remove('cv');const c=$('cv');if(c)c.remove()};
+</script>

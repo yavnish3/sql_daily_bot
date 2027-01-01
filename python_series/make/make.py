@@ -484,9 +484,14 @@ async def look(p, d, wd, sheet=False, cover=None):
                 fs.append(f"{wd}/still_{len(fs):02}.jpg")
                 await pg.screenshot(path=fs[-1], type="jpeg", quality=80)
         if cover:
-            await pg.evaluate("renderCover()")
-            await pg.wait_for_timeout(300)
-            await pg.screenshot(path=cover, type="jpeg", quality=92)
+            try:
+                import py_cover
+                await py_cover.draw(pg, d["id"], cover)
+            except Exception as e:  # noqa: BLE001 - the new cover failed: the old design
+                print(f"  new cover failed ({e}), using the old one", flush=True)
+                await pg.evaluate("renderCover()")
+                await pg.wait_for_timeout(300)
+                await pg.screenshot(path=cover, type="jpeg", quality=92)
         await b.close()
     if fs:
         n, c = len(fs), 9
