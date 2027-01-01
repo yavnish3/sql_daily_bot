@@ -223,6 +223,13 @@ def read_buttons(s):
         s["known"] = sorted(set(s["known"]) | (set(said) & set(made)))      # an answer shows that the reel was seen
 
 
+def thumbnail(pid, media, video):
+    """The cover under its video (user 2027-01-01). Only an extra: without it the reel still counts as sent."""
+    folder = "python/thumbnails" if pid.startswith("PYT") else "insta/thumbnails"
+    return call("sendPhoto", chat_id=keys()[1], photo=f"{media}/image/upload/{folder}/{pid}.jpg", caption=f"🖼 {pid} ka thumbnail",
+                disable_notification=True, reply_parameters={"message_id": video["message_id"], "allow_sending_without_reply": True})
+
+
 def new_reels(s, now):
     made, up = queues(), instagram()
     known = set(s["known"])
@@ -238,6 +245,8 @@ def new_reels(s, now):
                 sent = call("sendMessage", chat_id=keys()[1], text=f"{text}\n\n{url if media else ''}", reply_markup=board(pid))
             if not sent:
                 continue        # not known yet: again with the next pass
+            if media:
+                thumbnail(pid, media, sent)
             s.setdefault("sent", {})[pid] = int(now.timestamp())
             print(f"{pid}: sent", flush=True)
         known.add(pid)
