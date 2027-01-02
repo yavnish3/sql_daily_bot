@@ -1,0 +1,77 @@
+{
+ "qid": "QUK031",
+ "n": 31,
+ "topic": "ON vs WHERE",
+ "title": "[[ON]] or [[WHERE]]?",
+ "sub": "",
+ "ask": "Saare customers, saath mein sirf Paid order",
+ "question": "Saare customers, saath mein sirf Paid order",
+ "level": "Easy",
+ "tables": [
+  {
+   "name": "customers",
+   "columns": [
+    "id",
+    "name"
+   ],
+   "rows": [
+    [
+     1,
+     "Aarav"
+    ],
+    [
+     2,
+     "Sara"
+    ],
+    [
+     3,
+     "John"
+    ]
+   ]
+  },
+  {
+   "name": "orders",
+   "columns": [
+    "customer_id",
+    "status"
+   ],
+   "rows": [
+    [
+     1,
+     "Paid"
+    ],
+    [
+     2,
+     "Failed"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  "SELECT c.name, o.status",
+  "FROM customers c",
+  "LEFT JOIN orders o ON c.id = o.customer_id AND o.status = 'Paid'"
+ ],
+ "notes": [
+  "-",
+  "-",
+  "-"
+ ],
+ "trick": "Right table's filter goes in ON",
+ "caption": "ON vs WHERE | SQL Interview Question\nLEFT JOIN lagaya, phir bhi customer gayab! Shart galat jagah baithi thi. 👻\n\n✅ Sawaal: Saare customers, saath mein sirf Paid order\n🧠 Right table's filter goes in ON\n\n💬 Comment karo: INNER JOIN mein ON aur WHERE se fark padega?\n📌 Save karo · Follow karo @the30secdev\n\n#sql #sqlinterview #dataanalyst #learnsql #dataanalytics",
+ "say": [
+  "LEFT JOIN lagaya, phir bhi customer gayab! Shart galat jagah baithi thi.",
+  "Saare customers chahiye, saath mein sirf Paid order.",
+  "Customers table mein teen log hain.",
+  "Paid wali shart ON mein likh. WHERE mein likhi, toh Sara aur John salary jaise gayab!",
+  "Ab teeno bach gaye. Paid order nahi mila, toh NULL.",
+  "LEFT JOIN mein right table ki shart, ON mein likh. Interviewer WHERE bole, toh bas muskura dena!"
+ ],
+ "voice": true,
+ "made": "2027-01-02",
+ "voice_name": "gemini",
+ "cover_at": 1.1,
+ "has_cover": true,
+ "dur": 26.17,
+ "uploaded": true
+}
