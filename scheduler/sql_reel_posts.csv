@@ -2465,3 +2465,19 @@ SQL Interview Series
 Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
 
 #sql #sqlinterview #sqlinhindi #learnsql #dataanalyst",
+SQL215,Interview Prep,Google 2nd Top Salary,,Part 215 | Google 2nd Top Salary,"SQL Interview Question: 2nd highest salary in each department (Google)
+
+Google ko har team ka runner-up chahiye! 🥈
+
+✅ PARTITION BY teams ko alag karta hai
+✅ DENSE_RANK ties handle karta hai bina gap ke
+✅ CTE use karne se query clean rehti hai
+✅ WHERE rnk = 2 se runner-up milta hai
+
+💬 Comment karo: Agar ROW_NUMBER use karte toh kya hota?
+
+SQL Series · Part 215
+
+Save karo 📌 · Follow karo @the30secdev daily SQL ke liye!
+
+#sql #googlesql #windowfunctions #dataanalytics #sqlinterview",

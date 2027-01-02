@@ -1,0 +1,240 @@
+{
+ "id": "SQL215",
+ "part": 215,
+ "module": "Interview Prep",
+ "topic": "Google 2nd Top Salary",
+ "next": "YouTube Best Streak",
+ "hook": "Google ko har team ka [[runner-up]] chahiye",
+ "cover_sticker": "🏢",
+ "revisit_of": null,
+ "slides": [
+  {
+   "type": "concept",
+   "title": "Aaj ka [[Sawaal]]",
+   "sticker": "🤔",
+   "points": [
+    "Har department ki **2nd highest** salary wala employee dhoondo",
+    "**Socho:** Pehle dept wise grouping",
+    "Salary ko bade se chhota rank karo",
+    "Sirf **Rank 2** wale ko select karo"
+   ],
+   "note": "Bole toh: Har team mein kisne silver medal jeeta? 🥈",
+   "who": "SIMPLE BHASHA MEIN"
+  },
+  {
+   "type": "table",
+   "title": "Sample [[employees]] table",
+   "sticker": "📋",
+   "columns": [
+    "emp_name",
+    "dept",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Aarav",
+     "Cloud",
+     "250000"
+    ],
+    [
+     "Isha",
+     "Cloud",
+     "310000"
+    ],
+    [
+     "Rohan",
+     "Cloud",
+     "280000"
+    ],
+    [
+     "Meera",
+     "Ads",
+     "220000"
+    ],
+    [
+     "Kabir",
+     "Ads",
+     "260000"
+    ],
+    [
+     "Sara",
+     "Ads",
+     "260000"
+    ]
+   ],
+   "note": "Notice: Ads mein Kabir aur Sara dono ki salary **same** hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "code",
+   "title": "Asli [[Interview]] Code",
+   "sticker": "💻",
+   "file": "top_salary.sql",
+   "code": "WITH ranked AS (\nSELECT emp_name, dept, salary,\nDENSE_RANK() OVER (\n  PARTITION BY dept \n  ORDER BY salary DESC\n) AS rnk\nFROM employees\n)\nSELECT dept, emp_name, salary\nFROM ranked\nWHERE rnk = 2;",
+   "note": "CTE use kiya taki query ekdum **clean** dikhe.",
+   "who": "PRO MOVE"
+  },
+  {
+   "type": "concept",
+   "title": "Query [[Breakdown]]",
+   "sticker": "🧩",
+   "points": [
+    "**PARTITION BY dept**: Cloud aur Ads ki alag list banayi",
+    "**ORDER BY salary DESC**: Top salary ko #1 rank diya",
+    "**DENSE_RANK()**: Ties handle karega (1,1,2)",
+    "**WHERE rnk = 2**: Sirf 2nd position wale log"
+   ],
+   "note": "Cloud mein: Isha (3.1L) #1, toh Rohan (2.8L) #2 banega.",
+   "who": "BHAI TIP 💡"
+  },
+  {
+   "type": "table",
+   "title": "Query ka [[Dry Run]]",
+   "sticker": "⚙️",
+   "columns": [
+    "emp_name",
+    "dept",
+    "rnk"
+   ],
+   "rows": [
+    [
+     "Isha",
+     "Cloud",
+     "1"
+    ],
+    [
+     "Rohan",
+     "Cloud",
+     "2"
+    ],
+    [
+     "Aarav",
+     "Cloud",
+     "3"
+    ],
+    [
+     "Kabir",
+     "Ads",
+     "1"
+    ],
+    [
+     "Sara",
+     "Ads",
+     "1"
+    ],
+    [
+     "Meera",
+     "Ads",
+     "2"
+    ]
+   ],
+   "highlight": [
+    1,
+    5
+   ],
+   "note": "Ads mein Kabir/Sara ties the, isliye next salary (Meera) #2 hai.",
+   "who": "DHYAAN DO"
+  },
+  {
+   "type": "table",
+   "title": "Final [[Result]]",
+   "sticker": "🏆",
+   "columns": [
+    "dept",
+    "emp_name",
+    "salary"
+   ],
+   "rows": [
+    [
+     "Cloud",
+     "Rohan",
+     "280000"
+    ],
+    [
+     "Ads",
+     "Meera",
+     "220000"
+    ]
+   ],
+   "followup": {
+    "q": "Agar do log ki salary same ho to?",
+    "a": "**DENSE_RANK** lagao, ROW_NUMBER nahi - same salary ko same rank milegi aur gap nahi aayega."
+   }
+  },
+  {
+   "type": "mistake",
+   "wrong": "ORDER BY salary DESC LIMIT 1 OFFSET 1",
+   "right": "DENSE_RANK() OVER (PARTITION BY dept...)",
+   "why": "LIMIT sirf pure table ke liye hai, har department ke liye partition zaroori hai! ⚠️"
+  },
+  {
+   "type": "recap",
+   "points": [
+    "**DENSE_RANK** ties aur ranking handle karta hai",
+    "**PARTITION BY** groups banata hai",
+    "**CTE** se calculation pehle safe karo",
+    "**WHERE rnk = 2** se runner-up filter karo"
+   ]
+  }
+ ],
+ "caption": "Google ko har team ka runner-up chahiye! 🏢\n\nIs post mein:\n✅ Har dept ka 2nd topper nikalna\n✅ DENSE_RANK ka real-life use\n✅ PARTITION BY ka logic\n✅ Interview logic with ties\n\n💬 Comment karo: Rohan ki rank kya hogi Cloud dept mein? 2 ya 3?\n\nSQL Series · Part 215\nSave karo 📌 · Dost ko bhejo 🔁 · Follow karo @the30secdev daily SQL ke liye!\n\n#sql #sqlinterview #google #windowfunctions #learnsql #dataanalyst #coding #datascience #sqlinhindi",
+ "interview": true,
+ "qtype": "query",
+ "bank": {
+  "topic": "Google 2nd Top Salary",
+  "pattern": "Nth highest per group (DENSE_RANK = 2)",
+  "source": "LeetCode 176/177 Nth Highest Salary pattern",
+  "ask": "Har department ki 2nd highest salary wala employee",
+  "tables": [
+   {
+    "name": "employees",
+    "columns": [
+     "emp_name",
+     "dept",
+     "salary"
+    ],
+    "rows": [
+     [
+      "Aarav",
+      "Cloud",
+      250000
+     ],
+     [
+      "Isha",
+      "Cloud",
+      310000
+     ],
+     [
+      "Rohan",
+      "Cloud",
+      280000
+     ],
+     [
+      "Meera",
+      "Ads",
+      220000
+     ],
+     [
+      "Kabir",
+      "Ads",
+      260000
+     ],
+     [
+      "Sara",
+      "Ads",
+      260000
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   "WITH ranked AS (",
+   "SELECT emp_name, dept, salary, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk",
+   "FROM employees",
+   ")",
+   "SELECT dept, emp_name, salary",
+   "FROM ranked",
+   "WHERE rnk = 2"
+  ]
+ }
+}

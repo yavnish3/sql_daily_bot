@@ -213,3 +213,4 @@ SQL211,Interview Prep,CRED Top Spender Share,"CTE se complex logic easy banta ha
 SQL212,Interview Prep,Ola Repeat Riders,"LEAD() se agli row ki value milti hai, PARTITION BY se har user ka bundle banta hai, Date subtraction se gap calculate karo, WHERE se business logic (7 days) lagao",
 SQL213,Interview Prep,Zomato Late Orders,"SUM(CASE): Conditional counting ke liye best hai., CTE: Logic ko readable banata hai., Late %: (Late / Total) * 100.0 formula., ORDER BY + LIMIT: Top outliers nikalne ke liye.",
 SQL214,Interview Prep,Spotify Top Genre,"Pehle user+genre ka COUNT nikalo, RANK() se topper ko #1 rank do, CTE query ko readable banati hai, WHERE rnk = 1 se winner filter karo",
+SQL215,Interview Prep,Google 2nd Top Salary,"DENSE_RANK ties aur ranking handle karta hai, PARTITION BY groups banata hai, CTE se calculation pehle safe karo, WHERE rnk = 2 se runner-up filter karo",
