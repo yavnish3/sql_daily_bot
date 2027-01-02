@@ -1,0 +1,19 @@
+{
+ "id": "PYT012",
+ "module": "Python for Data",
+ "topic": "0.1 + 0.2 ka jhatka (float)",
+ "hook": "0.1 + 0.2 = 0.3? Python bola False 🤯",
+ "caption": "0.1 + 0.2 = 0.3? Python bola False 🤯\n\nTopic: 0.1 + 0.2 (float) 🐍\n\n✅ Computer number ko binary mein rakhta hai\n✅ 0.1 binary mein poora fit nahi hota, chhota farak rehta hai\n✅ Match karne se pehle round(x, 2) lagao\n\n💡 Bunty ki tip: Ye Python ki galti nahi hai. Excel, Java, JavaScript, sab mein float aise hi rakha jaata hai.\n\nPython for Data · Part 12\n\n💬 Comment karo: Tumhare calculator mein 0.1 + 0.2 kitna aata hai?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "bill = 0.1 + 0.2",
+  "print(round(bill, 2) == 0.3)"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT012",
+  "title": "Why 0.1 + 0.2 is Not 0.3 in Python | Python for Beginners in Hindi #12 #shorts",
+  "description": "0.1 + 0.2 = 0.3? Python bola False 🤯\nAaj ka topic: 0.1 + 0.2 (float)\n\nIs Short mein seekho:\n✅ Computer number ko binary mein rakhta hai\n✅ 0.1 binary mein poora fit nahi hota, chhota farak rehta hai\n✅ Match karne se pehle round(x, 2) lagao\n💡 Ye Python ki galti nahi hai. Excel, Java, JavaScript, sab mein float aise hi rakha jaata hai.\n\n💻 Code:\nbill = 0.1 + 0.2\nprint(round(bill, 2) == 0.3)\n\n💬 Comment karo: Tumhare calculator mein 0.1 + 0.2 kitna aata hai?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "0.1  0.2 (float),Python 0.1  0.2 (float),Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2027-01-02"
+}
