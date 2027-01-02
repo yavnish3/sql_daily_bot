@@ -1,39 +1,32 @@
-run at 2027-01-02 05:30 UTC
+run at 2027-01-02 10:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Not on YouTube yet, the user has just got them: PYT012, QUK031, TYP011
-SQL163: AI text
-SQL163: added to yt_videos.csv
-Next: SQL163
+Next: QUK031-quick
 {
  "snippet": {
-  "title": "CTE vs Temp Table in SQL | SQL Interview Question in Hindi #shorts",
+  "title": "ON vs WHERE SQL Query | SQL Interview Question #shorts",
   "tags": [
-   "sql tutorial hindi",
-   "cte vs temp table",
-   "sql interview questions",
-   "sql recursion cte",
-   "temp table indexing",
-   "sql interview tips",
-   "sql basics hindi",
-   "sql short tutorial",
-   "cte explanation hindi",
-   "temp table usage",
-   "sql performance tuning",
-   "sql for beginners",
+   "SQL",
+   "SQL interview questions",
+   "SQL query",
+   "SQL tutorial",
+   "learn SQL",
+   "SQL for beginners",
+   "SQL interview",
+   "LeetCode SQL",
+   "database",
+   "MySQL",
+   "PostgreSQL",
+   "data analyst",
    "data analyst interview",
-   "backend job sql",
-   "sql query examples",
-   "sql with examples",
-   "cte recursive query",
-   "temp table vs cte",
-   "sql session table",
-   "sql interview prep",
-   "sql hindi short",
-   "sql cheat sheet",
-   "sql concepts hindi",
-   "sql"
+   "SQL practice",
+   "SQL shorts",
+   "coding interview",
+   "data engineer interview",
+   "DBMS",
+   "tech interview",
+   "SQL in 30 seconds"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -46,8 +39,8 @@ Next: SQL163
  }
 }
 Cover intro added (1s)
-Downloaded 18.5 MB, uploading to YouTube…
+Downloaded 8.9 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SQL163  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): ['insta/reel/SQL163']
-Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL163']
+Uploaded QUK031-quick  (privacy: public, upload: uploaded)
+Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
+Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
