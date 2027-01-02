@@ -6845,3 +6845,40 @@ SPL001,SQL Roadmap for Beginners | 30 Day Plan in Hindi #shorts,"SQL roadmap in 
 📸 Instagram: @the30secdev
 
 #sql #sqlroadmap #sqlinhindi #learnsql #dataanalyst #shorts","SQL roadmap,SQL roadmap for beginners,SQL roadmap in Hindi,SQL 30 day plan,learn SQL in 30 days,how to learn SQL,SQL in Hindi,SQL tutorial,learn SQL,SQL for beginners,SQL interview questions,data analyst roadmap,SQL for data analyst,SQL joins,window functions,MySQL,PostgreSQL,SQL shorts"
+SQL163,CTE vs Temp Table in SQL | SQL Interview Question in Hindi #shorts,"CTE vs Temp Table in SQL ka ultimate showdown!
+Interview prep ke liye must know differences, Hindi mein!
+
+📌 SQL Series Part 163: CTE vs Temp Table  (Interview Prep)
+
+Is Short mein seekho:
+✅ CTE short-lived hota hai, sirf ek query ke andar
+✅ Temp Table session tak survive karta hai, multi query use
+✅ Recursion ke liye CTE king hai, complex hierarchies easily
+✅ Temp Table pe indexes lagake performance boost milta
+✅ Common mistake: CTE ko baad ki query mein alag se call karna
+
+💻 Example query:
+WITH sasta AS (
+  SELECT * FROM orders
+  WHERE price ‹ 20
+)
+SELECT * FROM sasta;
+
+❌ Common mistake: CTE bana kar doosri query mein call karna.
+✔️ Sahi tareeka: CTE ko hamesha uske turant baad wali query mein use karein.
+💡 Kyun: CTE temporary result hai, query khatam toh memory se delete! 🛑
+
+➡️ Next video: Same Salary Employees
+
+━━━━━━━━━━━━━━━━━━
+🚀 The 30 Sec Dev: roz SQL seekho, sirf 30 second mein, simple Hinglish mein.
+Data analyst, backend developer, data engineer aur SQL interview ki taiyari ke liye
+SELECT se le kar JOINs, window functions, CTE, indexes aur query optimization tak, step by step.
+
+🔔 Subscribe karo aur bell dabao: @the_30sec_dev
+📸 Instagram par carousel notes: @the30secdev
+💾 Video save kar lo, interview se pehle revise karna.
+
+🔎 CTE vs Temp Table in SQL in Hindi, SQL interview tips, CTE recursion, temp table indexing, SQL tutorial for beginners
+
+#shorts #sql #sqlinhindi #ctevstemptable #sqltutorial #sqlinterview #sqlhindi #dataanalysis #databases #coding #tech #interviewprep #indiancode #programming #learnsql","sql tutorial hindi, cte vs temp table, sql interview questions, sql recursion cte, temp table indexing, sql interview tips, sql basics hindi, sql short tutorial, cte explanation hindi, temp table usage, sql performance tuning, sql for beginners, data analyst interview, backend job sql, sql query examples, sql with examples, cte recursive query, temp table vs cte, sql session table, sql interview prep, sql hindi short, sql cheat sheet, sql concepts hindi, sql"

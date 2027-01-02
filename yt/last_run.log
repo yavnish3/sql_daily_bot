@@ -1,32 +1,39 @@
-run at 2027-01-02 00:30 UTC
+run at 2027-01-02 05:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Not on YouTube yet, the user has just got them: PYT011, TYP011
-SPL001: added to yt_videos.csv
-Next: SPL001
+Not on YouTube yet, the user has just got them: PYT012, QUK031, TYP011
+SQL163: AI text
+SQL163: added to yt_videos.csv
+Next: SQL163
 {
  "snippet": {
-  "title": "SQL Roadmap for Beginners | 30 Day Plan in Hindi #shorts",
+  "title": "CTE vs Temp Table in SQL | SQL Interview Question in Hindi #shorts",
   "tags": [
-   "SQL roadmap",
-   "SQL roadmap for beginners",
-   "SQL roadmap in Hindi",
-   "SQL 30 day plan",
-   "learn SQL in 30 days",
-   "how to learn SQL",
-   "SQL in Hindi",
-   "SQL tutorial",
-   "learn SQL",
-   "SQL for beginners",
-   "SQL interview questions",
-   "data analyst roadmap",
-   "SQL for data analyst",
-   "SQL joins",
-   "window functions",
-   "MySQL",
-   "PostgreSQL",
-   "SQL shorts"
+   "sql tutorial hindi",
+   "cte vs temp table",
+   "sql interview questions",
+   "sql recursion cte",
+   "temp table indexing",
+   "sql interview tips",
+   "sql basics hindi",
+   "sql short tutorial",
+   "cte explanation hindi",
+   "temp table usage",
+   "sql performance tuning",
+   "sql for beginners",
+   "data analyst interview",
+   "backend job sql",
+   "sql query examples",
+   "sql with examples",
+   "cte recursive query",
+   "temp table vs cte",
+   "sql session table",
+   "sql interview prep",
+   "sql hindi short",
+   "sql cheat sheet",
+   "sql concepts hindi",
+   "sql"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -39,8 +46,8 @@ Next: SPL001
  }
 }
 Cover intro added (1s)
-Downloaded 8.6 MB, uploading to YouTube…
+Downloaded 18.5 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded SPL001  (privacy: public, upload: uploaded)
-Deleted from Cloudinary (posted on both): []
-Deleted from Cloudinary (posted on both): []
+Uploaded SQL163  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): ['insta/reel/SQL163']
+Deleted from Cloudinary (posted on both): ['insta/thumbnails/SQL163']
