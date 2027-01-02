@@ -1,32 +1,32 @@
-run at 2027-01-01 19:30 UTC
+run at 2027-01-02 00:30 UTC
 missing secrets: none | AI keys set: ['GROQ_API_KEY', 'GEMINI_API_KEY', 'GEMINI_API_KEY_2']
 exit code: 0
 
-Next: QUK030-quick
+Not on YouTube yet, the user has just got them: PYT011, TYP011
+SPL001: added to yt_videos.csv
+Next: SPL001
 {
  "snippet": {
-  "title": "RANK vs DENSE_RANK SQL Query | SQL Interview Question #shorts",
+  "title": "SQL Roadmap for Beginners | 30 Day Plan in Hindi #shorts",
   "tags": [
-   "SQL",
-   "SQL interview questions",
-   "SQL query",
+   "SQL roadmap",
+   "SQL roadmap for beginners",
+   "SQL roadmap in Hindi",
+   "SQL 30 day plan",
+   "learn SQL in 30 days",
+   "how to learn SQL",
+   "SQL in Hindi",
    "SQL tutorial",
    "learn SQL",
    "SQL for beginners",
-   "SQL interview",
-   "LeetCode SQL",
-   "database",
+   "SQL interview questions",
+   "data analyst roadmap",
+   "SQL for data analyst",
+   "SQL joins",
+   "window functions",
    "MySQL",
    "PostgreSQL",
-   "data analyst",
-   "data analyst interview",
-   "SQL practice",
-   "SQL shorts",
-   "coding interview",
-   "data engineer interview",
-   "DBMS",
-   "tech interview",
-   "SQL in 30 seconds"
+   "SQL shorts"
   ],
   "categoryId": "27",
   "defaultLanguage": "hi",
@@ -39,8 +39,8 @@ Next: QUK030-quick
  }
 }
 Cover intro added (1s)
-Downloaded 9.2 MB, uploading to YouTube…
+Downloaded 8.6 MB, uploading to YouTube…
 Thumbnail: set
-Uploaded QUK030-quick  (privacy: public, upload: uploaded)
-Deleted quick reel files from Cloudinary (insta/quick, posted on both): []
-Deleted quick reel files from Cloudinary (insta/thumbnails, posted on both): []
+Uploaded SPL001  (privacy: public, upload: uploaded)
+Deleted from Cloudinary (posted on both): []
+Deleted from Cloudinary (posted on both): []
