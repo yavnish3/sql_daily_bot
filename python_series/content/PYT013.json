@@ -1,0 +1,19 @@
+{
+ "id": "PYT013",
+ "module": "Python for Data",
+ "topic": "True + True = 2",
+ "hook": "True + True = 2, sach mein! 🪄",
+ "caption": "True + True = 2, sach mein! 🪄\n\nTopic: True = 1, False = 0 🐍\n\n✅ True asal mein 1 hai, False 0\n✅ True + True = 2\n✅ sum(list) batata hai kitne True hain\n\n💡 Bunty ki tip: sum() se pata chalta hai kitne True hain. Ise len() se bhaag do, to kitne percent haan mein hain, wo bhi mil jaayega.\n\nPython for Data · Part 13\n\n💬 Comment karo: True + True + False kitna hoga?\nSave karo 📌 · Follow karo @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #pythontips #coding #dataanalytics",
+ "code": [
+  "aaoge = [True, False, True, True]",
+  "print(sum(aaoge))"
+ ],
+ "has_code": true,
+ "yt": {
+  "id": "PYT013",
+  "title": "True + True = 2 in Python (Boolean) | Python for Beginners in Hindi #13 #shorts",
+  "description": "True + True = 2, sach mein! 🪄\nAaj ka topic: True = 1, False = 0\n\nIs Short mein seekho:\n✅ True asal mein 1 hai, False 0\n✅ True + True = 2\n✅ sum(list) batata hai kitne True hain\n💡 sum() se pata chalta hai kitne True hain. Ise len() se bhaag do, to kitne percent haan mein hain, wo bhi mil jaayega.\n\n💻 Code:\naaoge = [True, False, True, True]\nprint(sum(aaoge))\n\n💬 Comment karo: True + True + False kitna hoga?\n\n🚀 The 30 Sec Dev: Python aur SQL seekho, simple Hinglish mein.\n🔔 Subscribe karo: @the_30sec_dev\n📸 Instagram: @the30secdev\n\n#python #pythonforbeginners #learnpython #pythoninhindi #dataanalyst #coding #shorts",
+  "tags": "True  1 False  0,Python True  1 False  0,Python,Python in Hindi,Python tutorial,learn Python,Python for beginners,Python basics,Python for data analysis,data analyst,Python shorts,coding in Hindi"
+ },
+ "made": "2027-01-02"
+}
